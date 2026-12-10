@@ -57,7 +57,7 @@ export default function BodyParameterEntryPopup({ draft, onChange, onClose, onSa
           <View style={s.parameter}><Icon name={draft.kind === 'heart-rate' ? 'fitness-outline' : definition.icon} size={23} color={colors.teal} /><Text testID="body-entry-parameter" style={s.parameterName}>{definition.label}</Text></View>
           <Text style={s.label}>Valor</Text>
           <View style={s.valueBox}>
-            <TextInput testID="body-form-value" accessibilityLabel={draft.kind === 'blood-pressure' ? 'Presión sistólica' : `Valor de ${definition.label.toLowerCase()}`} autoFocus value={draft.value} onChangeText={value => update({ value })} placeholder="—" placeholderTextColor="#8DA5B8" keyboardType="decimal-pad" maxLength={7} underlineColorAndroid="transparent" style={[s.valueInput, s.webInput]} />
+            <TextInput testID="body-form-value" accessibilityLabel={draft.kind === 'blood-pressure' ? 'Presión sistólica' : `Valor de ${definition.label.toLowerCase()}`} autoFocus value={draft.value} onChangeText={value => update({ value })} placeholder="—" placeholderTextColor="#8DA5B8" keyboardType={definition.decimals ? 'decimal-pad' : 'number-pad'} maxLength={12} underlineColorAndroid="transparent" style={[s.valueInput, s.webInput]} />
             {draft.kind === 'blood-pressure' && <><Text style={s.divider}>/</Text><TextInput testID="body-form-secondary" accessibilityLabel="Presión diastólica" value={draft.secondary} onChangeText={secondary => update({ secondary })} placeholder="—" placeholderTextColor="#8DA5B8" keyboardType="number-pad" maxLength={3} underlineColorAndroid="transparent" style={[s.valueInput, s.webInput]} /></>}
             <Text style={s.unit}>{definition.unit}</Text>
           </View>

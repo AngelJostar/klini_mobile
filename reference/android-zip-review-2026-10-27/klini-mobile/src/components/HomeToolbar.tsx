@@ -22,6 +22,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, Icon } from './ui';
 import { menuItems, professionalMenuItems, searchHome, type MenuItem } from '../domain/navigation';
+import { isDoctorHomeProfile } from '../domain/doctorHome';
 import { useAppStore } from '../state/store';
 import { hasAiAccess } from '../domain/aiSubscription';
 import type { AiAction } from '../domain/kliniAi';
@@ -37,6 +38,8 @@ import { professionalProfileLabel } from '../domain/managedProfiles';
 
 export const TOOLBAR_HEIGHT = 68;
 const KEYBOARD_FADE_DURATION_MS = 1200;
+const MENU_OPEN_DURATION_MS = 700;
+const MENU_CLOSE_DURATION_MS = 360;
 
 export default function HomeToolbar({
   onOverlayChange,
@@ -191,8 +194,8 @@ export default function HomeToolbar({
     setPanel(next);
     Animated.timing(progress, {
       toValue: 1,
-      duration: reduceMotion ? 0 : next === 'ai' ? 320 : next === 'menu' ? 280 : 140,
-      easing: Easing.out(Easing.cubic),
+      duration: reduceMotion ? 0 : next === 'ai' ? 320 : next === 'menu' ? MENU_OPEN_DURATION_MS : 140,
+      easing: next === 'menu' ? Easing.inOut(Easing.cubic) : Easing.out(Easing.cubic),
       useNativeDriver: Platform.OS !== 'web',
     }).start();
   };
@@ -209,8 +212,8 @@ export default function HomeToolbar({
       }
       Animated.timing(progress, {
         toValue: 0,
-        duration: reduceMotion ? 0 : 200,
-        easing: Easing.in(Easing.cubic),
+        duration: reduceMotion ? 0 : panel === 'menu' ? MENU_CLOSE_DURATION_MS : 200,
+        easing: panel === 'menu' ? Easing.inOut(Easing.cubic) : Easing.in(Easing.cubic),
         useNativeDriver: Platform.OS !== 'web',
       }).start(({ finished }) => {
         if (!finished) return;
@@ -504,16 +507,19 @@ export default function HomeToolbar({
           accessibilityViewIsModal
           style={[
             s.panel,
+            panel === 'menu' && s.menuPanel,
             {
               bottom: panelBottom,
               maxHeight: panel === 'search'
                 ? Math.min(availablePopupHeight, overlayHeight / 2)
                 : availablePopupHeight,
-              width: panel === 'menu' ? drawerWidth : undefined,
-              left: 24,
+              width: panel === 'menu' ? drawerWidth + 24 : undefined,
+              left: panel === 'menu' ? 0 : 24,
               right: panel === 'search' ? 24 : undefined,
               opacity: progress,
-              transform: [{ translateY: progress.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }],
+              transform: panel === 'menu'
+                ? [{ translateX: progress.interpolate({ inputRange: [0, 1], outputRange: [-width, 0] }) }]
+                : [{ translateY: progress.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }],
             },
           ]}
         >
@@ -521,7 +527,7 @@ export default function HomeToolbar({
             style={s.searchScroll}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
-            contentContainerStyle={s.panelContent}
+            contentContainerStyle={[s.panelContent, panel === 'menu' && s.menuPanelContent]}
           >
             <View style={s.panelHeader}>
               <Text accessibilityRole="header" style={s.panelTitle}>
@@ -586,10 +592,12 @@ export default function HomeToolbar({
                     {['requests', 'messages', 'alerts'].map((id) => row(item(id), true))}
                   </View>
                 )}
-                <Text style={s.sectionLabel}>SOPORTE MÉDICO</Text>
-                {['studies', 'devices', 'pharmacy', 'adherence-programs'].map((id) =>
-                  row(item(id)),
-                )}
+                {!isDoctorHomeProfile(professionalProfile) && <>
+                  <Text style={s.sectionLabel}>SOPORTE MÉDICO</Text>
+                  {['studies', 'pharmacy', 'adherence-programs'].map((id) =>
+                    row(item(id)),
+                  )}
+                </>}
                 {!!professionalProfile && <>
                   <Text style={s.sectionLabel}>SERVICIOS PROFESIONALES</Text>
                   {professionalMenuItems.map(service => row(service))}
@@ -714,6 +722,8 @@ const s = StyleSheet.create({
     overflow: 'hidden',
   },
   panelContent: { padding: 12, paddingTop: 5 },
+  menuPanel: { borderTopLeftRadius: 0, borderBottomLeftRadius: 0 },
+  menuPanelContent: { paddingLeft: 36 },
   searchScroll: { minHeight: 0, flexShrink: 1 },
   panelHeader: {
     flexDirection: 'row',

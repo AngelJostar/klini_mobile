@@ -1,0 +1,269 @@
+Compiled from "SourceFile"
+public class e.c extends e.h {
+  private byte[] d;
+
+  private int e;
+
+  private int f;
+
+  private int g;
+
+  private int h;
+
+  private int i;
+
+  private long j;
+
+  private boolean k;
+
+  private boolean l;
+
+  private boolean m;
+
+  private boolean n;
+
+  private boolean o;
+
+  private boolean p;
+
+  public e.c();
+    Code:
+       0: aload_0
+       1: dup
+       2: dup
+       3: aconst_null
+       4: invokespecial #29                 // Method e/h."<init>":([B)V
+       7: invokestatic  #35                 // Method java/lang/System.currentTimeMillis:()J
+      10: ldc2_w        #36                 // long 1000l
+      13: ldiv
+      14: l2i
+      15: i2l
+      16: putfield      #39                 // Field j:J
+      19: bipush        10
+      21: putfield      #42                 // Field e/h.a:I
+      24: return
+
+  public e.c(byte[]);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #29                 // Method e/h."<init>":([B)V
+       5: return
+
+  private boolean a(int, int);
+    Code:
+       0: iload_1
+       1: iload_2
+       2: ishr
+       3: iconst_1
+       4: iand
+       5: iconst_1
+       6: if_icmpne     11
+       9: iconst_1
+      10: ireturn
+      11: iconst_0
+      12: ireturn
+
+  public int a();
+    Code:
+       0: aload_0
+       1: getfield      #42                 // Field e/h.a:I
+       4: ireturn
+
+  public java.lang.String toString();
+    Code:
+       0: new           #48                 // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #50                 // Method java/lang/StringBuilder."<init>":()V
+       7: ldc           #52                 // String A6InitMsg{feature=
+       9: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      12: aload_0
+      13: getfield      #58                 // Field d:[B
+      16: invokestatic  #63                 // Method java/util/Arrays.toString:([B)Ljava/lang/String;
+      19: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      22: ldc           #65                 // String , cmd=
+      24: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      27: aload_0
+      28: getfield      #42                 // Field e/h.a:I
+      31: invokevirtual #68                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      34: ldc           #70                 // String , mtu=
+      36: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      39: aload_0
+      40: getfield      #72                 // Field e:I
+      43: invokevirtual #68                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      46: ldc           #74                 // String , slavelatency=
+      48: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      51: aload_0
+      52: getfield      #76                 // Field f:I
+      55: invokevirtual #68                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      58: ldc           #78                 // String , supervisoryTimeout=
+      60: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      63: aload_0
+      64: getfield      #80                 // Field g:I
+      67: invokevirtual #68                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      70: ldc           #82                 // String , timeZone=
+      72: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      75: aload_0
+      76: getfield      #84                 // Field h:I
+      79: invokevirtual #68                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      82: ldc           #86                 // String , timeStamp=
+      84: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      87: aload_0
+      88: getfield      #88                 // Field i:I
+      91: invokevirtual #68                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      94: ldc           #90                 // String , utc=
+      96: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      99: aload_0
+     100: getfield      #39                 // Field j:J
+     103: invokevirtual #93                 // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+     106: ldc           #95                 // String , isSupportMtu=
+     108: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     111: aload_0
+     112: getfield      #97                 // Field k:Z
+     115: invokevirtual #100                // Method java/lang/StringBuilder.append:(Z)Ljava/lang/StringBuilder;
+     118: ldc           #102                // String , isSuppotrtSlavelatency=
+     120: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     123: aload_0
+     124: getfield      #104                // Field l:Z
+     127: invokevirtual #100                // Method java/lang/StringBuilder.append:(Z)Ljava/lang/StringBuilder;
+     130: ldc           #106                // String , isSupportSupervisoryTimeout=
+     132: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     135: aload_0
+     136: getfield      #108                // Field m:Z
+     139: invokevirtual #100                // Method java/lang/StringBuilder.append:(Z)Ljava/lang/StringBuilder;
+     142: ldc           #110                // String , isSupportUtc=
+     144: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     147: aload_0
+     148: getfield      #112                // Field n:Z
+     151: invokevirtual #100                // Method java/lang/StringBuilder.append:(Z)Ljava/lang/StringBuilder;
+     154: ldc           #114                // String , isSupportTimeZone=
+     156: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     159: aload_0
+     160: getfield      #116                // Field o:Z
+     163: invokevirtual #100                // Method java/lang/StringBuilder.append:(Z)Ljava/lang/StringBuilder;
+     166: ldc           #118                // String , isSupportTimeStamp=
+     168: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     171: aload_0
+     172: getfield      #120                // Field p:Z
+     175: invokevirtual #100                // Method java/lang/StringBuilder.append:(Z)Ljava/lang/StringBuilder;
+     178: bipush        125
+     180: invokevirtual #123                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+     183: invokevirtual #125                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     186: areturn
+
+  public byte[] b(byte[]);
+    Code:
+       0: aload_0
+       1: bipush        20
+       3: invokestatic  #133                // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+       6: getstatic     #139                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+       9: invokevirtual #143                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      12: dup
+      13: dup
+      14: astore_2
+      15: aload_0
+      16: getfield      #42                 // Field e/h.a:I
+      19: i2s
+      20: invokevirtual #147                // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+      23: pop
+      24: bipush        24
+      26: i2b
+      27: invokevirtual #151                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      30: pop
+      31: getfield      #39                 // Field j:J
+      34: dup2
+      35: lstore_3
+      36: lconst_0
+      37: lcmp
+      38: ifle          44
+      41: goto          52
+      44: invokestatic  #35                 // Method java/lang/System.currentTimeMillis:()J
+      47: ldc2_w        #36                 // long 1000l
+      50: ldiv
+      51: lstore_3
+      52: aload_2
+      53: dup
+      54: dup
+      55: lload_3
+      56: l2i
+      57: invokevirtual #155                // Method java/nio/ByteBuffer.putInt:(I)Ljava/nio/ByteBuffer;
+      60: pop
+      61: invokestatic  #160                // Method com/lifesense/plugin/ble/data/tracker/config/ATTime.getCurrentTimeZone:()I
+      64: i2b
+      65: invokevirtual #151                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      68: pop
+      69: invokevirtual #164                // Method java/nio/ByteBuffer.array:()[B
+      72: aload_2
+      73: invokevirtual #169                // Method java/nio/Buffer.position:()I
+      76: invokestatic  #173                // Method java/util/Arrays.copyOf:([BI)[B
+      79: astore_0
+      80: new           #175                // class e/i
+      83: dup
+      84: astore_2
+      85: aload_1
+      86: aload_2
+      87: dup
+      88: aload_0
+      89: aload_2
+      90: iconst_0
+      91: invokespecial #178                // Method e/i."<init>":(Z)V
+      94: invokevirtual #180                // Method e/i.d:([B)V
+      97: iconst_1
+      98: invokevirtual #183                // Method e/i.b:(I)V
+     101: invokevirtual #185                // Method e/i.a:([B)[B
+     104: areturn
+
+  public void a(byte[]);
+    Code:
+       0: aload_0
+       1: dup
+       2: dup
+       3: dup2
+       4: dup2
+       5: dup2
+       6: dup2
+       7: dup2
+       8: aload_1
+       9: iconst_0
+      10: baload
+      11: invokestatic  #188                // Method e/h.a:(B)I
+      14: dup
+      15: istore_2
+      16: iconst_0
+      17: invokespecial #190                // Method a:(II)Z
+      20: putfield      #97                 // Field k:Z
+      23: iload_2
+      24: iconst_1
+      25: invokespecial #190                // Method a:(II)Z
+      28: putfield      #104                // Field l:Z
+      31: iload_2
+      32: iconst_2
+      33: invokespecial #190                // Method a:(II)Z
+      36: putfield      #108                // Field m:Z
+      39: iload_2
+      40: iconst_3
+      41: invokespecial #190                // Method a:(II)Z
+      44: putfield      #112                // Field n:Z
+      47: iload_2
+      48: iconst_4
+      49: invokespecial #190                // Method a:(II)Z
+      52: putfield      #116                // Field o:Z
+      55: iload_2
+      56: iconst_5
+      57: invokespecial #190                // Method a:(II)Z
+      60: putfield      #120                // Field p:Z
+      63: getfield      #97                 // Field k:Z
+      66: ifeq          86
+      69: aload_1
+      70: arraylength
+      71: iconst_2
+      72: if_icmplt     86
+      75: aload_0
+      76: aload_1
+      77: iconst_1
+      78: baload
+      79: invokestatic  #188                // Method e/h.a:(B)I
+      82: putfield      #72                 // Field e:I
+      85: return
+      86: return
+}

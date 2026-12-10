@@ -1,0 +1,630 @@
+Compiled from "SourceFile"
+public class com.lifesense.plugin.ble.link.log.h {
+  public static final java.text.SimpleDateFormat defaultDateFormat;
+
+  private android.content.Context a;
+
+  private android.os.HandlerThread b;
+
+  private android.os.Handler c;
+
+  private java.io.File d;
+
+  private java.lang.String e;
+
+  private boolean f;
+
+  private com.lifesense.plugin.ble.link.log.l g;
+
+  private boolean h;
+
+  private java.lang.String i;
+
+  private java.util.List j;
+
+  public com.lifesense.plugin.ble.link.log.h(android.content.Context, java.lang.String, com.lifesense.plugin.ble.link.log.f, boolean);
+    Code:
+       0: aload_3
+       1: aload_2
+       2: aload_0
+       3: invokespecial #32                 // Method java/lang/Object."<init>":()V
+       6: aload_0
+       7: aload_2
+       8: putfield      #34                 // Field i:Ljava/lang/String;
+      11: ldc           #36                 // String :
+      13: ldc           #38                 // String
+      15: invokevirtual #44                 // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      18: invokevirtual #48                 // Method java/lang/String.toUpperCase:()Ljava/lang/String;
+      21: astore_2
+      22: aload_0
+      23: aload_1
+      24: putfield      #50                 // Field a:Landroid/content/Context;
+      27: new           #52                 // class android/os/HandlerThread
+      30: dup
+      31: dup
+      32: astore        5
+      34: ldc           #54                 // String DebugWorkerHandler
+      36: invokespecial #57                 // Method android/os/HandlerThread."<init>":(Ljava/lang/String;)V
+      39: aload_0
+      40: aload         5
+      42: putfield      #59                 // Field b:Landroid/os/HandlerThread;
+      45: invokevirtual #64                 // Method java/lang/Thread.start:()V
+      48: new           #66                 // class com/lifesense/plugin/ble/link/log/g
+      51: dup
+      52: astore        5
+      54: aload_0
+      55: getfield      #59                 // Field b:Landroid/os/HandlerThread;
+      58: invokevirtual #70                 // Method android/os/HandlerThread.getLooper:()Landroid/os/Looper;
+      61: aload_0
+      62: swap
+      63: invokespecial #73                 // Method com/lifesense/plugin/ble/link/log/g."<init>":(Lcom/lifesense/plugin/ble/link/log/h;Landroid/os/Looper;)V
+      66: aload_0
+      67: aload         5
+      69: putfield      #75                 // Field c:Landroid/os/Handler;
+      72: invokevirtual #79                 // Method com/lifesense/plugin/ble/link/log/f.b:()Ljava/lang/String;
+      75: ldc           #81                 // String lifesense/log
+      77: aload_1
+      78: invokestatic  #86                 // Method com/lifesense/plugin/ble/utils/g.a:(Ljava/lang/String;Ljava/lang/String;Landroid/content/Context;)Ljava/lang/String;
+      81: aload_0
+      82: swap
+      83: putfield      #88                 // Field e:Ljava/lang/String;
+      86: new           #90                 // class java/io/File
+      89: dup
+      90: aload_2
+      91: swap
+      92: aload_0
+      93: getfield      #88                 // Field e:Ljava/lang/String;
+      96: invokespecial #91                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+      99: invokestatic  #96                 // Method com/lifesense/plugin/ble/link/log/l.a:(Ljava/io/File;Ljava/lang/String;)Lcom/lifesense/plugin/ble/link/log/l;
+     102: aload_0
+     103: swap
+     104: putfield      #98                 // Field g:Lcom/lifesense/plugin/ble/link/log/l;
+     107: aload_0
+     108: iload         4
+     110: putfield      #100                // Field h:Z
+     113: new           #102                // class java/util/ArrayList
+     116: dup
+     117: astore_1
+     118: invokespecial #103                // Method java/util/ArrayList."<init>":()V
+     121: aload_0
+     122: aload_1
+     123: putfield      #105                // Field j:Ljava/util/List;
+     126: aload_0
+     127: getfield      #98                 // Field g:Lcom/lifesense/plugin/ble/link/log/l;
+     130: ifnonnull     245
+     133: new           #93                 // class com/lifesense/plugin/ble/link/log/l
+     136: dup
+     137: astore_1
+     138: aload_2
+     139: aload_1
+     140: invokespecial #106                // Method com/lifesense/plugin/ble/link/log/l."<init>":()V
+     143: aload_0
+     144: aload_1
+     145: putfield      #98                 // Field g:Lcom/lifesense/plugin/ble/link/log/l;
+     148: invokevirtual #108                // Method com/lifesense/plugin/ble/link/log/l.g:(Ljava/lang/String;)V
+     151: aload_0
+     152: getfield      #98                 // Field g:Lcom/lifesense/plugin/ble/link/log/l;
+     155: iconst_1
+     156: invokevirtual #111                // Method com/lifesense/plugin/ble/link/log/l.a:(I)V
+     159: aload_0
+     160: getfield      #98                 // Field g:Lcom/lifesense/plugin/ble/link/log/l;
+     163: aload_3
+     164: invokevirtual #113                // Method com/lifesense/plugin/ble/link/log/f.a:()Ljava/lang/String;
+     167: invokevirtual #115                // Method com/lifesense/plugin/ble/link/log/l.i:(Ljava/lang/String;)V
+     170: new           #90                 // class java/io/File
+     173: dup
+     174: astore_1
+     175: aload_0
+     176: getfield      #98                 // Field g:Lcom/lifesense/plugin/ble/link/log/l;
+     179: aload_0
+     180: getfield      #88                 // Field e:Ljava/lang/String;
+     183: invokevirtual #118                // Method com/lifesense/plugin/ble/link/log/l.b:(Ljava/lang/String;)Ljava/lang/String;
+     186: invokespecial #91                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+     189: aload_0
+     190: aload_1
+     191: putfield      #120                // Field d:Ljava/io/File;
+     194: new           #122                // class java/lang/StringBuilder
+     197: dup
+     198: invokespecial #123                // Method java/lang/StringBuilder."<init>":()V
+     201: ldc           #125                // String create new debug worker >>
+     203: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     206: aload_0
+     207: getfield      #88                 // Field e:Ljava/lang/String;
+     210: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     213: ldc           #131                // String ; filePath>>
+     215: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     218: aload_0
+     219: getfield      #120                // Field d:Ljava/io/File;
+     222: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     225: invokevirtual #137                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     228: ldc           #139                // String LS-BLE
+     230: swap
+     231: invokestatic  #144                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I
+     234: pop
+     235: aload_0
+     236: getfield      #120                // Field d:Ljava/io/File;
+     239: aload_0
+     240: swap
+     241: invokespecial #147                // Method a:(Ljava/io/File;)V
+     244: return
+     245: new           #90                 // class java/io/File
+     248: dup
+     249: astore_1
+     250: aload_0
+     251: getfield      #98                 // Field g:Lcom/lifesense/plugin/ble/link/log/l;
+     254: invokevirtual #149                // Method com/lifesense/plugin/ble/link/log/l.c:()Ljava/lang/String;
+     257: invokespecial #91                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+     260: aload_0
+     261: aload_1
+     262: putfield      #120                // Field d:Ljava/io/File;
+     265: new           #122                // class java/lang/StringBuilder
+     268: dup
+     269: invokespecial #123                // Method java/lang/StringBuilder."<init>":()V
+     272: ldc           #151                // String editing the same log file >>
+     274: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     277: aload_0
+     278: getfield      #120                // Field d:Ljava/io/File;
+     281: invokevirtual #154                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     284: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     287: ldc           #156                // String ; deviceMac=
+     289: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     292: aload_2
+     293: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     296: invokevirtual #137                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     299: ldc           #139                // String LS-BLE
+     301: swap
+     302: invokestatic  #144                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I
+     305: pop
+     306: aload_0
+     307: getfield      #120                // Field d:Ljava/io/File;
+     310: aload_0
+     311: swap
+     312: ldc           #158                // String \r\n\r\n
+     314: invokespecial #161                // Method a:(Ljava/io/File;Ljava/lang/String;)V
+     317: aload_0
+     318: getfield      #120                // Field d:Ljava/io/File;
+     321: new           #122                // class java/lang/StringBuilder
+     324: dup
+     325: invokespecial #123                // Method java/lang/StringBuilder."<init>":()V
+     328: ldc           #163                // String Start Time:
+     330: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     333: getstatic     #165                // Field defaultDateFormat:Ljava/text/SimpleDateFormat;
+     336: new           #167                // class java/util/Date
+     339: dup
+     340: invokestatic  #173                // Method java/lang/System.currentTimeMillis:()J
+     343: invokespecial #176                // Method java/util/Date."<init>":(J)V
+     346: invokevirtual #182                // Method java/text/DateFormat.format:(Ljava/util/Date;)Ljava/lang/String;
+     349: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     352: invokevirtual #137                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     355: astore_1
+     356: aload_0
+     357: swap
+     358: aload_1
+     359: invokespecial #161                // Method a:(Ljava/io/File;Ljava/lang/String;)V
+     362: aload_0
+     363: getfield      #120                // Field d:Ljava/io/File;
+     366: aload_0
+     367: swap
+     368: ldc           #184                // String ------------------------------------
+     370: invokespecial #161                // Method a:(Ljava/io/File;Ljava/lang/String;)V
+     373: aload_0
+     374: getfield      #120                // Field d:Ljava/io/File;
+     377: aload_0
+     378: invokespecial #186                // Method f:()Ljava/lang/String;
+     381: astore_1
+     382: aload_0
+     383: swap
+     384: aload_1
+     385: invokespecial #161                // Method a:(Ljava/io/File;Ljava/lang/String;)V
+     388: return
+
+  private java.lang.String f();
+    Code:
+       0: new           #188                // class java/lang/StringBuffer
+       3: dup
+       4: dup
+       5: dup2
+       6: dup2
+       7: dup2
+       8: dup2
+       9: invokespecial #189                // Method java/lang/StringBuffer."<init>":()V
+      12: ldc           #191                // String Time
+      14: invokevirtual #194                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      17: pop
+      18: ldc           #196                // String \t\t
+      20: invokevirtual #194                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      23: pop
+      24: ldc           #198                // String Event
+      26: invokevirtual #194                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      29: pop
+      30: ldc           #200                // String \t\t\t
+      32: invokevirtual #194                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      35: pop
+      36: ldc           #202                // String DataType
+      38: invokevirtual #194                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      41: pop
+      42: ldc           #204                // String \t
+      44: invokevirtual #194                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      47: pop
+      48: ldc           #206                // String Remark
+      50: invokevirtual #194                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      53: pop
+      54: ldc           #196                // String \t\t
+      56: invokevirtual #194                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      59: pop
+      60: ldc           #208                // String SourceData
+      62: invokevirtual #194                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      65: pop
+      66: invokevirtual #209                // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+      69: areturn
+
+  private void a(java.io.File);
+    Code:
+       0: aload_1
+       1: ifnonnull     31
+       4: new           #122                // class java/lang/StringBuilder
+       7: dup
+       8: invokespecial #123                // Method java/lang/StringBuilder."<init>":()V
+      11: ldc           #211                // String failed to create log file with invalid file.
+      13: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      16: aload_1
+      17: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      20: invokevirtual #137                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      23: ldc           #139                // String LS-BLE
+      25: swap
+      26: invokestatic  #144                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I
+      29: pop
+      30: return
+      31: aload_1
+      32: aload_0
+      33: getfield      #98                 // Field g:Lcom/lifesense/plugin/ble/link/log/l;
+      36: aload_1
+      37: invokevirtual #154                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+      40: invokevirtual #213                // Method com/lifesense/plugin/ble/link/log/l.h:(Ljava/lang/String;)V
+      43: invokevirtual #217                // Method java/io/File.exists:()Z
+      46: ifne          173
+      49: aload_0
+      50: aload_1
+      51: aload_0
+      52: dup
+      53: aload_1
+      54: aload_0
+      55: aload_1
+      56: aload_0
+      57: aload_1
+      58: aload_0
+      59: aload_1
+      60: aload_0
+      61: aload_1
+      62: aload_0
+      63: aload_1
+      64: dup
+      65: invokevirtual #220                // Method java/io/File.createNewFile:()Z
+      68: pop
+      69: ldc           #139                // String LS-BLE
+      71: new           #122                // class java/lang/StringBuilder
+      74: dup
+      75: invokespecial #123                // Method java/lang/StringBuilder."<init>":()V
+      78: ldc           #222                // String log file path >>
+      80: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      83: aload_1
+      84: invokevirtual #154                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+      87: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      90: invokevirtual #137                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      93: invokestatic  #144                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I
+      96: pop
+      97: ldc           #224                // String Test Environment:
+      99: invokespecial #161                // Method a:(Ljava/io/File;Ljava/lang/String;)V
+     102: ldc           #226                // String SDK Version:2.4.4-build38-20260928
+     104: invokespecial #161                // Method a:(Ljava/io/File;Ljava/lang/String;)V
+     107: invokestatic  #231                // Method com/lifesense/plugin/ble/link/gatt/IBGattUtils.getPhoneMessage:()Ljava/lang/String;
+     110: invokevirtual #232                // Method java/lang/String.toString:()Ljava/lang/String;
+     113: invokespecial #161                // Method a:(Ljava/io/File;Ljava/lang/String;)V
+     116: ldc           #158                // String \r\n\r\n
+     118: invokespecial #161                // Method a:(Ljava/io/File;Ljava/lang/String;)V
+     121: new           #122                // class java/lang/StringBuilder
+     124: dup
+     125: invokespecial #123                // Method java/lang/StringBuilder."<init>":()V
+     128: ldc           #163                // String Start Time:
+     130: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     133: getstatic     #165                // Field defaultDateFormat:Ljava/text/SimpleDateFormat;
+     136: new           #167                // class java/util/Date
+     139: dup
+     140: invokestatic  #173                // Method java/lang/System.currentTimeMillis:()J
+     143: invokespecial #176                // Method java/util/Date."<init>":(J)V
+     146: invokevirtual #182                // Method java/text/DateFormat.format:(Ljava/util/Date;)Ljava/lang/String;
+     149: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     152: invokevirtual #137                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     155: invokespecial #161                // Method a:(Ljava/io/File;Ljava/lang/String;)V
+     158: ldc           #184                // String ------------------------------------
+     160: invokespecial #161                // Method a:(Ljava/io/File;Ljava/lang/String;)V
+     163: invokespecial #186                // Method f:()Ljava/lang/String;
+     166: invokespecial #161                // Method a:(Ljava/io/File;Ljava/lang/String;)V
+     169: return
+     170: invokevirtual #239                // Method java/lang/Throwable.printStackTrace:()V
+     173: return
+    Exception table:
+       from    to  target type
+          31    46   170   Class java/io/IOException
+          49    68   170   Class java/io/IOException
+          69    96   170   Class java/io/IOException
+          97   170   170   Class java/io/IOException
+
+  private synchronized void a(java.io.File, java.lang.String);
+    Code:
+       0: aload_1
+       1: ifnull        150
+       4: aload_1
+       5: invokevirtual #242                // Method java/io/File.isFile:()Z
+       8: ifeq          150
+      11: aload_1
+      12: invokevirtual #217                // Method java/io/File.exists:()Z
+      15: ifeq          150
+      18: aload_2
+      19: ifnull        150
+      22: aload_2
+      23: invokevirtual #246                // Method java/lang/String.length:()I
+      26: ifne          32
+      29: goto          150
+      32: aload_1
+      33: new           #122                // class java/lang/StringBuilder
+      36: dup
+      37: aload_2
+      38: swap
+      39: invokespecial #123                // Method java/lang/StringBuilder."<init>":()V
+      42: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      45: ldc           #248                // String \r\n
+      47: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      50: invokevirtual #137                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      53: astore_3
+      54: invokevirtual #250                // Method java/io/File.length:()J
+      57: aload_2
+      58: invokevirtual #246                // Method java/lang/String.length:()I
+      61: i2l
+      62: ladd
+      63: ldc2_w        #251                // long 8388608l
+      66: lcmp
+      67: ifle          128
+      70: aload_0
+      71: dup
+      72: dup2
+      73: dup2
+      74: getfield      #98                 // Field g:Lcom/lifesense/plugin/ble/link/log/l;
+      77: invokevirtual #254                // Method com/lifesense/plugin/ble/link/log/l.d:()I
+      80: iconst_1
+      81: iadd
+      82: istore_1
+      83: getfield      #98                 // Field g:Lcom/lifesense/plugin/ble/link/log/l;
+      86: iload_1
+      87: invokevirtual #111                // Method com/lifesense/plugin/ble/link/log/l.a:(I)V
+      90: new           #90                 // class java/io/File
+      93: dup
+      94: dup
+      95: astore_1
+      96: aload_0
+      97: getfield      #98                 // Field g:Lcom/lifesense/plugin/ble/link/log/l;
+     100: aload_0
+     101: getfield      #88                 // Field e:Ljava/lang/String;
+     104: invokevirtual #118                // Method com/lifesense/plugin/ble/link/log/l.b:(Ljava/lang/String;)Ljava/lang/String;
+     107: invokespecial #91                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+     110: putfield      #120                // Field d:Ljava/io/File;
+     113: aload_1
+     114: invokespecial #147                // Method a:(Ljava/io/File;)V
+     117: getfield      #120                // Field d:Ljava/io/File;
+     120: aload_2
+     121: invokespecial #161                // Method a:(Ljava/io/File;Ljava/lang/String;)V
+     124: return
+     125: goto          146
+     128: new           #258                // class java/io/FileWriter
+     131: dup
+     132: dup
+     133: aload_1
+     134: iconst_1
+     135: invokespecial #261                // Method java/io/FileWriter."<init>":(Ljava/io/File;Z)V
+     138: aload_3
+     139: invokevirtual #266                // Method java/io/Writer.write:(Ljava/lang/String;)V
+     142: invokevirtual #269                // Method java/io/Writer.close:()V
+     145: return
+     146: invokevirtual #239                // Method java/lang/Throwable.printStackTrace:()V
+     149: return
+     150: return
+    Exception table:
+       from    to  target type
+           4     8   125   Class java/lang/Exception
+          11    15   125   Class java/lang/Exception
+          22    26   125   Class java/lang/Exception
+          32    36   125   Class java/lang/Exception
+          37    53   125   Class java/lang/Exception
+          54    61   125   Class java/lang/Exception
+          70    80   125   Class java/lang/Exception
+          83    93   125   Class java/lang/Exception
+          96   125   125   Class java/lang/Exception
+         128   146   125   Class java/lang/Exception
+
+  private java.lang.String b();
+    Code:
+       0: aload_0
+       1: getfield      #120                // Field d:Ljava/io/File;
+       4: dup
+       5: astore_1
+       6: ifnull        30
+       9: aload_1
+      10: invokevirtual #154                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+      13: ifnull        30
+      16: aload_0
+      17: getfield      #120                // Field d:Ljava/io/File;
+      20: invokevirtual #154                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+      23: invokevirtual #232                // Method java/lang/String.toString:()Ljava/lang/String;
+      26: areturn
+      27: goto          34
+      30: ldc_w         #271                // String NULL
+      33: areturn
+      34: invokevirtual #239                // Method java/lang/Throwable.printStackTrace:()V
+      37: ldc_w         #271                // String NULL
+      40: areturn
+    Exception table:
+       from    to  target type
+           0     4    27   Class java/lang/Exception
+           9    13    27   Class java/lang/Exception
+          16    26    27   Class java/lang/Exception
+          30    34    27   Class java/lang/Exception
+
+  private java.lang.String e();
+    Code:
+       0: ldc_w         #273                // String Version=2.4.4-build38-20260928
+       3: areturn
+
+  static java.lang.String a(com.lifesense.plugin.ble.link.log.h);
+    Code:
+       0: aload_0
+       1: invokespecial #275                // Method b:()Ljava/lang/String;
+       4: areturn
+
+  static java.lang.String b(com.lifesense.plugin.ble.link.log.h);
+    Code:
+       0: aload_0
+       1: invokespecial #277                // Method e:()Ljava/lang/String;
+       4: areturn
+
+  static java.io.File c(com.lifesense.plugin.ble.link.log.h);
+    Code:
+       0: aload_0
+       1: getfield      #120                // Field d:Ljava/io/File;
+       4: areturn
+
+  static void a(com.lifesense.plugin.ble.link.log.h, java.io.File, java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokespecial #161                // Method a:(Ljava/io/File;Ljava/lang/String;)V
+       6: return
+
+  static boolean a(com.lifesense.plugin.ble.link.log.h, boolean);
+    Code:
+       0: iload_1
+       1: aload_0
+       2: iload_1
+       3: putfield      #282                // Field f:Z
+       6: ireturn
+
+  static boolean d(com.lifesense.plugin.ble.link.log.h);
+    Code:
+       0: aload_0
+       1: getfield      #282                // Field f:Z
+       4: ireturn
+
+  static {};
+    Code:
+       0: new           #286                // class java/text/SimpleDateFormat
+       3: dup
+       4: ldc_w         #288                // String yyyy-MM-dd HH:mm:ss
+       7: invokespecial #289                // Method java/text/SimpleDateFormat."<init>":(Ljava/lang/String;)V
+      10: putstatic     #165                // Field defaultDateFormat:Ljava/text/SimpleDateFormat;
+      13: return
+
+  public java.lang.String d();
+    Code:
+       0: aload_0
+       1: getfield      #34                 // Field i:Ljava/lang/String;
+       4: areturn
+
+  public void a(java.lang.String);
+    Code:
+       0: aload_0
+       1: getfield      #75                 // Field c:Landroid/os/Handler;
+       4: dup
+       5: astore_2
+       6: ifnull        44
+       9: aload_0
+      10: getfield      #59                 // Field b:Landroid/os/HandlerThread;
+      13: ifnonnull     19
+      16: goto          44
+      19: aload_0
+      20: aload_2
+      21: invokevirtual #295                // Method android/os/Handler.obtainMessage:()Landroid/os/Message;
+      24: dup
+      25: astore_0
+      26: aload_1
+      27: aload_0
+      28: iconst_1
+      29: putfield      #301                // Field android/os/Message.arg1:I
+      32: putfield      #305                // Field android/os/Message.obj:Ljava/lang/Object;
+      35: getfield      #75                 // Field c:Landroid/os/Handler;
+      38: aload_0
+      39: invokevirtual #309                // Method android/os/Handler.sendMessage:(Landroid/os/Message;)Z
+      42: pop
+      43: return
+      44: return
+
+  public synchronized void a(com.lifesense.plugin.ble.link.log.b);
+    Code:
+       0: aload_0
+       1: getfield      #75                 // Field c:Landroid/os/Handler;
+       4: dup
+       5: astore_2
+       6: ifnull        45
+       9: aload_0
+      10: getfield      #59                 // Field b:Landroid/os/HandlerThread;
+      13: ifnonnull     19
+      16: goto          45
+      19: aload_0
+      20: aload_2
+      21: invokevirtual #295                // Method android/os/Handler.obtainMessage:()Landroid/os/Message;
+      24: dup
+      25: astore_0
+      26: aload_1
+      27: aload_0
+      28: bipush        8
+      30: putfield      #301                // Field android/os/Message.arg1:I
+      33: putfield      #305                // Field android/os/Message.obj:Ljava/lang/Object;
+      36: getfield      #75                 // Field c:Landroid/os/Handler;
+      39: aload_0
+      40: invokevirtual #309                // Method android/os/Handler.sendMessage:(Landroid/os/Message;)Z
+      43: pop
+      44: return
+      45: return
+
+  public void a();
+    Code:
+       0: aload_0
+       1: getfield      #75                 // Field c:Landroid/os/Handler;
+       4: dup
+       5: astore_1
+       6: ifnull        27
+       9: aload_0
+      10: aload_1
+      11: invokevirtual #311                // Method android/os/Handler.getLooper:()Landroid/os/Looper;
+      14: invokevirtual #316                // Method android/os/Looper.quitSafely:()V
+      17: aconst_null
+      18: putfield      #75                 // Field c:Landroid/os/Handler;
+      21: goto          27
+      24: goto          47
+      27: aload_0
+      28: getfield      #59                 // Field b:Landroid/os/HandlerThread;
+      31: dup
+      32: astore_1
+      33: ifnull        50
+      36: aload_0
+      37: aload_1
+      38: invokevirtual #318                // Method android/os/HandlerThread.quitSafely:()Z
+      41: pop
+      42: aconst_null
+      43: putfield      #59                 // Field b:Landroid/os/HandlerThread;
+      46: return
+      47: invokevirtual #239                // Method java/lang/Throwable.printStackTrace:()V
+      50: return
+    Exception table:
+       from    to  target type
+           0     4    24   Class java/lang/Exception
+           9    24    24   Class java/lang/Exception
+          27    31    24   Class java/lang/Exception
+          36    41    24   Class java/lang/Exception
+          42    47    24   Class java/lang/Exception
+
+  public java.io.File c();
+    Code:
+       0: aload_0
+       1: getfield      #120                // Field d:Ljava/io/File;
+       4: areturn
+}

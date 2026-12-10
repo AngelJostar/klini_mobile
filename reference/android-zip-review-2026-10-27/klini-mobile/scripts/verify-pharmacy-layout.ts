@@ -41,6 +41,9 @@ async function main() {
       await expect(page.getByTestId('pharmacy-seller-popup')).toBeVisible();
       await page.getByTestId('pharmacy-seller-option-demo-sunscreen').click();
       await page.getByTestId('pharmacy-seller-add').click();
+      await expect(page.getByTestId('pharmacy-cart-added-popup')).toBeVisible();
+      await page.getByTestId('pharmacy-cart-added-confirm').click();
+      await expect(page.getByTestId('pharmacy-cart-added-popup')).toHaveCount(0);
       await expect(page.getByTestId('pharmacy-cart')).toHaveAttribute('aria-label', 'Carrito, 1 productos');
       await page.getByTestId('pharmacy-product-demo-cleanser').click();
       expect((await page.getByTestId('pharmacy-popup').boundingBox())!.y).toBe(popup!.y);

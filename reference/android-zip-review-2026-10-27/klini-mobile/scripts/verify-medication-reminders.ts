@@ -314,10 +314,10 @@ async function verifyViewport(browser: Browser, viewport: Viewport) {
     await capture(page, 'reminder-saved-take', viewport);
     checks.push('Background waits for resume; failed response keeps popup and rolls back both entities; retry/reload saves once; future prescription never rings');
 
-    for (const [offset, action] of [[4, 'backdrop'], [5, 'escape'], [6, 'browser-back']] as const) {
+    for (const [offset, action] of [[4, 'close'], [5, 'escape'], [6, 'browser-back']] as const) {
       await setTime(page, addDays(today, offset), '20:00:00');
       await expect(popup()).toBeVisible({ timeout: 10000 });
-      if (action === 'backdrop') await id(page, 'medication-reminder-backdrop').click({ position: { x: 5, y: 5 } });
+      if (action === 'close') await id(page, 'medication-reminder-close').click();
       else if (action === 'escape') await page.keyboard.press('Escape');
       else await page.goBack();
       await expect(popup()).toHaveCount(0);
@@ -326,7 +326,7 @@ async function verifyViewport(browser: Browser, viewport: Viewport) {
       expect((await careOf(page)).takes).toHaveLength(3);
       expect((await careOf(page)).reminderActions).toHaveLength(3);
     }
-    checks.push('Backdrop, Escape and browser Back each close once without response or immediate reappearance');
+    checks.push('Explicit close, Escape and browser Back each close once without response or immediate reappearance');
     await assertValidCare(page);
     expect(pageErrors).toEqual([]);
     expect(forbiddenRequests).toEqual([]);

@@ -1,0 +1,237 @@
+[
+  {
+    "archive": "sample-master.zip",
+    "entries": 1607,
+    "jarsAndAars": [
+      "sample-master/app/build/intermediates/merged_java_res/debug/out.jar",
+      "sample-master/app/libs/mirror-1.6.1.jar",
+      "sample-master/gradle/wrapper/gradle-wrapper.jar"
+    ],
+    "frameworkRoots": [],
+    "nativeImplementationSourceCandidates": [
+      "sample-master/app/src/main/java/com/blue/plugin/ls/LSScaleWeightData.java"
+    ],
+    "loggingVariantPaths": [],
+    "nestedArchives": [],
+    "sourceCount": 86
+  },
+  {
+    "archive": "transtektest-master.zip",
+    "entries": 585,
+    "jarsAndAars": [
+      "transtektest-master/android/app/libs/lifesense-device-plugin-v2.4.4-build38.jar",
+      "transtektest-master/android/app/libs/biatool-release-v1.2.1.aar",
+      "transtektest-master/android/app/libs/libNLMLinkProto-1.0-SNAPSHOT.jar",
+      "transtektest-master/android/app/libs/xxpermissions-18.6.jar"
+    ],
+    "frameworkRoots": [
+      "transtektest-master/ios/Runner/BIACalc.framework",
+      "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework"
+    ],
+    "nativeImplementationSourceCandidates": [],
+    "loggingVariantPaths": [
+      "transtektest-master/lib/utils/logger.dart"
+    ],
+    "nestedArchives": [],
+    "sourceCount": 200
+  },
+  {
+    "archive": "bluetoothtest-master.zip",
+    "entries": 312,
+    "jarsAndAars": [
+      "bluetoothtest-master/app/libs/LSSleepAnalyze.jar",
+      "bluetoothtest-master/app/libs/PickerLib-debug.aar",
+      "bluetoothtest-master/app/libs/TakePhotoLib-release.aar",
+      "bluetoothtest-master/app/libs/ZXingLite-debug.aar",
+      "bluetoothtest-master/app/libs/gson-2.10.1.jar",
+      "bluetoothtest-master/app/libs/library-cymchad-2.9.50.aar",
+      "bluetoothtest-master/app/libs/lifesense-device-ble-2.4.1-build2.jar",
+      "bluetoothtest-master/app/libs/lifesense-scale-algorithm-1.0.3.jar",
+      "bluetoothtest-master/app/libs/mirror-1.6.1.jar",
+      "bluetoothtest-master/app/libs/rxbinding-2.2.2.jar",
+      "bluetoothtest-master/gradle/wrapper/gradle-wrapper.jar"
+    ],
+    "frameworkRoots": [],
+    "nativeImplementationSourceCandidates": [],
+    "loggingVariantPaths": [],
+    "nestedArchives": [],
+    "sourceCount": 109
+  },
+  {
+    "archive": "iOS-Bluetooth-SDK-v2.3.1.zip",
+    "entries": 490,
+    "jarsAndAars": [],
+    "frameworkRoots": [
+      "2.3.1/LSBluetoothPlugin.xcframework"
+    ],
+    "nativeImplementationSourceCandidates": [],
+    "loggingVariantPaths": [],
+    "nestedArchives": [
+      {
+        "path": "2.3.1/Demo.zip",
+        "bytes": 35014096
+      },
+      {
+        "path": "__MACOSX/2.3.1/._Demo.zip",
+        "bytes": 527
+      }
+    ],
+    "sourceCount": 0
+  },
+  {
+    "archive": "iOS-Bluetooth-SDK-v2.3.3.zip",
+    "entries": 512,
+    "jarsAndAars": [],
+    "frameworkRoots": [
+      "2.3.3/LSBluetoothPlugin.xcframework"
+    ],
+    "nativeImplementationSourceCandidates": [],
+    "loggingVariantPaths": [],
+    "nestedArchives": [
+      {
+        "path": "2.3.3/Demo.zip",
+        "bytes": 35281162
+      }
+    ],
+    "sourceCount": 0
+  },
+  {
+    "archive": "iOS-Bluetooth-SDK-v2.3.4.zip",
+    "entries": 826,
+    "jarsAndAars": [],
+    "frameworkRoots": [
+      "2.3.4/Demo/LSBluetoothPlugin.xcframework",
+      "2.3.4/LSBluetoothPlugin.xcframework"
+    ],
+    "nativeImplementationSourceCandidates": [],
+    "loggingVariantPaths": [],
+    "nestedArchives": [],
+    "sourceCount": 25
+  },
+  {
+    "archive": "Android-Bluetooth-SDK-v2.4.0.zip",
+    "entries": 1392,
+    "jarsAndAars": [
+      "2.4.0/lifesense-device-ble-2.4.0-build7.jar",
+      "2.4.0/Demo/app/libs/lifesense-scale-algorithm-1.0.3.jar",
+      "2.4.0/Demo/app/libs/TakePhotoLib-release.aar",
+      "2.4.0/Demo/app/libs/mirror-1.6.1.jar",
+      "2.4.0/Demo/app/libs/library-cymchad-2.9.50.aar",
+      "2.4.0/Demo/app/libs/gson-2.10.1.jar",
+      "2.4.0/Demo/app/libs/LSSleepAnalyze.jar",
+      "2.4.0/Demo/app/libs/lifesense-device-ble-2.4.0-build7.jar",
+      "2.4.0/Demo/gradle/wrapper/gradle-wrapper.jar"
+    ],
+    "frameworkRoots": [],
+    "nativeImplementationSourceCandidates": [],
+    "loggingVariantPaths": [
+      "2.4.0/doc-zh/com/lifesense/plugin/ble/data/LSLoggerConfig.html",
+      "2.4.0/doc-zh/com/lifesense/plugin/ble/data/class-use/LSLoggerConfig.html"
+    ],
+    "nestedArchives": [],
+    "sourceCount": 216
+  },
+  {
+    "archive": "Android-Bluetooth-SDK-v2.4.1.zip",
+    "entries": 1415,
+    "jarsAndAars": [
+      "2.4.1/lifesense-device-ble-2.4.1-build2.jar",
+      "2.4.1/Demo/app/libs/lifesense-scale-algorithm-1.0.3.jar",
+      "2.4.1/Demo/app/libs/TakePhotoLib-release.aar",
+      "2.4.1/Demo/app/libs/mirror-1.6.1.jar",
+      "2.4.1/Demo/app/libs/library-cymchad-2.9.50.aar",
+      "2.4.1/Demo/app/libs/gson-2.10.1.jar",
+      "2.4.1/Demo/app/libs/lifesense-device-ble-2.4.1-build2.jar",
+      "2.4.1/Demo/app/libs/LSSleepAnalyze.jar",
+      "2.4.1/Demo/gradle/wrapper/gradle-wrapper.jar"
+    ],
+    "frameworkRoots": [],
+    "nativeImplementationSourceCandidates": [],
+    "loggingVariantPaths": [
+      "2.4.1/doc-zh/com/lifesense/plugin/ble/data/LSLoggerConfig.html",
+      "2.4.1/doc-zh/com/lifesense/plugin/ble/data/class-use/LSLoggerConfig.html"
+    ],
+    "nestedArchives": [],
+    "sourceCount": 216
+  },
+  {
+    "archive": "Android-Bluetooth-SDK-v2.4.3.zip",
+    "entries": 1416,
+    "jarsAndAars": [
+      "2.4.3/lifesense-device-ble-2.4.3-build30.jar",
+      "2.4.3/Demo/app/libs/lifesense-scale-algorithm-1.0.3.jar",
+      "2.4.3/Demo/app/libs/TakePhotoLib-release.aar",
+      "2.4.3/Demo/app/libs/mirror-1.6.1.jar",
+      "2.4.3/Demo/app/libs/library-cymchad-2.9.50.aar",
+      "2.4.3/Demo/app/libs/gson-2.10.1.jar",
+      "2.4.3/Demo/app/libs/LSSleepAnalyze.jar",
+      "2.4.3/Demo/app/libs/lifesense-device-ble-2.4.3-build30.jar",
+      "2.4.3/Demo/gradle/wrapper/gradle-wrapper.jar"
+    ],
+    "frameworkRoots": [],
+    "nativeImplementationSourceCandidates": [],
+    "loggingVariantPaths": [
+      "2.4.3/doc-zh/com/lifesense/plugin/ble/data/LSLoggerConfig.html",
+      "2.4.3/doc-zh/com/lifesense/plugin/ble/data/class-use/LSLoggerConfig.html"
+    ],
+    "nestedArchives": [],
+    "sourceCount": 216
+  },
+  {
+    "archive": "iOS-Bluetooth-SDK-v1.7.9-beta1.zip",
+    "entries": 32,
+    "jarsAndAars": [],
+    "frameworkRoots": [
+      "v1.7.9-beta1/LSDeviceBluetooth.framework"
+    ],
+    "nativeImplementationSourceCandidates": [],
+    "loggingVariantPaths": [],
+    "nestedArchives": [
+      {
+        "path": "v1.7.9-beta1/bluetoothdemo-stale-master.zip",
+        "bytes": 9820652
+      },
+      {
+        "path": "__MACOSX/v1.7.9-beta1/._bluetoothdemo-stale-master.zip",
+        "bytes": 564
+      }
+    ],
+    "sourceCount": 0
+  },
+  {
+    "archive": "Android-Bluetooth-SDK-v1.9.5-en.zip",
+    "entries": 496,
+    "jarsAndAars": [
+      "v1.9.5/lifesense-ble-module-v1.9.5.jar"
+    ],
+    "frameworkRoots": [],
+    "nativeImplementationSourceCandidates": [],
+    "loggingVariantPaths": [],
+    "nestedArchives": [
+      {
+        "path": "v1.9.5/testdemo-stale-master.zip",
+        "bytes": 6659557
+      },
+      {
+        "path": "__MACOSX/v1.9.5/._testdemo-stale-master.zip",
+        "bytes": 557
+      }
+    ],
+    "sourceCount": 0
+  },
+  {
+    "archive": "rn-lifesense-device-plugin-1.1.0.zip",
+    "entries": 216,
+    "jarsAndAars": [
+      "rn-lifesense-device-plugin-1.1.0/android/app/libs/lifesense-device-ble-2.3.5.jar",
+      "rn-lifesense-device-plugin-1.1.0/android/gradle/wrapper/gradle-wrapper.jar"
+    ],
+    "frameworkRoots": [
+      "rn-lifesense-device-plugin-1.1.0/ios/LSBluetoothPlugin.xcframework"
+    ],
+    "nativeImplementationSourceCandidates": [],
+    "loggingVariantPaths": [],
+    "nestedArchives": [],
+    "sourceCount": 13
+  }
+]

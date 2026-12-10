@@ -24,6 +24,11 @@ import { applyProfileMedicationAction, createMedicationMutationWriter, createMed
 import { createMedicationCareWriter, provisionSofiaDemoMedicationCare, pruneMedicationCare, setProfileMedicationCare, type MedicationCareAction, type MedicationReminderMutation } from '../domain/medicationCare';
 
 import { createPharmacyWriter, createPharmacyDemoOrder, DEMO_PROGRAMS, type PharmacyState } from '../domain/pharmacy';
+import { createLinkedHealthDeviceWriter, type LinkedHealthDeviceMutation } from '../domain/linkedHealthDevices';
+import { createHeartRateSourceWriter, type HeartRateSourceSelection } from '../domain/heartRateSource';
+import { createParameterSourceWriter, type ParameterSourceSelection } from '../domain/parameterSources';
+import { createIntegralServiceRequest, createIntegralServiceRequestWriter } from '../domain/integralServices';
+import type { BodyParameterKind } from '../domain/bodyParameters';
 
 const Context = createContext<StoreContext | null>(null);
 
@@ -46,7 +51,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const medicationReminderWriter = useRef<ReturnType<typeof createMedicationReminderWriter> | null>(null);
   const medicationWriteQueue = useRef<ReturnType<typeof createMedicationWriteQueue> | null>(null);
   const pharmacyWriter = useRef<ReturnType<typeof createPharmacyWriter> | null>(null);
+  const linkedHealthDeviceWriter = useRef<ReturnType<typeof createLinkedHealthDeviceWriter> | null>(null);
+  const heartRateSourceWriter = useRef<ReturnType<typeof createHeartRateSourceWriter> | null>(null);
+  const parameterSourceWriter = useRef<ReturnType<typeof createParameterSourceWriter> | null>(null);
+  const integralServiceRequestWriter = useRef<ReturnType<typeof createIntegralServiceRequestWriter> | null>(null);
   const resetGeneration = useRef(0);
+  const [sessionEpoch, setSessionEpoch] = useState(0);
   if (queueRef.current === null)
     queueRef.current = createPersistenceQueue(AsyncStorage);
 
@@ -163,7 +173,49 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
     return pharmacyWriter.current(stateRef.current.profile.id, change);
   };
+  const writeLinkedHealthDevice = (mutation: LinkedHealthDeviceMutation, targetProfileId?: string): Promise<void> => {
+    ensureReady();
+    const profileId = targetProfileId ?? stateRef.current.profile.id;
+    if (linkedHealthDeviceWriter.current === null) linkedHealthDeviceWriter.current = createLinkedHealthDeviceWriter({
+      current: () => stateRef.current, generation: () => resetGeneration.current,
+      publish: next => { stateRef.current = next; if (mounted.current) setState(next); }, persist, reduce: appReducer,
+    });
+    return linkedHealthDeviceWriter.current(profileId, mutation);
+  };
+  const writeHeartRateSource = (selection: HeartRateSourceSelection, targetProfileId?: string): Promise<void> => {
+    ensureReady();
+    const profileId = targetProfileId ?? stateRef.current.profile.id;
+    if (heartRateSourceWriter.current === null) heartRateSourceWriter.current = createHeartRateSourceWriter({
+      current: () => stateRef.current, generation: () => resetGeneration.current,
+      publish: next => { stateRef.current = next; if (mounted.current) setState(next); }, persist, reduce: appReducer,
+    });
+    return heartRateSourceWriter.current(profileId, selection);
+  };
+  const writeParameterSource = (kind: BodyParameterKind, selection: ParameterSourceSelection, targetProfileId?: string): Promise<void> => {
+    ensureReady();
+    const profileId = targetProfileId ?? stateRef.current.profile.id;
+    if (parameterSourceWriter.current === null) parameterSourceWriter.current = createParameterSourceWriter({
+      current: () => stateRef.current, generation: () => resetGeneration.current,
+      publish: next => { stateRef.current = next; if (mounted.current) setState(next); }, persist, reduce: appReducer,
+    });
+    return parameterSourceWriter.current(profileId, kind, selection);
+  };
   const value: StoreContext = {
+    addIntegralServiceRequestPersisted: input => {
+      ensureReady();
+      const profileId = stateRef.current.profile.id;
+      const request = createIntegralServiceRequest(input, createId('mix'));
+      if (integralServiceRequestWriter.current === null) integralServiceRequestWriter.current = createIntegralServiceRequestWriter({
+        current: () => stateRef.current, generation: () => resetGeneration.current,
+        publish: next => { stateRef.current = next; if (mounted.current) setState(next); }, persist, reduce: appReducer,
+      });
+      return integralServiceRequestWriter.current(profileId, request);
+    },
+    sessionEpoch,
+    setParameterSourcePersisted: writeParameterSource,
+    setHeartRateSourcePersisted: writeHeartRateSource,
+    linkHealthDevicePersisted: (device, targetProfileId) => writeLinkedHealthDevice({ type: 'LINK_HEALTH_DEVICE', device }, targetProfileId),
+    unlinkHealthDevicePersisted: (id, targetProfileId) => writeLinkedHealthDevice({ type: 'UNLINK_HEALTH_DEVICE', id }, targetProfileId),
     setPharmacyCartPersisted: cart => {
       const snapshot = cart.map(line => ({product: {...line.product}, quantity: line.quantity}));
       return writePharmacy(previous => ({pharmacy: {...previous, cart: snapshot}, result: undefined}));
@@ -491,6 +543,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       ensureReady();
       // Pending saves and queued activations must not report success or revive pre-reset data.
       resetGeneration.current += 1;
+      setSessionEpoch(resetGeneration.current);
       const next = appReducer(stateRef.current, {
         type: "RESET",
         state: provisionSofiaDemoMedicationCare(createDemoState()),

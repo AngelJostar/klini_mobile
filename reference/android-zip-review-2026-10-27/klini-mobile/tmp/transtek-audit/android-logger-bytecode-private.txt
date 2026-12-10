@@ -1,0 +1,157 @@
+Compiled from "SourceFile"
+public abstract class com.lifesense.plugin.ble.link.log.c {
+  public static final int LEVEL_GENERAL;
+
+  public static final int LEVEL_ADVANCED;
+
+  public static final int LEVEL_SUPREME;
+
+  protected boolean enablePrint;
+
+  public com.lifesense.plugin.ble.link.log.c();
+    Code:
+       0: aload_0
+       1: dup
+       2: invokespecial #20                 // Method java/lang/Object."<init>":()V
+       5: iconst_1
+       6: putfield      #22                 // Field enablePrint:Z
+       9: return
+
+  protected void setPrintPermission(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #22                 // Field enablePrint:Z
+       5: return
+
+  protected com.lifesense.plugin.ble.link.log.d getPrintLogInfo(java.lang.String, int);
+    Code:
+       0: new           #28                 // class com/lifesense/plugin/ble/link/log/d
+       3: dup
+       4: dup2
+       5: invokespecial #29                 // Method com/lifesense/plugin/ble/link/log/d."<init>":()V
+       8: iload_2
+       9: invokevirtual #33                 // Method com/lifesense/plugin/ble/link/log/d.a:(I)V
+      12: aload_1
+      13: invokevirtual #37                 // Method com/lifesense/plugin/ble/link/log/d.b:(Ljava/lang/String;)V
+      16: areturn
+
+  protected com.lifesense.plugin.ble.link.log.d getSupperLogInfo(java.lang.String, java.lang.String, com.lifesense.plugin.ble.link.log.a, java.lang.String, boolean);
+    Code:
+       0: new           #28                 // class com/lifesense/plugin/ble/link/log/d
+       3: dup
+       4: dup
+       5: dup2
+       6: dup2
+       7: dup2
+       8: invokespecial #29                 // Method com/lifesense/plugin/ble/link/log/d."<init>":()V
+      11: iconst_3
+      12: invokevirtual #33                 // Method com/lifesense/plugin/ble/link/log/d.a:(I)V
+      15: aload_2
+      16: invokevirtual #37                 // Method com/lifesense/plugin/ble/link/log/d.b:(Ljava/lang/String;)V
+      19: aload_3
+      20: invokevirtual #42                 // Method com/lifesense/plugin/ble/link/log/d.a:(Lcom/lifesense/plugin/ble/link/log/a;)V
+      23: aload_1
+      24: invokevirtual #44                 // Method com/lifesense/plugin/ble/link/log/d.a:(Ljava/lang/String;)V
+      27: iconst_1
+      28: invokevirtual #46                 // Method com/lifesense/plugin/ble/link/log/d.a:(Z)V
+      31: iload         5
+      33: invokevirtual #48                 // Method com/lifesense/plugin/ble/link/log/d.b:(Z)V
+      36: aload         4
+      38: invokevirtual #51                 // Method com/lifesense/plugin/ble/link/log/d.c:(Ljava/lang/String;)V
+      41: areturn
+
+  protected com.lifesense.plugin.ble.link.log.d getAdvancedLogInfo(java.lang.String, java.lang.String, com.lifesense.plugin.ble.link.log.a, java.lang.String, boolean);
+    Code:
+       0: new           #28                 // class com/lifesense/plugin/ble/link/log/d
+       3: dup
+       4: dup
+       5: dup2
+       6: dup2
+       7: dup2
+       8: invokespecial #29                 // Method com/lifesense/plugin/ble/link/log/d."<init>":()V
+      11: iconst_2
+      12: invokevirtual #33                 // Method com/lifesense/plugin/ble/link/log/d.a:(I)V
+      15: aload_2
+      16: invokevirtual #37                 // Method com/lifesense/plugin/ble/link/log/d.b:(Ljava/lang/String;)V
+      19: aload_3
+      20: invokevirtual #42                 // Method com/lifesense/plugin/ble/link/log/d.a:(Lcom/lifesense/plugin/ble/link/log/a;)V
+      23: aload_1
+      24: invokevirtual #44                 // Method com/lifesense/plugin/ble/link/log/d.a:(Ljava/lang/String;)V
+      27: iconst_1
+      28: invokevirtual #46                 // Method com/lifesense/plugin/ble/link/log/d.a:(Z)V
+      31: iload         5
+      33: invokevirtual #48                 // Method com/lifesense/plugin/ble/link/log/d.b:(Z)V
+      36: aload         4
+      38: invokevirtual #51                 // Method com/lifesense/plugin/ble/link/log/d.c:(Ljava/lang/String;)V
+      41: areturn
+
+  protected com.lifesense.plugin.ble.link.log.d getGeneralLogInfo(java.lang.String, java.lang.String, com.lifesense.plugin.ble.link.log.a, java.lang.String, boolean);
+    Code:
+       0: new           #28                 // class com/lifesense/plugin/ble/link/log/d
+       3: dup
+       4: dup
+       5: dup2
+       6: dup2
+       7: dup2
+       8: invokespecial #29                 // Method com/lifesense/plugin/ble/link/log/d."<init>":()V
+      11: iconst_1
+      12: invokevirtual #33                 // Method com/lifesense/plugin/ble/link/log/d.a:(I)V
+      15: aload_2
+      16: invokevirtual #37                 // Method com/lifesense/plugin/ble/link/log/d.b:(Ljava/lang/String;)V
+      19: aload_3
+      20: invokevirtual #42                 // Method com/lifesense/plugin/ble/link/log/d.a:(Lcom/lifesense/plugin/ble/link/log/a;)V
+      23: aload_1
+      24: invokevirtual #44                 // Method com/lifesense/plugin/ble/link/log/d.a:(Ljava/lang/String;)V
+      27: iconst_1
+      28: invokevirtual #46                 // Method com/lifesense/plugin/ble/link/log/d.a:(Z)V
+      31: iload         5
+      33: invokevirtual #48                 // Method com/lifesense/plugin/ble/link/log/d.b:(Z)V
+      36: aload         4
+      38: invokevirtual #51                 // Method com/lifesense/plugin/ble/link/log/d.c:(Ljava/lang/String;)V
+      41: areturn
+
+  protected void printLogMessage(com.lifesense.plugin.ble.link.log.d);
+    Code:
+       0: aload_1
+       1: ifnonnull     7
+       4: goto          74
+       7: aload_0
+       8: getfield      #22                 // Field enablePrint:Z
+      11: ifeq          29
+      14: aload_0
+      15: aload_1
+      16: dup
+      17: invokevirtual #59                 // Method com/lifesense/plugin/ble/link/log/d.d:()Ljava/lang/String;
+      20: astore_0
+      21: invokevirtual #62                 // Method com/lifesense/plugin/ble/link/log/d.b:()I
+      24: aload_0
+      25: swap
+      26: invokestatic  #67                 // Method com/lifesense/plugin/ble/link/log/e.a:(Ljava/lang/Object;Ljava/lang/String;I)V
+      29: aload_1
+      30: invokevirtual #71                 // Method com/lifesense/plugin/ble/link/log/d.f:()Z
+      33: ifeq          74
+      36: invokestatic  #76                 // Method com/lifesense/plugin/ble/link/log/j.b:()Lcom/lifesense/plugin/ble/link/log/j;
+      39: aload_1
+      40: dup
+      41: dup
+      42: dup2
+      43: invokevirtual #78                 // Method com/lifesense/plugin/ble/link/log/d.c:()Ljava/lang/String;
+      46: astore_0
+      47: invokevirtual #81                 // Method com/lifesense/plugin/ble/link/log/d.a:()Lcom/lifesense/plugin/ble/link/log/a;
+      50: astore_1
+      51: invokevirtual #84                 // Method com/lifesense/plugin/ble/link/log/d.g:()Z
+      54: istore_2
+      55: invokevirtual #59                 // Method com/lifesense/plugin/ble/link/log/d.d:()Ljava/lang/String;
+      58: astore_3
+      59: invokevirtual #87                 // Method com/lifesense/plugin/ble/link/log/d.e:()Ljava/lang/String;
+      62: astore        4
+      64: aload_0
+      65: aload_1
+      66: iload_2
+      67: aload_3
+      68: aload         4
+      70: invokevirtual #90                 // Method com/lifesense/plugin/ble/link/log/j.a:(Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;ZLjava/lang/String;Ljava/lang/String;)V
+      73: return
+      74: return
+}

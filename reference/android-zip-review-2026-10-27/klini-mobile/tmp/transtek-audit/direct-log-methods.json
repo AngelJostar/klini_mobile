@@ -1,0 +1,287 @@
+[
+  {
+    "class": "c.e",
+    "calls": [
+      {
+        "method": "public byte[] a();",
+        "call": "118: invokestatic  #128                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.LSBluetoothManager",
+    "calls": [
+      {
+        "method": "public boolean initManager(android.content.Context);",
+        "call": "55: invokestatic  #397                // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public void createTestData(java.lang.String, int, int, int, com.lifesense.plugin.ble.OnSyncingListener);",
+        "call": "145: invokestatic  #1066               // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.data.other.CurrentTime",
+    "calls": [
+      {
+        "method": "public static byte[] getTimePacket(int);",
+        "call": "40: invokestatic  #214                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.data.tracker.setting.ATMoodNameSetting",
+    "calls": [
+      {
+        "method": "public byte[] encodeCmdBytes();",
+        "call": "69: invokestatic  #64                 // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.device.logic.LSScanController",
+    "calls": [
+      {
+        "method": "private void parsingBleScanResults(com.lifesense.plugin.ble.data.other.BleScanResults);",
+        "call": "400: invokestatic  #370                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "private com.lifesense.plugin.ble.data.LSDeviceInfo formatScanResults(com.lifesense.plugin.ble.data.other.BleScanResults, java.lang.String, java.lang.String, java.util.List<java.util.UUID>);",
+        "call": "1057: invokestatic  #370                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.device.logic.LSSyncController",
+    "calls": [
+      {
+        "method": "private void handleScanFailure();",
+        "call": "108: invokestatic  #546                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "private void handleScanFailure();",
+        "call": "220: invokestatic  #546                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.device.proto.A5.c",
+    "calls": [
+      {
+        "method": "private boolean a(com.lifesense.plugin.ble.data.tracker.ATBurnCodeData);",
+        "call": "66: invokestatic  #579                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.link.gatt.e",
+    "calls": [
+      {
+        "method": "public void onSettingPushResults(java.lang.String, java.lang.String, boolean, com.lifesense.plugin.ble.data.LSErrorCode);",
+        "call": "48: invokestatic  #445                // Method android/util/Log.w:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public void onSettingPushResponse(java.lang.String, java.lang.String, java.lang.Object);",
+        "call": "46: invokestatic  #445                // Method android/util/Log.w:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public void onFilePushProgressChanged(java.lang.String, java.lang.String, int);",
+        "call": "46: invokestatic  #445                // Method android/util/Log.w:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public void onFilePushStateChanged(java.lang.String, java.lang.String, int, int);",
+        "call": "60: invokestatic  #445                // Method android/util/Log.w:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.link.log.e",
+    "calls": [
+      {
+        "method": "public static void a(java.lang.Object, java.lang.String, int);",
+        "call": "40: invokestatic  #55                 // Method android/util/Log.i:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public static void a(java.lang.Object, java.lang.String, int);",
+        "call": "54: invokestatic  #55                 // Method android/util/Log.i:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public static void a(java.lang.Object, java.lang.String, int);",
+        "call": "68: invokestatic  #58                 // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public static void a(java.lang.Object, java.lang.String, int);",
+        "call": "93: invokestatic  #74                 // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.link.log.h",
+    "calls": [
+      {
+        "method": "public com.lifesense.plugin.ble.link.log.h(android.content.Context, java.lang.String, com.lifesense.plugin.ble.link.log.f, boolean);",
+        "call": "231: invokestatic  #144                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public com.lifesense.plugin.ble.link.log.h(android.content.Context, java.lang.String, com.lifesense.plugin.ble.link.log.f, boolean);",
+        "call": "302: invokestatic  #144                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "private void a(java.io.File);",
+        "call": "26: invokestatic  #144                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "private void a(java.io.File);",
+        "call": "93: invokestatic  #144                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.link.log.j",
+    "calls": [
+      {
+        "method": "public void a(java.util.Set);",
+        "call": "173: invokestatic  #344                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public synchronized void a(java.lang.String, java.lang.String, java.lang.String);",
+        "call": "94: invokestatic  #344                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public synchronized void a(java.lang.String, java.lang.String, java.lang.String);",
+        "call": "198: invokestatic  #344                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public synchronized void a(java.lang.String, java.lang.String, java.lang.String);",
+        "call": "240: invokestatic  #344                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public void a(java.lang.String, boolean);",
+        "call": "83: invokestatic  #344                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.utils.g",
+    "calls": [
+      {
+        "method": "public static java.lang.String a(java.lang.String, java.lang.String, android.content.Context);",
+        "call": "63: invokestatic  #60                 // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public static java.lang.String a(java.lang.String, java.lang.String, android.content.Context);",
+        "call": "110: invokestatic  #60                 // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "h.f",
+    "calls": [
+      {
+        "method": "protected void postCharacteristicRead(java.util.UUID, java.util.UUID, byte[]);",
+        "call": "80: invokestatic  #578                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "l.d",
+    "calls": [
+      {
+        "method": "public boolean a(byte[]);",
+        "call": "349: invokestatic  #285                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "l.e",
+    "calls": [
+      {
+        "method": "private l.d a(int, byte[]);",
+        "call": "229: invokestatic  #439                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "private l.d a(int, byte[]);",
+        "call": "392: invokestatic  #439                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "o.a",
+    "calls": [
+      {
+        "method": "protected void postCharacteristicWrite(java.util.UUID, java.util.UUID, byte[], com.lifesense.plugin.ble.link.gatt.x);",
+        "call": "70: invokestatic  #492                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "o.f",
+    "calls": [
+      {
+        "method": "public static double a(double);",
+        "call": "41: invokestatic  #506                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "o.h",
+    "calls": [
+      {
+        "method": "protected void postCharacteristicWrite(java.util.UUID, java.util.UUID, byte[], com.lifesense.plugin.ble.link.gatt.x);",
+        "call": "70: invokestatic  #292                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "q.d",
+    "calls": [
+      {
+        "method": "protected void postCharacteristicRead(java.util.UUID, java.util.UUID, byte[]);",
+        "call": "80: invokestatic  #276                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "r.b",
+    "calls": [
+      {
+        "method": "protected void postCharacteristicRead(java.util.UUID, java.util.UUID, byte[]);",
+        "call": "80: invokestatic  #367                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  },
+  {
+    "class": "s.g",
+    "calls": [
+      {
+        "method": "private void a(android.content.Intent, com.lifesense.plugin.ble.OnSearchingListener);",
+        "call": "228: invokestatic  #352                // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "private void a(android.content.Intent, com.lifesense.plugin.ble.OnSearchingListener);",
+        "call": "278: invokestatic  #352                // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "private void a(android.content.Intent, com.lifesense.plugin.ble.OnSearchingListener);",
+        "call": "328: invokestatic  #352                // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "private void a(android.content.Intent, com.lifesense.plugin.ble.OnSearchingListener);",
+        "call": "375: invokestatic  #352                // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public void a(android.bluetooth.BluetoothDevice);",
+        "call": "61: invokestatic  #616                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public void a(android.bluetooth.BluetoothDevice);",
+        "call": "110: invokestatic  #616                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      },
+      {
+        "method": "public boolean b(android.bluetooth.BluetoothDevice);",
+        "call": "140: invokestatic  #616                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I"
+      }
+    ]
+  }
+]

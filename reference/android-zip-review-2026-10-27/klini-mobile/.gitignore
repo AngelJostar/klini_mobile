@@ -13,3 +13,9 @@ dist-web/
 dist-android/
 test-results/
 playwright-report/
+
+# Local Expo modules contain source; only the generated root projects are ignored.
+!/modules/klini-jc-vital/android/
+!/modules/klini-jc-vital/android/**
+!/modules/klini-jc-vital/ios/
+!/modules/klini-jc-vital/ios/**

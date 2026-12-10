@@ -1,5 +1,8 @@
 import type { AppState, Doctor } from "./types";
 import { createAiSubscription } from './aiSubscription';
+import { parseDate } from './dates';
+
+const DEMO_POLICY_END_DATE = "2026-12-12";
 
 const isoDay = (date: Date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -82,8 +85,8 @@ export const DEMO_DOCTORS: Doctor[] = [
     id: "doctor-mateo",
     name: "Dr. Mateo Solís",
     specialty: "Nutrición",
-    city: "Monterrey",
-    address: "Consultorio de ejemplo · Centro, Monterrey",
+    city: "Guadalajara",
+    address: "Consultorio de ejemplo · Centro, Guadalajara",
     price: 700,
     rating: 4.6,
     reviewCount: 16,
@@ -115,6 +118,8 @@ export const DEMO_DOCTORS: Doctor[] = [
 /** All identities, clinical content, ratings and insurance information are fictional. */
 export function createDemoState(now: Date = new Date()): AppState {
   const createdAt = now.toISOString();
+  // Keep this demo expiry fixed; later resets retain a valid, expired policy and claim.
+  const insuranceNow = isoDay(now) > DEMO_POLICY_END_DATE ? parseDate(DEMO_POLICY_END_DATE) : now;
   return {
     schemaVersion: 1,
     aiSubscription: createAiSubscription(true, undefined, now.getTime()),
@@ -188,8 +193,8 @@ export function createDemoState(now: Date = new Date()): AppState {
         insurer: "Aseguradora de ejemplo",
         number: "DEMO-2026-001",
         holder: "Sofía Martínez",
-        startDate: relativeDay(now, -30),
-        endDate: relativeDay(now, 335),
+        startDate: relativeDay(insuranceNow, -30),
+        endDate: DEMO_POLICY_END_DATE,
         coverage:
           "Información de ejemplo. La cobertura debe confirmarse con la aseguradora y el consultorio.",
         phone: "+52 55 0000 0002",
@@ -200,7 +205,7 @@ export function createDemoState(now: Date = new Date()): AppState {
       {
         id: "claim-demo",
         policyId: "policy-demo",
-        date: relativeDay(now, -7),
+        date: relativeDay(insuranceNow, -7),
         amount: 650,
         concept: "Consulta de ejemplo",
         status: "draft",

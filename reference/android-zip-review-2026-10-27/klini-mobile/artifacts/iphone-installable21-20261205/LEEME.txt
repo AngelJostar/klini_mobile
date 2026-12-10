@@ -1,0 +1,10 @@
+Klini21 · Instalación en iPhone · 5 de diciembre de 2026
+
+Abre en Safari:
+https://expo.dev/accounts/guillermogherzigs-team/projects/klini/builds/1ee1f783-fb9c-4620-8968-605fde080d33
+
+Pulsa Install/Instalar para actualizar Klini en el iPhone ya registrado. Abre después el icono Klini. No requiere Expo Go ni que el teléfono comparta red con esta computadora. El mapa necesita internet para cargar calles.
+
+Incluye el directorio compacto con lista/mapa, selector de ciudad y ficha del médico, además de los cambios actuales de la app. Apple Salud y JC Vital están incluidos como módulos nativos; la prueba física se realiza desde el teléfono. Transtek permanece bloqueado hasta recibir el SDK corregido del fabricante.
+
+Compilación terminada; auditoría estática de firma y módulos aprobada. No se ejecutó la app en un iPhone durante esta preparación.

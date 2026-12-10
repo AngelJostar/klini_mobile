@@ -1,0 +1,653 @@
+lifesense-device-plugin-v2.4.4-build38.jar -> java.base
+lifesense-device-plugin-v2.4.4-build38.jar -> java.sql
+lifesense-device-plugin-v2.4.4-build38.jar -> not found
+   a                                                  -> android.content                                    not found
+   a                                                  -> android.os                                         not found
+   a                                                  -> android.text                                       not found
+   a                                                  -> com.lifesense.plugin.ble                           lifesense-device-plugin-v2.4.4-build38.jar
+   a                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   a                                                  -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   a                                                  -> com.lifesense.plugin.ble.data.tracker.file         lifesense-device-plugin-v2.4.4-build38.jar
+   a                                                  -> com.lifesense.plugin.ble.data.tracker.m6           lifesense-device-plugin-v2.4.4-build38.jar
+   a                                                  -> com.lifesense.plugin.ble.data.tracker.msg          lifesense-device-plugin-v2.4.4-build38.jar
+   a                                                  -> com.lifesense.plugin.ble.data.tracker.setting      lifesense-device-plugin-v2.4.4-build38.jar
+   a                                                  -> com.lifesense.plugin.ble.device.ancs               lifesense-device-plugin-v2.4.4-build38.jar
+   a                                                  -> com.lifesense.plugin.ble.device.logic              lifesense-device-plugin-v2.4.4-build38.jar
+   a                                                  -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   a                                                  -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   a                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   a                                                  -> java.io                                            java.base
+   a                                                  -> java.lang                                          java.base
+   a                                                  -> java.util                                          java.base
+   a                                                  -> java.util.concurrent                               java.base
+   a                                                  -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   b                                                  -> android.text                                       not found
+   b                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   b                                                  -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   b                                                  -> com.lifesense.plugin.ble.data.tracker.setting      lifesense-device-plugin-v2.4.4-build38.jar
+   b                                                  -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   b                                                  -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   b                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   b                                                  -> java.io                                            java.base
+   b                                                  -> java.lang                                          java.base
+   b                                                  -> java.nio                                           java.base
+   b                                                  -> java.util                                          java.base
+   c                                                  -> android.util                                       not found
+   c                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   c                                                  -> java.lang                                          java.base
+   c                                                  -> java.nio                                           java.base
+   c                                                  -> java.util                                          java.base
+   com.lifesense.plugin.ble                           -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> android.bluetooth                                  not found
+   com.lifesense.plugin.ble                           -> android.content                                    not found
+   com.lifesense.plugin.ble                           -> android.graphics                                   not found
+   com.lifesense.plugin.ble                           -> android.text                                       not found
+   com.lifesense.plugin.ble                           -> android.util                                       not found
+   com.lifesense.plugin.ble                           -> b                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> com.lifesense.plugin.ble.data.bgm                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> com.lifesense.plugin.ble.data.bpm                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> com.lifesense.plugin.ble.data.other                lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> com.lifesense.plugin.ble.data.scale                lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> com.lifesense.plugin.ble.data.tracker.config       lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> com.lifesense.plugin.ble.data.tracker.m6           lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> com.lifesense.plugin.ble.data.tracker.setting      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> com.lifesense.plugin.ble.device.logic              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble                           -> java.io                                            java.base
+   com.lifesense.plugin.ble                           -> java.lang                                          java.base
+   com.lifesense.plugin.ble                           -> java.util                                          java.base
+   com.lifesense.plugin.ble                           -> java.util.concurrent                               java.base
+   com.lifesense.plugin.ble                           -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data                      -> android.bluetooth                                  not found
+   com.lifesense.plugin.ble.data                      -> android.os                                         not found
+   com.lifesense.plugin.ble.data                      -> android.text                                       not found
+   com.lifesense.plugin.ble.data                      -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data                      -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data                      -> com.lifesense.plugin.ble.device.proto.A5.parser    lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data                      -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data                      -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data                      -> java.lang                                          java.base
+   com.lifesense.plugin.ble.data                      -> java.nio                                           java.base
+   com.lifesense.plugin.ble.data                      -> java.nio.charset                                   java.base
+   com.lifesense.plugin.ble.data                      -> java.text                                          java.base
+   com.lifesense.plugin.ble.data                      -> java.util                                          java.base
+   com.lifesense.plugin.ble.data.bgm                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.bgm                  -> com.lifesense.plugin.ble.data.other                lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.bgm                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.bgm                  -> g                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.bgm                  -> java.io                                            java.base
+   com.lifesense.plugin.ble.data.bgm                  -> java.lang                                          java.base
+   com.lifesense.plugin.ble.data.bgm                  -> java.nio                                           java.base
+   com.lifesense.plugin.ble.data.bgm                  -> java.sql                                           java.sql
+   com.lifesense.plugin.ble.data.bgm                  -> java.util                                          java.base
+   com.lifesense.plugin.ble.data.bgm                  -> o                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.bpm                  -> android.text                                       not found
+   com.lifesense.plugin.ble.data.bpm                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.bpm                  -> com.lifesense.plugin.ble.data.other                lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.bpm                  -> com.lifesense.plugin.ble.data.scale                lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.bpm                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.bpm                  -> e                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.bpm                  -> java.lang                                          java.base
+   com.lifesense.plugin.ble.data.bpm                  -> java.nio                                           java.base
+   com.lifesense.plugin.ble.data.bpm                  -> java.text                                          java.base
+   com.lifesense.plugin.ble.data.bpm                  -> java.util                                          java.base
+   com.lifesense.plugin.ble.data.ecg                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.ecg                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.ecg                  -> java.lang                                          java.base
+   com.lifesense.plugin.ble.data.ecg                  -> java.nio                                           java.base
+   com.lifesense.plugin.ble.data.ecg                  -> java.util                                          java.base
+   com.lifesense.plugin.ble.data.ecg                  -> java.util.concurrent                               java.base
+   com.lifesense.plugin.ble.data.ecg                  -> l                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.other                -> android.bluetooth                                  not found
+   com.lifesense.plugin.ble.data.other                -> android.os                                         not found
+   com.lifesense.plugin.ble.data.other                -> android.util                                       not found
+   com.lifesense.plugin.ble.data.other                -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.other                -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.other                -> java.io                                            java.base
+   com.lifesense.plugin.ble.data.other                -> java.lang                                          java.base
+   com.lifesense.plugin.ble.data.other                -> java.nio                                           java.base
+   com.lifesense.plugin.ble.data.other                -> java.sql                                           java.sql
+   com.lifesense.plugin.ble.data.other                -> java.text                                          java.base
+   com.lifesense.plugin.ble.data.other                -> java.util                                          java.base
+   com.lifesense.plugin.ble.data.scale                -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.scale                -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.scale                -> e                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.scale                -> f                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.scale                -> i                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.scale                -> j                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.scale                -> java.io                                            java.base
+   com.lifesense.plugin.ble.data.scale                -> java.lang                                          java.base
+   com.lifesense.plugin.ble.data.scale                -> java.math                                          java.base
+   com.lifesense.plugin.ble.data.scale                -> java.nio                                           java.base
+   com.lifesense.plugin.ble.data.scale                -> java.util                                          java.base
+   com.lifesense.plugin.ble.data.scale                -> javax.crypto.interfaces                            java.base
+   com.lifesense.plugin.ble.data.spo2                 -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.spo2                 -> com.lifesense.plugin.ble.data.scale                lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.spo2                 -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.spo2                 -> e                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.spo2                 -> java.lang                                          java.base
+   com.lifesense.plugin.ble.data.spo2                 -> java.nio                                           java.base
+   com.lifesense.plugin.ble.data.spo2                 -> java.util                                          java.base
+   com.lifesense.plugin.ble.data.test                 -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.test                 -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.test                 -> java.lang                                          java.base
+   com.lifesense.plugin.ble.data.test                 -> java.nio                                           java.base
+   com.lifesense.plugin.ble.data.test                 -> java.util                                          java.base
+   com.lifesense.plugin.ble.data.tracker              -> android.graphics                                   not found
+   com.lifesense.plugin.ble.data.tracker              -> android.text                                       not found
+   com.lifesense.plugin.ble.data.tracker              -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker              -> com.lifesense.plugin.ble.data.tracker.config       lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker              -> com.lifesense.plugin.ble.data.tracker.file         lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker              -> com.lifesense.plugin.ble.data.tracker.msg          lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker              -> com.lifesense.plugin.ble.data.tracker.setting      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker              -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker              -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker              -> java.io                                            java.base
+   com.lifesense.plugin.ble.data.tracker              -> java.lang                                          java.base
+   com.lifesense.plugin.ble.data.tracker              -> java.lang.reflect                                  java.base
+   com.lifesense.plugin.ble.data.tracker              -> java.nio                                           java.base
+   com.lifesense.plugin.ble.data.tracker              -> java.text                                          java.base
+   com.lifesense.plugin.ble.data.tracker              -> java.util                                          java.base
+   com.lifesense.plugin.ble.data.tracker.config       -> b                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.config       -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.config       -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.config       -> com.lifesense.plugin.ble.data.tracker.setting      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.config       -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.config       -> java.lang                                          java.base
+   com.lifesense.plugin.ble.data.tracker.config       -> java.nio                                           java.base
+   com.lifesense.plugin.ble.data.tracker.config       -> java.util                                          java.base
+   com.lifesense.plugin.ble.data.tracker.file         -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.file         -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.file         -> com.lifesense.plugin.ble.data.tracker.setting      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.file         -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.file         -> java.lang                                          java.base
+   com.lifesense.plugin.ble.data.tracker.file         -> java.nio                                           java.base
+   com.lifesense.plugin.ble.data.tracker.file         -> java.util                                          java.base
+   com.lifesense.plugin.ble.data.tracker.m6           -> b                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.m6           -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.m6           -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.m6           -> com.lifesense.plugin.ble.data.tracker.config       lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.m6           -> com.lifesense.plugin.ble.data.tracker.setting      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.m6           -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.m6           -> java.io                                            java.base
+   com.lifesense.plugin.ble.data.tracker.m6           -> java.lang                                          java.base
+   com.lifesense.plugin.ble.data.tracker.m6           -> java.nio                                           java.base
+   com.lifesense.plugin.ble.data.tracker.m6           -> java.sql                                           java.sql
+   com.lifesense.plugin.ble.data.tracker.m6           -> java.text                                          java.base
+   com.lifesense.plugin.ble.data.tracker.m6           -> java.util                                          java.base
+   com.lifesense.plugin.ble.data.tracker.m6           -> java.util.concurrent                               java.base
+   com.lifesense.plugin.ble.data.tracker.m6           -> k                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.msg          -> android.graphics                                   not found
+   com.lifesense.plugin.ble.data.tracker.msg          -> android.text                                       not found
+   com.lifesense.plugin.ble.data.tracker.msg          -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.msg          -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.msg          -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.msg          -> java.lang                                          java.base
+   com.lifesense.plugin.ble.data.tracker.msg          -> java.nio                                           java.base
+   com.lifesense.plugin.ble.data.tracker.msg          -> java.util                                          java.base
+   com.lifesense.plugin.ble.data.tracker.setting      -> android.text                                       not found
+   com.lifesense.plugin.ble.data.tracker.setting      -> android.util                                       not found
+   com.lifesense.plugin.ble.data.tracker.setting      -> b                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.setting      -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.setting      -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.setting      -> com.lifesense.plugin.ble.data.tracker.config       lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.setting      -> com.lifesense.plugin.ble.data.tracker.m6           lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.setting      -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.tracker.setting      -> java.io                                            java.base
+   com.lifesense.plugin.ble.data.tracker.setting      -> java.lang                                          java.base
+   com.lifesense.plugin.ble.data.tracker.setting      -> java.nio                                           java.base
+   com.lifesense.plugin.ble.data.tracker.setting      -> java.util                                          java.base
+   com.lifesense.plugin.ble.data.yhe                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.yhe                  -> com.lifesense.plugin.ble.data.other                lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.yhe                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.data.yhe                  -> java.lang                                          java.base
+   com.lifesense.plugin.ble.data.yhe                  -> java.nio                                           java.base
+   com.lifesense.plugin.ble.data.yhe                  -> java.util                                          java.base
+   com.lifesense.plugin.ble.device.ancs               -> android.accessibilityservice                       not found
+   com.lifesense.plugin.ble.device.ancs               -> android.app                                        not found
+   com.lifesense.plugin.ble.device.ancs               -> android.content                                    not found
+   com.lifesense.plugin.ble.device.ancs               -> android.media                                      not found
+   com.lifesense.plugin.ble.device.ancs               -> android.os                                         not found
+   com.lifesense.plugin.ble.device.ancs               -> android.service.notification                       not found
+   com.lifesense.plugin.ble.device.ancs               -> android.telephony                                  not found
+   com.lifesense.plugin.ble.device.ancs               -> android.text                                       not found
+   com.lifesense.plugin.ble.device.ancs               -> android.view.accessibility                         not found
+   com.lifesense.plugin.ble.device.ancs               -> b                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.ancs               -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.ancs               -> com.lifesense.plugin.ble.data.other                lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.ancs               -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.ancs               -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.ancs               -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.ancs               -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.ancs               -> java.io                                            java.base
+   com.lifesense.plugin.ble.device.ancs               -> java.lang                                          java.base
+   com.lifesense.plugin.ble.device.ancs               -> java.nio                                           java.base
+   com.lifesense.plugin.ble.device.ancs               -> java.util                                          java.base
+   com.lifesense.plugin.ble.device.ancs               -> java.util.regex                                    java.base
+   com.lifesense.plugin.ble.device.logic              -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> android.bluetooth                                  not found
+   com.lifesense.plugin.ble.device.logic              -> android.content                                    not found
+   com.lifesense.plugin.ble.device.logic              -> android.os                                         not found
+   com.lifesense.plugin.ble.device.logic              -> android.text                                       not found
+   com.lifesense.plugin.ble.device.logic              -> android.util                                       not found
+   com.lifesense.plugin.ble.device.logic              -> b                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> com.lifesense.plugin.ble                           lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> com.lifesense.plugin.ble.data.bgm                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> com.lifesense.plugin.ble.data.bpm                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> com.lifesense.plugin.ble.data.other                lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> com.lifesense.plugin.ble.data.scale                lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> com.lifesense.plugin.ble.data.spo2                 lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> com.lifesense.plugin.ble.device.ancs               lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> java.lang                                          java.base
+   com.lifesense.plugin.ble.device.logic              -> java.util                                          java.base
+   com.lifesense.plugin.ble.device.logic              -> java.util.concurrent                               java.base
+   com.lifesense.plugin.ble.device.logic              -> m                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.logic              -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> android.bluetooth                                  not found
+   com.lifesense.plugin.ble.device.proto              -> android.text                                       not found
+   com.lifesense.plugin.ble.device.proto              -> b                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> com.lifesense.plugin.ble                           lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> com.lifesense.plugin.ble.data.other                lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> com.lifesense.plugin.ble.data.tracker.setting      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> com.lifesense.plugin.ble.device.logic              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> com.lifesense.plugin.ble.device.proto.A5           lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> d                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> g                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> h                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> i                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> java.io                                            java.base
+   com.lifesense.plugin.ble.device.proto              -> java.lang                                          java.base
+   com.lifesense.plugin.ble.device.proto              -> java.util                                          java.base
+   com.lifesense.plugin.ble.device.proto              -> k                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> l                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> m                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> n                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> o                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> p                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> q                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> r                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto              -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5           -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5           -> android.bluetooth                                  not found
+   com.lifesense.plugin.ble.device.proto.A5           -> android.content                                    not found
+   com.lifesense.plugin.ble.device.proto.A5           -> android.os                                         not found
+   com.lifesense.plugin.ble.device.proto.A5           -> android.text                                       not found
+   com.lifesense.plugin.ble.device.proto.A5           -> android.util                                       not found
+   com.lifesense.plugin.ble.device.proto.A5           -> b                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5           -> com.lifesense.plugin.ble                           lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5           -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5           -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5           -> com.lifesense.plugin.ble.data.tracker.file         lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5           -> com.lifesense.plugin.ble.data.tracker.setting      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5           -> com.lifesense.plugin.ble.device.ancs               lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5           -> com.lifesense.plugin.ble.device.logic              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5           -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5           -> com.lifesense.plugin.ble.device.proto.A5.parser    lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5           -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5           -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5           -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5           -> java.io                                            java.base
+   com.lifesense.plugin.ble.device.proto.A5           -> java.lang                                          java.base
+   com.lifesense.plugin.ble.device.proto.A5           -> java.nio                                           java.base
+   com.lifesense.plugin.ble.device.proto.A5           -> java.util                                          java.base
+   com.lifesense.plugin.ble.device.proto.A5           -> java.util.concurrent                               java.base
+   com.lifesense.plugin.ble.device.proto.A5           -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5.parser    -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5.parser    -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5.parser    -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.device.proto.A5.parser    -> java.lang                                          java.base
+   com.lifesense.plugin.ble.device.proto.A5.parser    -> java.nio                                           java.base
+   com.lifesense.plugin.ble.device.proto.A5.parser    -> java.util                                          java.base
+   com.lifesense.plugin.ble.link.gatt                 -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.link.gatt                 -> android.bluetooth                                  not found
+   com.lifesense.plugin.ble.link.gatt                 -> android.content                                    not found
+   com.lifesense.plugin.ble.link.gatt                 -> android.content.pm                                 not found
+   com.lifesense.plugin.ble.link.gatt                 -> android.location                                   not found
+   com.lifesense.plugin.ble.link.gatt                 -> android.os                                         not found
+   com.lifesense.plugin.ble.link.gatt                 -> android.text                                       not found
+   com.lifesense.plugin.ble.link.gatt                 -> android.util                                       not found
+   com.lifesense.plugin.ble.link.gatt                 -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.link.gatt                 -> com.lifesense.plugin.ble.device.logic              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.link.gatt                 -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.link.gatt                 -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.link.gatt                 -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.link.gatt                 -> java.lang                                          java.base
+   com.lifesense.plugin.ble.link.gatt                 -> java.lang.reflect                                  java.base
+   com.lifesense.plugin.ble.link.gatt                 -> java.nio                                           java.base
+   com.lifesense.plugin.ble.link.gatt                 -> java.util                                          java.base
+   com.lifesense.plugin.ble.link.gatt                 -> java.util.concurrent                               java.base
+   com.lifesense.plugin.ble.link.gatt                 -> m                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.link.gatt                 -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.link.log                  -> android.content                                    not found
+   com.lifesense.plugin.ble.link.log                  -> android.os                                         not found
+   com.lifesense.plugin.ble.link.log                  -> android.text                                       not found
+   com.lifesense.plugin.ble.link.log                  -> android.util                                       not found
+   com.lifesense.plugin.ble.link.log                  -> com.lifesense.plugin.ble                           lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.link.log                  -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.link.log                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.link.log                  -> java.io                                            java.base
+   com.lifesense.plugin.ble.link.log                  -> java.lang                                          java.base
+   com.lifesense.plugin.ble.link.log                  -> java.text                                          java.base
+   com.lifesense.plugin.ble.link.log                  -> java.util                                          java.base
+   com.lifesense.plugin.ble.link.log                  -> java.util.concurrent                               java.base
+   com.lifesense.plugin.ble.link.log                  -> java.util.regex                                    java.base
+   com.lifesense.plugin.ble.utils                     -> android.app                                        not found
+   com.lifesense.plugin.ble.utils                     -> android.bluetooth                                  not found
+   com.lifesense.plugin.ble.utils                     -> android.content                                    not found
+   com.lifesense.plugin.ble.utils                     -> android.database                                   not found
+   com.lifesense.plugin.ble.utils                     -> android.graphics                                   not found
+   com.lifesense.plugin.ble.utils                     -> android.net                                        not found
+   com.lifesense.plugin.ble.utils                     -> android.os                                         not found
+   com.lifesense.plugin.ble.utils                     -> android.provider                                   not found
+   com.lifesense.plugin.ble.utils                     -> android.text                                       not found
+   com.lifesense.plugin.ble.utils                     -> android.util                                       not found
+   com.lifesense.plugin.ble.utils                     -> b                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.utils                     -> c                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.utils                     -> com.lifesense.plugin.ble                           lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.utils                     -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.utils                     -> com.lifesense.plugin.ble.data.other                lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.utils                     -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.utils                     -> com.lifesense.plugin.ble.data.tracker.config       lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.utils                     -> com.lifesense.plugin.ble.data.tracker.m6           lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.utils                     -> com.lifesense.plugin.ble.data.tracker.setting      lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.utils                     -> com.lifesense.plugin.ble.device.ancs               lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.utils                     -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.utils                     -> com.lifesense.plugin.ble.device.proto.A5.parser    lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.utils                     -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.utils                     -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   com.lifesense.plugin.ble.utils                     -> java.io                                            java.base
+   com.lifesense.plugin.ble.utils                     -> java.lang                                          java.base
+   com.lifesense.plugin.ble.utils                     -> java.math                                          java.base
+   com.lifesense.plugin.ble.utils                     -> java.nio                                           java.base
+   com.lifesense.plugin.ble.utils                     -> java.nio.charset                                   java.base
+   com.lifesense.plugin.ble.utils                     -> java.text                                          java.base
+   com.lifesense.plugin.ble.utils                     -> java.util                                          java.base
+   com.lifesense.plugin.ble.utils                     -> k                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> android.bluetooth                                  not found
+   d                                                  -> android.content                                    not found
+   d                                                  -> android.os                                         not found
+   d                                                  -> b                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> com.lifesense.plugin.ble.data.bgm                  lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> com.lifesense.plugin.ble.data.bpm                  lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> com.lifesense.plugin.ble.data.scale                lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> com.lifesense.plugin.ble.data.spo2                 lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> com.lifesense.plugin.ble.data.tracker.setting      lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> e                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> f                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   d                                                  -> java.io                                            java.base
+   d                                                  -> java.lang                                          java.base
+   d                                                  -> java.nio                                           java.base
+   d                                                  -> java.util                                          java.base
+   d                                                  -> java.util.concurrent                               java.base
+   d                                                  -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   e                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   e                                                  -> com.lifesense.plugin.ble.data.bgm                  lifesense-device-plugin-v2.4.4-build38.jar
+   e                                                  -> com.lifesense.plugin.ble.data.bpm                  lifesense-device-plugin-v2.4.4-build38.jar
+   e                                                  -> com.lifesense.plugin.ble.data.scale                lifesense-device-plugin-v2.4.4-build38.jar
+   e                                                  -> com.lifesense.plugin.ble.data.spo2                 lifesense-device-plugin-v2.4.4-build38.jar
+   e                                                  -> com.lifesense.plugin.ble.data.tracker.config       lifesense-device-plugin-v2.4.4-build38.jar
+   e                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   e                                                  -> java.io                                            java.base
+   e                                                  -> java.lang                                          java.base
+   e                                                  -> java.nio                                           java.base
+   e                                                  -> java.util                                          java.base
+   e                                                  -> n                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   f                                                  -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   f                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   f                                                  -> java.lang                                          java.base
+   f                                                  -> java.nio                                           java.base
+   f                                                  -> java.util                                          java.base
+   g                                                  -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   g                                                  -> android.bluetooth                                  not found
+   g                                                  -> android.content                                    not found
+   g                                                  -> android.os                                         not found
+   g                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   g                                                  -> com.lifesense.plugin.ble.data.bgm                  lifesense-device-plugin-v2.4.4-build38.jar
+   g                                                  -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   g                                                  -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   g                                                  -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   g                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   g                                                  -> java.lang                                          java.base
+   g                                                  -> java.nio                                           java.base
+   g                                                  -> java.util                                          java.base
+   g                                                  -> java.util.concurrent                               java.base
+   g                                                  -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   h                                                  -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   h                                                  -> android.bluetooth                                  not found
+   h                                                  -> android.content                                    not found
+   h                                                  -> android.os                                         not found
+   h                                                  -> android.util                                       not found
+   h                                                  -> b                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   h                                                  -> com.lifesense.plugin.ble                           lifesense-device-plugin-v2.4.4-build38.jar
+   h                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   h                                                  -> com.lifesense.plugin.ble.data.bpm                  lifesense-device-plugin-v2.4.4-build38.jar
+   h                                                  -> com.lifesense.plugin.ble.data.other                lifesense-device-plugin-v2.4.4-build38.jar
+   h                                                  -> com.lifesense.plugin.ble.device.logic              lifesense-device-plugin-v2.4.4-build38.jar
+   h                                                  -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   h                                                  -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   h                                                  -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   h                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   h                                                  -> java.io                                            java.base
+   h                                                  -> java.lang                                          java.base
+   h                                                  -> java.nio                                           java.base
+   h                                                  -> java.util                                          java.base
+   h                                                  -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   i                                                  -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   i                                                  -> android.bluetooth                                  not found
+   i                                                  -> android.content                                    not found
+   i                                                  -> android.os                                         not found
+   i                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   i                                                  -> com.lifesense.plugin.ble.data.scale                lifesense-device-plugin-v2.4.4-build38.jar
+   i                                                  -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   i                                                  -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   i                                                  -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   i                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   i                                                  -> j                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   i                                                  -> java.io                                            java.base
+   i                                                  -> java.lang                                          java.base
+   i                                                  -> java.math                                          java.base
+   i                                                  -> java.util                                          java.base
+   i                                                  -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   j                                                  -> java.lang                                          java.base
+   j                                                  -> java.math                                          java.base
+   j                                                  -> java.security                                      java.base
+   j                                                  -> java.security.spec                                 java.base
+   j                                                  -> javax.crypto                                       java.base
+   j                                                  -> javax.crypto.interfaces                            java.base
+   j                                                  -> javax.crypto.spec                                  java.base
+   k                                                  -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   k                                                  -> android.bluetooth                                  not found
+   k                                                  -> android.content                                    not found
+   k                                                  -> android.os                                         not found
+   k                                                  -> b                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   k                                                  -> com.lifesense.plugin.ble                           lifesense-device-plugin-v2.4.4-build38.jar
+   k                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   k                                                  -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   k                                                  -> com.lifesense.plugin.ble.data.tracker.config       lifesense-device-plugin-v2.4.4-build38.jar
+   k                                                  -> com.lifesense.plugin.ble.data.tracker.m6           lifesense-device-plugin-v2.4.4-build38.jar
+   k                                                  -> com.lifesense.plugin.ble.data.tracker.setting      lifesense-device-plugin-v2.4.4-build38.jar
+   k                                                  -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   k                                                  -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   k                                                  -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   k                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   k                                                  -> java.io                                            java.base
+   k                                                  -> java.lang                                          java.base
+   k                                                  -> java.nio                                           java.base
+   k                                                  -> java.util                                          java.base
+   k                                                  -> java.util.concurrent                               java.base
+   k                                                  -> n                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   k                                                  -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   l                                                  -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   l                                                  -> android.bluetooth                                  not found
+   l                                                  -> android.content                                    not found
+   l                                                  -> android.os                                         not found
+   l                                                  -> android.util                                       not found
+   l                                                  -> b                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   l                                                  -> com.lifesense.plugin.ble                           lifesense-device-plugin-v2.4.4-build38.jar
+   l                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   l                                                  -> com.lifesense.plugin.ble.data.ecg                  lifesense-device-plugin-v2.4.4-build38.jar
+   l                                                  -> com.lifesense.plugin.ble.device.logic              lifesense-device-plugin-v2.4.4-build38.jar
+   l                                                  -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   l                                                  -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   l                                                  -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   l                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   l                                                  -> java.io                                            java.base
+   l                                                  -> java.lang                                          java.base
+   l                                                  -> java.nio                                           java.base
+   l                                                  -> java.util                                          java.base
+   l                                                  -> java.util.concurrent                               java.base
+   l                                                  -> java.util.concurrent.atomic                        java.base
+   l                                                  -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   m                                                  -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   m                                                  -> android.bluetooth                                  not found
+   m                                                  -> android.content                                    not found
+   m                                                  -> android.os                                         not found
+   m                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   m                                                  -> com.lifesense.plugin.ble.data.bgm                  lifesense-device-plugin-v2.4.4-build38.jar
+   m                                                  -> com.lifesense.plugin.ble.data.bpm                  lifesense-device-plugin-v2.4.4-build38.jar
+   m                                                  -> com.lifesense.plugin.ble.data.scale                lifesense-device-plugin-v2.4.4-build38.jar
+   m                                                  -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   m                                                  -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   m                                                  -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   m                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   m                                                  -> java.lang                                          java.base
+   m                                                  -> java.nio                                           java.base
+   m                                                  -> java.text                                          java.base
+   m                                                  -> java.util                                          java.base
+   m                                                  -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   n                                                  -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   n                                                  -> android.bluetooth                                  not found
+   n                                                  -> android.content                                    not found
+   n                                                  -> android.os                                         not found
+   n                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   n                                                  -> com.lifesense.plugin.ble.data.scale                lifesense-device-plugin-v2.4.4-build38.jar
+   n                                                  -> com.lifesense.plugin.ble.device.logic              lifesense-device-plugin-v2.4.4-build38.jar
+   n                                                  -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   n                                                  -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   n                                                  -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   n                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   n                                                  -> java.io                                            java.base
+   n                                                  -> java.lang                                          java.base
+   n                                                  -> java.nio                                           java.base
+   n                                                  -> java.security                                      java.base
+   n                                                  -> java.security.spec                                 java.base
+   n                                                  -> java.util                                          java.base
+   n                                                  -> javax.crypto                                       java.base
+   n                                                  -> javax.crypto.spec                                  java.base
+   n                                                  -> l                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   n                                                  -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   o                                                  -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   o                                                  -> android.bluetooth                                  not found
+   o                                                  -> android.content                                    not found
+   o                                                  -> android.os                                         not found
+   o                                                  -> android.text                                       not found
+   o                                                  -> android.util                                       not found
+   o                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   o                                                  -> com.lifesense.plugin.ble.data.bpm                  lifesense-device-plugin-v2.4.4-build38.jar
+   o                                                  -> com.lifesense.plugin.ble.data.scale                lifesense-device-plugin-v2.4.4-build38.jar
+   o                                                  -> com.lifesense.plugin.ble.data.tracker              lifesense-device-plugin-v2.4.4-build38.jar
+   o                                                  -> com.lifesense.plugin.ble.device.logic              lifesense-device-plugin-v2.4.4-build38.jar
+   o                                                  -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   o                                                  -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   o                                                  -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   o                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   o                                                  -> java.io                                            java.base
+   o                                                  -> java.lang                                          java.base
+   o                                                  -> java.math                                          java.base
+   o                                                  -> java.nio                                           java.base
+   o                                                  -> java.text                                          java.base
+   o                                                  -> java.util                                          java.base
+   p                                                  -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   p                                                  -> android.bluetooth                                  not found
+   p                                                  -> android.content                                    not found
+   p                                                  -> android.os                                         not found
+   p                                                  -> b                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   p                                                  -> com.lifesense.plugin.ble                           lifesense-device-plugin-v2.4.4-build38.jar
+   p                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   p                                                  -> com.lifesense.plugin.ble.device.logic              lifesense-device-plugin-v2.4.4-build38.jar
+   p                                                  -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   p                                                  -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   p                                                  -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   p                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   p                                                  -> java.io                                            java.base
+   p                                                  -> java.lang                                          java.base
+   p                                                  -> java.nio                                           java.base
+   p                                                  -> java.util                                          java.base
+   p                                                  -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   q                                                  -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   q                                                  -> android.bluetooth                                  not found
+   q                                                  -> android.content                                    not found
+   q                                                  -> android.os                                         not found
+   q                                                  -> android.util                                       not found
+   q                                                  -> b                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   q                                                  -> com.lifesense.plugin.ble                           lifesense-device-plugin-v2.4.4-build38.jar
+   q                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   q                                                  -> com.lifesense.plugin.ble.data.bpm                  lifesense-device-plugin-v2.4.4-build38.jar
+   q                                                  -> com.lifesense.plugin.ble.data.test                 lifesense-device-plugin-v2.4.4-build38.jar
+   q                                                  -> com.lifesense.plugin.ble.device.logic              lifesense-device-plugin-v2.4.4-build38.jar
+   q                                                  -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   q                                                  -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   q                                                  -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   q                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   q                                                  -> java.io                                            java.base
+   q                                                  -> java.lang                                          java.base
+   q                                                  -> java.nio                                           java.base
+   q                                                  -> java.util                                          java.base
+   q                                                  -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   r                                                  -> a                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   r                                                  -> android.bluetooth                                  not found
+   r                                                  -> android.content                                    not found
+   r                                                  -> android.os                                         not found
+   r                                                  -> android.util                                       not found
+   r                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   r                                                  -> com.lifesense.plugin.ble.data.bpm                  lifesense-device-plugin-v2.4.4-build38.jar
+   r                                                  -> com.lifesense.plugin.ble.data.other                lifesense-device-plugin-v2.4.4-build38.jar
+   r                                                  -> com.lifesense.plugin.ble.data.yhe                  lifesense-device-plugin-v2.4.4-build38.jar
+   r                                                  -> com.lifesense.plugin.ble.device.proto              lifesense-device-plugin-v2.4.4-build38.jar
+   r                                                  -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   r                                                  -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   r                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   r                                                  -> java.lang                                          java.base
+   r                                                  -> java.nio                                           java.base
+   r                                                  -> java.util                                          java.base
+   r                                                  -> s                                                  lifesense-device-plugin-v2.4.4-build38.jar
+   s                                                  -> android.bluetooth                                  not found
+   s                                                  -> android.content                                    not found
+   s                                                  -> android.content.pm                                 not found
+   s                                                  -> android.os                                         not found
+   s                                                  -> android.text                                       not found
+   s                                                  -> android.util                                       not found
+   s                                                  -> com.lifesense.plugin.ble                           lifesense-device-plugin-v2.4.4-build38.jar
+   s                                                  -> com.lifesense.plugin.ble.data                      lifesense-device-plugin-v2.4.4-build38.jar
+   s                                                  -> com.lifesense.plugin.ble.data.other                lifesense-device-plugin-v2.4.4-build38.jar
+   s                                                  -> com.lifesense.plugin.ble.device.logic              lifesense-device-plugin-v2.4.4-build38.jar
+   s                                                  -> com.lifesense.plugin.ble.link.gatt                 lifesense-device-plugin-v2.4.4-build38.jar
+   s                                                  -> com.lifesense.plugin.ble.link.log                  lifesense-device-plugin-v2.4.4-build38.jar
+   s                                                  -> com.lifesense.plugin.ble.utils                     lifesense-device-plugin-v2.4.4-build38.jar
+   s                                                  -> java.io                                            java.base
+   s                                                  -> java.lang                                          java.base
+   s                                                  -> java.lang.reflect                                  java.base
+   s                                                  -> java.util                                          java.base

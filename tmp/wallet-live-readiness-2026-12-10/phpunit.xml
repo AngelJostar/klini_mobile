@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="bootstrap.php" colors="false" cacheDirectory="runtime/phpunit-cache">
+    <testsuites>
+        <testsuite name="Klini wallet source regressions, no network">
+            <file>C:/laragon/www/dr-sam/tests/Feature/Api/Mobile/MobileWalletPaymentTest.php</file>
+            <file>C:/laragon/www/dr-sam/tests/Feature/Api/Mobile/MobileWalletConsultationTest.php</file>
+            <file>C:/laragon/www/dr-sam/tests/Feature/DoctorConsultationTariffTest.php</file>
+            <file>C:/laragon/www/dr-sam/tests/Feature/Api/Mobile/MobileAuthenticationTest.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>

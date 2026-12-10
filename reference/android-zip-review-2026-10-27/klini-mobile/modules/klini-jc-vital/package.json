@@ -1,0 +1,6 @@
+{
+  "name": "klini-jc-vital",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.ts"
+}

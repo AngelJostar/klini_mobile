@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 type Plugin = string | [string, Record<string, unknown>?];
@@ -19,12 +20,22 @@ const appConfig = require('../app.config.js') as (input: { config: Config }) => 
 const MODE = 'EXPO_PUBLIC_PAYMENTS_MODE';
 const MERCHANT = 'EXPO_PUBLIC_APPLE_MERCHANT_ID';
 const PUBLIC_KEY = 'EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY';
-const publicVariables = [MODE, MERCHANT, PUBLIC_KEY] as const;
+const API = 'EXPO_PUBLIC_PAYMENTS_API_URL';
+const TEST_API = 'EXPO_PUBLIC_PAYMENTS_TEST_API_URL';
+const PROFILE = 'EAS_BUILD_PROFILE';
+const NO_DOTENV = 'EXPO_NO_DOTENV';
+const NO_CLIENT_ENV = 'EXPO_NO_CLIENT_ENV_VARS';
+const PUBLIC_SECRET = 'EXPO_PUBLIC_STRIPE_SECRET_KEY';
+const PUBLIC_TOKEN = 'EXPO_PUBLIC_PAYMENTS_DEV_TOKEN';
+const PUBLIC_PRIVATE = 'EXPO_PUBLIC_STRIPE_PRIVATE_KEY';
+const PUBLIC_ACCESS = 'EXPO_PUBLIC_ACCESS_KEY_ID';
+const PUBLIC_URL = 'EXPO_PUBLIC_KLINI_AI_URL';
+const publicVariables = [MODE, MERCHANT, PUBLIC_KEY, API, TEST_API, PROFILE, NO_DOTENV, NO_CLIENT_ENV, PUBLIC_SECRET, PUBLIC_TOKEN, PUBLIC_PRIVATE, PUBLIC_ACCESS, PUBLIC_URL] as const;
 const merchant = 'merchant.mx.klini.review';
 const testKey = 'pk_test_syntheticPublishable123456';
 const liveKey = 'pk_live_syntheticPublishable123456';
 
-/** No dotenv or private configuration: replace only the three public inputs, then restore. */
+/** No dotenv or private configuration: isolate build inputs, then restore. */
 function configured(env: Partial<Record<typeof publicVariables[number], string>> = {}, config: Config = {}): GeneratedConfig {
   const previous = publicVariables.map(name => [name, process.env[name]] as const);
   try {
@@ -76,8 +87,61 @@ test('LIVE requires an explicit mode but accepts backend-supplied keys without e
   assert.equal(Object.hasOwn(withoutKey.extra, 'publishableKey'), false);
   assert.equal(Object.hasOwn(withoutKey.extra, 'stripePublishableKey'), false);
   assert.equal(configured({ [MODE]: 'live', [MERCHANT]: merchant, [PUBLIC_KEY]: liveKey }).extra.walletPaymentMode, 'live');
-  // The separate diagnostic TEST provider may retain its public TEST key in a LIVE-capable build.
-  assert.equal(configured({ [MODE]: 'live', [MERCHANT]: merchant, [PUBLIC_KEY]: testKey }).extra.walletPaymentMode, 'live');
+  assert.throws(() => configured({ [MODE]: 'live', [MERCHANT]: merchant, [PUBLIC_KEY]: testKey }));
+});
+
+const liveProfile = JSON.parse(readFileSync(new URL('../eas.json', import.meta.url), 'utf8')).build['payments-live'];
+const liveBuild = { ...liveProfile.env, [PROFILE]: 'payments-live' };
+
+test('dedicated LIVE profile selects the authenticated production wallet and signed iPhone merchant', () => {
+  assert.equal(liveProfile.extends, undefined, 'must not inherit disabled client variables from standalone');
+  assert.equal(liveProfile.environment, 'production');
+  assert.equal(liveProfile.developmentClient, false);
+  assert.equal(liveProfile.distribution, 'internal');
+  assert.equal(liveProfile.autoIncrement, true);
+  assert.equal(liveProfile.ios.simulator, false);
+  assert.equal(liveProfile.ios.buildConfiguration, 'Release');
+  const output = configured(liveBuild);
+  assert.equal(output.extra.walletPaymentMode, 'live');
+  assert.equal(output.extra.walletPaymentMerchantIdentifier, merchant);
+  assert.deepEqual(options(output, '@stripe/stripe-react-native'), { merchantIdentifier: merchant, enableGooglePay: false });
+  assert.equal(liveBuild[API], 'https://klini.us/api/mobile/v1');
+  assert.equal(liveBuild[PUBLIC_KEY], undefined);
+});
+
+test('LIVE release rejects a missing or different origin, mode or merchant before creating a bundle', () => {
+  for (const [name, values] of [
+    [API, ['', 'http://klini.us/api/mobile/v1', 'https://other.example/api/mobile/v1', 'https://klini.us/api/mobile/v1?mode=test']],
+    [MODE, ['', 'test']],
+    [MERCHANT, ['', 'merchant.other.account']],
+  ] as const) for (const value of values) assert.throws(() => configured({ ...liveBuild, [name]: value }));
+  for (const value of ['1', 'true', 'yes']) assert.throws(() => configured({ ...liveBuild, [NO_CLIENT_ENV]: value }));
+  for (const value of ['', '0']) assert.throws(() => configured({ ...liveBuild, [NO_DOTENV]: value }));
+  for (const value of [undefined, '', '0', 'false']) assert.equal(configured({ ...liveBuild, [NO_CLIENT_ENV]: value }).extra.walletPaymentMode, 'live');
+});
+
+test('LIVE release cannot embed a Stripe key, developer endpoint or public credential', () => {
+  for (const [name, value] of [
+    [PUBLIC_KEY, testKey], [PUBLIC_KEY, liveKey],
+    [TEST_API, 'http://192.168.1.10:8099'],
+    [PUBLIC_SECRET, 'synthetic-private-key'], [PUBLIC_TOKEN, 'synthetic-development-token'],
+  ] as const) assert.throws(() => configured({ ...liveBuild, [name]: value }));
+});
+
+test('LIVE release rejects private credential aliases and secret values without reflecting them in errors', () => {
+  const credentials = [
+    [PUBLIC_PRIVATE, 'synthetic-private-value'], [PUBLIC_ACCESS, 'synthetic-access-value'],
+    ...['sk_live_', 'sk_test_', 'rk_live_', 'rk_test_', 'whsec_'].map(prefix => [PUBLIC_URL, prefix + 'syntheticCredentialOnlyForTests']),
+    [PUBLIC_URL, '  -----BEGIN PRIVATE KEY-----\nsynthetic\n-----END PRIVATE KEY-----'],
+    [PUBLIC_URL, '-----BEGIN RSA PRIVATE KEY-----\nsynthetic\n-----END RSA PRIVATE KEY-----'],
+    [PUBLIC_URL, '-----BEGIN EC PRIVATE KEY-----\nsynthetic\n-----END EC PRIVATE KEY-----'],
+    [PUBLIC_URL, '-----BEGIN ENCRYPTED PRIVATE KEY-----\nsynthetic\n-----END ENCRYPTED PRIVATE KEY-----'],
+  ];
+  for (const [name, value] of credentials) assert.throws(() => configured({ ...liveBuild, [name]: value }), error => {
+    assert.ok(error instanceof Error);
+    assert.equal(error.message.includes(value), false, 'configuration errors must omit credential values');
+    return true;
+  });
 });
 
 test('malformed payment modes, keys and merchants fail closed, including LIVE keys in TEST', () => {

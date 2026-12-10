@@ -1,0 +1,31 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const { PNG } = require('pngjs');
+const { toQR } = require('toqr');
+const buildNumber = process.argv[2];
+const buildId = process.argv[3];
+if (!/^\d+$/.test(buildNumber) || !/^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/.test(buildId)) throw new Error('Invalid build.');
+const url = `https://expo.dev/accounts/guillermogherzigs-team/projects/klini/builds/${buildId}`;
+const matrix = toQR(url);
+const cells = Math.sqrt(matrix.length);
+if (!Number.isInteger(cells)) throw new Error('Invalid QR matrix.');
+const scale = 8;
+const margin = 4;
+const size = (cells + margin * 2) * scale;
+const png = new PNG({ width: size, height: size });
+for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+  const col = Math.floor(x / scale) - margin;
+  const row = Math.floor(y / scale) - margin;
+  const dark = row >= 0 && row < cells && col >= 0 && col < cells && matrix[row * cells + col] === 1;
+  const index = (y * size + x) * 4;
+  png.data[index] = dark ? 8 : 255;
+  png.data[index + 1] = dark ? 36 : 255;
+  png.data[index + 2] = dark ? 65 : 255;
+  png.data[index + 3] = 255;
+}
+const directory = path.resolve(__dirname, '..', 'artifacts', `jcvital-iphone-build${buildNumber}-20261201`);
+fs.mkdirSync(directory, { recursive: true });
+const filename = 'klini-jc-vital-iphone-install.png';
+fs.writeFileSync(path.join(directory, filename), PNG.sync.write(png));
+fs.writeFileSync(path.join(directory, 'installation.json'), JSON.stringify({ buildNumber, url, platform: 'iPhone', app: 'Klini', qr: filename }, null, 2));
+console.log(JSON.stringify({ directory, url, size }));

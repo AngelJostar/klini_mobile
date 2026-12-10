@@ -1,0 +1,3085 @@
+{
+  "root": "C:\\laragon\\www\\klini_mobile\\reference\\android-zip-review-2026-10-27\\klini-mobile\\.local\\transtek-sdk-20261201",
+  "files": 513,
+  "bytes": 11377438,
+  "manifest": [
+    {
+      "path": "transtektest-master/README.md",
+      "localPath": "demo/README.md",
+      "bytes": 559,
+      "sha256": "c9826603b0a72ddf2af3eca21635102b4b00cb1631178df2ec63236c9781aa00"
+    },
+    {
+      "path": "transtektest-master/ios/Podfile",
+      "localPath": "demo/ios/Podfile",
+      "bytes": 1517,
+      "sha256": "a3fe4118f39244982791599e1e5482fbdeeabea339445c3391a533199b635fa7"
+    },
+    {
+      "path": "transtektest-master/android/build.gradle",
+      "localPath": "demo/android/build.gradle",
+      "bytes": 360,
+      "sha256": "a85cd8a738d5c7d35b670e88b9cb03da65d14e317fa63347169014f4e3494eca"
+    },
+    {
+      "path": "transtektest-master/lib/nav_model.dart",
+      "localPath": "demo/lib/nav_model.dart",
+      "bytes": 180,
+      "sha256": "1b6363c879400dbfe6669a26143e209eb3bd068245327c904335ac6fed0afeef"
+    },
+    {
+      "path": "transtektest-master/lib/main.dart",
+      "localPath": "demo/lib/main.dart",
+      "bytes": 3112,
+      "sha256": "e5edbf41ce91df28f71f72893adf401187060e0b4be4f7d7cf1d2b313f0545da"
+    },
+    {
+      "path": "transtektest-master/lib/nav_bar.dart",
+      "localPath": "demo/lib/nav_bar.dart",
+      "bytes": 1751,
+      "sha256": "a0c63bad3adec1e933fe645102b8cfb0d79829ff1d8cd79f01c534164bf0f3b7"
+    },
+    {
+      "path": "transtektest-master/android/app/build.gradle",
+      "localPath": "demo/android/app/build.gradle",
+      "bytes": 3399,
+      "sha256": "051139732cac171a73bcb3b7c3c8cd3e8273b24385b404aee598cce664d7f6f2"
+    },
+    {
+      "path": "transtektest-master/lib/l10n/app_localizations.dart",
+      "localPath": "demo/lib/l10n/app_localizations.dart",
+      "bytes": 39230,
+      "sha256": "3749da3d65de3ec1ff3735072c650d57bbe3a21e563a4057e149a27108d5b8ba"
+    },
+    {
+      "path": "transtektest-master/lib/l10n/app_localizations_zh.dart",
+      "localPath": "demo/lib/l10n/app_localizations_zh.dart",
+      "bytes": 14367,
+      "sha256": "3f928d00b0b84f3a122fa1dcc37c5a686426da5d367af4cbd592ce36eb6554d8"
+    },
+    {
+      "path": "transtektest-master/lib/l10n/app_en.arb",
+      "localPath": "demo/lib/l10n/app_en.arb",
+      "bytes": 9703,
+      "sha256": "52f04a8401def498c19c349d9a8bfd562632bf2d78714f4823cef40943a14ee1"
+    },
+    {
+      "path": "transtektest-master/lib/l10n/app_zh.arb",
+      "localPath": "demo/lib/l10n/app_zh.arb",
+      "bytes": 9823,
+      "sha256": "d6dde5caa24f38355cdabc579c3eafb3aec86ea1c1cd575c712c2a90a0daf083"
+    },
+    {
+      "path": "transtektest-master/lib/l10n/app_localizations_en.dart",
+      "localPath": "demo/lib/l10n/app_localizations_en.dart",
+      "bytes": 14450,
+      "sha256": "b665868a36605ad7c711018df864b0a19163e1da7ab51accf4942b63db1c2e17"
+    },
+    {
+      "path": "transtektest-master/lib/constants/image_strings.dart",
+      "localPath": "demo/lib/constants/image_strings.dart",
+      "bytes": 101,
+      "sha256": "3e7d08c2bd9f129f1b0c6ba8f2a789a180147fbceb7c9f3763dbe1a8f1f3f6ec"
+    },
+    {
+      "path": "transtektest-master/lib/constants/setting_profile.dart",
+      "localPath": "demo/lib/constants/setting_profile.dart",
+      "bytes": 1901,
+      "sha256": "f789ab35f6acb925601dad48bfb0567b91b7683f1976f4a686f6276e489c6bdd"
+    },
+    {
+      "path": "transtektest-master/lib/constants/view_type_strings.dart",
+      "localPath": "demo/lib/constants/view_type_strings.dart",
+      "bytes": 108,
+      "sha256": "2bb808e35197aeeabbea505c989e533121168ae65c565f02f6feabdcfeaf9ebe"
+    },
+    {
+      "path": "transtektest-master/lib/constants/text_strings.dart",
+      "localPath": "demo/lib/constants/text_strings.dart",
+      "bytes": 318,
+      "sha256": "c270e8114229303306adab33effce88fc23840228fb1588639abaca82abb846d"
+    },
+    {
+      "path": "transtektest-master/lib/constants/channel.dart",
+      "localPath": "demo/lib/constants/channel.dart",
+      "bytes": 7166,
+      "sha256": "934da3aecda071c4e925bf8c0fd43c370d3501eb5862e3c51996a4116cde987c"
+    },
+    {
+      "path": "transtektest-master/lib/constants/color_strings.dart",
+      "localPath": "demo/lib/constants/color_strings.dart",
+      "bytes": 1086,
+      "sha256": "1ba01acafc11ee21d63d487f44fff95701f0e623a9715c3a21c487c368379b0f"
+    },
+    {
+      "path": "transtektest-master/lib/utils/file_handler.dart",
+      "localPath": "demo/lib/utils/file_handler.dart",
+      "bytes": 3953,
+      "sha256": "81f3c97f3a3578cdb69caccf216bef700b51490013acdcdb0cda2e66da5f5ed6"
+    },
+    {
+      "path": "transtektest-master/lib/utils/json.dart",
+      "localPath": "demo/lib/utils/json.dart",
+      "bytes": 400,
+      "sha256": "1a9c83e421a50c5021cd63c13095c6ffb2c744f8c14cd77216af6a8b744596b1"
+    },
+    {
+      "path": "transtektest-master/lib/utils/data_provider.dart",
+      "localPath": "demo/lib/utils/data_provider.dart",
+      "bytes": 8373,
+      "sha256": "53cbb6cb6dc9edc9b10b5bd252f3739f01573883c031ad5965077f02551aeeac"
+    },
+    {
+      "path": "transtektest-master/lib/utils/logger.dart",
+      "localPath": "demo/lib/utils/logger.dart",
+      "bytes": 148,
+      "sha256": "994e504955b8cc9415e5ecf52579e8294fe447409274ab832a0182f4d7818658"
+    },
+    {
+      "path": "transtektest-master/lib/utils/app_permission.dart",
+      "localPath": "demo/lib/utils/app_permission.dart",
+      "bytes": 9693,
+      "sha256": "9fd4927260a257395951ada86b5a8a18f8e3dfe3253d9232096429639ab4af46"
+    },
+    {
+      "path": "transtektest-master/lib/utils/string_utils.dart",
+      "localPath": "demo/lib/utils/string_utils.dart",
+      "bytes": 169,
+      "sha256": "4a84ab0455bc12fa59457983498ec5922179c38f9f3af1c8f4f5a2e1937057fb"
+    },
+    {
+      "path": "transtektest-master/lib/utils/time_handler.dart",
+      "localPath": "demo/lib/utils/time_handler.dart",
+      "bytes": 3364,
+      "sha256": "5bfc0e97b818d39aadbee5871cf012b35d2c0757d6819d85dc3d01121c6a75e9"
+    },
+    {
+      "path": "transtektest-master/lib/dialog/slider_dialog.dart",
+      "localPath": "demo/lib/dialog/slider_dialog.dart",
+      "bytes": 1767,
+      "sha256": "1518985241a3da985cba3d44a0faab7b1e5d1c486d67742393aba541318cebab"
+    },
+    {
+      "path": "transtektest-master/lib/dialog/expansion_panel_dialog.dart",
+      "localPath": "demo/lib/dialog/expansion_panel_dialog.dart",
+      "bytes": 2351,
+      "sha256": "566fe76be6e88904ac3598114c37ed61075238700a0b7eb887b2c87fb98c17bd"
+    },
+    {
+      "path": "transtektest-master/lib/dialog/single_choice_dialog.dart",
+      "localPath": "demo/lib/dialog/single_choice_dialog.dart",
+      "bytes": 1780,
+      "sha256": "59b4a421b1a2952bca10b617a86c44d6fa5288875a3b1cbe463a51049399ebfa"
+    },
+    {
+      "path": "transtektest-master/lib/dialog/app_toast.dart",
+      "localPath": "demo/lib/dialog/app_toast.dart",
+      "bytes": 427,
+      "sha256": "80edcabbb9963bcf69d017ada6e2029d9db99240b48b58dfa6728a2acb8ada2b"
+    },
+    {
+      "path": "transtektest-master/lib/dialog/loading_screen.dart",
+      "localPath": "demo/lib/dialog/loading_screen.dart",
+      "bytes": 3035,
+      "sha256": "a675d329ab8de7600a8ba5d61e3dd1a9d94f33e38107f89e53b31b164dd47500"
+    },
+    {
+      "path": "transtektest-master/lib/dialog/loading_screen_controller.dart",
+      "localPath": "demo/lib/dialog/loading_screen_controller.dart",
+      "bytes": 449,
+      "sha256": "83cf805fa31bb44151ed4d1ae6a033b78c35b024f9b6524e9f596abeb7a33f18"
+    },
+    {
+      "path": "transtektest-master/lib/dialog/multi_choice_dialog.dart",
+      "localPath": "demo/lib/dialog/multi_choice_dialog.dart",
+      "bytes": 2407,
+      "sha256": "eff7a4c9bed14ff268b121d757e0260c23b145302c38860fbc1ee89196c8ac79"
+    },
+    {
+      "path": "transtektest-master/lib/dialog/loading.dart",
+      "localPath": "demo/lib/dialog/loading.dart",
+      "bytes": 1723,
+      "sha256": "e1756126b8ae1071edd04cad4f1fab0cc3150eb91cfa70906b51a7aaf82146f6"
+    },
+    {
+      "path": "transtektest-master/lib/dialog/text_filed_dialog.dart",
+      "localPath": "demo/lib/dialog/text_filed_dialog.dart",
+      "bytes": 1643,
+      "sha256": "7b7a2af520f4ba0c2fb5ab3c27a5b2ffed5116c2fdc35cf967641603063b92cc"
+    },
+    {
+      "path": "transtektest-master/lib/health_file/health_data_file_format.dart",
+      "localPath": "demo/lib/health_file/health_data_file_format.dart",
+      "bytes": 33183,
+      "sha256": "c158bbf15a334ec3aee485994ce98e70aa3488fe542479bb133a1a84acd87f1f"
+    },
+    {
+      "path": "transtektest-master/lib/health_file/health_calorie_units.dart",
+      "localPath": "demo/lib/health_file/health_calorie_units.dart",
+      "bytes": 1123,
+      "sha256": "26d1d5eb8e8036bb5e8cc6b810fee4e45131d9166561a4d9bfb560c64d930fa6"
+    },
+    {
+      "path": "transtektest-master/lib/health_file/wbx_health_archive_mapper.dart",
+      "localPath": "demo/lib/health_file/wbx_health_archive_mapper.dart",
+      "bytes": 7293,
+      "sha256": "3f68f4eb7826da9ec4c19d65c9aced1f22739fd4e38f084dc384421f607dcc31"
+    },
+    {
+      "path": "transtektest-master/lib/health_file/wbx_health_file_ingest.dart",
+      "localPath": "demo/lib/health_file/wbx_health_file_ingest.dart",
+      "bytes": 17809,
+      "sha256": "869f70cabce7b72cce0a5267f01a53372db6b4fdf4d8fcb58ec5334cbdcda328"
+    },
+    {
+      "path": "transtektest-master/lib/health_file/wbx_replay_time_shift.dart",
+      "localPath": "demo/lib/health_file/wbx_replay_time_shift.dart",
+      "bytes": 392,
+      "sha256": "1ed629bb845f65096e76d6d1ebd1e9c0e45c7e1fbef802ac1b8bee504c8dfc4b"
+    },
+    {
+      "path": "transtektest-master/lib/health_file/wbx_health_ble_export.dart",
+      "localPath": "demo/lib/health_file/wbx_health_ble_export.dart",
+      "bytes": 280,
+      "sha256": "f550fac0dd16b88f4c862e1824dd5b34c4125f0f06367c0f4ead30c534735a8f"
+    },
+    {
+      "path": "transtektest-master/lib/menu/menu_config.dart",
+      "localPath": "demo/lib/menu/menu_config.dart",
+      "bytes": 6938,
+      "sha256": "e57935ea658d582e451e99dbb783b6fdef7f55fc73d9797c9458b9b1ec08cb9c"
+    },
+    {
+      "path": "transtektest-master/lib/menu/menu_builder.dart",
+      "localPath": "demo/lib/menu/menu_builder.dart",
+      "bytes": 5186,
+      "sha256": "377b076e9390472a0c677864d8b74a84c1375a4cd50cca8c866a6071b07f5783"
+    },
+    {
+      "path": "transtektest-master/lib/menu/menu_item.dart",
+      "localPath": "demo/lib/menu/menu_item.dart",
+      "bytes": 3034,
+      "sha256": "80cf3eb08203613bcf670f030276bca4d96500b4ba79cae37b252a03c0396cb9"
+    },
+    {
+      "path": "transtektest-master/lib/db/database_dao.dart",
+      "localPath": "demo/lib/db/database_dao.dart",
+      "bytes": 15746,
+      "sha256": "06dd5df7d0ce9007d7d3ae8e13bb6e2691ac29ffe09a186efc37bd9e901d696c"
+    },
+    {
+      "path": "transtektest-master/lib/db/app_database.dart",
+      "localPath": "demo/lib/db/app_database.dart",
+      "bytes": 1457,
+      "sha256": "1376f51744b43721cb33d805a1edf055222a2871e67ba257e5b6bd726bd0d106"
+    },
+    {
+      "path": "transtektest-master/lib/db/database_plugin.dart",
+      "localPath": "demo/lib/db/database_plugin.dart",
+      "bytes": 29885,
+      "sha256": "04accf3d6c9660c56bc7c814f342daaeedb1720fa2f4f1937d09934dfc894767"
+    },
+    {
+      "path": "transtektest-master/lib/db/database_migrat.dart",
+      "localPath": "demo/lib/db/database_migrat.dart",
+      "bytes": 11525,
+      "sha256": "5c50617399fc28a3420bc75f4ce7bdf9cb830660c77704ff1ab5920b0b8873fd"
+    },
+    {
+      "path": "transtektest-master/lib/db/database_table.dart",
+      "localPath": "demo/lib/db/database_table.dart",
+      "bytes": 51353,
+      "sha256": "47a9264a436305dc771e35cb2b98e5ee567fe28f1f85464f56b2c24f6dc6b3cb"
+    },
+    {
+      "path": "transtektest-master/lib/db/app_database.g.dart",
+      "localPath": "demo/lib/db/app_database.g.dart",
+      "bytes": 110557,
+      "sha256": "7c40413673d8d6183631ed2a86ebfc00c1dc99ea43631104eaee174120204832"
+    },
+    {
+      "path": "transtektest-master/lib/service/setting_service.dart",
+      "localPath": "demo/lib/service/setting_service.dart",
+      "bytes": 1300,
+      "sha256": "21954364c1f3286082220895282d5c5f34db1c1c18df19ff24f204e77c5239c1"
+    },
+    {
+      "path": "transtektest-master/lib/service/app_service.dart",
+      "localPath": "demo/lib/service/app_service.dart",
+      "bytes": 316,
+      "sha256": "d99209a5f5694da301af85441c16636d4467961853444e3be872df8a4b479df6"
+    },
+    {
+      "path": "transtektest-master/lib/service/device_service.dart",
+      "localPath": "demo/lib/service/device_service.dart",
+      "bytes": 10654,
+      "sha256": "4e18b58fda47719aaea7287f084b65e873979276da047f6839eb7c1d96a7b41a"
+    },
+    {
+      "path": "transtektest-master/lib/service/data_service.dart",
+      "localPath": "demo/lib/service/data_service.dart",
+      "bytes": 3195,
+      "sha256": "1b9525e33900ac5a614dbb9367eecf97485c6d249e50dbbfd673c4aba16399c9"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/Info.plist",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/Info.plist",
+      "bytes": 1244,
+      "sha256": "dedde73537e57ec16d655eac89391cdf64376d1cc509484d4d2db508657e200a"
+    },
+    {
+      "path": "transtektest-master/android/app/libs/lifesense-device-plugin-v2.4.4-build38.jar",
+      "localPath": "sdk/android/libs/lifesense-device-plugin-v2.4.4-build38.jar",
+      "bytes": 1383135,
+      "sha256": "fec9cbe01a374a31e555432cc28029f567dfb70dbca27e8abdd562ea4c33f856"
+    },
+    {
+      "path": "transtektest-master/android/app/libs/biatool-release-v1.2.1.aar",
+      "localPath": "sdk/android/libs/biatool-release-v1.2.1.aar",
+      "bytes": 65367,
+      "sha256": "b0b277bc878fd67d9ad5596b92f10285cb096eef27b09fbb3af9572f94e1810b"
+    },
+    {
+      "path": "transtektest-master/android/app/libs/libNLMLinkProto-1.0-SNAPSHOT.jar",
+      "localPath": "sdk/android/libs/libNLMLinkProto-1.0-SNAPSHOT.jar",
+      "bytes": 83122,
+      "sha256": "710e812f3daad5fae71c5bcd1b87506ff90eb1f4495034f9e6621e98b9cdbf45"
+    },
+    {
+      "path": "transtektest-master/android/app/libs/xxpermissions-18.6.jar",
+      "localPath": "sdk/android/libs/xxpermissions-18.6.jar",
+      "bytes": 86839,
+      "sha256": "8440660063ac57e953631a3cc53ef502d13219f06f14bbd74bc517c03b752705"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/mine/help_center.dart",
+      "localPath": "demo/lib/tabs/mine/help_center.dart",
+      "bytes": 2306,
+      "sha256": "39d3756f7fef28c2166c5d975e98e1eee056a549aad1fe410819c87d6f48a7bc"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/mine/my_profile.dart",
+      "localPath": "demo/lib/tabs/mine/my_profile.dart",
+      "bytes": 4204,
+      "sha256": "102bbc476d895931177e4cef8d201f6137c446d79df545a5797aa81b501ab4c5"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/mine/feed_back.dart",
+      "localPath": "demo/lib/tabs/mine/feed_back.dart",
+      "bytes": 2281,
+      "sha256": "d160023cacc656e2c61e45746e6263dbcdae04fc26e001dd74ae95a28fb008a8"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/mine/mine_page.dart",
+      "localPath": "demo/lib/tabs/mine/mine_page.dart",
+      "bytes": 6037,
+      "sha256": "3b467dbf2ae42815ccd3ca4e5cba609a1ec312e8f910ef376d299f00551b61fc"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/device_handler.dart",
+      "localPath": "demo/lib/tabs/device/device_handler.dart",
+      "bytes": 13842,
+      "sha256": "1259d5f8ba03a6cdf4d2b2229d16c648a21bb25669682da9c91244a708719f4e"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/device_data.dart",
+      "localPath": "demo/lib/tabs/device/device_data.dart",
+      "bytes": 4656,
+      "sha256": "4d3ee75253a7045b2ac30ad110960ac4e347d5491ccce23fc858b2f4716d702c"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/device_menu.dart",
+      "localPath": "demo/lib/tabs/device/device_menu.dart",
+      "bytes": 4878,
+      "sha256": "b6698a8d0ad6337d1758e4acbcbeea9c74b2392e159c4d53e635dd0c523dabfc"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/device_page.dart",
+      "localPath": "demo/lib/tabs/device/device_page.dart",
+      "bytes": 8461,
+      "sha256": "cd5823dfc3401981250286e111271520f239cba32c36231c7ccb53e40982c295"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/device_details.dart",
+      "localPath": "demo/lib/tabs/device/device_details.dart",
+      "bytes": 22004,
+      "sha256": "ecd7c69ed832d2b026388360de38acaed92b6e94fe688f026b7ce8f909b33407"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/add_device.dart",
+      "localPath": "demo/lib/tabs/device/add_device.dart",
+      "bytes": 14840,
+      "sha256": "6d2c02d45c59a26fc99d92b727a6f969132182a8405f16b7fc90e142da846ea1"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/device_update.dart",
+      "localPath": "demo/lib/tabs/device/device_update.dart",
+      "bytes": 6968,
+      "sha256": "aee9fccdaee9e173fa027502ee87a7b47d6024560d43027628586be8a22c5064"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/device_users.dart",
+      "localPath": "demo/lib/tabs/device/device_users.dart",
+      "bytes": 5005,
+      "sha256": "1b4ef27a2e9a9301c00aeb7a24c79a9d2590a066dcb292782b4eebdd3b70f149"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/device_setting.dart",
+      "localPath": "demo/lib/tabs/device/device_setting.dart",
+      "bytes": 4655,
+      "sha256": "3d475c2d322ff28d3976dc8c7fd359dcacce81b6f70fdcd58d8f45808b33af10"
+    },
+    {
+      "path": "transtektest-master/lib/plugins/bluetooth/bluetooth_platform.dart",
+      "localPath": "demo/lib/plugins/bluetooth/bluetooth_platform.dart",
+      "bytes": 6081,
+      "sha256": "4f06ffb0264dfca167588961cdc75bfe0f346cd5e973446ebd8053e85e897515"
+    },
+    {
+      "path": "transtektest-master/lib/plugins/bluetooth/bluetooth_platform_impl.dart",
+      "localPath": "demo/lib/plugins/bluetooth/bluetooth_platform_impl.dart",
+      "bytes": 12280,
+      "sha256": "7dfd8aa7d3834d436dfb151a17e60c055506c27af1f7fed805295bcb35d7e55a"
+    },
+    {
+      "path": "transtektest-master/lib/plugins/bluetooth/bluetooth_model.dart",
+      "localPath": "demo/lib/plugins/bluetooth/bluetooth_model.dart",
+      "bytes": 22249,
+      "sha256": "10af0b6a88247ff6de9b616d04b70abb3ef5387b696de49ad61a7e6980cbfd8f"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/widget/LSNativeWidgetPlugin.swift",
+      "localPath": "demo/ios/Runner/native/widget/LSNativeWidgetPlugin.swift",
+      "bytes": 708,
+      "sha256": "ed95e01baeae65ca600326944e05ab7ac222d9f4996242a39e306a9dd1826822"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/widget/LSFeedbackWidget.swift",
+      "localPath": "demo/ios/Runner/native/widget/LSFeedbackWidget.swift",
+      "bytes": 1249,
+      "sha256": "e1d58f456308f43f94f072ffc0c3011c31fc072f6bfa895f512530e32f16d0fe"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/widget/LSHelpCenterWidget.swift",
+      "localPath": "demo/ios/Runner/native/widget/LSHelpCenterWidget.swift",
+      "bytes": 1969,
+      "sha256": "ad8aa17b66223d72243ce8166236fda9d3180fce9b5e128a3090894344ac1b97"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/widget/LSFeedbackWidgetFactory.swift",
+      "localPath": "demo/ios/Runner/native/widget/LSFeedbackWidgetFactory.swift",
+      "bytes": 977,
+      "sha256": "cf2bf1f8ce5b2bc2ffc0ba1f2227200978a97675d078c1684be29ecf365fd12e"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/widget/LSHelpCenterWidgetFactory.swift",
+      "localPath": "demo/ios/Runner/native/widget/LSHelpCenterWidgetFactory.swift",
+      "bytes": 981,
+      "sha256": "931da02aa79cc0832d862b89246b297df53ca79a98b3bbde5846e9328300dcaa"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/LSNativeDataType.swift",
+      "localPath": "demo/ios/Runner/native/plugin/LSNativeDataType.swift",
+      "bytes": 6499,
+      "sha256": "e472a986e8f3040dc05304c9c5b005203bc81894a1b4b9b238622e0ae49a335d"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/LSNativePermission.swift",
+      "localPath": "demo/ios/Runner/native/plugin/LSNativePermission.swift",
+      "bytes": 2058,
+      "sha256": "19cc3c88a1ede28f4460f50541bb38da1e8a31e692da1d7db223429c23cc8766"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/LSNativeEventHandler.swift",
+      "localPath": "demo/ios/Runner/native/plugin/LSNativeEventHandler.swift",
+      "bytes": 2056,
+      "sha256": "dc4cd659a3a056333479a2d97a98f89cdd56db1ecf79dbdb61309e5f82e01127"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/LSNativeModel.swift",
+      "localPath": "demo/ios/Runner/native/plugin/LSNativeModel.swift",
+      "bytes": 34149,
+      "sha256": "a4ca95a21ab79f063d05d1ea5efa6f92df63fe248733b1c009a533d318a4c1fe"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/LSNativeDeviceData.swift",
+      "localPath": "demo/ios/Runner/native/plugin/LSNativeDeviceData.swift",
+      "bytes": 42071,
+      "sha256": "8f5501cff843d2cb9ccd856641e398b1063eeee99ec754eba73edffe9c9bc627"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/LSNativeMethod.swift",
+      "localPath": "demo/ios/Runner/native/plugin/LSNativeMethod.swift",
+      "bytes": 2911,
+      "sha256": "220846b079131b259f3e104cee81c3cbce04bc0d408efde8e4d0c7e715270695"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/LSNativeTool.swift",
+      "localPath": "demo/ios/Runner/native/plugin/LSNativeTool.swift",
+      "bytes": 26390,
+      "sha256": "d0eb58bfe017f804bf93b70327e634d20fa79681d3febc63086ee347f312c646"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/LSNativeSetting.swift",
+      "localPath": "demo/ios/Runner/native/plugin/LSNativeSetting.swift",
+      "bytes": 18330,
+      "sha256": "ace537b492fbe1300f10ee76de5ecde300b64606481c869cc92a10966f50e0c4"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/LSNativeResponse.swift",
+      "localPath": "demo/ios/Runner/native/plugin/LSNativeResponse.swift",
+      "bytes": 456,
+      "sha256": "3b4431d2f2cd51f544acb2bb0bda9765e493ba9f5c8ab4a8d5747545e0928bf3"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/utils/Constants.swift",
+      "localPath": "demo/ios/Runner/native/utils/Constants.swift",
+      "bytes": 12989,
+      "sha256": "b2edbe670266f0d9a91420534e8f3cbd258c7752a2520670cc03cb0f8eaec4da"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/utils/LSShareUtils.swift",
+      "localPath": "demo/ios/Runner/native/utils/LSShareUtils.swift",
+      "bytes": 16903,
+      "sha256": "baa4eac281615941ef6526b710b9bfa0f6c02a878a64db2d2a618e5f55d9385f"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/utils/LSTimeUtils.swift",
+      "localPath": "demo/ios/Runner/native/utils/LSTimeUtils.swift",
+      "bytes": 1729,
+      "sha256": "d19232303a2889fe61bda37156624b49cd184a2e8b2c7b4dd8fcb2580395daed"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/utils/LSFileItem.swift",
+      "localPath": "demo/ios/Runner/native/utils/LSFileItem.swift",
+      "bytes": 1832,
+      "sha256": "3cef432c37b10aa271a544b9adaac6a39ef7add5fab4b04bde3593db7afbab0c"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/utils/LSAlertUtils.swift",
+      "localPath": "demo/ios/Runner/native/utils/LSAlertUtils.swift",
+      "bytes": 3836,
+      "sha256": "ec9a0efc8e49a45d5b68d9b205a0062bf25f2614ed789ecf2eb686a4da470ed8"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/utils/CustomTableView.swift",
+      "localPath": "demo/ios/Runner/native/utils/CustomTableView.swift",
+      "bytes": 2121,
+      "sha256": "4b4c7d3079a13b9ea00fdfffa3cc5fbd7c66940fb4da2c3cc4635fb6e9a2e059"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/utils/SettingItem.swift",
+      "localPath": "demo/ios/Runner/native/utils/SettingItem.swift",
+      "bytes": 1267,
+      "sha256": "3f30c6d6fcd814659fd1417128d878cf7b10087b45b439e042627d39dfdd106e"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/AndroidManifest.xml",
+      "localPath": "demo/android/app/src/main/AndroidManifest.xml",
+      "bytes": 6182,
+      "sha256": "a259e3248a1dc24fd0603ea42bc89fc382a3c0dd629ef9f6fc5b108fb540aba8"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/monitor/raw_sampling_setting_entry.dart",
+      "localPath": "demo/lib/tabs/device/monitor/raw_sampling_setting_entry.dart",
+      "bytes": 886,
+      "sha256": "28d3286f2f3cee8b5b46c267723290526c61d543d6cc24def60327c4d29d706b"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/monitor/monitor_setting_models.dart",
+      "localPath": "demo/lib/tabs/device/monitor/monitor_setting_models.dart",
+      "bytes": 4191,
+      "sha256": "776bda6aee9bff5fd72e5dcb76c0200d4757b93b16a88fb6f2cf69636fc3b3ca"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/monitor/monitor_setting_entry.dart",
+      "localPath": "demo/lib/tabs/device/monitor/monitor_setting_entry.dart",
+      "bytes": 2165,
+      "sha256": "d865840c57ead06a2b0f8f2eca173cc17640b5322c3b31a53844419275a12b96"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/monitor/monitor_device_helper.dart",
+      "localPath": "demo/lib/tabs/device/monitor/monitor_device_helper.dart",
+      "bytes": 768,
+      "sha256": "d879760e23461d0fa3b2ffc3afe67127f49896b50891f05fb0519d85a978af6c"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/monitor/monitor_setting_service.dart",
+      "localPath": "demo/lib/tabs/device/monitor/monitor_setting_service.dart",
+      "bytes": 6434,
+      "sha256": "68b626655488a40520268873e89e9a9ce89e79dcc2cbf5d9bc6ebc43fcb0b5c3"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/menu/bpm_menu.dart",
+      "localPath": "demo/lib/tabs/device/menu/bpm_menu.dart",
+      "bytes": 4163,
+      "sha256": "a4d11f2dedafc6711760d3d33010fab955826e1f55740a2fc168454cc3ee6bd0"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/menu/hearing_menu.dart",
+      "localPath": "demo/lib/tabs/device/menu/hearing_menu.dart",
+      "bytes": 6765,
+      "sha256": "fd9007162ab6be2d1f6155c58b8c0cc1b22d5da1835b41c9df4c7e6acbb1d33e"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/menu/oximeter_menu.dart",
+      "localPath": "demo/lib/tabs/device/menu/oximeter_menu.dart",
+      "bytes": 2560,
+      "sha256": "c55e8566f6669f41f225614eb868f2882001427165d4827660fceb957caef6c1"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/menu/scale_menu.dart",
+      "localPath": "demo/lib/tabs/device/menu/scale_menu.dart",
+      "bytes": 10318,
+      "sha256": "5da16eab29ca9e937fd7c9993ab6fba127645c8724e37e10f598784a3f35d910"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/menu/bgm_menu.dart",
+      "localPath": "demo/lib/tabs/device/menu/bgm_menu.dart",
+      "bytes": 3056,
+      "sha256": "8eb445dbb0eb999230a1dd4f5fd93c60cf9c75cef0eb117ecc12e5a46fb5c637"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/menu/scale_wifi_menu.dart",
+      "localPath": "demo/lib/tabs/device/menu/scale_wifi_menu.dart",
+      "bytes": 3728,
+      "sha256": "d5a5127773ae79e5eec02a566bb401135b62557b6f4f03cf37267c60fa798327"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/menu/activity_tracker_menu.dart",
+      "localPath": "demo/lib/tabs/device/menu/activity_tracker_menu.dart",
+      "bytes": 13239,
+      "sha256": "fc591fb35cff004cc086aa34fdef74134c43dcf95b966a0f1362305ec7739d3c"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/view/body_data_view.dart",
+      "localPath": "demo/lib/tabs/device/view/body_data_view.dart",
+      "bytes": 6455,
+      "sha256": "91afe041c595ec4fc8467255cba6987033d648376ad416bfe2062f8952a36b26"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/view/bpm_process_chart.dart",
+      "localPath": "demo/lib/tabs/device/view/bpm_process_chart.dart",
+      "bytes": 17613,
+      "sha256": "6be6162053e67c7e44a3ebd0fe5946354e5aa1eba893d13e3e87b051c0b2f329"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/view/firmware_update_view.dart",
+      "localPath": "demo/lib/tabs/device/view/firmware_update_view.dart",
+      "bytes": 1968,
+      "sha256": "57c3323b20e2214ff6d3182fe5c2e83d2b3472f1d53ebfafdde4ff03a1bf0b93"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/view/file_item_view.dart",
+      "localPath": "demo/lib/tabs/device/view/file_item_view.dart",
+      "bytes": 1204,
+      "sha256": "9acd673377895e66e21dfa38e1a6eb59e360c8ca849cdad244b1d58b1f403e25"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/view/device_log_view.dart",
+      "localPath": "demo/lib/tabs/device/view/device_log_view.dart",
+      "bytes": 19713,
+      "sha256": "408b70f45a93e97b2ee1cc53043244f75986fd0b17b71633d520499b0fe339ef"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/view/ppg_data_view.dart",
+      "localPath": "demo/lib/tabs/device/view/ppg_data_view.dart",
+      "bytes": 18147,
+      "sha256": "f4aedbf24d3ac12fd1dc5bb0cd031c8304e2b5688269b95a10c71d0cc7720a0e"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/view/list_item.dart",
+      "localPath": "demo/lib/tabs/device/view/list_item.dart",
+      "bytes": 11620,
+      "sha256": "5f4c4b1db2cd11c9b7c912c2a606c046bed9405ded046cb666cd286719c784e3"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/view/ecg_data_view.dart",
+      "localPath": "demo/lib/tabs/device/view/ecg_data_view.dart",
+      "bytes": 9061,
+      "sha256": "1bbf66210063fb143b2ca927af878a5c134baed57ab8a88e11d08d17e4541b2d"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/view/sleep_report_view.dart",
+      "localPath": "demo/lib/tabs/device/view/sleep_report_view.dart",
+      "bytes": 15482,
+      "sha256": "2b3618ced13c8416a8867604f4972b5b04641959048e96f52b529c12b7273968"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/view/pulse_wave_view.dart",
+      "localPath": "demo/lib/tabs/device/view/pulse_wave_view.dart",
+      "bytes": 13033,
+      "sha256": "9aa01ab7c02fe4d1a67a8f9d843b4db88da3681ce8d4e9703778e6de21836708"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/view/ppg_file_upload.dart",
+      "localPath": "demo/lib/tabs/device/view/ppg_file_upload.dart",
+      "bytes": 8271,
+      "sha256": "87b4460938a0b25da7aff46f797dde5fdab28bf6b969837ed7838d8c48ef707d"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/view/wifi_config_view.dart",
+      "localPath": "demo/lib/tabs/device/view/wifi_config_view.dart",
+      "bytes": 7130,
+      "sha256": "429ebe8749e429264c33f6cc32300bfe82b7ae3cb9c49df5af5d690509aa4065"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/view/device_card_view.dart",
+      "localPath": "demo/lib/tabs/device/view/device_card_view.dart",
+      "bytes": 6022,
+      "sha256": "5758b71bc1b62ecbb00b4d93b940b4bbbe5a66809886a23cff81da2be2bf7b0e"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/setting/setting_builder.dart",
+      "localPath": "demo/lib/tabs/device/setting/setting_builder.dart",
+      "bytes": 7069,
+      "sha256": "31b95d19b23706ffac8fbc05d6083685642ea13c2f6ab5d3fc5158afcf8a7d87"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/setting/setting_handler.dart",
+      "localPath": "demo/lib/tabs/device/setting/setting_handler.dart",
+      "bytes": 1507,
+      "sha256": "0ed4b1b64842bdb5529296582fe2cb0f003b247314a99fcb0f128b1584b64c87"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/setting/setting_config.dart",
+      "localPath": "demo/lib/tabs/device/setting/setting_config.dart",
+      "bytes": 3333,
+      "sha256": "812f511082b2773ccc17244e4997ce13096ee1d6272ee94d97541b5b5480a72e"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/setting/setting_item_view.dart",
+      "localPath": "demo/lib/tabs/device/setting/setting_item_view.dart",
+      "bytes": 4361,
+      "sha256": "0037d20f38e3c4a2640eb6e8287386284b424762670eefe18376a8ac7a08671f"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/setting/setting_item.dart",
+      "localPath": "demo/lib/tabs/device/setting/setting_item.dart",
+      "bytes": 2001,
+      "sha256": "1531ef7d0a9a962f8fd7422303affb6a5ed21413197a4e7ee5c714020f651d82"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/setting/setting.dart",
+      "localPath": "demo/lib/tabs/device/setting/setting.dart",
+      "bytes": 9267,
+      "sha256": "98e4bb594d726c0da743c64e5d40673dd13455fdba84c185505a7f3bca322f36"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/data/history_list_item.dart",
+      "localPath": "demo/lib/tabs/device/data/history_list_item.dart",
+      "bytes": 971,
+      "sha256": "10d6a64b066eb8751b6f6cbf03c8a8af45750acec7bf9d823a4afdf732a380bb"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/data/device_health_data_page.dart",
+      "localPath": "demo/lib/tabs/device/data/device_health_data_page.dart",
+      "bytes": 3887,
+      "sha256": "2d85f3cc1984be66f3c77548f7eeab570accb341cab4f65613f6a114288fdca8"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/data/history_metric_presenter.dart",
+      "localPath": "demo/lib/tabs/device/data/history_metric_presenter.dart",
+      "bytes": 8751,
+      "sha256": "b348b69dd97c2095442c5b84c0cbef9aa8930f125cddc0f9ef170127c33286b0"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/data/history_data_repository.dart",
+      "localPath": "demo/lib/tabs/device/data/history_data_repository.dart",
+      "bytes": 12640,
+      "sha256": "3c73c92d58717f9604016f09aff7b8da97b6f0d83093a7c8726f158e860ac29f"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/data/history_data_page.dart",
+      "localPath": "demo/lib/tabs/device/data/history_data_page.dart",
+      "bytes": 10222,
+      "sha256": "8f399391760a14c41ce3002b77fdde147dbf0b3d067884224654794962fcc662"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/data/history_raw_json_detail_page.dart",
+      "localPath": "demo/lib/tabs/device/data/history_raw_json_detail_page.dart",
+      "bytes": 1935,
+      "sha256": "ad14c52862c435d56a4cba067d404109256db8ccd7c4a1fc0deefe4c10b66ab6"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/data/history_local_report_json_codec.dart",
+      "localPath": "demo/lib/tabs/device/data/history_local_report_json_codec.dart",
+      "bytes": 3526,
+      "sha256": "2c3bbb5c19a8a50acd16c26327d8d7cb6b48a46d4a10648378795d7ed59cf69e"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/data/history_metric_type.dart",
+      "localPath": "demo/lib/tabs/device/data/history_metric_type.dart",
+      "bytes": 828,
+      "sha256": "a5a893f9f8c43a38c8b1cf16a4447e3604fc96ba4a8b8f4e0ae0bb7c3be43c0b"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/ble/LSNativeBindHandler.swift",
+      "localPath": "demo/ios/Runner/native/plugin/ble/LSNativeBindHandler.swift",
+      "bytes": 9262,
+      "sha256": "fbf863cc35a7674279f11f887dd4e583726fbd575f38072caba477297f697ce7"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/ble/LSNativeScanHandler.swift",
+      "localPath": "demo/ios/Runner/native/plugin/ble/LSNativeScanHandler.swift",
+      "bytes": 5004,
+      "sha256": "b15c7d34bdef6e44941409ceab1ef69951c69b4970b40551388ad2ad6e5f8339"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/ble/LSNativePushHandler.swift",
+      "localPath": "demo/ios/Runner/native/plugin/ble/LSNativePushHandler.swift",
+      "bytes": 15209,
+      "sha256": "3a29526370cb32fe1fc272be3d0b559def2480d1c3168f07b06994d553be3bde"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/ble/LSNativeSyncHandler.swift",
+      "localPath": "demo/ios/Runner/native/plugin/ble/LSNativeSyncHandler.swift",
+      "bytes": 43446,
+      "sha256": "30005f96677ea1f889a713fe2b1111dd6af242500113a5366a50fbf225efcc19"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/ble/LSNativeDataHandler.swift",
+      "localPath": "demo/ios/Runner/native/plugin/ble/LSNativeDataHandler.swift",
+      "bytes": 5506,
+      "sha256": "4b4353b2cd1297547eb32fc3f62fd463f95d6e0b358bdc376d6705c5abf77850"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/ble/LSNativeBluetoothPlugin.swift",
+      "localPath": "demo/ios/Runner/native/plugin/ble/LSNativeBluetoothPlugin.swift",
+      "bytes": 23774,
+      "sha256": "bec76e9a4767a18b8992f8b76d28806b71da4c66a35b617c1f2444ef308d2f95"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/utils/ext/Data++.swift",
+      "localPath": "demo/ios/Runner/native/utils/ext/Data++.swift",
+      "bytes": 217,
+      "sha256": "56e3ed2beeab1f282dd9f3940d99cadef493d22f6c368cdc466f30005693ca72"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/utils/ext/String++.swift",
+      "localPath": "demo/ios/Runner/native/utils/ext/String++.swift",
+      "bytes": 706,
+      "sha256": "52a41242d7594cee81e791c0f6a4c1d5cfffa9307f643af10d52a58173782aa3"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/utils/ext/Double++.swift",
+      "localPath": "demo/ios/Runner/native/utils/ext/Double++.swift",
+      "bytes": 271,
+      "sha256": "fbe6e28ae7366e5ee56c7d83ef3041a422963f14af62d76eecd1d88bc8979b7f"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/utils/ext/Date++.swift",
+      "localPath": "demo/ios/Runner/native/utils/ext/Date++.swift",
+      "bytes": 1349,
+      "sha256": "e2c5fbafd45e271a0d9b95dbb734b20b1550ed5c9810b7e30202802199d69c3e"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/LSBluetoothPlugin",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/LSBluetoothPlugin",
+      "bytes": 4898448,
+      "sha256": "45e0941639bb629a73cb541b5185a3203b89fdaee7fedf3bb55a63db6819f188"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Info.plist",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Info.plist",
+      "bytes": 762,
+      "sha256": "28967983accf0300c8d7d3c3f672395f541e1d70aa32cffc2fb0a6bd4c9eb426"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/LSBluetoothPlugin",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/LSBluetoothPlugin",
+      "bytes": 2419528,
+      "sha256": "ac07c548d5cab6bf4ea21ea77ce6a13056a38782e1cdd8f8929e2521043f3e3d"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Info.plist",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Info.plist",
+      "bytes": 782,
+      "sha256": "8a6931f333e3dd574f3ac4e006b6699b0c2dc46b630ed36761908fea65421001"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/monitor/band/raw_sampling_setting_view_model.dart",
+      "localPath": "demo/lib/tabs/device/monitor/band/raw_sampling_setting_view_model.dart",
+      "bytes": 3299,
+      "sha256": "070530500bab8fe3ea1c8ce9ca019d40fd826a2a7023442d4b93272123b698b1"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/monitor/band/band_monitor_setting_page.dart",
+      "localPath": "demo/lib/tabs/device/monitor/band/band_monitor_setting_page.dart",
+      "bytes": 18863,
+      "sha256": "a1335117087526caa3e90503acd5867ac01ae49a349b4b86990ddfddb45ec845"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/monitor/band/band_monitor_setting_view_model.dart",
+      "localPath": "demo/lib/tabs/device/monitor/band/band_monitor_setting_view_model.dart",
+      "bytes": 36244,
+      "sha256": "7458d2b179fc17b26727f2a81370a109328f38b4d3e7eb2fb856135f75530f70"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/monitor/band/raw_sampling_setting_page.dart",
+      "localPath": "demo/lib/tabs/device/monitor/band/raw_sampling_setting_page.dart",
+      "bytes": 6217,
+      "sha256": "8f025e43d3fae8fd3b91d09e4783af16a60219e95d94f7b73f48f86bac8380ff"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/monitor/dialogs/monitor_dialogs.dart",
+      "localPath": "demo/lib/tabs/device/monitor/dialogs/monitor_dialogs.dart",
+      "bytes": 17029,
+      "sha256": "dd38ffe111df0c07e47eb98e4f8276c48cdb8fc872e8e99972d714d1692c9b48"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/monitor/ring/ring_monitor_setting_page.dart",
+      "localPath": "demo/lib/tabs/device/monitor/ring/ring_monitor_setting_page.dart",
+      "bytes": 3303,
+      "sha256": "bd989cad738d79fd52512cf505e752e4621530f9f7cd87b113bdba5d42c3b14d"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/monitor/ring/ring_monitor_setting_view_model.dart",
+      "localPath": "demo/lib/tabs/device/monitor/ring/ring_monitor_setting_view_model.dart",
+      "bytes": 3731,
+      "sha256": "ba8d96cc9c294e3ba348ca9fc4045ff18f64b75f2bda473ac409fabf0f125b34"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/monitor/widgets/monitor_setting_toggle_row.dart",
+      "localPath": "demo/lib/tabs/device/monitor/widgets/monitor_setting_toggle_row.dart",
+      "bytes": 1383,
+      "sha256": "66a7312e539def097a5ea4291b6650157a7303495bf357e146b61a4bb6e164d6"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/monitor/widgets/monitor_setting_section_card.dart",
+      "localPath": "demo/lib/tabs/device/monitor/widgets/monitor_setting_section_card.dart",
+      "bytes": 1045,
+      "sha256": "56c8fae8328b35c8c2634b70bd80f092e17d78f05b293caf0569ff4b19f01738"
+    },
+    {
+      "path": "transtektest-master/lib/tabs/device/setting/model/setting_model.dart",
+      "localPath": "demo/lib/tabs/device/setting/model/setting_model.dart",
+      "bytes": 132,
+      "sha256": "3e169f796918eb2646b5c1f0024fb2d1f2df6e2f8caabee16a35222a2b062b33"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/native/plugin/ble/smp/SmpOtaCoordinator.swift",
+      "localPath": "demo/ios/Runner/native/plugin/ble/smp/SmpOtaCoordinator.swift",
+      "bytes": 12397,
+      "sha256": "e3b96f07387c88d12f3bffdfbbb6b8d4e96a417e4be06de4315dd82525c9d668"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/_CodeSignature/CodeResources",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/_CodeSignature/CodeResources",
+      "bytes": 16710,
+      "sha256": "ca1e1334609789682169f346c47b61817cc76bf2fa9cfd4f73c6e29a5931b17d"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSBluetoothManager.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSBluetoothManager.h",
+      "bytes": 6432,
+      "sha256": "99ec45ecf9c93647905a607dd9df29c08274b4f6cdf42df37811e0f94f01be5e"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATDataProfiles.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATDataProfiles.h",
+      "bytes": 4904,
+      "sha256": "6f6a05684127d18ddc2ea00d5539676489470a5f6cf2830827345378a51bcdb0"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDeviceUpgradingDelegate.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDeviceUpgradingDelegate.h",
+      "bytes": 560,
+      "sha256": "f4df2517e71b4a2122c6fc1838c341294a15f8c0cdcb95db5468bc8c8fb256a8"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATWorkingItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATWorkingItem.h",
+      "bytes": 546,
+      "sha256": "a3475fe4d5063a0be2404e2e292e0c2df4a8dcd3a2b41bde338b08a4103abd87"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATPairSetting.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATPairSetting.h",
+      "bytes": 1951,
+      "sha256": "c9f947f932c8908b1bd20a54bba41b9d68937749369275c3ae0e988c9a86b132"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATFileUpdateMsg.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATFileUpdateMsg.h",
+      "bytes": 1287,
+      "sha256": "0c2fd8f96328c394a8301491ef5449ad46eb557b6160537be3019035ac6a47ff"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDeviceFeature.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDeviceFeature.h",
+      "bytes": 9839,
+      "sha256": "c00c6ef991f1f10cdea4711477e91c25e12ed95770110b709b5081cdb4487380"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSBluetoothManager+Pair.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSBluetoothManager+Pair.h",
+      "bytes": 615,
+      "sha256": "859f6514089c064fcb36ed5c683f9fbaaa52ca799c5d729eff7616253da5b393"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATFileData.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATFileData.h",
+      "bytes": 3586,
+      "sha256": "5bb56f96f22453e853787e640c280262c01145c3e9c5d64dde126143f13a15a0"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/WFTemplate.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/WFTemplate.h",
+      "bytes": 2790,
+      "sha256": "1f2cf3f94254aba89be08a3d0d066b1ec01f71a3acea2e8ea093112bebf9ca1b"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDeviceInfo.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDeviceInfo.h",
+      "bytes": 3782,
+      "sha256": "93f3ec9b2cb681395dbad6acc669d97d30daa805e799a1380aedebc8ae5f7ce0"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATSyncSetting.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATSyncSetting.h",
+      "bytes": 26877,
+      "sha256": "6674610e0f7f372939ef8cc9a4f0a50697abb9f4268cdc60ab7780112e52d150"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATStepItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATStepItem.h",
+      "bytes": 2718,
+      "sha256": "dcc663860905b3b91d1f730dad99244ed915925ea997cc168318a53368e5699d"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATDeviceData.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATDeviceData.h",
+      "bytes": 33992,
+      "sha256": "322ac81ccf875c20a98b71c2480533b5138efe03194be60442bb845793e686e4"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATWatchFaceElement.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATWatchFaceElement.h",
+      "bytes": 3886,
+      "sha256": "c36e00f5661785c978166db98437e3a7f600e99d45cbbe66559c1dbd71f9178b"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSUserInfo.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSUserInfo.h",
+      "bytes": 1154,
+      "sha256": "1301752b29886eb5d632e747134c5ad7a2641b7fc15b0d41ecc856c9a6f37bad"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/IBDeviceProtocol.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/IBDeviceProtocol.h",
+      "bytes": 674,
+      "sha256": "9f539451eb8a4a7a14006b0a9cebbac921a4ee833868d0870fec02bcb4671311"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSBluetoothStatusDelegate.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSBluetoothStatusDelegate.h",
+      "bytes": 399,
+      "sha256": "c3b0186c13053b3fee668819dba19b111e23394681e1688da648d8962dec079e"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATLogItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATLogItem.h",
+      "bytes": 258,
+      "sha256": "aba9c35f8ed1b00fa769fe72cacf3283ba871a6a1b147356d134b53cc6426473"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/AWDeviceData.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/AWDeviceData.h",
+      "bytes": 5607,
+      "sha256": "87fa0af6045bbf2f3f02f3f05a0e70e9771c1d7445565401f9ee81d48f59e842"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATStressTestItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATStressTestItem.h",
+      "bytes": 392,
+      "sha256": "9218dfd5155c1bf1c83765bd5955a87a9b22d57b9e6f6391517f0c87f4ea3df8"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATGpsExerciseItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATGpsExerciseItem.h",
+      "bytes": 796,
+      "sha256": "f0986b2ba6f28f12c3129df851ec1aff117f43a199ae4897343d5132a67125ed"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/IBMutableArray.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/IBMutableArray.h",
+      "bytes": 402,
+      "sha256": "5f5cfcac12399ffa2ecda695feb43bfac8231b1d4a60682130d9d99e290de069"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ICByteUtils.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ICByteUtils.h",
+      "bytes": 2522,
+      "sha256": "a13be521341e5d7d2a7bbcef3004fd835a8c1a28263ad4a26afd4ba28823c25b"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATIotDevice.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATIotDevice.h",
+      "bytes": 9828,
+      "sha256": "1b34f63f95e395dc98439df3ad1f05093fd5b2820b183a52b88a12514e578de2"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATWeatherItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATWeatherItem.h",
+      "bytes": 1025,
+      "sha256": "0eb0088889d9859d749a236b4e9274708c1c86476279ac6f25e617f02c249266"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATMoodItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATMoodItem.h",
+      "bytes": 448,
+      "sha256": "1c74607af019bda03e6b32205a69b471947de6f78c2e8040affc4aea69ab8bd9"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSBluetoothManager+Push.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSBluetoothManager+Push.h",
+      "bytes": 1658,
+      "sha256": "1043b5416a24e553d59ef1de2c0b629014b05c2637057af61a5d7b1a0f1cd635"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSBluetoothManagerProfiles.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSBluetoothManagerProfiles.h",
+      "bytes": 10159,
+      "sha256": "4c63610570715ad64874189bb958818ef6ac1a9ce1f3d36be5c6094b2c5f2d49"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATReminderItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATReminderItem.h",
+      "bytes": 1553,
+      "sha256": "830b2972e253304f102796634bc74705a075482764ad7e5b23b7b72b445118d5"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATEventClockItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATEventClockItem.h",
+      "bytes": 1726,
+      "sha256": "2f3f6b4bfa4c17d39a78d5447c3270b641af037ecf33bc0a23e225f16877bc08"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATMeditationItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATMeditationItem.h",
+      "bytes": 382,
+      "sha256": "518a324fe69c263f2aa1c3e31d62eaac8df0b4ba0a68c36ddb4b4aa2cf15f305"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATAlarmClockItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATAlarmClockItem.h",
+      "bytes": 947,
+      "sha256": "b139424d497c78cfbdcc383539ea2a7e917bb3ed8e5c8a403d443994a26fddea"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATDisturbItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATDisturbItem.h",
+      "bytes": 506,
+      "sha256": "91a7d3353386b2652a7208ab1e411af22a225283e883eef7c8f6f8de967b7a78"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSBluetoothManager+Sync.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSBluetoothManager+Sync.h",
+      "bytes": 1371,
+      "sha256": "61018bdd31776f693128f0f666cf4961ed03120bc26050e7cc9b05c6563227ac"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATHeartRateZoneItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATHeartRateZoneItem.h",
+      "bytes": 364,
+      "sha256": "9adc5405bd8c45b321342687f6fdd0854e7efd058ec2694e8bd1885266d9a5e5"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATConfigItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATConfigItem.h",
+      "bytes": 31654,
+      "sha256": "254f1f76354897069bd27b95bfaee90f0cffb44773405ef3b7a6fd25c169de0a"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATCavoProfiles.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATCavoProfiles.h",
+      "bytes": 10843,
+      "sha256": "ebb8f4071cf6e049f978bb7f8fbe18f3d8077e45aac32531522ba4d84c4afb96"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATSensorItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATSensorItem.h",
+      "bytes": 218,
+      "sha256": "b95a89b30dedc8514a3a351d67ea259338278d5b8a758e6a3c5da175a749a9da"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDevicePairingDelegate.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDevicePairingDelegate.h",
+      "bytes": 598,
+      "sha256": "4d139d59c62f48bf7d6a74bcbe3b8b2a8cd05bd2f6ba761bbfae052d39b64c43"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATTargetItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATTargetItem.h",
+      "bytes": 613,
+      "sha256": "e23317158279fecd144996843c51414267bd0acbada40003207612d9b627bc33"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDeviceDataDelegate.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDeviceDataDelegate.h",
+      "bytes": 2058,
+      "sha256": "6990c850e15cf1a488e3fcc4a98a1c87592d5372db7c6b91dbeb15624afefdf5"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/IBCoreProfiles.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/IBCoreProfiles.h",
+      "bytes": 2996,
+      "sha256": "d4c1eb347aefed29e919e70befd6a7be335f0c4315f652efb66663fbc31655c4"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDeviceOtaMsg.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDeviceOtaMsg.h",
+      "bytes": 571,
+      "sha256": "dd67d347395de52e4f1093943cf6fd05df96ef0e7e5d4ab1d192215a3c0fdce8"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDeviceData.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDeviceData.h",
+      "bytes": 14774,
+      "sha256": "518cbfbebe69fcb88125849d342bb0f8951e28703953d6631f0f7679d846bafa"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATBloodOxygenItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATBloodOxygenItem.h",
+      "bytes": 724,
+      "sha256": "2b9c5da18e6acd9a9bb2b005a187f56a616e9430a9af29251a2cfbeef02b3b9c"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATAutoRecognitionItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATAutoRecognitionItem.h",
+      "bytes": 425,
+      "sha256": "f39e67969cdb720a03080ad7e29774aaddb73b8e15b86973684431f83d060baa"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATHeartRateItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATHeartRateItem.h",
+      "bytes": 1378,
+      "sha256": "21d98154b81abbbfad73b9c8c317ca8419f67aae62514ac0c2f5ccf633767786"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/NSObject+Json.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/NSObject+Json.h",
+      "bytes": 257,
+      "sha256": "67801d2e4e45416b6561beca81c5825bbb0430d3f387726d5bd02c009d1fcf7b"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATSedentaryItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATSedentaryItem.h",
+      "bytes": 1677,
+      "sha256": "86b8206af50d3ab9c1fd0ad9d7dbdb7afa9a16589cd654e0457fb2a5aa8f0e67"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSBluetoothPlugin.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSBluetoothPlugin.h",
+      "bytes": 815,
+      "sha256": "4fd4a44a543b490fe40c904973dfa37e7c65d2a7a6c9e8b35e878b3dd12a067e"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/IBGattDevices.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/IBGattDevices.h",
+      "bytes": 2571,
+      "sha256": "2e0f454c367eefb4e29abd004b6a9e02b6a9c6932c24ca65844214c5251edc6c"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATBuriedPointItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATBuriedPointItem.h",
+      "bytes": 700,
+      "sha256": "eed295fb8e13d0548009ed97dd6c54fe432792862567bb97cd9fb6ade1c54426"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/IBDeviceSetting.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/IBDeviceSetting.h",
+      "bytes": 9231,
+      "sha256": "a199b4fd9551088a33fc2f3691301f695cb54442cf061229f3b6e300021c56e9"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATIotInfo.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATIotInfo.h",
+      "bytes": 2346,
+      "sha256": "40bea6ae5014e2c0dd4ffdf4e408bbafbd4975fa68502eaface50e7d7491b8da"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDeviceFilterInfo.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDeviceFilterInfo.h",
+      "bytes": 451,
+      "sha256": "b1083ecca6ed442b711ed0bdabc0287badb808879595636cdba9ebc173268878"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSNotificationMsg.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSNotificationMsg.h",
+      "bytes": 1226,
+      "sha256": "3ff47157244271e69d4dacbd1eb34623c2e1f1ce557b36483e7bfd8c858eb5c7"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATSleepReportItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATSleepReportItem.h",
+      "bytes": 738,
+      "sha256": "e920b91e47416510ee3eaa651daaa34e2b605f14e5e2d1dc15c36aa53411190f"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDevicePairMsg.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/LSDevicePairMsg.h",
+      "bytes": 1487,
+      "sha256": "ca4cd8497fcbd8865d2122e32714cfcad6abf8060a2593ced45890113688900e"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATBatteryInfo.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATBatteryInfo.h",
+      "bytes": 1279,
+      "sha256": "85ea69f20992125be61bd167d0f0b6e4fa70dc79acf4c8b2b903939ced201947"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATSettingProfiles.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATSettingProfiles.h",
+      "bytes": 30076,
+      "sha256": "f7b807acfbe8a9072a10eed7c60cff771a8b37765fb62d2fccdf2dcad17316ec"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATExerciseStatus.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Headers/ATExerciseStatus.h",
+      "bytes": 386,
+      "sha256": "217d2e59d71234ac38cbf56de6a8c31b7e6a8739b6302bd55c691734cb3aba9e"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Modules/module.modulemap",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64_x86_64-simulator/LSBluetoothPlugin.framework/Modules/module.modulemap",
+      "bytes": 115,
+      "sha256": "a3e6fadba46f3682b7e8c41742f3a0fd0b82a80cbf70fbb02cea61912ea756a3"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSBluetoothManager.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSBluetoothManager.h",
+      "bytes": 6432,
+      "sha256": "99ec45ecf9c93647905a607dd9df29c08274b4f6cdf42df37811e0f94f01be5e"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATDataProfiles.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATDataProfiles.h",
+      "bytes": 4904,
+      "sha256": "6f6a05684127d18ddc2ea00d5539676489470a5f6cf2830827345378a51bcdb0"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDeviceUpgradingDelegate.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDeviceUpgradingDelegate.h",
+      "bytes": 560,
+      "sha256": "f4df2517e71b4a2122c6fc1838c341294a15f8c0cdcb95db5468bc8c8fb256a8"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATWorkingItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATWorkingItem.h",
+      "bytes": 546,
+      "sha256": "a3475fe4d5063a0be2404e2e292e0c2df4a8dcd3a2b41bde338b08a4103abd87"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATPairSetting.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATPairSetting.h",
+      "bytes": 1951,
+      "sha256": "c9f947f932c8908b1bd20a54bba41b9d68937749369275c3ae0e988c9a86b132"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATFileUpdateMsg.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATFileUpdateMsg.h",
+      "bytes": 1287,
+      "sha256": "0c2fd8f96328c394a8301491ef5449ad46eb557b6160537be3019035ac6a47ff"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDeviceFeature.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDeviceFeature.h",
+      "bytes": 9839,
+      "sha256": "c00c6ef991f1f10cdea4711477e91c25e12ed95770110b709b5081cdb4487380"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSBluetoothManager+Pair.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSBluetoothManager+Pair.h",
+      "bytes": 615,
+      "sha256": "859f6514089c064fcb36ed5c683f9fbaaa52ca799c5d729eff7616253da5b393"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATFileData.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATFileData.h",
+      "bytes": 3586,
+      "sha256": "5bb56f96f22453e853787e640c280262c01145c3e9c5d64dde126143f13a15a0"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/WFTemplate.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/WFTemplate.h",
+      "bytes": 2790,
+      "sha256": "1f2cf3f94254aba89be08a3d0d066b1ec01f71a3acea2e8ea093112bebf9ca1b"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDeviceInfo.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDeviceInfo.h",
+      "bytes": 3782,
+      "sha256": "93f3ec9b2cb681395dbad6acc669d97d30daa805e799a1380aedebc8ae5f7ce0"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATSyncSetting.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATSyncSetting.h",
+      "bytes": 26877,
+      "sha256": "6674610e0f7f372939ef8cc9a4f0a50697abb9f4268cdc60ab7780112e52d150"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATStepItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATStepItem.h",
+      "bytes": 2718,
+      "sha256": "dcc663860905b3b91d1f730dad99244ed915925ea997cc168318a53368e5699d"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATDeviceData.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATDeviceData.h",
+      "bytes": 33992,
+      "sha256": "322ac81ccf875c20a98b71c2480533b5138efe03194be60442bb845793e686e4"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATWatchFaceElement.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATWatchFaceElement.h",
+      "bytes": 3886,
+      "sha256": "c36e00f5661785c978166db98437e3a7f600e99d45cbbe66559c1dbd71f9178b"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSUserInfo.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSUserInfo.h",
+      "bytes": 1154,
+      "sha256": "1301752b29886eb5d632e747134c5ad7a2641b7fc15b0d41ecc856c9a6f37bad"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/IBDeviceProtocol.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/IBDeviceProtocol.h",
+      "bytes": 674,
+      "sha256": "9f539451eb8a4a7a14006b0a9cebbac921a4ee833868d0870fec02bcb4671311"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSBluetoothStatusDelegate.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSBluetoothStatusDelegate.h",
+      "bytes": 399,
+      "sha256": "c3b0186c13053b3fee668819dba19b111e23394681e1688da648d8962dec079e"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATLogItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATLogItem.h",
+      "bytes": 258,
+      "sha256": "aba9c35f8ed1b00fa769fe72cacf3283ba871a6a1b147356d134b53cc6426473"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/AWDeviceData.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/AWDeviceData.h",
+      "bytes": 5607,
+      "sha256": "87fa0af6045bbf2f3f02f3f05a0e70e9771c1d7445565401f9ee81d48f59e842"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATStressTestItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATStressTestItem.h",
+      "bytes": 392,
+      "sha256": "9218dfd5155c1bf1c83765bd5955a87a9b22d57b9e6f6391517f0c87f4ea3df8"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATGpsExerciseItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATGpsExerciseItem.h",
+      "bytes": 796,
+      "sha256": "f0986b2ba6f28f12c3129df851ec1aff117f43a199ae4897343d5132a67125ed"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/IBMutableArray.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/IBMutableArray.h",
+      "bytes": 402,
+      "sha256": "5f5cfcac12399ffa2ecda695feb43bfac8231b1d4a60682130d9d99e290de069"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ICByteUtils.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ICByteUtils.h",
+      "bytes": 2522,
+      "sha256": "a13be521341e5d7d2a7bbcef3004fd835a8c1a28263ad4a26afd4ba28823c25b"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATIotDevice.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATIotDevice.h",
+      "bytes": 9828,
+      "sha256": "1b34f63f95e395dc98439df3ad1f05093fd5b2820b183a52b88a12514e578de2"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATWeatherItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATWeatherItem.h",
+      "bytes": 1025,
+      "sha256": "0eb0088889d9859d749a236b4e9274708c1c86476279ac6f25e617f02c249266"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATMoodItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATMoodItem.h",
+      "bytes": 448,
+      "sha256": "1c74607af019bda03e6b32205a69b471947de6f78c2e8040affc4aea69ab8bd9"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSBluetoothManager+Push.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSBluetoothManager+Push.h",
+      "bytes": 1658,
+      "sha256": "1043b5416a24e553d59ef1de2c0b629014b05c2637057af61a5d7b1a0f1cd635"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSBluetoothManagerProfiles.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSBluetoothManagerProfiles.h",
+      "bytes": 10159,
+      "sha256": "4c63610570715ad64874189bb958818ef6ac1a9ce1f3d36be5c6094b2c5f2d49"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATReminderItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATReminderItem.h",
+      "bytes": 1553,
+      "sha256": "830b2972e253304f102796634bc74705a075482764ad7e5b23b7b72b445118d5"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATEventClockItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATEventClockItem.h",
+      "bytes": 1726,
+      "sha256": "2f3f6b4bfa4c17d39a78d5447c3270b641af037ecf33bc0a23e225f16877bc08"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATMeditationItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATMeditationItem.h",
+      "bytes": 382,
+      "sha256": "518a324fe69c263f2aa1c3e31d62eaac8df0b4ba0a68c36ddb4b4aa2cf15f305"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATAlarmClockItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATAlarmClockItem.h",
+      "bytes": 947,
+      "sha256": "b139424d497c78cfbdcc383539ea2a7e917bb3ed8e5c8a403d443994a26fddea"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATDisturbItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATDisturbItem.h",
+      "bytes": 506,
+      "sha256": "91a7d3353386b2652a7208ab1e411af22a225283e883eef7c8f6f8de967b7a78"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSBluetoothManager+Sync.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSBluetoothManager+Sync.h",
+      "bytes": 1371,
+      "sha256": "61018bdd31776f693128f0f666cf4961ed03120bc26050e7cc9b05c6563227ac"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATHeartRateZoneItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATHeartRateZoneItem.h",
+      "bytes": 364,
+      "sha256": "9adc5405bd8c45b321342687f6fdd0854e7efd058ec2694e8bd1885266d9a5e5"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATConfigItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATConfigItem.h",
+      "bytes": 31654,
+      "sha256": "254f1f76354897069bd27b95bfaee90f0cffb44773405ef3b7a6fd25c169de0a"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATCavoProfiles.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATCavoProfiles.h",
+      "bytes": 10843,
+      "sha256": "ebb8f4071cf6e049f978bb7f8fbe18f3d8077e45aac32531522ba4d84c4afb96"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATSensorItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATSensorItem.h",
+      "bytes": 218,
+      "sha256": "b95a89b30dedc8514a3a351d67ea259338278d5b8a758e6a3c5da175a749a9da"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDevicePairingDelegate.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDevicePairingDelegate.h",
+      "bytes": 598,
+      "sha256": "4d139d59c62f48bf7d6a74bcbe3b8b2a8cd05bd2f6ba761bbfae052d39b64c43"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATTargetItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATTargetItem.h",
+      "bytes": 613,
+      "sha256": "e23317158279fecd144996843c51414267bd0acbada40003207612d9b627bc33"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDeviceDataDelegate.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDeviceDataDelegate.h",
+      "bytes": 2058,
+      "sha256": "6990c850e15cf1a488e3fcc4a98a1c87592d5372db7c6b91dbeb15624afefdf5"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/IBCoreProfiles.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/IBCoreProfiles.h",
+      "bytes": 2996,
+      "sha256": "d4c1eb347aefed29e919e70befd6a7be335f0c4315f652efb66663fbc31655c4"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDeviceOtaMsg.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDeviceOtaMsg.h",
+      "bytes": 571,
+      "sha256": "dd67d347395de52e4f1093943cf6fd05df96ef0e7e5d4ab1d192215a3c0fdce8"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDeviceData.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDeviceData.h",
+      "bytes": 14774,
+      "sha256": "518cbfbebe69fcb88125849d342bb0f8951e28703953d6631f0f7679d846bafa"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATBloodOxygenItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATBloodOxygenItem.h",
+      "bytes": 724,
+      "sha256": "2b9c5da18e6acd9a9bb2b005a187f56a616e9430a9af29251a2cfbeef02b3b9c"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATAutoRecognitionItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATAutoRecognitionItem.h",
+      "bytes": 425,
+      "sha256": "f39e67969cdb720a03080ad7e29774aaddb73b8e15b86973684431f83d060baa"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATHeartRateItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATHeartRateItem.h",
+      "bytes": 1378,
+      "sha256": "21d98154b81abbbfad73b9c8c317ca8419f67aae62514ac0c2f5ccf633767786"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/NSObject+Json.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/NSObject+Json.h",
+      "bytes": 257,
+      "sha256": "67801d2e4e45416b6561beca81c5825bbb0430d3f387726d5bd02c009d1fcf7b"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATSedentaryItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATSedentaryItem.h",
+      "bytes": 1677,
+      "sha256": "86b8206af50d3ab9c1fd0ad9d7dbdb7afa9a16589cd654e0457fb2a5aa8f0e67"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSBluetoothPlugin.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSBluetoothPlugin.h",
+      "bytes": 815,
+      "sha256": "4fd4a44a543b490fe40c904973dfa37e7c65d2a7a6c9e8b35e878b3dd12a067e"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/IBGattDevices.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/IBGattDevices.h",
+      "bytes": 2571,
+      "sha256": "2e0f454c367eefb4e29abd004b6a9e02b6a9c6932c24ca65844214c5251edc6c"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATBuriedPointItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATBuriedPointItem.h",
+      "bytes": 700,
+      "sha256": "eed295fb8e13d0548009ed97dd6c54fe432792862567bb97cd9fb6ade1c54426"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/IBDeviceSetting.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/IBDeviceSetting.h",
+      "bytes": 9231,
+      "sha256": "a199b4fd9551088a33fc2f3691301f695cb54442cf061229f3b6e300021c56e9"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATIotInfo.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATIotInfo.h",
+      "bytes": 2346,
+      "sha256": "40bea6ae5014e2c0dd4ffdf4e408bbafbd4975fa68502eaface50e7d7491b8da"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDeviceFilterInfo.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDeviceFilterInfo.h",
+      "bytes": 451,
+      "sha256": "b1083ecca6ed442b711ed0bdabc0287badb808879595636cdba9ebc173268878"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSNotificationMsg.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSNotificationMsg.h",
+      "bytes": 1226,
+      "sha256": "3ff47157244271e69d4dacbd1eb34623c2e1f1ce557b36483e7bfd8c858eb5c7"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATSleepReportItem.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATSleepReportItem.h",
+      "bytes": 738,
+      "sha256": "e920b91e47416510ee3eaa651daaa34e2b605f14e5e2d1dc15c36aa53411190f"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDevicePairMsg.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/LSDevicePairMsg.h",
+      "bytes": 1487,
+      "sha256": "ca4cd8497fcbd8865d2122e32714cfcad6abf8060a2593ced45890113688900e"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATBatteryInfo.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATBatteryInfo.h",
+      "bytes": 1279,
+      "sha256": "85ea69f20992125be61bd167d0f0b6e4fa70dc79acf4c8b2b903939ced201947"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATSettingProfiles.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATSettingProfiles.h",
+      "bytes": 30076,
+      "sha256": "f7b807acfbe8a9072a10eed7c60cff771a8b37765fb62d2fccdf2dcad17316ec"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATExerciseStatus.h",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Headers/ATExerciseStatus.h",
+      "bytes": 386,
+      "sha256": "217d2e59d71234ac38cbf56de6a8c31b7e6a8739b6302bd55c691734cb3aba9e"
+    },
+    {
+      "path": "transtektest-master/ios/Runner/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Modules/module.modulemap",
+      "localPath": "sdk/ios/LSBluetoothPlugin.xcframework/ios-arm64/LSBluetoothPlugin.framework/Modules/module.modulemap",
+      "bytes": 115,
+      "sha256": "a3e6fadba46f3682b7e8c41742f3a0fd0b82a80cbf70fbb02cea61912ea756a3"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "localPath": "demo/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "bytes": 442,
+      "sha256": "c7c0c0189145e4e32a401c61c9bdc615754b0264e7afae24e834bb81049eaf81"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/mipmap-mdpi/launcher_icon.png",
+      "localPath": "demo/android/app/src/main/res/mipmap-mdpi/launcher_icon.png",
+      "bytes": 3798,
+      "sha256": "9c336a5261d22fa5ea301a4ce7981262179c692fe96cfa565b57f739e9d7cbc6"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "localPath": "demo/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "bytes": 544,
+      "sha256": "6a7c8f0d703e3682108f9662f813302236240d3f8f638bb391e32bfb96055fef"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/mipmap-hdpi/launcher_icon.png",
+      "localPath": "demo/android/app/src/main/res/mipmap-hdpi/launcher_icon.png",
+      "bytes": 6709,
+      "sha256": "f43d5d6eb886cf5bfd36f9cbde6660c8cb3952ce1b09b09391dbe4b7efc59f30"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_pingpong.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_pingpong.xml",
+      "bytes": 1565,
+      "sha256": "67fa886d45cdcc46ad274b122e226a86b415c3c2c8fb4082aa0a51dd5eee06c4"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/pb_aerobic.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/pb_aerobic.xml",
+      "bytes": 443,
+      "sha256": "6804f4c73063aed41dd9e26aba30e2f6406e5a9d81ec3ec963af06028493f2d1"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_foot.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_foot.xml",
+      "bytes": 1558,
+      "sha256": "d81ef4022bbc0ea2de9c19a97149969ffd23f5fbc5f9178486dc3907be83faf3"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_football.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_football.xml",
+      "bytes": 1610,
+      "sha256": "b1ed78191ceb7708b5e69c7e48f53b4f5f8c42a28e5a8851b3b57ab321da947f"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_physical_training.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_physical_training.xml",
+      "bytes": 1187,
+      "sha256": "071e953f72bcbe0ba2d46424b4bf8501d83a0fec582a8fb7e90ffd45f6ee012f"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/pb_sleep_light.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/pb_sleep_light.xml",
+      "bytes": 477,
+      "sha256": "a41d01089236985580905de277320e7286868c74c1f9a551342a3a8e43e35134"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_runinside.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_runinside.xml",
+      "bytes": 1808,
+      "sha256": "101224a4b2ca6738b86425d5f18f65e8e70860c6e6464c2b7f73463e992760a2"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sleep_circle_rem.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sleep_circle_rem.xml",
+      "bytes": 244,
+      "sha256": "8de25bcc1adacd64a5a55e8abe23896404c638c7982f516d040f0a8c00451ddf"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_walkoutside.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_walkoutside.xml",
+      "bytes": 1210,
+      "sha256": "21cb627983525081cbaa7e20293746ce3af73a6734fa903c44ef1ed53e73c9d8"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_tennis.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_tennis.xml",
+      "bytes": 1727,
+      "sha256": "21815af153181c30e8cff779d7847c5affc02a18c45bf576d69d6d6294b30dba"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_header_bg.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_header_bg.xml",
+      "bytes": 262,
+      "sha256": "cc2af434d8f8cd90c17dd16c37b7f36958636ef001c143d8c4953eafdd99656b"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_free_training.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_free_training.xml",
+      "bytes": 1059,
+      "sha256": "ac60373cd8bf9c8bad007d6e3e29d6868f23bc64e11bccf350a8ea20577cdc8d"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_cricket.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_cricket.xml",
+      "bytes": 1472,
+      "sha256": "04c252c9ac61fc1d30e423a802867ba09e5c0fb58d83c2d34b6d177f9b19ba3c"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sleep_circle_wakeup.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sleep_circle_wakeup.xml",
+      "bytes": 247,
+      "sha256": "5371a15c79b232c51b1aa44707729f934cfde0aa7c16619c09769b6d665fd343"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/pb_sleep_wakeup.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/pb_sleep_wakeup.xml",
+      "bytes": 478,
+      "sha256": "6c8f969e33cc109108f286df1d522ac84ae9dd81d1cafe15b618f3d14b226341"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_runoutside.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_runoutside.xml",
+      "bytes": 1173,
+      "sha256": "848c626d95862eeba0f9f9ce07e82be3ffa0af13ca10bbf55cbeb1fd94eee8c8"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_all.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_all.xml",
+      "bytes": 1358,
+      "sha256": "6c45344c472ddcbff153375ae06b43b5e1e1262927674a1f1508d2f3d19eaa47"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_yoga.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_yoga.xml",
+      "bytes": 1228,
+      "sha256": "79c73b1386bf1f325234f486b099325d47e5cfcf55bc38097650ece9fb18230f"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/pb_fat_burning.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/pb_fat_burning.xml",
+      "bytes": 443,
+      "sha256": "2731bed2b9820af4df5699a5fecf561de54248062834af8496c8695e83585539"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_strength.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_strength.xml",
+      "bytes": 1643,
+      "sha256": "d5f4314a704ada3fcd2797b8e06ffa74d3711cbe6518a4cb5be073777b2415e3"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_badminton.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_badminton.xml",
+      "bytes": 1699,
+      "sha256": "5d5d65868b0f44a19665d321826003e4cdb93e97a2234cf9d97e2b096df64031"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_cycleoutside.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_cycleoutside.xml",
+      "bytes": 1658,
+      "sha256": "71603ddd7d6d08af8bd2debd5b6b2f1d4cf155ef9a8e56cee5ca21697fc81ffa"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/pb_sleep_deep.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/pb_sleep_deep.xml",
+      "bytes": 476,
+      "sha256": "1eb05b1a6e93b85e55378c19aff846422d20f9eb1043e2e3b66460f8d929940c"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_ski.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_ski.xml",
+      "bytes": 1550,
+      "sha256": "39ae076b8852ce900708046d581acbe8ce33622279a726074909539bd25efcaa"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sleep_circle_deep.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sleep_circle_deep.xml",
+      "bytes": 258,
+      "sha256": "17292c6e1178e6b36e7b36ab7a182f752127d30411419be9f452bcc947afafb0"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_stairs.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_stairs.xml",
+      "bytes": 1419,
+      "sha256": "c24668f4e31bac415de4a47bd599dc657a8a3b325e7dfb755c21bc9ca45f9d8c"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_mountaineering.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_mountaineering.xml",
+      "bytes": 1464,
+      "sha256": "4200b13ebb817dc907ab1bf409815cbdc0a3aa3d2797c8a46e13dd2c991dbc4b"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_cycleinside.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_cycleinside.xml",
+      "bytes": 1412,
+      "sha256": "80b5c7b2d8c48bbc6dd8110e3bda2b7ace033cd581c991118f9cc5950e80427d"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_rowing.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_rowing.xml",
+      "bytes": 1500,
+      "sha256": "7d18c2f6a5ebcfe35305161adf2a545e653d61f785269008ecc85db9ce80302e"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/pb_sleep_rem.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/pb_sleep_rem.xml",
+      "bytes": 475,
+      "sha256": "a05aa0ef2541ae846f53bdc633fdde7289cbc7df6baf313a643f30e95d050b7d"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_walkinside.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_walkinside.xml",
+      "bytes": 1984,
+      "sha256": "14183fd203cd38ee724ac6ec1c23e52e9bfb1d0a3931a11b18aaf7abeebdc380"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/pb_warmup.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/pb_warmup.xml",
+      "bytes": 443,
+      "sha256": "117765a48091d57f4e1a479e88a3583f71bf05f8de5b1f4556abff39f76010ba"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_elliptical.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_elliptical.xml",
+      "bytes": 1500,
+      "sha256": "6881ee2febaa4f039891aa8b3298bbb903f6dea29bb1775fd3f656385e962dbf"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/pb_extreme.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/pb_extreme.xml",
+      "bytes": 443,
+      "sha256": "96dc3455e122c1158f80f192a44d3b1ab07130f7e87a95094c55e1e4201d97c3"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_jump_rope.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_jump_rope.xml",
+      "bytes": 1830,
+      "sha256": "e6bc304d0244b38ca2ec3faa682c44d8118e1004c975de36d8cb9ffdf44eca85"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_dance.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_dance.xml",
+      "bytes": 1060,
+      "sha256": "7ad62e91985912aacc9de5a9f19649ec96e0cb41ef9a38b68570093ed25375b0"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sleep_circle_light.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sleep_circle_light.xml",
+      "bytes": 246,
+      "sha256": "8c2d84aac04436630bbcc62ee64b6eee15ab981397f555f822383a114e33a933"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_basketball.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_basketball.xml",
+      "bytes": 1417,
+      "sha256": "931a7fb514c66af5b0d82f002b39f059ec8876f8a66b15dc5f62991d375baa38"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/sport_aerobics.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/sport_aerobics.xml",
+      "bytes": 1218,
+      "sha256": "003443128a8fe0979dfb06478d35e34c642e590986907f559e8ac51f03515c8c"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/launch_background.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/launch_background.xml",
+      "bytes": 434,
+      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable/pb_anaerobic.xml",
+      "localPath": "demo/android/app/src/main/res/drawable/pb_anaerobic.xml",
+      "bytes": 443,
+      "sha256": "347a201e1f915798aa68f0cd9c712d3129489cf46c390ee9e0ff74c00a9fe716"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "localPath": "demo/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "bytes": 1443,
+      "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/mipmap-xxxhdpi/launcher_icon.png",
+      "localPath": "demo/android/app/src/main/res/mipmap-xxxhdpi/launcher_icon.png",
+      "bytes": 26378,
+      "sha256": "38daebe2b10948f2e29f58cba24eeadbca529aeb80257e3f2eeb37f0edf50576"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/layout/second_widget.xml",
+      "localPath": "demo/android/app/src/main/res/layout/second_widget.xml",
+      "bytes": 945,
+      "sha256": "a0c6968135661210ee605e14b0827ac0977435a82182f60a109dc4214b7f1808"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/layout/first_widget.xml",
+      "localPath": "demo/android/app/src/main/res/layout/first_widget.xml",
+      "bytes": 942,
+      "sha256": "48c2cba06601a510e933cd804d8e44df9245a5d15e625d6bd81a4a1fdf25cb29"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "localPath": "demo/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "bytes": 1031,
+      "sha256": "4d470bf22d5c17d84edc5f82516d1ba8a1c09559cd761cefb792f86d9f52b540"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/mipmap-xxhdpi/launcher_icon.png",
+      "localPath": "demo/android/app/src/main/res/mipmap-xxhdpi/launcher_icon.png",
+      "bytes": 17183,
+      "sha256": "7db57492778c34909b6f7640fd115310d6b4a6325b1ed9e5ae3118cb82c36982"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/values-night/styles.xml",
+      "localPath": "demo/android/app/src/main/res/values-night/styles.xml",
+      "bytes": 995,
+      "sha256": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/values/colors.xml",
+      "localPath": "demo/android/app/src/main/res/values/colors.xml",
+      "bytes": 1965,
+      "sha256": "1205df465c03b63f917569763df005de8caed462fd712266482676c24dde1275"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/values/styles.xml",
+      "localPath": "demo/android/app/src/main/res/values/styles.xml",
+      "bytes": 996,
+      "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/values/strings.xml",
+      "localPath": "demo/android/app/src/main/res/values/strings.xml",
+      "bytes": 56200,
+      "sha256": "59f4305d0bbbb0ae6ed5d6f128e0a15d714d896a6eae572f4af550218c6a3784"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/values/strings_sport.xml",
+      "localPath": "demo/android/app/src/main/res/values/strings_sport.xml",
+      "bytes": 2405,
+      "sha256": "7d4c0eb5014b62f31df8445d04dcf31822c92a248a207442f88c5f9347caa95b"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/xml/filepaths.xml",
+      "localPath": "demo/android/app/src/main/res/xml/filepaths.xml",
+      "bytes": 618,
+      "sha256": "0f467cfc95acf124e136663d2d19e5b5ddc48af598a0febddc31904fce13691d"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/drawable-v21/launch_background.xml",
+      "localPath": "demo/android/app/src/main/res/drawable-v21/launch_background.xml",
+      "bytes": 438,
+      "sha256": "7ca6d5cec2169c5a98661a119db23a6f3399c8fef2256ff04f3a642831282478"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "localPath": "demo/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "bytes": 721,
+      "sha256": "e14aa40904929bf313fded22cf7e7ffcbf1d1aac4263b5ef1be8bfce650397aa"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/res/mipmap-xhdpi/launcher_icon.png",
+      "localPath": "demo/android/app/src/main/res/mipmap-xhdpi/launcher_icon.png",
+      "bytes": 9899,
+      "sha256": "6d9dcd10517d20a0588f174dff9756121f6fdcbc91ec6e322eefab4bf09abdc9"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/app/AppContext.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/app/AppContext.kt",
+      "bytes": 1076,
+      "sha256": "09c154c456a131df92f9e2b95591608b012a1281816b5d4e4d25f94cffefbafe"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/app/AppHolder.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/app/AppHolder.kt",
+      "bytes": 588,
+      "sha256": "0496db7b93385ee5346639c252533033f773e0325b7c9c9889d37d55f9f6313b"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/app/MainActivity.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/app/MainActivity.kt",
+      "bytes": 2128,
+      "sha256": "3b2705e5d65a8f9a94108e8e0051397534853eee98e4e7c7066e77f6a7e32d12"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/app/ForegroundCheck.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/app/ForegroundCheck.kt",
+      "bytes": 2693,
+      "sha256": "b6b4f79dda193dd710fea5e5c54e409b2f75b79914177a4d6a6e56a2553843a7"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/LSNativeDataType.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/LSNativeDataType.kt",
+      "bytes": 7798,
+      "sha256": "e12623aea224b8b2b2f1824a16574a4396d8dd07061c48f0800a222812c65d72"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/LSNativeMethod.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/LSNativeMethod.kt",
+      "bytes": 2672,
+      "sha256": "3f5e4f7fd8cc61c89bbeff4b999339cb59df10e200b0780e14b208b24ee647ce"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/LSNativeEventHandler.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/LSNativeEventHandler.kt",
+      "bytes": 3425,
+      "sha256": "132094df97f93e878f0c0aba4313493a99a0128d0c85e27b6462df82f211d43a"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/LSNativeTool.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/LSNativeTool.kt",
+      "bytes": 9419,
+      "sha256": "65388e392e3a35da9c74bca757c6ba44d4a8c4b8a4583639bfb591bbe060ad77"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/LSNativeResponse.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/LSNativeResponse.kt",
+      "bytes": 351,
+      "sha256": "46e7b8440bde0470ae1ce05238094bf6d96866873b95db8421aea24f3db837d2"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSThreadUtils.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSThreadUtils.kt",
+      "bytes": 328,
+      "sha256": "06e036209f135b19a88bc6f450215fa18a84719d814248572c6c8095a949064c"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSBleTools.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSBleTools.kt",
+      "bytes": 3469,
+      "sha256": "92b23b62fa38d50d1fecb3063cf2b77d33ead06682e9eda8dea8eb0800ef29cd"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSHexUtils.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSHexUtils.kt",
+      "bytes": 3571,
+      "sha256": "62bc93dc0079db7074649e52df5cebe40f4a46fba3a9ec97183fadd8d8045ae0"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSPermissionUtils.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSPermissionUtils.kt",
+      "bytes": 2683,
+      "sha256": "839e9fc773bc595f77da171b2c2f479e36c11adf51b1f4948ce1a30158d82d21"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSCrashHandler.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSCrashHandler.kt",
+      "bytes": 1537,
+      "sha256": "2ca0b3d6135c9c3015caea79c0d3697e3998aa9e2fdf5b13c023442d46974ab4"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSZipTool.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSZipTool.kt",
+      "bytes": 6725,
+      "sha256": "053fbe3460663d8e64721145d096c7c173810893887af2b4426c0dabbfe249a1"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/CsvUtils.java",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/CsvUtils.java",
+      "bytes": 11962,
+      "sha256": "05e2cbf75d4556da5a7e084e12e70db10305b598231b410325da11d783a34a40"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSHtmlJumper.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSHtmlJumper.kt",
+      "bytes": 2204,
+      "sha256": "684e5644e5b8531010dcbdd0bd08ff167dfabc6e87c70379cd28622bb4b11461"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSPermissionManagement.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSPermissionManagement.kt",
+      "bytes": 7657,
+      "sha256": "1fa297990b02f481598788da6f26e6ca505bb60f1bd8778190aa6e2de7ca3c30"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSDateTimeUtils.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSDateTimeUtils.kt",
+      "bytes": 3157,
+      "sha256": "34cffe502d92244c361aa3e2df14042dc6d068f84f7938da2e53bf4fcc66672b"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSFileLog.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSFileLog.kt",
+      "bytes": 8956,
+      "sha256": "c4aeee57d6ba9e97e0b1a280b41f047043e022c211d4475d5840d8907100e994"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSAppUtils.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSAppUtils.kt",
+      "bytes": 4310,
+      "sha256": "ee3b901329ad52108a0a2128bf3b390f38509decf2567233eda53bc6ebb2d77e"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSFileUtils.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSFileUtils.kt",
+      "bytes": 15222,
+      "sha256": "20b1338f4100b5b35a14efa5054d91c8f94d8c028c91340ac6934033e3605da6"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSStringUtils.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSStringUtils.kt",
+      "bytes": 3484,
+      "sha256": "a34b9222e64dd47c8a31b2be03bb790894f144aa7b6257db7321021e76da6776"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSSysTools.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSSysTools.kt",
+      "bytes": 377,
+      "sha256": "e509feace4ed050cc41d137844231324c58a3a8c1602c66c6c3959e5bc02da9a"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSLogUtils.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSLogUtils.kt",
+      "bytes": 2362,
+      "sha256": "d4836214531867f00647741f7c39818894c15365eca4381e152d4cf6e201a194"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/LSProcessUtils.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/LSProcessUtils.kt",
+      "bytes": 967,
+      "sha256": "ac6d3ef0e9ac822b50f266bd40017819a7a6f961f4d16380814bc9015440cbfb"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/receiver/LSTimeChangeReceiver.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/receiver/LSTimeChangeReceiver.kt",
+      "bytes": 868,
+      "sha256": "2ab758ae85bc77c2b2b89a8834679b2da2781c407ded69466a2679c1ba138c04"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/receiver/LSVolumeReceiver.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/receiver/LSVolumeReceiver.kt",
+      "bytes": 608,
+      "sha256": "52e6803d2fe5fa089fa191b1242d9cc5367ef82d81fbfb1749f8df7eec85f425"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/receiver/LSScreenReceiver.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/receiver/LSScreenReceiver.kt",
+      "bytes": 1160,
+      "sha256": "610e7ad09354416ecdc45f9ef3935dca459effd2dc96f84f68528456aa5c61a8"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/receiver/LSBluetoothReceiver.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/receiver/LSBluetoothReceiver.kt",
+      "bytes": 4126,
+      "sha256": "58295b72ee201e356d55bd6647e2e0c9f916c6c9a7133a1ec966af26f652542d"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/LSNativeSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/LSNativeSetting.kt",
+      "bytes": 13485,
+      "sha256": "baf5a4a4b353a385cb38d811f496a6e64ea5fd8117ef33098017f8d432a45d5f"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/LSNativeBindHandler.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/LSNativeBindHandler.kt",
+      "bytes": 7981,
+      "sha256": "c547941a9e7d088f560f3f097ab8e57212db6671206bf4de02b29a1f6d24d7ba"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/LSNativePushHandler.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/LSNativePushHandler.kt",
+      "bytes": 16121,
+      "sha256": "8c0ebb5c3b0eb3f972f72f00603fe9eeac00acc20a61e8f7cb45fb519a97f18d"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/LSNativeSyncHandler.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/LSNativeSyncHandler.kt",
+      "bytes": 48209,
+      "sha256": "caf6464fbf7a73c21201ee656b31c88a448a0c6e4428c8cadd290d1f5791d991"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/LSNativeScanHandler.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/LSNativeScanHandler.kt",
+      "bytes": 5129,
+      "sha256": "e42f569ed75e996b4794048d886439e7719a182d3b38ec0ef7adfa541aba2893"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/LSNativeBluetoothPlugin.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/LSNativeBluetoothPlugin.kt",
+      "bytes": 23931,
+      "sha256": "67f510eb13038aac075fff48bb468d53afeab5173dfc31e340b638c54105edb8"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/widget/LSHelpCenterWidget.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/widget/LSHelpCenterWidget.kt",
+      "bytes": 1330,
+      "sha256": "788b9f31a5216649e45b4893ab1615c9eeaf3152338f2732cd8e658ae5511b06"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/widget/LSHelpCenterWidgetFactory.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/widget/LSHelpCenterWidgetFactory.kt",
+      "bytes": 574,
+      "sha256": "279deb978f06bc7ddda79ea50ab02c53c4cfccbd280cd0361929e5bbf2e486bd"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/widget/LSFeedbackWidget.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/widget/LSFeedbackWidget.kt",
+      "bytes": 1385,
+      "sha256": "9178fff3359b7f4af7b6fa70f728b0ab5ec87e7c990954a534a40c81183a412d"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/widget/LSFeedbackWidgetFactory.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/widget/LSFeedbackWidgetFactory.kt",
+      "bytes": 570,
+      "sha256": "878f187ee3335394fa2f92a9ec3e157486605cd109aadbd07ace42adf910494e"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/widget/LSNativeWidgetPlugin.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/widget/LSNativeWidgetPlugin.kt",
+      "bytes": 760,
+      "sha256": "40bef2d11bd75f530bad5ecfdc53f01854e52e967c02415045609f22344e686e"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/json/JsonUtils.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/json/JsonUtils.kt",
+      "bytes": 2386,
+      "sha256": "ea3369073371a6ab5de9c00f1c86715137defc7d3f97a96bdeb9a00b1a665557"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/json/JsonEnumAdapter.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/json/JsonEnumAdapter.kt",
+      "bytes": 2695,
+      "sha256": "7f7abb082e6e57dd0b3c87d0e33e4265bc582b9eecb6c340e0207d705e0658a4"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/utils/json/JsonArrayAdapter.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/utils/json/JsonArrayAdapter.kt",
+      "bytes": 2086,
+      "sha256": "9b5a87a36ca34f660f52dddf89ecc8a0a826a871060d803bd5c8b36b6362b945"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/config/LSSDKHelper.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/config/LSSDKHelper.kt",
+      "bytes": 13098,
+      "sha256": "4f0e3393f7f1e9d74784d93f8cff8657691ab2dba6c609da4679fb6903588018"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/config/LSFunctionTools.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/config/LSFunctionTools.kt",
+      "bytes": 5908,
+      "sha256": "ae18ac1e8d5332be1af93a334524977df270b675ccaed8d8cbcd83972927eab7"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/config/LSMsgRemindTools.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/config/LSMsgRemindTools.kt",
+      "bytes": 5037,
+      "sha256": "d9e69e0a3b84a4c60cce5595e61db5dda1f2eb3ad120425faa191a690ecb4e76"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/config/LSSettingResult.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/config/LSSettingResult.kt",
+      "bytes": 404,
+      "sha256": "11039f549298532bda34999d7af02d116beec75136c90672c2f9fdbe1b8d3f2a"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSWeightData.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSWeightData.kt",
+      "bytes": 3105,
+      "sha256": "09bbb98374b80b5769e5b9f02d794f31060c1a52de9b6cd8c7923bf9da09bdfb"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBgmData.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBgmData.kt",
+      "bytes": 2909,
+      "sha256": "a3ca891fcfb345a3a881ba6da2c6d0dde91a92832322ae05e6c470d4467f68eb"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBloodOxygen.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBloodOxygen.kt",
+      "bytes": 1015,
+      "sha256": "b109064e44df8f23ee8faa7a99ce642ad7888e9173ec34c0d2d50ac33f43fcaa"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSWeatherDTO.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSWeatherDTO.kt",
+      "bytes": 1331,
+      "sha256": "9f96d9fe7a7ae7fbd807414e8c734b7f45857870ad66f8f2c2c89d158f772b0c"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSProductModel.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSProductModel.kt",
+      "bytes": 915,
+      "sha256": "84041f8a096258387df2515a2a76231f18a5f08d4df6574d8ea0f0aaeb7352e5"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBpmStatus.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBpmStatus.kt",
+      "bytes": 1133,
+      "sha256": "4fdedfd46158527efbb0da31212d9f331296475f861ab15362a355efd33880ba"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSPairMode.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSPairMode.kt",
+      "bytes": 425,
+      "sha256": "c72290850e4f47ec06a2019837a8125b45c76549701cc8196821d097183a95c1"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSHeartRateRecord.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSHeartRateRecord.kt",
+      "bytes": 972,
+      "sha256": "2b4182cb4ec3532248adb126076ef5dc136072446c65093f664878db4fd32e69"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSDeviceState.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSDeviceState.kt",
+      "bytes": 670,
+      "sha256": "377493cb28ed4814dc37290c61e25ff71abf6ba1f2dbb49a4c3e770f94c90559"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSTestDataType.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSTestDataType.kt",
+      "bytes": 557,
+      "sha256": "3d1c2307df714fca1468c3b659da625a5a89a39876fa73c16eebc1d828fcb537"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSDeviceEntity.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSDeviceEntity.kt",
+      "bytes": 1435,
+      "sha256": "c70d4ce9e259653dd973c740330c74ba1b96760ffd67280f23341ecf29805448"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSActivityData.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSActivityData.kt",
+      "bytes": 919,
+      "sha256": "72a6f329412eab161da826f89822e49aba7261ba7385fb883585ea27ebb9e2b6"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSHealthSupport.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSHealthSupport.kt",
+      "bytes": 310,
+      "sha256": "66f6e4a1f925ab7fb665804813866ec87f97d48d4b1b8650337344f5e301c6ff"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBleDeviceUser.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBleDeviceUser.kt",
+      "bytes": 1630,
+      "sha256": "dadbe9ca91048b15c4450efcc7210f37905b1a83f3d9bd4bcbd371e3fc15188b"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSWeatherTools.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSWeatherTools.kt",
+      "bytes": 3963,
+      "sha256": "4560d50ffb89d292bf0a734bfba1f53a957b91a8532f60b2d9efd673a9ddbaa8"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBpmData.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBpmData.kt",
+      "bytes": 3200,
+      "sha256": "6fe4c75a4c92e73e708f8bed9bf7d0f6161f007091b7cb714e8ddf2543cc0069"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBpmErrorRecord.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBpmErrorRecord.kt",
+      "bytes": 937,
+      "sha256": "02187265183f64c9462702c1a9b12aa69dcd06d856883a64f115a4ec0cef3ed4"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSHRVRecord.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSHRVRecord.kt",
+      "bytes": 842,
+      "sha256": "2b92d67f5857f5297b5e06fe2ff07b492bcac288ffb371b698c9cb7ee999191c"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSDeviceFile.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSDeviceFile.kt",
+      "bytes": 1011,
+      "sha256": "18f76128431ed50659a6904f4db9903aa2f6fb8c650bbc087c46f1837c7b251d"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSPPGData.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSPPGData.kt",
+      "bytes": 1922,
+      "sha256": "843af267dfb64eda263f9704d5192d6752da11fd7c44c84f2d636e52a6aa0ac4"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSSetResponse.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSSetResponse.kt",
+      "bytes": 403,
+      "sha256": "357bed7ad226fff4d9e0be061762abf2db359e63afaf12775f1e2dcc0978052c"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSSportRecord.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSSportRecord.kt",
+      "bytes": 3164,
+      "sha256": "927ba609503b7703a69df3a5171694fe4c14f8af89b5672ca0a3929dad1724d2"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSTemperatureData.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSTemperatureData.kt",
+      "bytes": 825,
+      "sha256": "7c7772400b9ae13950decbf9991207ec69fbfb9efce53ac5fbe66bfc4f5d47e0"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBleDevice.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBleDevice.kt",
+      "bytes": 2205,
+      "sha256": "8bdf9cb37af9ef94d5ff139155eb172d903e5ca2c37f11a5f0116ef94849d3d4"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBpmProcessData.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBpmProcessData.kt",
+      "bytes": 1132,
+      "sha256": "9083575fed853a3ad2ee45bda7bcdba18cd9c18eb374bfc219a7bf1527231a7c"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSTempUnit.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSTempUnit.kt",
+      "bytes": 270,
+      "sha256": "238267ff0d09cbdc45fe3655deb7fb4b81112cb10bb06fc4e4ccb8352d0b5804"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBleDeviceInfo.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBleDeviceInfo.kt",
+      "bytes": 2770,
+      "sha256": "46759fd4ca46c92013439bc8daf145d3c60db592092a63c62fe2cfa343022249"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSSleepReport.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSSleepReport.kt",
+      "bytes": 2066,
+      "sha256": "2b4579e2fb4eec1025b0c3c4d72ee239ce4050911f63f64f42ea2eb0db08ccb3"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSDeviceProtocol.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSDeviceProtocol.kt",
+      "bytes": 566,
+      "sha256": "c20e113a6dc819e0c786cc59cc7e21e7f4414eefa9278b62ef282d57f3686a7c"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSHeartRateConfig.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSHeartRateConfig.kt",
+      "bytes": 538,
+      "sha256": "0f1481b14832c7a3eb002599562f6d07138789185369366013899a4921cc8080"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSOptionItem.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSOptionItem.kt",
+      "bytes": 110,
+      "sha256": "38e9ca5d14d15502083543a4e939915d28f08e387370b1d87f7b427e99742b79"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSRestingHeartRateRecord.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSRestingHeartRateRecord.kt",
+      "bytes": 843,
+      "sha256": "48174e409b0400665914694a548f1b445557fa128e642966cfe681903876c6a6"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSSedentaryData.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSSedentaryData.kt",
+      "bytes": 655,
+      "sha256": "f9e8aac506d529fa9094e00e90ffcf749dfdf0034e451cd2e67ea3f3803c5d66"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBatteryInfo.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBatteryInfo.kt",
+      "bytes": 824,
+      "sha256": "f86d385112f4f8c34afa859556cbcc12044af5ce69a22660642ba519951d4feb"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSSleepApneaRecord.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSSleepApneaRecord.kt",
+      "bytes": 1045,
+      "sha256": "2d90d81c715ec43739ab5973a6095b7a6e07953c81376c92072c9b917adabb12"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSFileSyncMessage.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSFileSyncMessage.kt",
+      "bytes": 4534,
+      "sha256": "399e4c975f324c62c6e136aa65c8316e927091a563dd20f1b859b8d4fa53b6fc"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSScanResult.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSScanResult.kt",
+      "bytes": 1268,
+      "sha256": "cf52bd5ba85e6cdaa7059a778bf9afb0c4bd0047f397c8f4f542f53097998194"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBindResult.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSBindResult.kt",
+      "bytes": 699,
+      "sha256": "388ebcc3bd9ec6ae9d0829dd2427feb27aa647ac3fd4e0b941cbe18da3cedf2d"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSPairStatus.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSPairStatus.kt",
+      "bytes": 2343,
+      "sha256": "a14bb5f0e19bc891754aa3f9ee3c0fd26da000a04069fa67212147330e5a0b60"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSEcgData.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSEcgData.kt",
+      "bytes": 2216,
+      "sha256": "8622ae99fd4ee0bce0cb8157ec006a1d102ab8fe8bbee33ad830672b34999c5f"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSStressData.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSStressData.kt",
+      "bytes": 750,
+      "sha256": "d1713d5dc63da46006f75f404d29fa16acad4fa549a9baa39b64fb8e065a5679"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSUserGender.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSUserGender.kt",
+      "bytes": 117,
+      "sha256": "77338c6a190088520c239acde8af9aa531a1c72bd9bcf97bd9ba5288cbd4aa94"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSUserModel.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSUserModel.kt",
+      "bytes": 3017,
+      "sha256": "47a8277c3b1aa63e46203f00c80c3a6f19dfa68e5754a550435290ea16382f24"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSStepRecord.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/model/LSStepRecord.kt",
+      "bytes": 856,
+      "sha256": "cb4a6e27729111e6c89190299da450df953e0947acf39ea61290019a1d9fcbf7"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/smp/SmpDfu.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/smp/SmpDfu.kt",
+      "bytes": 11742,
+      "sha256": "9ad11e4b92400c8701f104d8d007dc58a72ff0b946ffa007d719064ce88fd2d0"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/smp/McumgrWestZip.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/smp/McumgrWestZip.kt",
+      "bytes": 6046,
+      "sha256": "9f6e27a276839fd728524590cf10fb2387e530cea1e46dae1a70804fc69d7b24"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/smp/SmpEvents.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/smp/SmpEvents.kt",
+      "bytes": 685,
+      "sha256": "c1d65a1f3223fe078b254c5cff4ad21e723501c667439f348f4e9ca6e04fdfe1"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/smp/SmpOtaCoordinator.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/smp/SmpOtaCoordinator.kt",
+      "bytes": 4261,
+      "sha256": "6178c852fc45db85bbe95b6e65459692e9915ff3056ec593d351c6adfd93f9b6"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/LSBleSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/LSBleSetting.kt",
+      "bytes": 377,
+      "sha256": "a2d7a1d7e466e606eafa635322070df7fdc88373009e05cf52d3d6d991bb3e8f"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/LSSettingClass.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/LSSettingClass.kt",
+      "bytes": 4702,
+      "sha256": "dd821a4daf6a4a6f639c9d1168f0b1b1bde68f4ccef6ac9a07ec1fed3dae1c1d"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/hearing/LSSetHearingResult.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/hearing/LSSetHearingResult.kt",
+      "bytes": 1302,
+      "sha256": "fc287f556b295feeac392e9a439f93dc35fd08b1de10b6d4d6d590a7a5781b55"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/hearing/LSSetHearingVolume.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/hearing/LSSetHearingVolume.kt",
+      "bytes": 775,
+      "sha256": "d6c6956e1bfc7fb458b7d28744768b4c1cb51df1859b2d1cbe14780d5878e3c9"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/hearing/LSHearingDecibel.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/hearing/LSHearingDecibel.kt",
+      "bytes": 133,
+      "sha256": "9a3e21b35fc03a5d58d9284741c59b7dd94c4d3134a38d537be63b40b4c230dc"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/hearing/LSSetHearingMode.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/hearing/LSSetHearingMode.kt",
+      "bytes": 867,
+      "sha256": "ca2a2a0f1a334cc8702005f820b9b4ef23a07339f872138c98a45cdb9f10552f"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/hearing/LSSetHearingDecibel.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/hearing/LSSetHearingDecibel.kt",
+      "bytes": 1123,
+      "sha256": "3488c23da64fc01d72b468af852ebb11ff889c47b7adad3b1211d902767495d4"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleUnitSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleUnitSetting.kt",
+      "bytes": 676,
+      "sha256": "a1c9a9f306c95b4ad16f20d905fedd1cbe8f2be803c5d801a34ffd18c80ec671"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleEcgSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleEcgSetting.kt",
+      "bytes": 1200,
+      "sha256": "4ad32bf34da82b961d7e87abe552b90a692b3acedf4f4f8819f99ab118a66942"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleSyncSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleSyncSetting.kt",
+      "bytes": 1315,
+      "sha256": "69e0203252b22f164cb230bd0b2d9e160e41571b73d277c38bd3ed387165ac19"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleConfigSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleConfigSetting.kt",
+      "bytes": 1097,
+      "sha256": "e34d6ffc6b8e68e9272978d429bb756bf0c515ed5811dca22988490a598b7f0a"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleUserSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleUserSetting.kt",
+      "bytes": 1521,
+      "sha256": "92b757b6269e223af7f546dfc74969d5932d18acd9501f8d62147d847bfb658d"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleWiFiSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleWiFiSetting.kt",
+      "bytes": 1137,
+      "sha256": "a79cf28d6177826445eb6fd5d819f9a94be521758c21a0eb67bdd2f3fde9c4cc"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleBodyDataItem.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleBodyDataItem.kt",
+      "bytes": 2812,
+      "sha256": "e5538a76b782b11c959b427247779ff6f072092ff7c3cf4278a372cad1b3fe48"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleBodyDataSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleBodyDataSetting.kt",
+      "bytes": 1257,
+      "sha256": "2e88c6504e181a66883209b843f836fbfde5380e688d276015a4840c2a4a7fdd"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleTimeSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/scale/LSScaleTimeSetting.kt",
+      "bytes": 818,
+      "sha256": "473fe9ffed90332a630c70c6be45ba8ec54b1eadb358689d29e8ebb208403ed3"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSTemperatureType.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSTemperatureType.kt",
+      "bytes": 123,
+      "sha256": "b973dc18cfb3935f3e39d0078805ebe7b19b6c9b7dbaf74dd97c3bdcb6870acd"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSWeekDay.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSWeekDay.kt",
+      "bytes": 711,
+      "sha256": "e935b0dff5981ab977cd2c1e8e8a7b8b8040e6947b3ad62b7db0f3070e1a036c"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSExerciseType.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSExerciseType.kt",
+      "bytes": 4373,
+      "sha256": "20e7cada732b3efd7a05b5454be90148d1a73bd34839bab65d0deb87867c32d5"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSMsgRemindType.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSMsgRemindType.kt",
+      "bytes": 2300,
+      "sha256": "924f416c3ec963ff9132d42b1fc5b4e6851f179c8f329e87bcc8302214386c39"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSHRDetectMode.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSHRDetectMode.kt",
+      "bytes": 594,
+      "sha256": "e55ae388ac1cd98e394367c2be2a7f41c0ef459134ee88444e626d948987cbfe"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSSettingSwitch.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSSettingSwitch.kt",
+      "bytes": 280,
+      "sha256": "d7c474ecab164cdee09e575924269ce8892afcc16f4b509deef884fc40a98f6f"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSHeartRateRange.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSHeartRateRange.kt",
+      "bytes": 699,
+      "sha256": "d5e955aeb2e3dee6745a5d728425ec49714e0b1660967ed23f4cdbe7c271cab7"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSSettingType.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSSettingType.kt",
+      "bytes": 1763,
+      "sha256": "6068a087448a98edb12367b3a1bcf8af3553bec8a8c9ef3df8dc976ec7cc8395"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSSpoDetectMode.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSSpoDetectMode.kt",
+      "bytes": 548,
+      "sha256": "d1ea9d960105e4cdc409eee47c8f3cac1af699ff222aaa218a1c0bd5b29fd6d0"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSSleepStatus.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSSleepStatus.kt",
+      "bytes": 1636,
+      "sha256": "abf37f656f7708a52083587d80fe997729fd4a7a9da5d73f6917083d8a00354e"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSTimeFormatType.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSTimeFormatType.kt",
+      "bytes": 227,
+      "sha256": "bfa74d72c45cedd8eeecd3f0595ecefb5a8c617d97bef6c730f5773f8a4a49d7"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSExerciseDataType.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSExerciseDataType.kt",
+      "bytes": 167,
+      "sha256": "8bab0ff7cce25a0e4979ac618ed1acb1b6b0330c9ac6a7649cb934475f5c9a8a"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSStepType.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/enums/LSStepType.kt",
+      "bytes": 127,
+      "sha256": "75f1f1e33f5e16bb6690421ae8f00ef197ad856154e2ee07dbcb8e64b73b3f6a"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/spo2/SyncPulseWaveSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/spo2/SyncPulseWaveSetting.kt",
+      "bytes": 624,
+      "sha256": "da77163f9b0f300085e2e2145efede1e95c67bf251832bc592f211eaac4a048b"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/bpm/LSYheWatchSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/bpm/LSYheWatchSetting.kt",
+      "bytes": 1349,
+      "sha256": "8d2aa7398d71eab3ddfeec60f7fc7d5f96c5e14265f42093e7e958ecfb514d34"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetBloodOxygen.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetBloodOxygen.kt",
+      "bytes": 1173,
+      "sha256": "139e4cc961517b9b99cae2369d37b6efeb0a1513ff819c00a79c48612b7e3399"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetHeartRateRange.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetHeartRateRange.kt",
+      "bytes": 2571,
+      "sha256": "2616f84cdb4974083f40f85efc49bec1520d87f6d5f8c01acd8f20fce5b942e2"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetSportHRAlter.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetSportHRAlter.kt",
+      "bytes": 1338,
+      "sha256": "05c2580331aa59969b05ce1923fb649795f9e389c86ff86a9ce1f5c24d0aae4d"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSTestDataSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSTestDataSetting.kt",
+      "bytes": 1014,
+      "sha256": "6b1b03462d4045967f4130935a613b05564d94cf1c3369d288ad6e0a6904b9cc"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetAlarmClockItem.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetAlarmClockItem.kt",
+      "bytes": 1478,
+      "sha256": "1669dffc0b990cfb5290df13ca2be49e809263730193c5457d36112730701568"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetBrightness.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetBrightness.kt",
+      "bytes": 876,
+      "sha256": "99a349bbc0d668cc6b59ca4ce3b1d1365e505d8576b4a6bf24bba45b8559feed"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetSedentaryRemind.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetSedentaryRemind.kt",
+      "bytes": 2623,
+      "sha256": "055820d07ad6af375aa54257dc93d9bc7af039bfe641a2aa3db39d62f85c0adf"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetDisturbMode.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetDisturbMode.kt",
+      "bytes": 1807,
+      "sha256": "f4530778a9467fc3c8d1506893eb41e4c249a26f68af660f05838e157afc13be"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/DeviceSetObject.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/DeviceSetObject.kt",
+      "bytes": 4021,
+      "sha256": "4bd676959d8c009d07d7bd425072975d70f3e65f34d5c7dd6ecaffa44a5eda9e"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetMusicControl.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetMusicControl.kt",
+      "bytes": 614,
+      "sha256": "9c45b50a94cec223d60c823abe0402b602c0bd1ba2ba48259d764a2253357e59"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSDelAlarmClock.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSDelAlarmClock.kt",
+      "bytes": 2351,
+      "sha256": "1d0b73fc8ee924af465f6af503c5084920fde8c9f43eee82cca58ed37fa402c1"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetTimeFormat.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetTimeFormat.kt",
+      "bytes": 1158,
+      "sha256": "4cfe092b368dd7adfa2c4196acd67d7645755bd02eb3d39c06a72c522dcc9dbc"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetDataQuery.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetDataQuery.kt",
+      "bytes": 3541,
+      "sha256": "2eaa0984aa20d37859243537b328d1f03f8dc735f7bf8ff1848cfa30ad2a9f39"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetPregnancyRemind.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetPregnancyRemind.kt",
+      "bytes": 957,
+      "sha256": "8ec4f758516006e2a83a537b93597537ca0ed1ca5d0f7f562d8af84feee5eb99"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetElectricSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetElectricSetting.kt",
+      "bytes": 1081,
+      "sha256": "8868380b43365cfd12575226b6565a222ca6dfec1d2ed6bc0b1605a93e83992a"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/DeviceSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/DeviceSetting.kt",
+      "bytes": 2016,
+      "sha256": "d9c6e7de52c246c72566897636cfd42a8cf542776d12cf61a9846ad1e569b612"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetTemperatureControl.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetTemperatureControl.kt",
+      "bytes": 937,
+      "sha256": "30594d8060f8ab894d825ce8a9c765423edd5407e449d65a0f8499787b280e7c"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetWomenHealth.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetWomenHealth.kt",
+      "bytes": 1702,
+      "sha256": "3e0244ffd941f3c9c387c0abf7927acebb798837e7ff112d9169815c385a21f6"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetHeartRateDetect.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetHeartRateDetect.kt",
+      "bytes": 938,
+      "sha256": "ff31ff10520cb49eac408fd5dd7f09524f1a8ed766e38b5167e63fca3f1ed154"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetUserInfo.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetUserInfo.kt",
+      "bytes": 1225,
+      "sha256": "21b8fd0df68c9501c207d8d65cfd99c7aff0d319cd27c34fb57d5114d9ab674d"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetAlarmClock.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetAlarmClock.kt",
+      "bytes": 3541,
+      "sha256": "f217b20f0946b7b99a4f6096a8cd0aa45cf6d5f7f5d8a7b497d25b64aa4b1710"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSPushFileSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSPushFileSetting.kt",
+      "bytes": 1510,
+      "sha256": "9a73e545eba99a5f0fde82ce5ee502f98d6d2bfcfa98f36d6280f26070effb1f"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetSleepRemind.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetSleepRemind.kt",
+      "bytes": 1821,
+      "sha256": "44dd8d696cd5f103055d72f979a9f50d2156e427c1ac302c6d1b8c6c9f712f98"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetMessageRemind.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetMessageRemind.kt",
+      "bytes": 1774,
+      "sha256": "bf880df476e2586896b55da70621ad33697d5e985b249e09dc59a56c211a3b9d"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetConfigQuery.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetConfigQuery.kt",
+      "bytes": 1109,
+      "sha256": "df907659ead5fa1808276df32ec64d417edaafaf8c3a977a94184c3f67e72fd0"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetLanguage.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetLanguage.kt",
+      "bytes": 934,
+      "sha256": "267fc0239be97698a272d1aa30ecee683a08669a0cd1ae7c9d93e7855b1ee6e0"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetTakePhotoControl.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetTakePhotoControl.kt",
+      "bytes": 681,
+      "sha256": "3dac24552f2849ac5abfd9e96d5accd7b66287d5943932f32f49a4718fc439f0"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetBrightnessTime.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetBrightnessTime.kt",
+      "bytes": 909,
+      "sha256": "3fb24c05ba66302020c44217e99d41eb7fefeb495754aab92b71269729b7a59d"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetDisturbRemind.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetDisturbRemind.kt",
+      "bytes": 1773,
+      "sha256": "6ee6db8f67f6e57d368c411d3c7238a7a2f9db5c333769a1fa347f3af77dc1df"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetMusicInfo.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetMusicInfo.kt",
+      "bytes": 925,
+      "sha256": "56815b8d79a1158d00a87f2a61d677e0c7241bbdfbafb96e833b1950e5c66cac"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSDeviceStateSetting.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSDeviceStateSetting.kt",
+      "bytes": 796,
+      "sha256": "5b28e443b30f8a0e85be39fcb9c8f0ce7cc122f254d9e0c7d07cd37297f641f5"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetBrightScreenControl.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetBrightScreenControl.kt",
+      "bytes": 810,
+      "sha256": "f2a4d066e30426802efc87196564941d40631f9a27981d3987cd77178e42c448"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetDrinkRemind.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetDrinkRemind.kt",
+      "bytes": 2617,
+      "sha256": "e77409541872d601e9657e16984b5bf034889a02886e84a9add6b99236a927b6"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetExerciseMode.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetExerciseMode.kt",
+      "bytes": 1101,
+      "sha256": "671416c1fe503501fa15acd41994e1f8221486e631e182494f8f0053694257b3"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetHeartRateAlter.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetHeartRateAlter.kt",
+      "bytes": 1474,
+      "sha256": "95e196d549b7187cd3983d29b92e23989a06b4e7347d6730e463ec0851ceb889"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetMenstrualRemind.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetMenstrualRemind.kt",
+      "bytes": 963,
+      "sha256": "61b6032df8f2cbce29ff3c3509d4db5b9545a5f8a84dec8f159ef45b75d17ec6"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetSleepPlan.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/model/LSSetSleepPlan.kt",
+      "bytes": 2061,
+      "sha256": "2303ba91ddda7df66b98eff201cb0c35193ff375ce13733e9514abf8510f8505"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/bgm/LSSetBgmTime.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/bgm/LSSetBgmTime.kt",
+      "bytes": 499,
+      "sha256": "793dd11dab75be1162fde7777cf2e999e9ce9cefb9449c2056fc66a68ac61946"
+    },
+    {
+      "path": "transtektest-master/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/bgm/LSSetBgmQuery.kt",
+      "localPath": "demo/android/app/src/main/kotlin/com/transtek/connect/plugin/ble/setting/bgm/LSSetBgmQuery.kt",
+      "bytes": 841,
+      "sha256": "4747e1d77a830b402b332c6851d446304de945dd5378fbfb1517c14b005b0284"
+    }
+  ]
+}

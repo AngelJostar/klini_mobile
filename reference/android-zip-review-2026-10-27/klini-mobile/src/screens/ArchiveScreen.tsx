@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 import {
   Button,
   Card,
@@ -34,12 +35,8 @@ const recordTypes: ClinicalRecord['type'][] = ['Consulta', 'Estudio', 'Receta', 
 const historyCategories: { label: string; type: ClinicalRecord['type'] | 'Todos'; icon: string }[] = [
   { label: 'Mi historial', type: 'Todos', icon: 'folder' },
   { label: 'Consultas', type: 'Consulta', icon: 'stethoscope' },
-  { label: 'Recetas y\nmedicamentos', type: 'Estudio', icon: 'diagnostics' },
-  { label: 'Análisis\nclínicos', type: 'Procedimiento', icon: 'plus' },
-  { label: 'Procedimientos y\nhospitalizaciones', type: 'Hospitalización', icon: 'hospital' },
-  { label: 'Vacunas', type: 'Vacuna', icon: 'vaccine' },
-  { label: 'Alergias y\nAntecedentes', type: 'Alergia', icon: 'alert' },
-  { label: 'Instituciones y\nHospitales', type: 'Antecedente', icon: 'heart' },
+  { label: 'Recetas y\nmedicamentos', type: 'Receta', icon: 'diagnostics' },
+  { label: 'Cartilla de\nvacunación', type: 'Vacuna', icon: 'card' },
 ];
 const recordIcons: Record<ClinicalRecord['type'], string> = {
   Consulta: 'doctor',
@@ -78,6 +75,13 @@ function isDate(value: string): boolean {
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : 'Intenta de nuevo.';
 }
+function monthLabel(date: string) {
+  const label = parseDate(date).toLocaleDateString('es-MX', { month: 'long', year: 'numeric' });
+  return label.charAt(0).toLocaleUpperCase('es-MX') + label.slice(1);
+}
+function HistoryRecordIcon({ type, size = 15 }: { type: ClinicalRecord['type']; size?: number }) {
+  return type === 'Consulta' ? <FontAwesome name="stethoscope" size={size} color={colors.teal} /> : <Icon name={recordIcons[type]} size={size} color={colors.teal} />;
+}
 
 export default function ArchiveScreen({
   onClose: closeScreen,
@@ -106,6 +110,7 @@ export default function ArchiveScreen({
     deleteMedication,
   } = useAppStore();
   const [tab, setTab] = useState<'records' | 'medications'>(initialTab);
+  const [historyMedicationOpen, setHistoryMedicationOpen] = useState(false);
   const [page, setPage] = useState<Page>(initialCreate ? 'registrationKind' : initialHistory && !initialListTitle ? 'history' : 'list');
   const [createReturn, setCreateReturn] = useState<'history' | 'list' | null>(initialCreate ? null : initialHistory && !initialListTitle ? 'history' : 'list');
   const [historyList, setHistoryList] = useState(!!initialListTitle);
@@ -158,7 +163,7 @@ export default function ArchiveScreen({
           (type === 'Todos' || record.type === type) &&
           matchesHistoryFilters(record, historyFilters) &&
           (!text ||
-            `${record.title} ${record.doctorName} ${record.description} ${record.date}`
+            `${record.title} ${record.type} ${record.doctorName} ${record.specialty ?? ''} ${record.institution ?? ''} ${record.description} ${record.date}`
               .toLocaleLowerCase('es')
               .includes(text)),
       )
@@ -372,44 +377,10 @@ export default function ArchiveScreen({
     onApply={value => {
       setHistoryFilters(value);
       setFiltersOpen(false);
-      if (page === 'history') {
-        setType('Todos');
-        setHistoryList(true);
-        setPage('list');
-      }
+      if (page === 'history') setHistoryList(true);
     }}
   />;
-  if (page === 'list' && tab === 'medications') return <MedicationsScreen onClose={onClose} initialTab="treatments" lastSavedAt={medicationSavedTime} />;
-  if (page === 'history') return (
-    <Sheet title="Historial" onClose={onClose} footerAlignment="right" footer={
-      <Pressable testID="add-archive-item" accessibilityRole="button" accessibilityLabel="Agregar registro al historial" onPress={() => startRecord()} style={({ pressed }) => [local.historyAdd, { opacity: pressed ? .7 : 1 }]}>
-        <LinearGradient colors={['#15C9CC', '#00ADB2', '#009DA5']} style={local.historyAddCircle}><Icon name="plus" size={32} color="white" /></LinearGradient>
-      </Pressable>
-    }>
-      <View style={{ height: 12 }} />
-      {storageError && <Text accessibilityRole="alert" style={styles.error}>{storageError}</Text>}
-      <View style={local.historySearch}>
-        <Icon name="search" size={18} color={colors.tealDark} />
-        <TextInput testID="archive-search" accessibilityLabel="Buscar en mi historial" placeholder="Buscar en mi historial" placeholderTextColor="#617B90" value={query} onChangeText={setQuery} style={local.historySearchInput} />
-        {filterButton}
-      </View>
-      {clearFiltersButton}
-      {filterPanel}
-      <View style={local.historyGrid} testID="history-categories">
-        {historyCategories.map(category => <Pressable key={category.type} testID={`history-category-${category.type}`} accessibilityRole="button" accessibilityLabel={category.label.replace('\n', ' ')} onPress={() => { setType(category.type); setHistoryList(true); setPage('list'); }} style={({ pressed }) => [local.historyCategory, { opacity: pressed ? .65 : 1 }]}>
-          <LinearGradient colors={['#F7FDFD', '#E0F3F2']} style={local.historyIcon}>
-            <Icon name={category.icon} size={30} color={colors.teal} />
-          </LinearGradient>
-          <Text style={local.historyLabel}>{category.label}</Text>
-        </Pressable>)}
-      </View>
-      {!!query.trim() && <View testID="history-search-results">
-        <Text style={styles.small}>{records.length} resultados</Text>
-        {records.map(record => <Row key={record.id} title={record.title} subtitle={`${record.type} · ${dateLabel(record.date)}`} icon={recordIcons[record.type]} onPress={() => { setSelectedId(record.id); setPage('record'); }} />)}
-        {records.length === 0 && <Text style={[styles.small, { marginTop: 12 }]}>No hay registros que coincidan con tu búsqueda.</Text>}
-      </View>}
-    </Sheet>
-  );
+  if (page === 'list' && tab === 'medications') return <MedicationsScreen onClose={historyMedicationOpen ? () => { setHistoryMedicationOpen(false); setTab('records'); setPage('history'); } : onClose} initialTab="treatments" lastSavedAt={medicationSavedTime} />;
   if (page === 'registrationKind') return <RegistrationChoiceSheet
     onClose={onClose}
     onBack={() => { if (createReturn) setPage(createReturn); else onClose(); }}
@@ -553,31 +524,40 @@ export default function ArchiveScreen({
     />;
 
   if ((initialHistory || initialCreate) && page === 'record' && selectedRecord) return <>
-    <Sheet title={historyCategories.find(category => category.type === selectedRecord.type)?.label.replace('\n', ' ') ?? selectedRecord.type} onClose={onClose} onBack={back}>
-      <View style={local.detailTitleRow}>
-        <Text style={local.detailTitle}>{selectedRecord.title}</Text>
-        <Pressable testID="detail-send" accessibilityRole="button" accessibilityLabel={`Enviar ${selectedRecord.title}`} disabled={sharingId !== null} accessibilityState={{ disabled: sharingId !== null }} onPress={() => void sendRecord(selectedRecord)} style={local.historySend}><Icon name="send" size={21} color="#285474" /></Pressable>
+    <Sheet title="Historial" onClose={onClose} onBack={back} contentKey={`history-detail-${selectedRecord.id}`} footer={
+      <Pressable testID="detail-send" accessibilityRole="button" accessibilityLabel={`Compartir registro: ${selectedRecord.title}`} disabled={sharingId !== null} accessibilityState={{ disabled: sharingId !== null, busy: sharingId !== null }} onPress={() => void sendRecord(selectedRecord)} style={({ pressed }) => [local.detailShare, (pressed || sharingId !== null) && { opacity: .55 }]}><Icon name="share-outline" size={24} color={colors.teal} /><Text style={local.detailShareText}>{sharingId === selectedRecord.id ? 'Abriendo…' : 'Compartir registro'}</Text></Pressable>
+    }>
+      <View testID="history-record-detail">
+        <View style={local.detailTitleRow}>
+          <HistoryRecordIcon type={selectedRecord.type} size={38} />
+          <View style={local.flex}>
+            <Text style={local.detailTitle}>{selectedRecord.title}</Text>
+            <Text style={local.detailMeta}>{parseDate(selectedRecord.date).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })}{selectedRecord.time ? ` · ${selectedRecord.time}` : ''}</Text>
+          </View>
+        </View>
+        {(!!selectedRecord.doctorName || !!selectedRecord.specialty || !!selectedRecord.institution) && <View style={local.detailDoctor}>
+          {!!selectedRecord.doctorName && <Text style={local.detailProfessional}>{selectedRecord.doctorName}</Text>}
+          {(!!selectedRecord.specialty || !!selectedRecord.institution) && <Text style={local.detailMeta}>{[selectedRecord.specialty, selectedRecord.institution].filter(Boolean).join(' · ')}</Text>}
+        </View>}
+        {selectedRecord.type === 'Consulta' && !!selectedRecord.reason && <View testID="history-detail-reason" style={local.detailSection}>
+          <Text style={local.detailSectionTitle}>Motivo de consulta</Text>
+          <Text selectable style={local.detailBody}>{selectedRecord.reason}</Text>
+        </View>}
+        <View testID="history-detail-summary" style={local.detailSection}>
+          <Text style={local.detailSectionTitle}>{selectedRecord.type === 'Consulta' ? 'Resumen de la consulta' : 'Detalles del registro'}</Text>
+          <Text selectable style={local.detailBody}>{selectedRecord.description || 'Sin detalles registrados.'}</Text>
+        </View>
+        <View style={local.detailSection}>
+          <Text style={local.detailSectionTitle}>Documento adjunto</Text>
+          {selectedRecord.attachment ? <Pressable testID="consultation-attachment" accessibilityRole="button" accessibilityLabel={`Abrir ${selectedRecord.attachment.name}`} onPress={() => void openFile(selectedRecord)} style={({ pressed }) => [local.detailAttachment, pressed && { opacity: .6 }]}>
+            <Icon name="document-text-outline" size={27} color={colors.teal} />
+            <Text style={local.attachmentTitle}>{selectedRecord.attachment.name}</Text>
+            <Text style={local.attachmentFormat}>{selectedRecord.attachment.mimeType === 'application/pdf' ? 'PDF' : selectedRecord.attachment.mimeType.startsWith('image/') ? 'Imagen' : 'Archivo'}</Text>
+            <Icon name="chevronRight" size={22} color="#52718F" />
+          </Pressable> : <Text style={local.detailMeta}>Sin archivo adjunto</Text>}
+        </View>
+        <Pressable testID="edit-record" accessibilityRole="button" accessibilityLabel="Editar registro" onPress={() => startRecord(selectedRecord)} style={local.detailEdit}><Icon name="edit" size={16} color={colors.teal} /><Text style={{ color: colors.tealDark, fontSize: 12 }}>Editar registro</Text></Pressable>
       </View>
-      <Text style={local.detailMeta}>{state.profile.name}</Text>
-      <Text style={local.detailMeta}>{parseDate(selectedRecord.date).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })}{selectedRecord.time ? ` · ${selectedRecord.time}` : ''}</Text>
-      <View style={local.detailDoctor}>
-        <Text style={local.detailBody}>{selectedRecord.doctorName || 'Profesional no registrado'}</Text>
-        {!!selectedRecord.specialty && <Text style={local.detailMeta}>{selectedRecord.specialty}</Text>}
-      </View>
-      {selectedRecord.type === 'Consulta' && <View style={local.detailSection}>
-        <Text style={local.detailMeta}>Motivo</Text>
-        <Text style={local.detailBody}>{selectedRecord.reason || 'No especificado'}</Text>
-      </View>}
-      <View style={local.detailSection}>
-        <Text style={local.detailMeta}>Resumen</Text>
-        <Text selectable style={local.detailBody}>{selectedRecord.description || 'Sin resumen registrado'}</Text>
-      </View>
-      {selectedRecord.attachment ? <Pressable testID="consultation-attachment" accessibilityRole="button" accessibilityLabel={`Abrir ${selectedRecord.attachment.name}`} onPress={() => void openFile(selectedRecord)} style={local.detailAttachment}>
-        <View style={local.attachmentIcon}><Icon name="document" size={24} color={colors.teal} /></View>
-        <View style={{ flex: 1 }}><Text style={local.attachmentTitle}>{selectedRecord.attachment.name}</Text><Text style={local.detailMeta}>{selectedRecord.attachment.mimeType === 'application/pdf' ? 'PDF' : selectedRecord.attachment.mimeType.startsWith('image/') ? 'Imagen' : 'Archivo adjunto'}</Text></View>
-        <Icon name="chevronRight" size={18} color="#285474" />
-      </Pressable> : <Text style={[local.detailMeta, { marginTop: 18 }]}>Sin archivo adjunto</Text>}
-      <Pressable testID="edit-record" accessibilityRole="button" accessibilityLabel="Editar registro" onPress={() => startRecord(selectedRecord)} style={local.detailEdit}><Icon name="edit" size={16} color={colors.teal} /><Text style={{ color: colors.tealDark, fontSize: 12 }}>Editar registro</Text></Pressable>
     </Sheet>
   </>;
 
@@ -635,35 +615,49 @@ export default function ArchiveScreen({
       </Sheet>
     );
 
-  if ((initialHistory || initialCreate) && page === 'list' && tab === 'records') {
-    const categoryTitle = initialListTitle ?? historyCategories.find(category => category.type === type)?.label.replace('\n', ' ') ?? 'Historial';
-    return <>
-      <Sheet title={categoryTitle} onClose={onClose} onBack={initialListTitle ? onClose : () => { setHistoryList(false); setType('Todos'); setQuery(''); setPage('history'); }} footerAlignment="right" footer={
+  if ((page === 'history' || ((initialHistory || initialCreate) && page === 'list')) && tab === 'records') {
+    const categoryTitle = initialListTitle ?? 'Historial';
+    return <View style={{ flex: 1 }}>
+      <View style={{ flex: 1 }} pointerEvents={filtersOpen ? 'none' : 'auto'} aria-hidden={filtersOpen} accessibilityElementsHidden={filtersOpen} importantForAccessibility={filtersOpen ? 'no-hide-descendants' : 'auto'}>
+      <Sheet title={categoryTitle} onClose={onClose} onBack={onClose} contentKey="history-timeline" footerAlignment="right" footer={
         <Pressable testID="add-archive-item" accessibilityRole="button" accessibilityLabel="Agregar registro" onPress={() => startRecord()} style={({ pressed }) => [local.historyAdd, { opacity: pressed ? .7 : 1 }]}><LinearGradient colors={['#15C9CC', '#00ADB2', '#009DA5']} style={local.historyAddCircle}><Icon name="plus" size={32} color="white" /></LinearGradient></Pressable>
       }>
-        <View style={{ height: 12 }} />
+        <View style={local.historyGrid} testID="history-categories">
+          {historyCategories.map(category => <Pressable key={category.type} testID={`history-category-${category.type}`} accessibilityRole="button" accessibilityLabel={category.label.replace('\n', ' ')} accessibilityState={{ selected: type === category.type }} aria-pressed={type === category.type} onPress={() => { setType(category.type); setHistoryList(true); }} style={({ pressed }) => [local.historyCategory, pressed && { opacity: .65 }]}>
+            <LinearGradient colors={type === category.type ? ['#D6F7F1', '#C8F0EA'] : ['#F7FDFD', '#E0F3F2']} style={local.historyIcon}>
+              {category.type === 'Consulta' ? <FontAwesome name="stethoscope" size={26} color={colors.teal} /> : <Icon name={category.icon} size={28} color={colors.teal} />}
+            </LinearGradient>
+            <Text style={[local.historyLabel, type === category.type && local.historyLabelSelected]}>{category.label}</Text>
+          </Pressable>)}
+        </View>
         <View style={local.historySearch}>
           <Icon name="search" size={18} color={colors.tealDark} />
-          <TextInput testID="archive-search" accessibilityLabel={`Buscar en ${categoryTitle.toLocaleLowerCase('es')}`} placeholder={type === 'Todos' && !initialListTitle ? 'Buscar en mi historial' : `Buscar ${categoryTitle.toLocaleLowerCase('es')}`} placeholderTextColor="#617B90" value={query} onChangeText={setQuery} style={local.historySearchInput} />
+          <TextInput testID="archive-search" accessibilityLabel="Buscar en mi historial" placeholder="Buscar en mi historial" placeholderTextColor="#617B90" value={query} onChangeText={setQuery} style={local.historySearchInput} />
           {filterButton}
         </View>
         {clearFiltersButton}
-        {filterPanel}
         {storageError && <Text accessibilityRole="alert" style={styles.error}>{storageError}</Text>}
+        {type === 'Receta' && <Pressable testID="history-medications-link" accessibilityRole="button" accessibilityLabel="Ver mis medicamentos" onPress={() => { setHistoryMedicationOpen(true); setTab('medications'); setPage('list'); }} style={local.medicationsLink}><Icon name="pill" size={17} color={colors.teal} /><Text style={local.medicationsLinkText}>Ver medicamentos</Text><Icon name="chevronRight" size={16} color={colors.tealDark} /></Pressable>}
         <View testID="history-records">
-          {records.map(record => <View key={record.id} style={local.historyRecord} testID={`history-row-${record.id}`}>
-            <Pressable testID={`history-open-${record.id}`} accessibilityRole="button" accessibilityLabel={`Ver ${record.title}`} onPress={() => { setSelectedId(record.id); setPage('record'); }} style={local.historyRecordText}>
-              <Text style={local.historyDate}>{parseDate(record.date).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })}</Text>
-              <Text style={local.historyRecordTitle}>{record.title}</Text>
-              <Text style={local.historyProfessional}>{record.doctorName || 'Añadido por ti'}</Text>
-            </Pressable>
-            <Pressable testID={`history-send-${record.id}`} accessibilityRole="button" accessibilityLabel={`Enviar ${record.title}`} disabled={sharingId !== null} accessibilityState={{ disabled: sharingId !== null }} onPress={() => void sendRecord(record)} style={local.historySend}><Icon name="send" size={20} color="#285474" /></Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel={`Abrir detalle de ${record.title}`} onPress={() => { setSelectedId(record.id); setPage('record'); }} style={local.historyDetail}><Icon name="chevronRight" size={17} color="#285474" /></Pressable>
-          </View>)}
-          {records.length === 0 && <Text style={local.historyEmpty}>{query.trim() ? 'No hay registros que coincidan con tu búsqueda.' : 'Aún no tienes registros en esta categoría.'}</Text>}
+          {records.map((record, index) => <React.Fragment key={record.id}>
+            {(index === 0 || records[index - 1].date.slice(0, 7) !== record.date.slice(0, 7)) && <Text testID={`history-month-${record.date.slice(0, 7)}`} style={local.historyMonth}>{monthLabel(record.date)}</Text>}
+            <View testID={`history-row-${record.id}`}>
+              <Pressable testID={`history-open-${record.id}`} accessibilityRole="button" accessibilityLabel={`Ver ${record.title}, ${record.type}, ${dateLabel(record.date)}`} onPress={() => { setSelectedId(record.id); setPage('record'); }} style={({ pressed }) => [local.historyRecord, pressed && { opacity: .6 }]}>
+                <View style={local.flex}>
+                  <Text numberOfLines={2} style={local.historyRecordTitle}>{record.title}</Text>
+                  <View style={local.historyRecordMeta}><HistoryRecordIcon type={record.type} /><Text numberOfLines={1} style={local.historyProfessional}>{record.specialty || record.institution || record.type}</Text></View>
+                </View>
+                <Text style={local.historyDate}>{parseDate(record.date).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }).replace('.', '')}</Text>
+                <Icon name="chevronRight" size={18} color="#6684A0" />
+              </Pressable>
+            </View>
+          </React.Fragment>)}
+          {records.length === 0 && <Text style={local.historyEmpty}>{query.trim() || filtersActive ? 'No hay registros que coincidan con tu búsqueda.' : 'Aún no tienes registros en esta categoría.'}</Text>}
         </View>
       </Sheet>
-      </>;
+      </View>
+      {filterPanel}
+      </View>;
   }
 
   return (
@@ -833,6 +827,7 @@ export default function ArchiveScreen({
 }
 
 const local = StyleSheet.create({
+  flex: { flex: 1, minWidth: 0 },
   filterButton: { width: 34, height: 37, alignItems: 'center', justifyContent: 'center', marginRight: 0 },
   filterCircle: { width: 28, height: 28, borderRadius: 14, backgroundColor: '#E0F6F3', alignItems: 'center', justifyContent: 'center' },
   filterPanel: { marginTop: 10, padding: 14, borderRadius: 15, backgroundColor: '#F6FAFB', borderWidth: 1, borderColor: '#E2EDF1' },
@@ -840,32 +835,36 @@ const local = StyleSheet.create({
   filterTitle: { color: colors.navy, fontSize: 14, fontWeight: '600' },
   filterReset: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 6 },
   filterDone: { alignSelf: 'flex-end', minHeight: 44, justifyContent: 'center', paddingHorizontal: 6 },
-  detailTitleRow: { flexDirection: 'row', alignItems: 'center', marginTop: 10, gap: 8 },
-  detailTitle: { flex: 1, color: '#174F80', fontSize: 25, fontWeight: '600', letterSpacing: -.5 },
-  detailMeta: { color: '#8A9FB7', fontSize: 13, lineHeight: 20 },
-  detailDoctor: { marginTop: 25, paddingBottom: 18, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#E1EBEF' },
-  detailBody: { color: '#28466B', fontSize: 14, lineHeight: 22 },
-  detailSection: { marginTop: 18, marginBottom: 8 },
-  detailAttachment: { flexDirection: 'row', alignItems: 'center', gap: 12, borderTopWidth: StyleSheet.hairlineWidth, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#E1EBEF', paddingVertical: 14, marginTop: 14 },
-  attachmentIcon: { width: 42, height: 44, borderRadius: 10, backgroundColor: '#EAF8F7', alignItems: 'center', justifyContent: 'center' },
-  attachmentTitle: { fontSize: 12, lineHeight: 18, color: '#28466B' },
+  detailTitleRow: { flexDirection: 'row', alignItems: 'center', marginTop: 20, gap: 18 },
+  detailTitle: { color: colors.navy, fontSize: 22, lineHeight: 28, fontWeight: '700', letterSpacing: -.4, marginBottom: 3 },
+  detailMeta: { color: '#6E849E', fontSize: 14, lineHeight: 21 },
+  detailDoctor: { marginTop: 28, paddingBottom: 20, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#DCE7EF' },
+  detailProfessional: { color: colors.navy, fontSize: 17, lineHeight: 23, fontWeight: '700', marginBottom: 2 },
+  detailBody: { color: '#28466B', fontSize: 15, lineHeight: 23 },
+  detailSection: { marginTop: 23, marginBottom: 5, gap: 6 },
+  detailSectionTitle: { color: colors.navy, fontSize: 18, lineHeight: 25, fontWeight: '700' },
+  detailAttachment: { flexDirection: 'row', alignItems: 'center', gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#DCE7EF', paddingVertical: 13, minHeight: 58 },
+  attachmentTitle: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 21, color: colors.navy },
+  attachmentFormat: { color: '#6E849E', fontSize: 12, lineHeight: 18 },
   detailEdit: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', minHeight: 44, marginTop: 18 },
-  historyRecord: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#E3ECF0', paddingVertical: 8 },
-  historyRecordText: { flex: 1, minWidth: 0, paddingVertical: 8 },
-  historyDate: { color: '#8AA0B4', fontSize: 11, lineHeight: 16 },
-  historyRecordTitle: { color: colors.navy, fontSize: 15, lineHeight: 21, fontWeight: '500' },
-  historyProfessional: { color: '#8AA0B4', fontSize: 11, lineHeight: 17, marginTop: 2 },
-  historySend: { width: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  historyDetail: { width: 28, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  detailShare: { minHeight: 48, borderRadius: 25, paddingVertical: 10, paddingHorizontal: 24, backgroundColor: '#E0F4F3', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  detailShareText: { color: colors.navy, fontSize: 14, lineHeight: 20, fontWeight: '600' },
+  historyRecord: { flexDirection: 'row', alignItems: 'center', gap: 9, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#DFE8F0', paddingVertical: 9, minHeight: 54 },
+  historyDate: { color: '#6E849E', fontSize: 12, lineHeight: 18 },
+  historyRecordTitle: { color: colors.navy, fontSize: 13, lineHeight: 18, fontWeight: '600' },
+  historyRecordMeta: { flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 2 },
+  historyProfessional: { flex: 1, color: '#6E849E', fontSize: 11, lineHeight: 16 },
+  historyMonth: { color: '#6E849E', fontSize: 12, lineHeight: 18, marginTop: 14, marginBottom: 2, fontWeight: '500' },
   historyEmpty: { color: colors.muted, fontSize: 13, lineHeight: 20, marginTop: 24, textAlign: 'center' },
-  historyTitle: { color: colors.navy, fontSize: 25, fontWeight: '700', letterSpacing: -.6, marginTop: 8 },
-  historySubtitle: { color: '#8198AF', fontSize: 11, lineHeight: 17, marginTop: 5, marginBottom: 18 },
-  historySearch: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 12, paddingRight: 4, height: 38, backgroundColor: '#F1F7F7', borderColor: 'transparent', borderWidth: 1, borderRadius: 22 },
+  historySearch: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 12, paddingRight: 4, minHeight: 40, backgroundColor: '#F0F8F8', borderColor: '#D5EEF0', borderWidth: 1, borderRadius: 22 },
   historySearchInput: { flex: 1, minWidth: 0, fontSize: 12, color: colors.navy, paddingVertical: 0 },
-  historyGrid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -8, marginTop: 8, rowGap: 20 },
-  historyCategory: { width: '25%', alignItems: 'center', gap: 9 },
-  historyIcon: { width: 58, height: 58, borderRadius: 15, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(205,229,232,.55)', boxShadow: '0 4px 8px rgba(8,36,65,.07)' },
-  historyLabel: { color: '#365B7B', fontSize: 9, lineHeight: 13, textAlign: 'center', minHeight: 26, paddingHorizontal: 1 },
+  historyGrid: { flexDirection: 'row', marginHorizontal: -8, marginTop: 18, marginBottom: 19 },
+  historyCategory: { width: '25%', alignItems: 'center', gap: 7, paddingHorizontal: 2 },
+  historyIcon: { width: 52, height: 52, borderRadius: 14, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(205,229,232,.55)' },
+  historyLabel: { color: '#365B7B', fontSize: 10, lineHeight: 14, textAlign: 'center', minHeight: 28, paddingHorizontal: 1 },
+  historyLabelSelected: { color: colors.tealDark, fontWeight: '700' },
+  medicationsLink: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-end', minHeight: 44, gap: 6 },
+  medicationsLinkText: { color: colors.tealDark, fontSize: 12, lineHeight: 18 },
   historyAdd: { width: 44, height: 44 },
   historyAddCircle: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: '#55D4D6', boxShadow: '0 3px 5px rgba(8,36,65,.24)', alignItems: 'center', justifyContent: 'center' },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },

@@ -1,0 +1,3197 @@
+Compiled from "BleSDK.java"
+public class com.jstyle.blesdkv8.Util.BleSDK {
+  public static final int DATA_READ_START;
+
+  public static final int DATA_READ_CONTINUE;
+
+  public static final int DATA_DELETE;
+
+  public static final byte DistanceMode_MILE;
+
+  public static final byte DistanceMode_KM;
+
+  public static final byte TimeMode_12h;
+
+  public static final byte TimeMode_24h;
+
+  public static final byte WristOn_Enable;
+
+  public static final byte WristOn_DisEnable;
+
+  public static final byte TempUnit_C;
+
+  public static final byte TempUnit_F;
+
+  public static final java.lang.String TAG;
+
+  public static boolean isruning;
+
+  protected static boolean Delete_GetDetailSleepData;
+
+  protected static boolean GetPPIData;
+
+  private static boolean GetDetailActivityDataWithMode;
+
+  protected static boolean GetTemperature_historyDataWithMode;
+
+  public static boolean StartDeviceMeasurementWithType;
+
+  static boolean setECGRealtimeDuringHRVEnable;
+
+  protected static boolean GetTotalActivityDataWithMode;
+
+  private static boolean readhrv;
+
+  private static boolean readgetObtainDetailedSleepData;
+
+  protected static boolean GetStaticHRWithMode;
+
+  protected static boolean GetDynamicHRWithMode;
+
+  protected static boolean Obtain_The_data_of_manual_blood_oxygen_test;
+
+  private static boolean FindActivityMode;
+
+  protected static boolean GetActivityModeDataWithMode;
+
+  public static boolean startBloodsugar;
+
+  protected static boolean deleteAlarmClock;
+
+  public com.jstyle.blesdkv8.Util.BleSDK();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  private static byte[] getByteArray(float);
+    Code:
+       0: fload_0
+       1: invokestatic  #2                  // Method java/lang/Float.floatToIntBits:(F)I
+       4: istore_1
+       5: iload_1
+       6: invokestatic  #3                  // Method getByteArrays:(I)[B
+       9: areturn
+
+  public static byte[] getByteArrays(int);
+    Code:
+       0: iconst_4
+       1: newarray       byte
+       3: astore_1
+       4: aload_1
+       5: iconst_3
+       6: iload_0
+       7: ldc           #4                  // int -16777216
+       9: iand
+      10: bipush        24
+      12: ishr
+      13: i2b
+      14: bastore
+      15: aload_1
+      16: iconst_2
+      17: iload_0
+      18: ldc           #5                  // int 16711680
+      20: iand
+      21: bipush        16
+      23: ishr
+      24: i2b
+      25: bastore
+      26: aload_1
+      27: iconst_1
+      28: iload_0
+      29: ldc           #6                  // int 65280
+      31: iand
+      32: bipush        8
+      34: ishr
+      35: i2b
+      36: bastore
+      37: aload_1
+      38: iconst_0
+      39: iload_0
+      40: sipush        255
+      43: iand
+      44: i2b
+      45: bastore
+      46: aload_1
+      47: areturn
+
+  public static void DataParsingWithData(byte[], com.jstyle.blesdkv8.callback.DataListener2301);
+    Code:
+       0: new           #7                  // class java/util/HashMap
+       3: dup
+       4: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+       7: astore_2
+       8: aload_0
+       9: iconst_0
+      10: baload
+      11: tableswitch   { // -2 to 120
+                    -2: 3048
+                    -1: 3059
+                     0: 3059
+                     1: 556
+                     2: 516
+                     3: 924
+                     4: 938
+                     5: 544
+                     6: 3059
+                     7: 951
+                     8: 3059
+                     9: 595
+                    10: 3059
+                    11: 3059
+                    12: 3059
+                    13: 3059
+                    14: 3059
+                    15: 3059
+                    16: 3059
+                    17: 3059
+                    18: 660
+                    19: 608
+                    20: 911
+                    21: 3059
+                    22: 3059
+                    23: 3059
+                    24: 1043
+                    25: 2697
+                    26: 3059
+                    27: 3059
+                    28: 3059
+                    29: 3059
+                    30: 3059
+                    31: 3059
+                    32: 3059
+                    33: 3059
+                    34: 621
+                    35: 2942
+                    36: 3059
+                    37: 2988
+                    38: 3002
+                    39: 634
+                    40: 1116
+                    41: 3059
+                    42: 530
+                    43: 647
+                    44: 3059
+                    45: 3059
+                    46: 672
+                    47: 3059
+                    48: 3059
+                    49: 3059
+                    50: 3059
+                    51: 3059
+                    52: 3059
+                    53: 3059
+                    54: 3059
+                    55: 3059
+                    56: 3059
+                    57: 3059
+                    58: 2353
+                    59: 3059
+                    60: 3059
+                    61: 1056
+                    62: 1070
+                    63: 3059
+                    64: 3059
+                    65: 569
+                    66: 582
+                    67: 3059
+                    68: 3059
+                    69: 3059
+                    70: 3059
+                    71: 3059
+                    72: 3059
+                    73: 3059
+                    74: 3059
+                    75: 3059
+                    76: 3059
+                    77: 3059
+                    78: 3059
+                    79: 3059
+                    80: 3059
+                    81: 684
+                    82: 717
+                    83: 750
+                    84: 783
+                    85: 816
+                    86: 849
+                    87: 2955
+                    88: 3059
+                    89: 3059
+                    90: 3059
+                    91: 3059
+                    92: 1083
+                    93: 3059
+                    94: 3059
+                    95: 3059
+                    96: 3059
+                    97: 3059
+                    98: 977
+                    99: 3015
+                   100: 3059
+                   101: 3059
+                   102: 1010
+                   103: 3059
+                   104: 3059
+                   105: 3059
+                   106: 3059
+                   107: 880
+                   108: 3059
+                   109: 3059
+                   110: 3059
+                   111: 3059
+                   112: 3059
+                   113: 3059
+                   114: 3059
+                   115: 3059
+                   116: 3059
+                   117: 3059
+                   118: 3059
+                   119: 3059
+                   120: 2250
+               default: 3059
+          }
+     516: aload_1
+     517: ldc           #10                 // String 3
+     519: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+     522: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     527: goto          3059
+     530: aload_1
+     531: ldc           #13                 // String 17
+     533: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+     536: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     541: goto          3059
+     544: aload_1
+     545: invokestatic  #14                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMacSuccessful:()Ljava/util/Map;
+     548: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     553: goto          3059
+     556: aload_1
+     557: aload_0
+     558: invokestatic  #15                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setTimeSuccessful:([B)Ljava/util/Map;
+     561: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     566: goto          3059
+     569: aload_1
+     570: aload_0
+     571: invokestatic  #16                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getDeviceTime:([B)Ljava/util/Map;
+     574: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     579: goto          3059
+     582: aload_1
+     583: aload_0
+     584: invokestatic  #17                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getUserInfo:([B)Ljava/util/Map;
+     587: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     592: goto          3059
+     595: aload_1
+     596: aload_0
+     597: invokestatic  #18                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getActivityData:([B)Ljava/util/Map;
+     600: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     605: goto          3059
+     608: aload_1
+     609: aload_0
+     610: invokestatic  #19                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getDeviceBattery:([B)Ljava/util/Map;
+     613: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     618: goto          3059
+     621: aload_1
+     622: aload_0
+     623: invokestatic  #20                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getDeviceAddress:([B)Ljava/util/Map;
+     626: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     631: goto          3059
+     634: aload_1
+     635: aload_0
+     636: invokestatic  #21                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getDeviceVersion:([B)Ljava/util/Map;
+     639: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     644: goto          3059
+     647: aload_1
+     648: aload_0
+     649: invokestatic  #22                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getAutoHeart:([B)Ljava/util/Map;
+     652: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     657: goto          3059
+     660: aload_1
+     661: invokestatic  #23                 // Method com/jstyle/blesdkv8/other/ResolveUtil.Reset:()Ljava/util/Map;
+     664: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     669: goto          3059
+     672: aload_1
+     673: invokestatic  #24                 // Method com/jstyle/blesdkv8/other/ResolveUtil.MCUReset:()Ljava/util/Map;
+     676: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     681: goto          3059
+     684: getstatic     #25                 // Field GetTotalActivityDataWithMode:Z
+     687: ifeq          704
+     690: aload_1
+     691: ldc           #26                 // String 85
+     693: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+     696: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     701: goto          3059
+     704: aload_1
+     705: aload_0
+     706: invokestatic  #27                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getTotalStepData:([B)Ljava/util/Map;
+     709: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     714: goto          3059
+     717: getstatic     #28                 // Field GetDetailActivityDataWithMode:Z
+     720: ifeq          737
+     723: aload_1
+     724: ldc           #29                 // String 93
+     726: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+     729: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     734: goto          3059
+     737: aload_1
+     738: aload_0
+     739: invokestatic  #30                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getDetailData:([B)Ljava/util/Map;
+     742: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     747: goto          3059
+     750: getstatic     #31                 // Field Delete_GetDetailSleepData:Z
+     753: ifeq          770
+     756: aload_1
+     757: ldc           #32                 // String 94
+     759: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+     762: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     767: goto          3059
+     770: aload_1
+     771: aload_0
+     772: invokestatic  #33                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getSleepData:([B)Ljava/util/Map;
+     775: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     780: goto          3059
+     783: getstatic     #34                 // Field GetDynamicHRWithMode:Z
+     786: ifeq          803
+     789: aload_1
+     790: ldc           #35                 // String 90
+     792: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+     795: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     800: goto          3059
+     803: aload_1
+     804: aload_0
+     805: invokestatic  #36                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getHeartData:([B)Ljava/util/Map;
+     808: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     813: goto          3059
+     816: getstatic     #37                 // Field GetStaticHRWithMode:Z
+     819: ifeq          836
+     822: aload_1
+     823: ldc           #38                 // String 89
+     825: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+     828: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     833: goto          3059
+     836: aload_1
+     837: aload_0
+     838: invokestatic  #39                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getOnceHeartData:([B)Ljava/util/Map;
+     841: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     846: goto          3059
+     849: getstatic     #40                 // Field readhrv:Z
+     852: ifeq          868
+     855: aload_1
+     856: aload_0
+     857: invokestatic  #41                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getHrvTestData:([B)Ljava/util/Map;
+     860: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     865: goto          3059
+     868: aload_1
+     869: invokestatic  #42                 // Method com/jstyle/blesdkv8/other/ResolveUtil.DeleteHrv:()Ljava/util/Map;
+     872: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     877: goto          3059
+     880: getstatic     #43                 // Field readgetObtainDetailedSleepData:Z
+     883: ifeq          899
+     886: aload_1
+     887: aload_0
+     888: invokestatic  #44                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getObtainDetailedSleepData:([B)Ljava/util/Map;
+     891: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     896: goto          3059
+     899: aload_1
+     900: invokestatic  #45                 // Method com/jstyle/blesdkv8/other/ResolveUtil.DeletesLEEP:()Ljava/util/Map;
+     903: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     908: goto          3059
+     911: aload_1
+     912: aload_0
+     913: invokestatic  #46                 // Method com/jstyle/blesdkv8/other/ResolveUtil.Temperature_3NTC:([B)Ljava/util/Map;
+     916: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     921: goto          3059
+     924: aload_1
+     925: ldc           #47                 // String 124
+     927: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+     930: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     935: goto          3059
+     938: aload_1
+     939: aload_0
+     940: invokestatic  #48                 // Method com/jstyle/blesdkv8/other/ResolveUtil.GetBasic_parameters_of_equipment:([B)Ljava/util/Map;
+     943: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     948: goto          3059
+     951: getstatic     #49                 // Field setECGRealtimeDuringHRVEnable:Z
+     954: ifeq          3059
+     957: aload_0
+     958: arraylength
+     959: bipush        16
+     961: if_icmple     3059
+     964: aload_1
+     965: aload_0
+     966: invokestatic  #50                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getECG:([B)Ljava/util/Map;
+     969: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     974: goto          3059
+     977: getstatic     #51                 // Field GetTemperature_historyDataWithMode:Z
+     980: ifeq          997
+     983: aload_1
+     984: ldc           #52                 // String 91
+     986: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+     989: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+     994: goto          3059
+     997: aload_1
+     998: aload_0
+     999: invokestatic  #53                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getTempData:([B)Ljava/util/Map;
+    1002: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    1007: goto          3059
+    1010: getstatic     #54                 // Field Obtain_The_data_of_manual_blood_oxygen_test:Z
+    1013: ifeq          1030
+    1016: aload_1
+    1017: ldc           #55                 // String 83
+    1019: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+    1022: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    1027: goto          3059
+    1030: aload_1
+    1031: aload_0
+    1032: invokestatic  #56                 // Method com/jstyle/blesdkv8/other/ResolveUtil.GetAutomaticSpo2Monitoring:([B)Ljava/util/Map;
+    1035: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    1040: goto          3059
+    1043: aload_1
+    1044: aload_0
+    1045: invokestatic  #57                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getActivityExerciseData:([B)Ljava/util/Map;
+    1048: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    1053: goto          3059
+    1056: aload_1
+    1057: ldc           #58                 // String 116
+    1059: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+    1062: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    1067: goto          3059
+    1070: aload_1
+    1071: aload_0
+    1072: invokestatic  #59                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getDeviceName:([B)Ljava/util/Map;
+    1075: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    1080: goto          3059
+    1083: getstatic     #60                 // Field GetActivityModeDataWithMode:Z
+    1086: ifeq          1103
+    1089: aload_1
+    1090: ldc           #61                 // String 88
+    1092: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+    1095: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    1100: goto          3059
+    1103: aload_1
+    1104: aload_0
+    1105: invokestatic  #62                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getExerciseData:([B)Ljava/util/Map;
+    1108: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    1113: goto          3059
+    1116: getstatic     #63                 // Field StartDeviceMeasurementWithType:Z
+    1119: ifeq          2063
+    1122: new           #7                  // class java/util/HashMap
+    1125: dup
+    1126: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    1129: astore_3
+    1130: aload_0
+    1131: iconst_1
+    1132: baload
+    1133: tableswitch   { // 1 to 3
+                     1: 1160
+                     2: 1461
+                     3: 1762
+               default: 2060
+          }
+    1160: aload_3
+    1161: ldc           #65                 // String dataType
+    1163: ldc           #66                 // String 73
+    1165: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1170: pop
+    1171: aload_3
+    1172: ldc           #68                 // String dataEnd
+    1174: iconst_1
+    1175: invokestatic  #69                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+    1178: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1183: pop
+    1184: new           #7                  // class java/util/HashMap
+    1187: dup
+    1188: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    1191: astore        4
+    1193: aload         4
+    1195: ldc           #70                 // String Type
+    1197: new           #71                 // class java/lang/StringBuilder
+    1200: dup
+    1201: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1204: aload_0
+    1205: iconst_1
+    1206: baload
+    1207: iconst_0
+    1208: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1211: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1214: ldc           #75                 // String
+    1216: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1219: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1222: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1227: pop
+    1228: aload         4
+    1230: ldc           #78                 // String heartRate
+    1232: new           #71                 // class java/lang/StringBuilder
+    1235: dup
+    1236: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1239: aload_0
+    1240: iconst_2
+    1241: baload
+    1242: iconst_0
+    1243: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1246: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1249: ldc           #75                 // String
+    1251: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1254: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1257: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1262: pop
+    1263: aload         4
+    1265: ldc           #79                 // String Blood_oxygen
+    1267: new           #71                 // class java/lang/StringBuilder
+    1270: dup
+    1271: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1274: aload_0
+    1275: iconst_3
+    1276: baload
+    1277: iconst_0
+    1278: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1281: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1284: ldc           #75                 // String
+    1286: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1289: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1292: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1297: pop
+    1298: aload         4
+    1300: ldc           #80                 // String hrv
+    1302: new           #71                 // class java/lang/StringBuilder
+    1305: dup
+    1306: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1309: aload_0
+    1310: iconst_4
+    1311: baload
+    1312: iconst_0
+    1313: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1316: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1319: ldc           #75                 // String
+    1321: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1324: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1327: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1332: pop
+    1333: aload         4
+    1335: ldc           #81                 // String stress
+    1337: new           #71                 // class java/lang/StringBuilder
+    1340: dup
+    1341: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1344: aload_0
+    1345: iconst_5
+    1346: baload
+    1347: iconst_0
+    1348: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1351: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1354: ldc           #75                 // String
+    1356: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1359: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1362: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1367: pop
+    1368: aload         4
+    1370: ldc           #82                 // String highPressure
+    1372: new           #71                 // class java/lang/StringBuilder
+    1375: dup
+    1376: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1379: aload_0
+    1380: bipush        6
+    1382: baload
+    1383: iconst_0
+    1384: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1387: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1390: ldc           #75                 // String
+    1392: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1395: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1398: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1403: pop
+    1404: aload         4
+    1406: ldc           #83                 // String lowPressure
+    1408: new           #71                 // class java/lang/StringBuilder
+    1411: dup
+    1412: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1415: aload_0
+    1416: bipush        7
+    1418: baload
+    1419: iconst_0
+    1420: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1423: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1426: ldc           #75                 // String
+    1428: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1431: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1434: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1439: pop
+    1440: aload_3
+    1441: ldc           #84                 // String dicData
+    1443: aload         4
+    1445: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1450: pop
+    1451: aload_1
+    1452: aload_3
+    1453: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    1458: goto          2060
+    1461: aload_3
+    1462: ldc           #65                 // String dataType
+    1464: ldc           #85                 // String 74
+    1466: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1471: pop
+    1472: aload_3
+    1473: ldc           #68                 // String dataEnd
+    1475: iconst_1
+    1476: invokestatic  #69                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+    1479: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1484: pop
+    1485: new           #7                  // class java/util/HashMap
+    1488: dup
+    1489: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    1492: astore        5
+    1494: aload         5
+    1496: ldc           #70                 // String Type
+    1498: new           #71                 // class java/lang/StringBuilder
+    1501: dup
+    1502: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1505: aload_0
+    1506: iconst_1
+    1507: baload
+    1508: iconst_0
+    1509: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1512: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1515: ldc           #75                 // String
+    1517: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1520: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1523: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1528: pop
+    1529: aload         5
+    1531: ldc           #78                 // String heartRate
+    1533: new           #71                 // class java/lang/StringBuilder
+    1536: dup
+    1537: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1540: aload_0
+    1541: iconst_2
+    1542: baload
+    1543: iconst_0
+    1544: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1547: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1550: ldc           #75                 // String
+    1552: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1555: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1558: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1563: pop
+    1564: aload         5
+    1566: ldc           #79                 // String Blood_oxygen
+    1568: new           #71                 // class java/lang/StringBuilder
+    1571: dup
+    1572: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1575: aload_0
+    1576: iconst_3
+    1577: baload
+    1578: iconst_0
+    1579: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1582: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1585: ldc           #75                 // String
+    1587: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1590: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1593: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1598: pop
+    1599: aload         5
+    1601: ldc           #80                 // String hrv
+    1603: new           #71                 // class java/lang/StringBuilder
+    1606: dup
+    1607: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1610: aload_0
+    1611: iconst_4
+    1612: baload
+    1613: iconst_0
+    1614: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1617: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1620: ldc           #75                 // String
+    1622: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1625: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1628: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1633: pop
+    1634: aload         5
+    1636: ldc           #81                 // String stress
+    1638: new           #71                 // class java/lang/StringBuilder
+    1641: dup
+    1642: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1645: aload_0
+    1646: iconst_5
+    1647: baload
+    1648: iconst_0
+    1649: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1652: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1655: ldc           #75                 // String
+    1657: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1660: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1663: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1668: pop
+    1669: aload         5
+    1671: ldc           #82                 // String highPressure
+    1673: new           #71                 // class java/lang/StringBuilder
+    1676: dup
+    1677: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1680: aload_0
+    1681: bipush        6
+    1683: baload
+    1684: iconst_0
+    1685: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1688: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1691: ldc           #75                 // String
+    1693: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1696: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1699: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1704: pop
+    1705: aload         5
+    1707: ldc           #83                 // String lowPressure
+    1709: new           #71                 // class java/lang/StringBuilder
+    1712: dup
+    1713: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1716: aload_0
+    1717: bipush        7
+    1719: baload
+    1720: iconst_0
+    1721: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1724: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1727: ldc           #75                 // String
+    1729: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1732: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1735: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1740: pop
+    1741: aload_3
+    1742: ldc           #84                 // String dicData
+    1744: aload         5
+    1746: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1751: pop
+    1752: aload_1
+    1753: aload_3
+    1754: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    1759: goto          2060
+    1762: aload_3
+    1763: ldc           #65                 // String dataType
+    1765: ldc           #86                 // String 75
+    1767: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1772: pop
+    1773: aload_3
+    1774: ldc           #68                 // String dataEnd
+    1776: iconst_1
+    1777: invokestatic  #69                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+    1780: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1785: pop
+    1786: new           #7                  // class java/util/HashMap
+    1789: dup
+    1790: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    1793: astore        6
+    1795: aload         6
+    1797: ldc           #70                 // String Type
+    1799: new           #71                 // class java/lang/StringBuilder
+    1802: dup
+    1803: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1806: aload_0
+    1807: iconst_1
+    1808: baload
+    1809: iconst_0
+    1810: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1813: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1816: ldc           #75                 // String
+    1818: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1821: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1824: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1829: pop
+    1830: aload         6
+    1832: ldc           #78                 // String heartRate
+    1834: new           #71                 // class java/lang/StringBuilder
+    1837: dup
+    1838: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1841: aload_0
+    1842: iconst_2
+    1843: baload
+    1844: iconst_0
+    1845: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1848: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1851: ldc           #75                 // String
+    1853: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1856: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1859: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1864: pop
+    1865: aload         6
+    1867: ldc           #79                 // String Blood_oxygen
+    1869: new           #71                 // class java/lang/StringBuilder
+    1872: dup
+    1873: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1876: aload_0
+    1877: iconst_3
+    1878: baload
+    1879: iconst_0
+    1880: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1883: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1886: ldc           #75                 // String
+    1888: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1891: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1894: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1899: pop
+    1900: aload         6
+    1902: ldc           #80                 // String hrv
+    1904: new           #71                 // class java/lang/StringBuilder
+    1907: dup
+    1908: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1911: aload_0
+    1912: iconst_4
+    1913: baload
+    1914: iconst_0
+    1915: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1918: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1921: ldc           #75                 // String
+    1923: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1926: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1929: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1934: pop
+    1935: aload         6
+    1937: ldc           #81                 // String stress
+    1939: new           #71                 // class java/lang/StringBuilder
+    1942: dup
+    1943: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1946: aload_0
+    1947: iconst_5
+    1948: baload
+    1949: iconst_0
+    1950: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1953: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1956: ldc           #75                 // String
+    1958: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1961: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1964: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1969: pop
+    1970: aload         6
+    1972: ldc           #82                 // String highPressure
+    1974: new           #71                 // class java/lang/StringBuilder
+    1977: dup
+    1978: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    1981: aload_0
+    1982: bipush        6
+    1984: baload
+    1985: iconst_0
+    1986: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    1989: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    1992: ldc           #75                 // String
+    1994: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1997: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    2000: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2005: pop
+    2006: aload         6
+    2008: ldc           #83                 // String lowPressure
+    2010: new           #71                 // class java/lang/StringBuilder
+    2013: dup
+    2014: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    2017: aload_0
+    2018: bipush        7
+    2020: baload
+    2021: iconst_0
+    2022: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    2025: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    2028: ldc           #75                 // String
+    2030: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    2033: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    2036: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2041: pop
+    2042: aload_3
+    2043: ldc           #84                 // String dicData
+    2045: aload         6
+    2047: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2052: pop
+    2053: aload_1
+    2054: aload_3
+    2055: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    2060: goto          3059
+    2063: new           #7                  // class java/util/HashMap
+    2066: dup
+    2067: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    2070: astore_3
+    2071: aload_0
+    2072: iconst_1
+    2073: baload
+    2074: tableswitch   { // 1 to 3
+                     1: 2100
+                     2: 2150
+                     3: 2200
+               default: 2247
+          }
+    2100: aload_3
+    2101: ldc           #65                 // String dataType
+    2103: ldc           #87                 // String 76
+    2105: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2110: pop
+    2111: aload_3
+    2112: ldc           #68                 // String dataEnd
+    2114: iconst_1
+    2115: invokestatic  #69                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+    2118: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2123: pop
+    2124: aload_3
+    2125: ldc           #84                 // String dicData
+    2127: new           #7                  // class java/util/HashMap
+    2130: dup
+    2131: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    2134: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2139: pop
+    2140: aload_1
+    2141: aload_3
+    2142: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    2147: goto          2247
+    2150: aload_3
+    2151: ldc           #65                 // String dataType
+    2153: ldc           #88                 // String 77
+    2155: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2160: pop
+    2161: aload_3
+    2162: ldc           #68                 // String dataEnd
+    2164: iconst_1
+    2165: invokestatic  #69                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+    2168: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2173: pop
+    2174: aload_3
+    2175: ldc           #84                 // String dicData
+    2177: new           #7                  // class java/util/HashMap
+    2180: dup
+    2181: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    2184: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2189: pop
+    2190: aload_1
+    2191: aload_3
+    2192: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    2197: goto          2247
+    2200: aload_3
+    2201: ldc           #65                 // String dataType
+    2203: ldc           #89                 // String 78
+    2205: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2210: pop
+    2211: aload_3
+    2212: ldc           #68                 // String dataEnd
+    2214: iconst_1
+    2215: invokestatic  #69                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+    2218: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2223: pop
+    2224: aload_3
+    2225: ldc           #84                 // String dicData
+    2227: new           #7                  // class java/util/HashMap
+    2230: dup
+    2231: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    2234: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2239: pop
+    2240: aload_1
+    2241: aload_3
+    2242: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    2247: goto          3059
+    2250: getstatic     #90                 // Field startBloodsugar:Z
+    2253: ifeq          3059
+    2256: new           #7                  // class java/util/HashMap
+    2259: dup
+    2260: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    2263: astore_3
+    2264: aload_3
+    2265: ldc           #65                 // String dataType
+    2267: ldc           #91                 // String 118
+    2269: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2274: pop
+    2275: aload_3
+    2276: ldc           #68                 // String dataEnd
+    2278: iconst_1
+    2279: invokestatic  #69                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+    2282: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2287: pop
+    2288: new           #7                  // class java/util/HashMap
+    2291: dup
+    2292: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    2295: astore        4
+    2297: aload         4
+    2299: ldc           #70                 // String Type
+    2301: new           #71                 // class java/lang/StringBuilder
+    2304: dup
+    2305: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    2308: aload_0
+    2309: iconst_1
+    2310: baload
+    2311: iconst_0
+    2312: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    2315: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    2318: ldc           #75                 // String
+    2320: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    2323: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    2326: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2331: pop
+    2332: aload_3
+    2333: ldc           #84                 // String dicData
+    2335: aload         4
+    2337: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2342: pop
+    2343: aload_1
+    2344: aload_3
+    2345: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    2350: goto          3059
+    2353: new           #7                  // class java/util/HashMap
+    2356: dup
+    2357: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    2360: astore_3
+    2361: aload_3
+    2362: ldc           #65                 // String dataType
+    2364: ldc           #92                 // String 119
+    2366: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2371: pop
+    2372: aload_3
+    2373: ldc           #68                 // String dataEnd
+    2375: iconst_0
+    2376: invokestatic  #69                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+    2379: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2384: pop
+    2385: new           #7                  // class java/util/HashMap
+    2388: dup
+    2389: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    2392: astore        4
+    2394: aload         4
+    2396: ldc           #93                 // String Time
+    2398: invokestatic  #94                 // Method java/lang/System.currentTimeMillis:()J
+    2401: ldc           #95                 // String yyyy.MM.dd HH:mm:ss
+    2403: invokestatic  #96                 // Method getFormatTimeString:(JLjava/lang/String;)Ljava/lang/String;
+    2406: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2411: pop
+    2412: new           #97                 // class java/util/ArrayList
+    2415: dup
+    2416: invokespecial #98                 // Method java/util/ArrayList."<init>":()V
+    2419: astore        5
+    2421: aload_0
+    2422: arraylength
+    2423: sipush        153
+    2426: if_icmpne     2544
+    2429: aload_0
+    2430: arraylength
+    2431: iconst_3
+    2432: isub
+    2433: newarray       byte
+    2435: astore        6
+    2437: aload_0
+    2438: iconst_3
+    2439: aload         6
+    2441: iconst_0
+    2442: aload         6
+    2444: arraylength
+    2445: invokestatic  #99                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+    2448: iconst_0
+    2449: istore        7
+    2451: iload         7
+    2453: aload         6
+    2455: arraylength
+    2456: iconst_3
+    2457: idiv
+    2458: if_icmpge     2521
+    2461: aload         6
+    2463: iconst_3
+    2464: iload         7
+    2466: imul
+    2467: baload
+    2468: iconst_2
+    2469: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    2472: aload         6
+    2474: iconst_3
+    2475: iload         7
+    2477: imul
+    2478: iconst_1
+    2479: iadd
+    2480: baload
+    2481: iconst_1
+    2482: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    2485: iadd
+    2486: aload         6
+    2488: iconst_3
+    2489: iload         7
+    2491: imul
+    2492: iconst_2
+    2493: iadd
+    2494: baload
+    2495: iconst_0
+    2496: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    2499: iadd
+    2500: istore        8
+    2502: aload         5
+    2504: iload         8
+    2506: invokestatic  #100                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+    2509: invokeinterface #101,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+    2514: pop
+    2515: iinc          7, 1
+    2518: goto          2451
+    2521: aload         4
+    2523: ldc           #102                // String PPG
+    2525: aload         5
+    2527: invokeinterface #103,  1          // InterfaceMethod java/util/List.toArray:()[Ljava/lang/Object;
+    2532: invokestatic  #104                // Method java/util/Arrays.toString:([Ljava/lang/Object;)Ljava/lang/String;
+    2535: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2540: pop
+    2541: goto          2676
+    2544: aload_0
+    2545: arraylength
+    2546: sipush        203
+    2549: if_icmpne     2676
+    2552: aload_0
+    2553: arraylength
+    2554: iconst_3
+    2555: isub
+    2556: newarray       byte
+    2558: astore        6
+    2560: aload_0
+    2561: iconst_3
+    2562: aload         6
+    2564: iconst_0
+    2565: aload         6
+    2567: arraylength
+    2568: invokestatic  #99                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+    2571: iconst_0
+    2572: istore        7
+    2574: iload         7
+    2576: aload         6
+    2578: arraylength
+    2579: iconst_4
+    2580: idiv
+    2581: if_icmpge     2656
+    2584: aload         6
+    2586: iconst_4
+    2587: iload         7
+    2589: imul
+    2590: baload
+    2591: iconst_3
+    2592: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    2595: aload         6
+    2597: iconst_4
+    2598: iload         7
+    2600: imul
+    2601: baload
+    2602: iconst_2
+    2603: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    2606: iadd
+    2607: aload         6
+    2609: iconst_4
+    2610: iload         7
+    2612: imul
+    2613: iconst_1
+    2614: iadd
+    2615: baload
+    2616: iconst_1
+    2617: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    2620: iadd
+    2621: aload         6
+    2623: iconst_4
+    2624: iload         7
+    2626: imul
+    2627: iconst_2
+    2628: iadd
+    2629: baload
+    2630: iconst_0
+    2631: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    2634: iadd
+    2635: istore        8
+    2637: aload         5
+    2639: iload         8
+    2641: invokestatic  #100                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+    2644: invokeinterface #101,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+    2649: pop
+    2650: iinc          7, 1
+    2653: goto          2574
+    2656: aload         4
+    2658: ldc           #102                // String PPG
+    2660: aload         5
+    2662: invokeinterface #103,  1          // InterfaceMethod java/util/List.toArray:()[Ljava/lang/Object;
+    2667: invokestatic  #104                // Method java/util/Arrays.toString:([Ljava/lang/Object;)Ljava/lang/String;
+    2670: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2675: pop
+    2676: aload_3
+    2677: ldc           #84                 // String dicData
+    2679: aload         4
+    2681: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2686: pop
+    2687: aload_1
+    2688: aload_3
+    2689: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    2694: goto          3059
+    2697: getstatic     #105                // Field FindActivityMode:Z
+    2700: ifeq          2840
+    2703: new           #7                  // class java/util/HashMap
+    2706: dup
+    2707: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    2710: astore        6
+    2712: aload         6
+    2714: ldc           #65                 // String dataType
+    2716: ldc           #106                // String 120
+    2718: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2723: pop
+    2724: aload         6
+    2726: ldc           #68                 // String dataEnd
+    2728: iconst_1
+    2729: invokestatic  #69                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+    2732: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2737: pop
+    2738: new           #7                  // class java/util/HashMap
+    2741: dup
+    2742: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    2745: astore        7
+    2747: aload         7
+    2749: ldc           #70                 // String Type
+    2751: new           #71                 // class java/lang/StringBuilder
+    2754: dup
+    2755: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    2758: aload_0
+    2759: iconst_1
+    2760: baload
+    2761: iconst_0
+    2762: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    2765: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    2768: ldc           #75                 // String
+    2770: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    2773: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    2776: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2781: pop
+    2782: aload         7
+    2784: ldc           #107                // String Status
+    2786: new           #71                 // class java/lang/StringBuilder
+    2789: dup
+    2790: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    2793: aload_0
+    2794: iconst_2
+    2795: baload
+    2796: iconst_0
+    2797: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    2800: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    2803: ldc           #75                 // String
+    2805: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    2808: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    2811: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2816: pop
+    2817: aload         6
+    2819: ldc           #84                 // String dicData
+    2821: aload         7
+    2823: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2828: pop
+    2829: aload_1
+    2830: aload         6
+    2832: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    2837: goto          3059
+    2840: new           #7                  // class java/util/HashMap
+    2843: dup
+    2844: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    2847: astore        6
+    2849: aload         6
+    2851: ldc           #65                 // String dataType
+    2853: ldc           #108                // String 30
+    2855: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2860: pop
+    2861: aload         6
+    2863: ldc           #68                 // String dataEnd
+    2865: iconst_1
+    2866: invokestatic  #69                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+    2869: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2874: pop
+    2875: new           #7                  // class java/util/HashMap
+    2878: dup
+    2879: invokespecial #8                  // Method java/util/HashMap."<init>":()V
+    2882: astore        7
+    2884: aload         7
+    2886: ldc           #109                // String enterActivityModeSuccess
+    2888: new           #71                 // class java/lang/StringBuilder
+    2891: dup
+    2892: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+    2895: aload_0
+    2896: iconst_1
+    2897: baload
+    2898: iconst_0
+    2899: invokestatic  #73                 // Method com/jstyle/blesdkv8/other/ResolveUtil.getValue:(BI)I
+    2902: invokevirtual #74                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+    2905: ldc           #75                 // String
+    2907: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    2910: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    2913: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2918: pop
+    2919: aload         6
+    2921: ldc           #84                 // String dicData
+    2923: aload         7
+    2925: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    2930: pop
+    2931: aload_1
+    2932: aload         6
+    2934: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    2939: goto          3059
+    2942: aload_1
+    2943: aload_0
+    2944: invokestatic  #110                // Method com/jstyle/blesdkv8/other/ResolveUtil.updateClockSuccessful:([B)Ljava/util/Map;
+    2947: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    2952: goto          3059
+    2955: getstatic     #111                // Field deleteAlarmClock:Z
+    2958: ifeq          2975
+    2961: aload_1
+    2962: ldc           #112                // String 87
+    2964: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+    2967: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    2972: goto          3059
+    2975: aload_1
+    2976: aload_0
+    2977: invokestatic  #113                // Method com/jstyle/blesdkv8/other/ResolveUtil.getClockData:([B)Ljava/util/Map;
+    2980: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    2985: goto          3059
+    2988: aload_1
+    2989: ldc           #114                // String 22
+    2991: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+    2994: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    2999: goto          3059
+    3002: aload_1
+    3003: aload_0
+    3004: invokestatic  #115                // Method com/jstyle/blesdkv8/other/ResolveUtil.getActivityAlarm:([B)Ljava/util/Map;
+    3007: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    3012: goto          3059
+    3015: getstatic     #116                // Field GetPPIData:Z
+    3018: ifeq          3034
+    3021: aload_1
+    3022: aload_0
+    3023: invokestatic  #117                // Method com/jstyle/blesdkv8/other/ResolveUtil.getppiData:([B)Ljava/util/Map;
+    3026: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    3031: goto          3059
+    3034: aload_1
+    3035: ldc           #118                // String 128
+    3037: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+    3040: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    3045: goto          3059
+    3048: aload_1
+    3049: ldc           #119                // String 129
+    3051: invokestatic  #11                 // Method com/jstyle/blesdkv8/other/ResolveUtil.setMethodSuccessful:(Ljava/lang/String;)Ljava/util/Map;
+    3054: invokeinterface #12,  2           // InterfaceMethod com/jstyle/blesdkv8/callback/DataListener2301.dataCallback:(Ljava/util/Map;)V
+    3059: return
+
+  public static byte[] GetDetailSleepDataWithMode(byte, java.lang.String);
+    Code:
+       0: bipush        -103
+       2: iload_0
+       3: if_icmpne     10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #31                 // Field Delete_GetDetailSleepData:Z
+      14: bipush        16
+      16: newarray       byte
+      18: astore_2
+      19: aload_2
+      20: iconst_0
+      21: bipush        83
+      23: bastore
+      24: aload_2
+      25: iconst_1
+      26: iload_0
+      27: bastore
+      28: aload_2
+      29: aload_1
+      30: invokestatic  #121                // Method insertDateValue:([BLjava/lang/String;)V
+      33: aload_2
+      34: invokestatic  #122                // Method crcValue:([B)V
+      37: aload_2
+      38: areturn
+
+  public static byte[] GetPPI(byte, java.lang.String);
+    Code:
+       0: bipush        -103
+       2: iload_0
+       3: if_icmpeq     10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #116                // Field GetPPIData:Z
+      14: bipush        16
+      16: newarray       byte
+      18: astore_2
+      19: aload_2
+      20: iconst_0
+      21: bipush        99
+      23: bastore
+      24: aload_2
+      25: iconst_1
+      26: iload_0
+      27: bastore
+      28: aload_2
+      29: aload_1
+      30: invokestatic  #121                // Method insertDateValue:([BLjava/lang/String;)V
+      33: aload_2
+      34: invokestatic  #122                // Method crcValue:([B)V
+      37: aload_2
+      38: areturn
+
+  public static byte[] RealTimeStep(boolean, boolean);
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_2
+       5: aload_2
+       6: iconst_0
+       7: bipush        9
+       9: bastore
+      10: aload_2
+      11: iconst_1
+      12: iload_0
+      13: ifeq          20
+      16: iconst_1
+      17: goto          21
+      20: iconst_0
+      21: i2b
+      22: bastore
+      23: aload_2
+      24: iconst_2
+      25: iload_1
+      26: ifeq          33
+      29: iconst_1
+      30: goto          34
+      33: iconst_0
+      34: i2b
+      35: bastore
+      36: aload_2
+      37: invokestatic  #122                // Method crcValue:([B)V
+      40: aload_2
+      41: areturn
+
+  public static byte[] SetPersonalInfo(com.jstyle.blesdkv8.model.MyPersonalInfo);
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_1
+       5: aload_0
+       6: invokevirtual #123                // Method com/jstyle/blesdkv8/model/MyPersonalInfo.getSex:()I
+       9: istore_2
+      10: aload_0
+      11: invokevirtual #124                // Method com/jstyle/blesdkv8/model/MyPersonalInfo.getAge:()I
+      14: istore_3
+      15: aload_0
+      16: invokevirtual #125                // Method com/jstyle/blesdkv8/model/MyPersonalInfo.getHeight:()I
+      19: istore        4
+      21: aload_0
+      22: invokevirtual #126                // Method com/jstyle/blesdkv8/model/MyPersonalInfo.getWeight:()I
+      25: istore        5
+      27: aload_0
+      28: invokevirtual #127                // Method com/jstyle/blesdkv8/model/MyPersonalInfo.getStepLength:()I
+      31: istore        6
+      33: aload_1
+      34: iconst_0
+      35: iconst_2
+      36: bastore
+      37: aload_1
+      38: iconst_1
+      39: iload_2
+      40: i2b
+      41: bastore
+      42: aload_1
+      43: iconst_2
+      44: iload_3
+      45: i2b
+      46: bastore
+      47: aload_1
+      48: iconst_3
+      49: iload         4
+      51: i2b
+      52: bastore
+      53: aload_1
+      54: iconst_4
+      55: iload         5
+      57: i2b
+      58: bastore
+      59: aload_1
+      60: iconst_5
+      61: iload         6
+      63: i2b
+      64: bastore
+      65: aload_1
+      66: invokestatic  #122                // Method crcValue:([B)V
+      69: aload_1
+      70: areturn
+
+  public static byte[] GetPersonalInfo();
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_0
+       5: aload_0
+       6: iconst_0
+       7: bipush        66
+       9: bastore
+      10: aload_0
+      11: invokestatic  #122                // Method crcValue:([B)V
+      14: aload_0
+      15: areturn
+
+  public static byte[] SetDeviceTime(com.jstyle.blesdkv8.model.MyDeviceTime);
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_1
+       5: invokestatic  #128                // Method com/jstyle/blesdkv8/other/ResolveUtil.getCurrentTimeZone:()Ljava/lang/String;
+       8: astore_2
+       9: aload_2
+      10: iconst_3
+      11: invokevirtual #129                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      14: astore_3
+      15: iconst_0
+      16: istore        4
+      18: aload_3
+      19: ldc           #130                // String -
+      21: invokevirtual #131                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      24: ifeq          51
+      27: aload_3
+      28: ldc           #130                // String -
+      30: ldc           #75                 // String
+      32: invokevirtual #132                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      35: astore_3
+      36: aload_3
+      37: invokestatic  #133                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      40: invokestatic  #134                // Method java/lang/Byte.valueOf:(Ljava/lang/String;)Ljava/lang/Byte;
+      43: invokevirtual #135                // Method java/lang/Byte.byteValue:()B
+      46: istore        4
+      48: goto          65
+      51: aload_3
+      52: invokestatic  #134                // Method java/lang/Byte.valueOf:(Ljava/lang/String;)Ljava/lang/Byte;
+      55: invokevirtual #135                // Method java/lang/Byte.byteValue:()B
+      58: sipush        128
+      61: iadd
+      62: i2b
+      63: istore        4
+      65: aload_0
+      66: invokevirtual #136                // Method com/jstyle/blesdkv8/model/MyDeviceTime.getYear:()I
+      69: istore        5
+      71: aload_0
+      72: invokevirtual #137                // Method com/jstyle/blesdkv8/model/MyDeviceTime.getMonth:()I
+      75: istore        6
+      77: aload_0
+      78: invokevirtual #138                // Method com/jstyle/blesdkv8/model/MyDeviceTime.getDay:()I
+      81: istore        7
+      83: aload_0
+      84: invokevirtual #139                // Method com/jstyle/blesdkv8/model/MyDeviceTime.getHour:()I
+      87: istore        8
+      89: aload_0
+      90: invokevirtual #140                // Method com/jstyle/blesdkv8/model/MyDeviceTime.getMinute:()I
+      93: istore        9
+      95: aload_0
+      96: invokevirtual #141                // Method com/jstyle/blesdkv8/model/MyDeviceTime.getSecond:()I
+      99: istore        10
+     101: aload_1
+     102: iconst_0
+     103: iconst_1
+     104: bastore
+     105: aload_1
+     106: iconst_1
+     107: iload         5
+     109: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+     112: bastore
+     113: aload_1
+     114: iconst_2
+     115: iload         6
+     117: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+     120: bastore
+     121: aload_1
+     122: iconst_3
+     123: iload         7
+     125: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+     128: bastore
+     129: aload_1
+     130: iconst_4
+     131: iload         8
+     133: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+     136: bastore
+     137: aload_1
+     138: iconst_5
+     139: iload         9
+     141: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+     144: bastore
+     145: aload_1
+     146: bipush        6
+     148: iload         10
+     150: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+     153: bastore
+     154: aload_1
+     155: bipush        8
+     157: iload         4
+     159: bastore
+     160: aload_1
+     161: invokestatic  #122                // Method crcValue:([B)V
+     164: aload_1
+     165: areturn
+
+  public static byte[] GetDeviceTime();
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_0
+       5: aload_0
+       6: iconst_0
+       7: bipush        65
+       9: bastore
+      10: aload_0
+      11: invokestatic  #122                // Method crcValue:([B)V
+      14: aload_0
+      15: areturn
+
+  public static byte[] GetDetailActivityDataWithMode(byte, java.lang.String);
+    Code:
+       0: bipush        -103
+       2: iload_0
+       3: if_icmpne     10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #28                 // Field GetDetailActivityDataWithMode:Z
+      14: bipush        16
+      16: newarray       byte
+      18: astore_2
+      19: aload_2
+      20: iconst_0
+      21: bipush        82
+      23: bastore
+      24: aload_2
+      25: iconst_1
+      26: iload_0
+      27: bastore
+      28: aload_2
+      29: aload_1
+      30: invokestatic  #121                // Method insertDateValue:([BLjava/lang/String;)V
+      33: aload_2
+      34: invokestatic  #122                // Method crcValue:([B)V
+      37: aload_2
+      38: areturn
+
+  public static byte[] GetTemperature_historyData(byte, java.lang.String);
+    Code:
+       0: bipush        -103
+       2: iload_0
+       3: if_icmpne     10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #51                 // Field GetTemperature_historyDataWithMode:Z
+      14: bipush        16
+      16: newarray       byte
+      18: astore_2
+      19: aload_2
+      20: iconst_0
+      21: bipush        98
+      23: bastore
+      24: aload_2
+      25: iconst_1
+      26: iload_0
+      27: bastore
+      28: aload_2
+      29: aload_1
+      30: invokestatic  #121                // Method insertDateValue:([BLjava/lang/String;)V
+      33: aload_2
+      34: invokestatic  #122                // Method crcValue:([B)V
+      37: aload_2
+      38: areturn
+
+  public static byte[] SetDeviceMeasurementWithType(com.jstyle.blesdkv8.model.AutoTestMode, long, boolean);
+    Code:
+       0: iload_3
+       1: putstatic     #63                 // Field StartDeviceMeasurementWithType:Z
+       4: bipush        16
+       6: newarray       byte
+       8: astore        4
+      10: aload         4
+      12: iconst_0
+      13: bipush        40
+      15: bastore
+      16: getstatic     #143                // Field com/jstyle/blesdkv8/Util/BleSDK$1.$SwitchMap$com$jstyle$blesdkv8$model$AutoTestMode:[I
+      19: aload_0
+      20: invokevirtual #144                // Method com/jstyle/blesdkv8/model/AutoTestMode.ordinal:()I
+      23: iaload
+      24: tableswitch   { // 1 to 4
+                     1: 56
+                     2: 64
+                     3: 72
+                     4: 80
+               default: 91
+          }
+      56: aload         4
+      58: iconst_1
+      59: iconst_1
+      60: bastore
+      61: goto          91
+      64: aload         4
+      66: iconst_1
+      67: iconst_2
+      68: bastore
+      69: goto          91
+      72: aload         4
+      74: iconst_1
+      75: iconst_3
+      76: bastore
+      77: goto          91
+      80: aload         4
+      82: iconst_1
+      83: iconst_4
+      84: bastore
+      85: aload         4
+      87: bipush        6
+      89: iconst_1
+      90: bastore
+      91: aload         4
+      93: iconst_2
+      94: iload_3
+      95: ifeq          102
+      98: iconst_1
+      99: goto          103
+     102: iconst_0
+     103: bastore
+     104: aload         4
+     106: iconst_4
+     107: lload_1
+     108: ldc2_w        #145                // long 255l
+     111: land
+     112: l2i
+     113: i2b
+     114: bastore
+     115: aload         4
+     117: iconst_5
+     118: lload_1
+     119: bipush        8
+     121: lshr
+     122: ldc2_w        #145                // long 255l
+     125: land
+     126: l2i
+     127: i2b
+     128: bastore
+     129: aload         4
+     131: invokestatic  #122                // Method crcValue:([B)V
+     134: aload         4
+     136: areturn
+
+  public static byte[] setECGRealtimeDuringHRVEnabled(boolean);
+    Code:
+       0: iload_0
+       1: putstatic     #49                 // Field setECGRealtimeDuringHRVEnable:Z
+       4: bipush        16
+       6: newarray       byte
+       8: astore_1
+       9: aload_1
+      10: iconst_0
+      11: bipush        7
+      13: bastore
+      14: aload_1
+      15: iconst_1
+      16: iload_0
+      17: ifeq          24
+      20: iconst_1
+      21: goto          25
+      24: iconst_0
+      25: bastore
+      26: aload_1
+      27: invokestatic  #122                // Method crcValue:([B)V
+      30: aload_1
+      31: areturn
+
+  public static byte[] SetAutomaticHRMonitoring(com.jstyle.blesdkv8.model.MyAutomaticHRMonitoring, com.jstyle.blesdkv8.model.AutoMode);
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_2
+       5: aload_0
+       6: invokevirtual #147                // Method com/jstyle/blesdkv8/model/MyAutomaticHRMonitoring.getTime:()I
+       9: istore_3
+      10: aload_2
+      11: iconst_0
+      12: bipush        42
+      14: bastore
+      15: aload_2
+      16: iconst_1
+      17: aload_0
+      18: invokevirtual #148                // Method com/jstyle/blesdkv8/model/MyAutomaticHRMonitoring.getOpen:()I
+      21: i2b
+      22: bastore
+      23: aload_2
+      24: iconst_2
+      25: aload_0
+      26: invokevirtual #149                // Method com/jstyle/blesdkv8/model/MyAutomaticHRMonitoring.getStartHour:()I
+      29: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+      32: bastore
+      33: aload_2
+      34: iconst_3
+      35: aload_0
+      36: invokevirtual #150                // Method com/jstyle/blesdkv8/model/MyAutomaticHRMonitoring.getStartMinute:()I
+      39: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+      42: bastore
+      43: aload_2
+      44: iconst_4
+      45: aload_0
+      46: invokevirtual #151                // Method com/jstyle/blesdkv8/model/MyAutomaticHRMonitoring.getEndHour:()I
+      49: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+      52: bastore
+      53: aload_2
+      54: iconst_5
+      55: aload_0
+      56: invokevirtual #152                // Method com/jstyle/blesdkv8/model/MyAutomaticHRMonitoring.getEndMinute:()I
+      59: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+      62: bastore
+      63: aload_2
+      64: bipush        6
+      66: aload_0
+      67: invokevirtual #153                // Method com/jstyle/blesdkv8/model/MyAutomaticHRMonitoring.getWeek:()I
+      70: i2b
+      71: bastore
+      72: aload_2
+      73: bipush        7
+      75: iload_3
+      76: sipush        255
+      79: iand
+      80: i2b
+      81: bastore
+      82: aload_2
+      83: bipush        8
+      85: iload_3
+      86: bipush        8
+      88: ishr
+      89: sipush        255
+      92: iand
+      93: i2b
+      94: bastore
+      95: aconst_null
+      96: aload_1
+      97: if_acmpne     108
+     100: aload_2
+     101: bipush        9
+     103: iconst_1
+     104: bastore
+     105: goto          177
+     108: getstatic     #154                // Field com/jstyle/blesdkv8/Util/BleSDK$1.$SwitchMap$com$jstyle$blesdkv8$model$AutoMode:[I
+     111: aload_1
+     112: invokevirtual #155                // Method com/jstyle/blesdkv8/model/AutoMode.ordinal:()I
+     115: iaload
+     116: tableswitch   { // 1 to 4
+                     1: 148
+                     2: 156
+                     3: 164
+                     4: 172
+               default: 177
+          }
+     148: aload_2
+     149: bipush        9
+     151: iconst_1
+     152: bastore
+     153: goto          177
+     156: aload_2
+     157: bipush        9
+     159: iconst_2
+     160: bastore
+     161: goto          177
+     164: aload_2
+     165: bipush        9
+     167: iconst_3
+     168: bastore
+     169: goto          177
+     172: aload_2
+     173: bipush        9
+     175: iconst_4
+     176: bastore
+     177: aload_2
+     178: invokestatic  #122                // Method crcValue:([B)V
+     181: aload_2
+     182: areturn
+
+  public static byte[] GetAutomatic(com.jstyle.blesdkv8.model.AutoMode);
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_1
+       5: aload_1
+       6: iconst_0
+       7: bipush        43
+       9: bastore
+      10: aconst_null
+      11: aload_0
+      12: if_acmpne     22
+      15: aload_1
+      16: iconst_1
+      17: iconst_1
+      18: bastore
+      19: goto          85
+      22: getstatic     #154                // Field com/jstyle/blesdkv8/Util/BleSDK$1.$SwitchMap$com$jstyle$blesdkv8$model$AutoMode:[I
+      25: aload_0
+      26: invokevirtual #155                // Method com/jstyle/blesdkv8/model/AutoMode.ordinal:()I
+      29: iaload
+      30: tableswitch   { // 1 to 4
+                     1: 60
+                     2: 67
+                     3: 74
+                     4: 81
+               default: 85
+          }
+      60: aload_1
+      61: iconst_1
+      62: iconst_1
+      63: bastore
+      64: goto          85
+      67: aload_1
+      68: iconst_1
+      69: iconst_2
+      70: bastore
+      71: goto          85
+      74: aload_1
+      75: iconst_1
+      76: iconst_3
+      77: bastore
+      78: goto          85
+      81: aload_1
+      82: iconst_1
+      83: iconst_4
+      84: bastore
+      85: aload_1
+      86: invokestatic  #122                // Method crcValue:([B)V
+      89: aload_1
+      90: areturn
+
+  public static byte[] SetSedentaryReminder(com.jstyle.blesdkv8.model.MySedentaryReminder);
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_1
+       5: aload_1
+       6: iconst_0
+       7: bipush        37
+       9: bastore
+      10: aload_1
+      11: iconst_1
+      12: aload_0
+      13: invokevirtual #156                // Method com/jstyle/blesdkv8/model/MySedentaryReminder.getStartHour:()I
+      16: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+      19: bastore
+      20: aload_1
+      21: iconst_2
+      22: aload_0
+      23: invokevirtual #157                // Method com/jstyle/blesdkv8/model/MySedentaryReminder.getStartMinute:()I
+      26: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+      29: bastore
+      30: aload_1
+      31: iconst_3
+      32: aload_0
+      33: invokevirtual #158                // Method com/jstyle/blesdkv8/model/MySedentaryReminder.getEndHour:()I
+      36: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+      39: bastore
+      40: aload_1
+      41: iconst_4
+      42: aload_0
+      43: invokevirtual #159                // Method com/jstyle/blesdkv8/model/MySedentaryReminder.getEndMinute:()I
+      46: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+      49: bastore
+      50: aload_1
+      51: iconst_5
+      52: aload_0
+      53: invokevirtual #160                // Method com/jstyle/blesdkv8/model/MySedentaryReminder.getWeek:()I
+      56: i2b
+      57: bastore
+      58: aload_1
+      59: bipush        6
+      61: aload_0
+      62: invokevirtual #161                // Method com/jstyle/blesdkv8/model/MySedentaryReminder.getIntervalTime:()I
+      65: i2b
+      66: bastore
+      67: aload_1
+      68: bipush        7
+      70: aload_0
+      71: invokevirtual #162                // Method com/jstyle/blesdkv8/model/MySedentaryReminder.getLeastStep:()I
+      74: sipush        255
+      77: iand
+      78: i2b
+      79: bastore
+      80: aload_1
+      81: bipush        8
+      83: aload_0
+      84: invokevirtual #163                // Method com/jstyle/blesdkv8/model/MySedentaryReminder.isEnable:()Z
+      87: ifeq          94
+      90: iconst_1
+      91: goto          95
+      94: iconst_0
+      95: i2b
+      96: bastore
+      97: aload_1
+      98: invokestatic  #122                // Method crcValue:([B)V
+     101: aload_1
+     102: areturn
+
+  public static byte[] GetSedentaryReminder();
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_0
+       5: aload_0
+       6: iconst_0
+       7: bipush        38
+       9: bastore
+      10: aload_0
+      11: invokestatic  #122                // Method crcValue:([B)V
+      14: aload_0
+      15: areturn
+
+  public static byte[] GetTotalActivityDataWithMode(byte, java.lang.String);
+    Code:
+       0: bipush        -103
+       2: iload_0
+       3: if_icmpne     10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #25                 // Field GetTotalActivityDataWithMode:Z
+      14: bipush        16
+      16: newarray       byte
+      18: astore_2
+      19: aload_2
+      20: iconst_0
+      21: bipush        81
+      23: bastore
+      24: aload_2
+      25: iconst_1
+      26: iload_0
+      27: bastore
+      28: aload_2
+      29: aload_1
+      30: invokestatic  #164                // Method insertDateValueNoH:([BLjava/lang/String;)V
+      33: aload_2
+      34: invokestatic  #122                // Method crcValue:([B)V
+      37: aload_2
+      38: areturn
+
+  public static byte[] GetDeviceVersion();
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_0
+       5: aload_0
+       6: iconst_0
+       7: bipush        39
+       9: bastore
+      10: aload_0
+      11: invokestatic  #122                // Method crcValue:([B)V
+      14: aload_0
+      15: areturn
+
+  public static byte[] Reset();
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_0
+       5: aload_0
+       6: iconst_0
+       7: bipush        18
+       9: bastore
+      10: aload_0
+      11: invokestatic  #122                // Method crcValue:([B)V
+      14: aload_0
+      15: areturn
+
+  public static byte[] GetDeviceMacAddress();
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_0
+       5: aload_0
+       6: iconst_0
+       7: bipush        34
+       9: bastore
+      10: aload_0
+      11: invokestatic  #122                // Method crcValue:([B)V
+      14: aload_0
+      15: areturn
+
+  public static byte[] enterOTA();
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_0
+       5: aload_0
+       6: iconst_0
+       7: bipush        71
+       9: bastore
+      10: aload_0
+      11: invokestatic  #122                // Method crcValue:([B)V
+      14: aload_0
+      15: areturn
+
+  public static byte[] RealTimeTemperature();
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_0
+       5: aload_0
+       6: iconst_0
+       7: bipush        20
+       9: bastore
+      10: aload_0
+      11: invokestatic  #122                // Method crcValue:([B)V
+      14: aload_0
+      15: areturn
+
+  public static byte[] SetBasic_parameters_of_equipment(boolean, boolean);
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_2
+       5: aload_2
+       6: iconst_0
+       7: iconst_3
+       8: bastore
+       9: aload_2
+      10: iconst_5
+      11: iload_0
+      12: ifeq          20
+      15: bipush        -127
+      17: goto          22
+      20: bipush        -128
+      22: bastore
+      23: aload_2
+      24: bipush        6
+      26: iload_1
+      27: ifeq          35
+      30: bipush        -127
+      32: goto          37
+      35: bipush        -128
+      37: bastore
+      38: aload_2
+      39: invokestatic  #122                // Method crcValue:([B)V
+      42: aload_2
+      43: areturn
+
+  public static byte[] GetBasic_parameters_of_equipment();
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_0
+       5: aload_0
+       6: iconst_0
+       7: iconst_4
+       8: bastore
+       9: aload_0
+      10: invokestatic  #122                // Method crcValue:([B)V
+      13: aload_0
+      14: areturn
+
+  public static byte[] GetDeviceBatteryLevel();
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_0
+       5: aload_0
+       6: iconst_0
+       7: bipush        19
+       9: bastore
+      10: aload_0
+      11: invokestatic  #122                // Method crcValue:([B)V
+      14: aload_0
+      15: areturn
+
+  public static byte[] MCUReset();
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_0
+       5: aload_0
+       6: iconst_0
+       7: bipush        46
+       9: bastore
+      10: aload_0
+      11: invokestatic  #122                // Method crcValue:([B)V
+      14: aload_0
+      15: areturn
+
+  public static byte[] GetHRVDataWithMode(byte, java.lang.String);
+    Code:
+       0: bipush        -103
+       2: iload_0
+       3: if_icmpeq     10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #40                 // Field readhrv:Z
+      14: bipush        16
+      16: newarray       byte
+      18: astore_2
+      19: aload_2
+      20: iconst_0
+      21: bipush        86
+      23: bastore
+      24: aload_2
+      25: iconst_1
+      26: iload_0
+      27: bastore
+      28: aload_2
+      29: aload_1
+      30: invokestatic  #121                // Method insertDateValue:([BLjava/lang/String;)V
+      33: aload_2
+      34: invokestatic  #122                // Method crcValue:([B)V
+      37: aload_2
+      38: areturn
+
+  public static byte[] getObtainDetailedSleepData(byte, java.lang.String);
+    Code:
+       0: bipush        -103
+       2: iload_0
+       3: if_icmpeq     10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #43                 // Field readgetObtainDetailedSleepData:Z
+      14: bipush        16
+      16: newarray       byte
+      18: astore_2
+      19: aload_2
+      20: iconst_0
+      21: bipush        107
+      23: bastore
+      24: aload_2
+      25: iconst_1
+      26: iload_0
+      27: bastore
+      28: aload_2
+      29: aload_1
+      30: invokestatic  #121                // Method insertDateValue:([BLjava/lang/String;)V
+      33: aload_2
+      34: invokestatic  #122                // Method crcValue:([B)V
+      37: aload_2
+      38: areturn
+
+  public static byte[] GetStaticHRWithMode(byte, java.lang.String);
+    Code:
+       0: bipush        -103
+       2: iload_0
+       3: if_icmpne     10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #37                 // Field GetStaticHRWithMode:Z
+      14: bipush        16
+      16: newarray       byte
+      18: astore_2
+      19: aload_2
+      20: iconst_0
+      21: bipush        85
+      23: bastore
+      24: aload_2
+      25: iconst_1
+      26: iload_0
+      27: bastore
+      28: aload_2
+      29: aload_1
+      30: invokestatic  #121                // Method insertDateValue:([BLjava/lang/String;)V
+      33: aload_2
+      34: invokestatic  #122                // Method crcValue:([B)V
+      37: aload_2
+      38: areturn
+
+  public static byte[] GetDynamicHRWithMode(byte, java.lang.String);
+    Code:
+       0: bipush        -103
+       2: iload_0
+       3: if_icmpne     10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #34                 // Field GetDynamicHRWithMode:Z
+      14: bipush        16
+      16: newarray       byte
+      18: astore_2
+      19: aload_2
+      20: iconst_0
+      21: bipush        84
+      23: bastore
+      24: aload_2
+      25: iconst_1
+      26: iload_0
+      27: bastore
+      28: aload_2
+      29: aload_1
+      30: invokestatic  #121                // Method insertDateValue:([BLjava/lang/String;)V
+      33: aload_2
+      34: invokestatic  #122                // Method crcValue:([B)V
+      37: aload_2
+      38: areturn
+
+  public static byte[] SetDeviceID(java.lang.String);
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_1
+       5: aload_1
+       6: iconst_0
+       7: iconst_5
+       8: bastore
+       9: iconst_0
+      10: istore_2
+      11: iload_2
+      12: bipush        6
+      14: if_icmpge     34
+      17: aload_1
+      18: iload_2
+      19: iconst_1
+      20: iadd
+      21: aload_0
+      22: iload_2
+      23: invokevirtual #165                // Method java/lang/String.charAt:(I)C
+      26: i2b
+      27: bastore
+      28: iinc          2, 1
+      31: goto          11
+      34: aload_1
+      35: invokestatic  #122                // Method crcValue:([B)V
+      38: aload_1
+      39: areturn
+
+  public static byte[] intTobyte(int);
+    Code:
+       0: iconst_2
+       1: newarray       byte
+       3: dup
+       4: iconst_0
+       5: iload_0
+       6: bipush        8
+       8: ishr
+       9: sipush        255
+      12: iand
+      13: i2b
+      14: bastore
+      15: dup
+      16: iconst_1
+      17: iload_0
+      18: sipush        255
+      21: iand
+      22: i2b
+      23: bastore
+      24: areturn
+
+  public static int byteArrayToInt(byte[]);
+    Code:
+       0: aload_0
+       1: iconst_1
+       2: baload
+       3: sipush        255
+       6: iand
+       7: aload_0
+       8: iconst_0
+       9: baload
+      10: bipush        8
+      12: ishl
+      13: ldc           #6                  // int 65280
+      15: iand
+      16: ior
+      17: i2s
+      18: istore_1
+      19: iload_1
+      20: ireturn
+
+  public static byte[] getInfoValue(java.lang.String, int);
+    Code:
+       0: aconst_null
+       1: astore_2
+       2: aload_0
+       3: ldc           #166                // String UTF-8
+       5: invokevirtual #167                // Method java/lang/String.getBytes:(Ljava/lang/String;)[B
+       8: astore_2
+       9: aload_2
+      10: arraylength
+      11: iload_1
+      12: if_icmplt     114
+      15: iload_1
+      16: newarray       byte
+      18: astore_3
+      19: aload_0
+      20: invokevirtual #168                // Method java/lang/String.toCharArray:()[C
+      23: astore        4
+      25: iconst_0
+      26: istore        5
+      28: iconst_0
+      29: istore        6
+      31: iload         6
+      33: aload         4
+      35: arraylength
+      36: if_icmpge     114
+      39: aload         4
+      41: iload         6
+      43: caload
+      44: invokestatic  #169                // Method java/lang/String.valueOf:(C)Ljava/lang/String;
+      47: astore        7
+      49: aload         7
+      51: ldc           #166                // String UTF-8
+      53: invokevirtual #167                // Method java/lang/String.getBytes:(Ljava/lang/String;)[B
+      56: astore        8
+      58: iload         5
+      60: aload         8
+      62: arraylength
+      63: iadd
+      64: iload_1
+      65: if_icmpne     79
+      68: aload_2
+      69: iconst_0
+      70: aload_3
+      71: iconst_0
+      72: aload_3
+      73: arraylength
+      74: invokestatic  #99                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      77: aload_3
+      78: areturn
+      79: iload         5
+      81: aload         8
+      83: arraylength
+      84: iadd
+      85: iload_1
+      86: if_icmple     100
+      89: aload_2
+      90: iconst_0
+      91: aload_3
+      92: iconst_0
+      93: iload         5
+      95: invokestatic  #99                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      98: aload_3
+      99: areturn
+     100: iload         5
+     102: aload         8
+     104: arraylength
+     105: iadd
+     106: istore        5
+     108: iinc          6, 1
+     111: goto          31
+     114: goto          122
+     117: astore_3
+     118: aload_3
+     119: invokevirtual #171                // Method java/io/UnsupportedEncodingException.printStackTrace:()V
+     122: aload_2
+     123: areturn
+    Exception table:
+       from    to  target type
+           2    78   117   Class java/io/UnsupportedEncodingException
+          79    99   117   Class java/io/UnsupportedEncodingException
+         100   114   117   Class java/io/UnsupportedEncodingException
+
+  public static void crcValue(byte[]);
+    Code:
+       0: iconst_0
+       1: istore_1
+       2: iconst_0
+       3: istore_2
+       4: iload_2
+       5: aload_0
+       6: arraylength
+       7: iconst_1
+       8: isub
+       9: if_icmpge     25
+      12: iload_1
+      13: aload_0
+      14: iload_2
+      15: baload
+      16: iadd
+      17: i2b
+      18: istore_1
+      19: iinc          2, 1
+      22: goto          4
+      25: aload_0
+      26: aload_0
+      27: arraylength
+      28: iconst_1
+      29: isub
+      30: iload_1
+      31: sipush        255
+      34: iand
+      35: i2b
+      36: bastore
+      37: return
+
+  public static void insertDateValue(byte[], java.lang.String);
+    Code:
+       0: aload_1
+       1: invokestatic  #172                // Method android/text/TextUtils.isEmpty:(Ljava/lang/CharSequence;)Z
+       4: ifne          180
+       7: aload_1
+       8: invokevirtual #173                // Method java/lang/String.length:()I
+      11: bipush        8
+      13: if_icmple     180
+      16: aload_1
+      17: ldc           #174                // String
+      19: invokevirtual #175                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+      22: astore_2
+      23: aload_1
+      24: ldc           #130                // String -
+      26: invokevirtual #131                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      29: ifeq          38
+      32: ldc           #130                // String -
+      34: astore_3
+      35: goto          41
+      38: ldc           #176                // String \\.
+      40: astore_3
+      41: aload_2
+      42: iconst_0
+      43: aaload
+      44: aload_3
+      45: invokevirtual #175                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+      48: iconst_0
+      49: aaload
+      50: invokestatic  #177                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      53: istore        4
+      55: aload_2
+      56: iconst_0
+      57: aaload
+      58: aload_3
+      59: invokevirtual #175                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+      62: iconst_1
+      63: aaload
+      64: invokestatic  #177                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      67: istore        5
+      69: aload_2
+      70: iconst_0
+      71: aaload
+      72: aload_3
+      73: invokevirtual #175                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+      76: iconst_2
+      77: aaload
+      78: invokestatic  #177                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      81: istore        6
+      83: aload_2
+      84: iconst_1
+      85: aaload
+      86: ldc           #178                // String :
+      88: invokevirtual #175                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+      91: iconst_0
+      92: aaload
+      93: invokestatic  #177                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      96: istore        7
+      98: aload_2
+      99: iconst_1
+     100: aaload
+     101: ldc           #178                // String :
+     103: invokevirtual #175                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+     106: iconst_1
+     107: aaload
+     108: invokestatic  #177                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+     111: istore        8
+     113: aload_2
+     114: iconst_1
+     115: aaload
+     116: ldc           #178                // String :
+     118: invokevirtual #175                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+     121: iconst_2
+     122: aaload
+     123: invokestatic  #177                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+     126: istore        9
+     128: aload_0
+     129: iconst_4
+     130: iload         4
+     132: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+     135: bastore
+     136: aload_0
+     137: iconst_5
+     138: iload         5
+     140: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+     143: bastore
+     144: aload_0
+     145: bipush        6
+     147: iload         6
+     149: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+     152: bastore
+     153: aload_0
+     154: bipush        7
+     156: iload         7
+     158: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+     161: bastore
+     162: aload_0
+     163: bipush        8
+     165: iload         8
+     167: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+     170: bastore
+     171: aload_0
+     172: bipush        9
+     174: iload         9
+     176: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+     179: bastore
+     180: return
+
+  public static void insertDateValueNoH(byte[], java.lang.String);
+    Code:
+       0: aload_1
+       1: invokestatic  #172                // Method android/text/TextUtils.isEmpty:(Ljava/lang/CharSequence;)Z
+       4: ifne          108
+       7: aload_1
+       8: ldc           #130                // String -
+      10: invokevirtual #131                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      13: ifeq          108
+      16: aload_1
+      17: ldc           #174                // String
+      19: invokevirtual #175                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+      22: astore_2
+      23: aload_1
+      24: ldc           #130                // String -
+      26: invokevirtual #131                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      29: ifeq          38
+      32: ldc           #130                // String -
+      34: astore_3
+      35: goto          41
+      38: ldc           #176                // String \\.
+      40: astore_3
+      41: aload_2
+      42: iconst_0
+      43: aaload
+      44: aload_3
+      45: invokevirtual #175                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+      48: iconst_0
+      49: aaload
+      50: invokestatic  #177                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      53: istore        4
+      55: aload_2
+      56: iconst_0
+      57: aaload
+      58: aload_3
+      59: invokevirtual #175                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+      62: iconst_1
+      63: aaload
+      64: invokestatic  #177                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      67: istore        5
+      69: aload_2
+      70: iconst_0
+      71: aaload
+      72: aload_3
+      73: invokevirtual #175                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+      76: iconst_2
+      77: aaload
+      78: invokestatic  #177                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      81: istore        6
+      83: aload_0
+      84: iconst_4
+      85: iload         4
+      87: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+      90: bastore
+      91: aload_0
+      92: iconst_5
+      93: iload         5
+      95: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+      98: bastore
+      99: aload_0
+     100: bipush        6
+     102: iload         6
+     104: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+     107: bastore
+     108: return
+
+  public static java.lang.String byte2Hex(byte[]);
+    Code:
+       0: aload_0
+       1: ifnull        72
+       4: aload_0
+       5: arraylength
+       6: ifle          72
+       9: new           #71                 // class java/lang/StringBuilder
+      12: dup
+      13: aload_0
+      14: arraylength
+      15: invokespecial #179                // Method java/lang/StringBuilder."<init>":(I)V
+      18: astore_1
+      19: aload_0
+      20: astore_2
+      21: aload_2
+      22: arraylength
+      23: istore_3
+      24: iconst_0
+      25: istore        4
+      27: iload         4
+      29: iload_3
+      30: if_icmpge     67
+      33: aload_2
+      34: iload         4
+      36: baload
+      37: istore        5
+      39: aload_1
+      40: ldc           #180                // String %02X
+      42: iconst_1
+      43: anewarray     #181                // class java/lang/Object
+      46: dup
+      47: iconst_0
+      48: iload         5
+      50: invokestatic  #182                // Method java/lang/Byte.valueOf:(B)Ljava/lang/Byte;
+      53: aastore
+      54: invokestatic  #183                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      57: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      60: pop
+      61: iinc          4, 1
+      64: goto          27
+      67: aload_1
+      68: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      71: areturn
+      72: ldc           #184                // String no data
+      74: areturn
+
+  public static byte[] Oxygen_data(byte, java.lang.String);
+    Code:
+       0: bipush        -103
+       2: iload_0
+       3: if_icmpne     10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #54                 // Field Obtain_The_data_of_manual_blood_oxygen_test:Z
+      14: bipush        16
+      16: newarray       byte
+      18: astore_2
+      19: aload_2
+      20: iconst_0
+      21: bipush        102
+      23: bastore
+      24: aload_2
+      25: iconst_1
+      26: iload_0
+      27: bastore
+      28: aload_2
+      29: aload_1
+      30: invokestatic  #121                // Method insertDateValue:([BLjava/lang/String;)V
+      33: aload_2
+      34: invokestatic  #122                // Method crcValue:([B)V
+      37: aload_2
+      38: areturn
+
+  public static byte[] EnterActivityMode(int, int, int);
+    Code:
+       0: iconst_0
+       1: putstatic     #105                // Field FindActivityMode:Z
+       4: bipush        16
+       6: newarray       byte
+       8: astore_3
+       9: aload_3
+      10: iconst_0
+      11: bipush        25
+      13: bastore
+      14: aload_3
+      15: iconst_1
+      16: iload_2
+      17: i2b
+      18: bastore
+      19: aload_3
+      20: iconst_2
+      21: iload_1
+      22: i2b
+      23: bastore
+      24: aload_3
+      25: iconst_4
+      26: iload_0
+      27: i2b
+      28: bastore
+      29: aload_3
+      30: invokestatic  #122                // Method crcValue:([B)V
+      33: aload_3
+      34: areturn
+
+  public static byte[] FindActivityMode();
+    Code:
+       0: iconst_1
+       1: putstatic     #105                // Field FindActivityMode:Z
+       4: bipush        16
+       6: newarray       byte
+       8: astore_0
+       9: aload_0
+      10: iconst_0
+      11: bipush        25
+      13: bastore
+      14: aload_0
+      15: iconst_1
+      16: iconst_5
+      17: bastore
+      18: aload_0
+      19: invokestatic  #122                // Method crcValue:([B)V
+      22: aload_0
+      23: areturn
+
+  public static byte[] setExerciseModeByBreath(int, int, int);
+    Code:
+       0: iconst_0
+       1: putstatic     #105                // Field FindActivityMode:Z
+       4: bipush        16
+       6: newarray       byte
+       8: astore_3
+       9: aload_3
+      10: iconst_0
+      11: bipush        25
+      13: bastore
+      14: aload_3
+      15: iconst_1
+      16: iload_2
+      17: i2b
+      18: bastore
+      19: aload_3
+      20: iconst_2
+      21: bipush        6
+      23: bastore
+      24: aload_3
+      25: iconst_3
+      26: iload_0
+      27: i2b
+      28: bastore
+      29: aload_3
+      30: iconst_4
+      31: iload_1
+      32: i2b
+      33: bastore
+      34: aload_3
+      35: invokestatic  #122                // Method crcValue:([B)V
+      38: aload_3
+      39: areturn
+
+  public static byte[] sendHeartPackage(float, int, int);
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_3
+       5: fload_0
+       6: invokestatic  #185                // Method getByteArray:(F)[B
+       9: astore        4
+      11: iload_1
+      12: bipush        60
+      14: idiv
+      15: istore        5
+      17: iload_1
+      18: bipush        60
+      20: irem
+      21: istore        6
+      23: aload_3
+      24: iconst_0
+      25: bipush        23
+      27: bastore
+      28: aload         4
+      30: iconst_0
+      31: aload_3
+      32: iconst_1
+      33: aload         4
+      35: arraylength
+      36: invokestatic  #99                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      39: aload_3
+      40: iconst_5
+      41: iload         5
+      43: i2b
+      44: bastore
+      45: aload_3
+      46: bipush        6
+      48: iload         6
+      50: i2b
+      51: bastore
+      52: aload_3
+      53: bipush        7
+      55: iload_2
+      56: i2b
+      57: bastore
+      58: aload_3
+      59: invokestatic  #122                // Method crcValue:([B)V
+      62: aload_3
+      63: areturn
+
+  public static byte[] SetDeviceName(java.lang.String);
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_1
+       5: aload_1
+       6: iconst_0
+       7: bipush        61
+       9: bastore
+      10: aload_0
+      11: invokevirtual #173                // Method java/lang/String.length:()I
+      14: bipush        14
+      16: if_icmple     24
+      19: bipush        14
+      21: goto          28
+      24: aload_0
+      25: invokevirtual #173                // Method java/lang/String.length:()I
+      28: istore_2
+      29: iconst_0
+      30: istore_3
+      31: iload_3
+      32: iload_2
+      33: if_icmpge     53
+      36: aload_1
+      37: iload_3
+      38: iconst_1
+      39: iadd
+      40: aload_0
+      41: iload_3
+      42: invokevirtual #165                // Method java/lang/String.charAt:(I)C
+      45: i2b
+      46: bastore
+      47: iinc          3, 1
+      50: goto          31
+      53: aload_1
+      54: invokestatic  #122                // Method crcValue:([B)V
+      57: aload_1
+      58: areturn
+
+  public static byte[] GetDeviceName();
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: astore_0
+       5: aload_0
+       6: iconst_0
+       7: bipush        62
+       9: bastore
+      10: aload_0
+      11: invokestatic  #122                // Method crcValue:([B)V
+      14: aload_0
+      15: areturn
+
+  public static byte[] GetActivityModeDataWithMode(byte);
+    Code:
+       0: bipush        -103
+       2: iload_0
+       3: if_icmpne     10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #60                 // Field GetActivityModeDataWithMode:Z
+      14: bipush        16
+      16: newarray       byte
+      18: astore_1
+      19: aload_1
+      20: iconst_0
+      21: bipush        92
+      23: bastore
+      24: aload_1
+      25: iconst_1
+      26: iload_0
+      27: bastore
+      28: aload_1
+      29: invokestatic  #122                // Method crcValue:([B)V
+      32: aload_1
+      33: areturn
+
+  public static byte[] ppgWithMode(int, int);
+    Code:
+       0: iconst_1
+       1: iload_0
+       2: if_icmpne     9
+       5: iconst_1
+       6: goto          10
+       9: iconst_0
+      10: putstatic     #90                 // Field startBloodsugar:Z
+      13: bipush        16
+      15: newarray       byte
+      17: astore_2
+      18: aload_2
+      19: iconst_0
+      20: bipush        120
+      22: bastore
+      23: aload_2
+      24: iconst_1
+      25: iload_0
+      26: i2b
+      27: bastore
+      28: iconst_1
+      29: iload_0
+      30: if_icmpeq     38
+      33: aload_2
+      34: iconst_2
+      35: iload_1
+      36: i2b
+      37: bastore
+      38: aload_2
+      39: invokestatic  #122                // Method crcValue:([B)V
+      42: aload_2
+      43: areturn
+
+  public static byte[] setClockData(java.util.List<com.jstyle.blesdkv8.model.Clock>);
+    Code:
+       0: aload_0
+       1: invokeinterface #186,  1          // InterfaceMethod java/util/List.size:()I
+       6: istore_1
+       7: bipush        39
+       9: istore_2
+      10: iload_2
+      11: iload_1
+      12: imul
+      13: iconst_2
+      14: iadd
+      15: newarray       byte
+      17: astore_3
+      18: iconst_0
+      19: istore        4
+      21: iload         4
+      23: aload_0
+      24: invokeinterface #186,  1          // InterfaceMethod java/util/List.size:()I
+      29: if_icmpge     204
+      32: aload_0
+      33: iload         4
+      35: invokeinterface #187,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      40: checkcast     #188                // class com/jstyle/blesdkv8/model/Clock
+      43: astore        5
+      45: iload_2
+      46: newarray       byte
+      48: astore        6
+      50: aload         5
+      52: invokevirtual #189                // Method com/jstyle/blesdkv8/model/Clock.getContent:()Ljava/lang/String;
+      55: astore        7
+      57: aload         7
+      59: bipush        30
+      61: invokestatic  #190                // Method getInfoValue:(Ljava/lang/String;I)[B
+      64: astore        8
+      66: aload         6
+      68: iconst_0
+      69: bipush        35
+      71: bastore
+      72: aload         6
+      74: iconst_1
+      75: iload_1
+      76: i2b
+      77: bastore
+      78: aload         6
+      80: iconst_2
+      81: aload         5
+      83: invokevirtual #191                // Method com/jstyle/blesdkv8/model/Clock.getNumber:()I
+      86: i2b
+      87: bastore
+      88: aload         6
+      90: iconst_3
+      91: aload         5
+      93: invokevirtual #192                // Method com/jstyle/blesdkv8/model/Clock.isEnable:()Z
+      96: ifeq          103
+      99: iconst_1
+     100: goto          104
+     103: iconst_0
+     104: i2b
+     105: bastore
+     106: aload         6
+     108: iconst_4
+     109: aload         5
+     111: invokevirtual #193                // Method com/jstyle/blesdkv8/model/Clock.getType:()I
+     114: i2b
+     115: bastore
+     116: aload         6
+     118: iconst_5
+     119: aload         5
+     121: invokevirtual #194                // Method com/jstyle/blesdkv8/model/Clock.getHour:()I
+     124: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+     127: bastore
+     128: aload         6
+     130: bipush        6
+     132: aload         5
+     134: invokevirtual #195                // Method com/jstyle/blesdkv8/model/Clock.getMinute:()I
+     137: invokestatic  #142                // Method com/jstyle/blesdkv8/other/ResolveUtil.getTimeValue:(I)B
+     140: bastore
+     141: aload         6
+     143: bipush        7
+     145: aload         5
+     147: invokevirtual #196                // Method com/jstyle/blesdkv8/model/Clock.getWeek:()I
+     150: i2b
+     151: bastore
+     152: aload         6
+     154: bipush        8
+     156: aload         8
+     158: arraylength
+     159: ifne          166
+     162: iconst_1
+     163: goto          169
+     166: aload         8
+     168: arraylength
+     169: i2b
+     170: bastore
+     171: aload         8
+     173: iconst_0
+     174: aload         6
+     176: bipush        9
+     178: aload         8
+     180: arraylength
+     181: invokestatic  #99                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+     184: aload         6
+     186: iconst_0
+     187: aload_3
+     188: iload         4
+     190: iload_2
+     191: imul
+     192: aload         6
+     194: arraylength
+     195: invokestatic  #99                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+     198: iinc          4, 1
+     201: goto          21
+     204: aload_3
+     205: aload_3
+     206: arraylength
+     207: iconst_2
+     208: isub
+     209: bipush        35
+     211: bastore
+     212: aload_3
+     213: aload_3
+     214: arraylength
+     215: iconst_1
+     216: isub
+     217: iconst_m1
+     218: bastore
+     219: aload_3
+     220: areturn
+
+  public static byte[] deleteAllClock();
+    Code:
+       0: iconst_1
+       1: putstatic     #111                // Field deleteAlarmClock:Z
+       4: bipush        16
+       6: newarray       byte
+       8: astore_0
+       9: aload_0
+      10: iconst_0
+      11: bipush        87
+      13: bastore
+      14: aload_0
+      15: iconst_1
+      16: bipush        -103
+      18: bastore
+      19: aload_0
+      20: invokestatic  #122                // Method crcValue:([B)V
+      23: aload_0
+      24: areturn
+
+  public static byte[] GetAlarmClock();
+    Code:
+       0: iconst_0
+       1: putstatic     #111                // Field deleteAlarmClock:Z
+       4: bipush        16
+       6: newarray       byte
+       8: astore_0
+       9: aload_0
+      10: iconst_0
+      11: bipush        87
+      13: bastore
+      14: aload_0
+      15: invokestatic  #122                // Method crcValue:([B)V
+      18: aload_0
+      19: areturn
+
+  public static synchronized java.lang.String getFormatTimeString(long, java.lang.String);
+    Code:
+       0: new           #197                // class java/text/SimpleDateFormat
+       3: dup
+       4: aload_2
+       5: invokespecial #198                // Method java/text/SimpleDateFormat."<init>":(Ljava/lang/String;)V
+       8: astore_3
+       9: ldc           #75                 // String
+      11: astore        4
+      13: aload_3
+      14: new           #199                // class java/util/Date
+      17: dup
+      18: lload_0
+      19: invokespecial #200                // Method java/util/Date."<init>":(J)V
+      22: invokevirtual #201                // Method java/text/SimpleDateFormat.format:(Ljava/util/Date;)Ljava/lang/String;
+      25: astore        4
+      27: goto          37
+      30: astore        5
+      32: aload         5
+      34: invokevirtual #203                // Method java/lang/Exception.printStackTrace:()V
+      37: aload         4
+      39: areturn
+    Exception table:
+       from    to  target type
+          13    27    30   Class java/lang/Exception
+
+  static {};
+    Code:
+       0: iconst_0
+       1: putstatic     #204                // Field isruning:Z
+       4: iconst_0
+       5: putstatic     #31                 // Field Delete_GetDetailSleepData:Z
+       8: iconst_0
+       9: putstatic     #116                // Field GetPPIData:Z
+      12: iconst_0
+      13: putstatic     #28                 // Field GetDetailActivityDataWithMode:Z
+      16: iconst_0
+      17: putstatic     #63                 // Field StartDeviceMeasurementWithType:Z
+      20: iconst_0
+      21: putstatic     #49                 // Field setECGRealtimeDuringHRVEnable:Z
+      24: iconst_0
+      25: putstatic     #40                 // Field readhrv:Z
+      28: iconst_0
+      29: putstatic     #43                 // Field readgetObtainDetailedSleepData:Z
+      32: iconst_0
+      33: putstatic     #105                // Field FindActivityMode:Z
+      36: iconst_0
+      37: putstatic     #90                 // Field startBloodsugar:Z
+      40: return
+}

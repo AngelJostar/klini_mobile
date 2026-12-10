@@ -1,0 +1,724 @@
+{
+  "name": "Klini",
+  "slug": "klini",
+  "owner": "guillermogherzigs-team",
+  "extra": {
+    "eas": {
+      "projectId": "e6eec200-1155-4dc5-94d0-4d596afcd755"
+    },
+    "walletPaymentMode": "live",
+    "walletPaymentMerchantIdentifier": "merchant.mx.klini.review",
+    "router": {
+      "asyncRoutes": {
+        "web": true
+      }
+    }
+  },
+  "version": "1.0.0",
+  "orientation": "portrait",
+  "userInterfaceStyle": "light",
+  "icon": "./assets/klini-icon.png",
+  "android": {
+    "package": "mx.klini.review",
+    "adaptiveIcon": {
+      "foregroundImage": "./assets/klini-adaptive.png",
+      "backgroundColor": "#FFFFFF"
+    },
+    "permissions": [
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.CAMERA",
+      "android.permission.RECORD_AUDIO",
+      "android.permission.READ_EXTERNAL_STORAGE",
+      "android.permission.WRITE_EXTERNAL_STORAGE",
+      "android.permission.INTERNET"
+    ]
+  },
+  "ios": {
+    "supportsTablet": true,
+    "bundleIdentifier": "mx.klini.review",
+    "buildNumber": "26",
+    "infoPlist": {
+      "CFBundleDevelopmentRegion": "$(DEVELOPMENT_LANGUAGE)",
+      "CFBundleExecutable": "$(EXECUTABLE_NAME)",
+      "CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)",
+      "CFBundleName": "$(PRODUCT_NAME)",
+      "CFBundlePackageType": "$(PRODUCT_BUNDLE_PACKAGE_TYPE)",
+      "CFBundleInfoDictionaryVersion": "6.0",
+      "CFBundleSignature": "????",
+      "LSMinimumSystemVersion": "12.0",
+      "LSRequiresIPhoneOS": true,
+      "NSAppTransportSecurity": {
+        "NSAllowsArbitraryLoads": false,
+        "NSAllowsLocalNetworking": true
+      },
+      "UILaunchStoryboardName": "SplashScreen",
+      "UIRequiredDeviceCapabilities": [
+        "armv7"
+      ],
+      "UIViewControllerBasedStatusBarAppearance": false,
+      "UIStatusBarStyle": "UIStatusBarStyleDefault",
+      "CADisableMinimumFrameDurationOnPhone": true,
+      "NSLocalNetworkUsageDescription": "Klini se conecta al servidor de pruebas de tu red local para probar recargas con Apple Pay.",
+      "CFBundleAllowMixedLocalizations": true,
+      "CFBundleLocalizations": [
+        "es"
+      ],
+      "CFBundleShortVersionString": "1.0.0",
+      "CFBundleVersion": "26",
+      "RCTMetroPort": "$(RCT_METRO_PORT)",
+      "CFBundleURLTypes": [
+        {
+          "CFBundleURLSchemes": [
+            "klini-review",
+            "mx.klini.review"
+          ]
+        },
+        {
+          "CFBundleURLSchemes": [
+            "exp+klini"
+          ]
+        }
+      ],
+      "UISupportedInterfaceOrientations~ipad": [
+        "UIInterfaceOrientationPortrait",
+        "UIInterfaceOrientationPortraitUpsideDown",
+        "UIInterfaceOrientationLandscapeLeft",
+        "UIInterfaceOrientationLandscapeRight"
+      ],
+      "UIRequiresFullScreen": false,
+      "UISupportedInterfaceOrientations": [
+        "UIInterfaceOrientationPortrait",
+        "UIInterfaceOrientationPortraitUpsideDown"
+      ],
+      "CFBundleDisplayName": "Klini",
+      "NSBonjourServices": [
+        "_expo._tcp"
+      ],
+      "UIUserInterfaceStyle": "Light",
+      "NSBluetoothAlwaysUsageDescription": "Klini usa Bluetooth para vincular tu brazalete JC Vital V8 y tu báscula Transtek, recibir sus registros y administrar la conexión que elijas.",
+      "UIBackgroundModes": [
+        "bluetooth-central"
+      ],
+      "NSHealthShareUsageDescription": "Klini consulta las mediciones que elijas de frecuencia cardiaca, reposo, pasos, actividad y sueño para mostrarlas solo en tu iPhone, sin enviarlas al servidor ni a Klini IA.",
+      "NSPhotoLibraryUsageDescription": "Permite que Klini seleccione fotos para adjuntarlas a tus preguntas.",
+      "NSCameraUsageDescription": "Permite que Klini use la cámara para tus registros, preguntas y videos de identidad.",
+      "NSMicrophoneUsageDescription": "Permite que Klini grabe tu voz en los videos de identidad y aceptación que elijas crear.",
+      "NSUserActivityTypes": [
+        "$(PRODUCT_BUNDLE_IDENTIFIER).expo.index_route"
+      ]
+    },
+    "entitlements": {
+      "com.apple.developer.in-app-payments": [
+        "merchant.mx.klini.review"
+      ],
+      "com.apple.developer.healthkit": true,
+      "aps-environment": "development"
+    }
+  },
+  "web": {
+    "bundler": "metro",
+    "favicon": "./assets/klini-icon.png"
+  },
+  "plugins": [
+    "expo-document-picker",
+    "expo-notifications",
+    "expo-font",
+    "expo-sharing",
+    "expo-status-bar",
+    "expo-router",
+    [
+      "expo-camera",
+      {
+        "cameraPermission": "Permite que Klini use la cámara para tus registros, preguntas y videos de identidad.",
+        "microphonePermission": "Permite que Klini grabe tu voz en los videos de identidad y aceptación que elijas crear.",
+        "recordAudioAndroid": true,
+        "barcodeScannerEnabled": false
+      }
+    ],
+    "expo-asset",
+    "./plugins/withMergedHealthKitStatistics.cjs",
+    [
+      "expo-image-picker",
+      {
+        "photosPermission": "Permite que Klini seleccione fotos para adjuntarlas a tus preguntas.",
+        "cameraPermission": "Permite que Klini use la cámara para tus registros, preguntas y videos de identidad.",
+        "microphonePermission": "Permite que Klini grabe tu voz en los videos de identidad y aceptación que elijas crear."
+      }
+    ],
+    [
+      "@kingstinct/react-native-healthkit",
+      {
+        "NSHealthShareUsageDescription": "Klini consulta las mediciones que elijas de frecuencia cardiaca, reposo, pasos, actividad y sueño para mostrarlas solo en tu iPhone, sin enviarlas al servidor ni a Klini IA.",
+        "NSHealthUpdateUsageDescription": false,
+        "background": false
+      }
+    ],
+    "./plugins/withJcVital.cjs",
+    "./plugins/withTranstek.cjs",
+    [
+      "expo-build-properties",
+      {
+        "ios": {
+          "useFrameworks": "dynamic"
+        }
+      }
+    ],
+    [
+      "@stripe/stripe-react-native",
+      {
+        "merchantIdentifier": "merchant.mx.klini.review",
+        "enableGooglePay": false
+      }
+    ]
+  ],
+  "experiments": {
+    "typedRoutes": false
+  },
+  "scheme": "klini-review",
+  "_internal": {
+    "isDebug": false,
+    "projectRoot": "C:\\laragon\\www\\klini_mobile\\reference\\android-zip-review-2026-10-27\\klini-mobile",
+    "dynamicConfigPath": "C:\\laragon\\www\\klini_mobile\\reference\\android-zip-review-2026-10-27\\klini-mobile\\app.config.js",
+    "staticConfigPath": "C:\\laragon\\www\\klini_mobile\\reference\\android-zip-review-2026-10-27\\klini-mobile\\app.json",
+    "packageJsonPath": "C:\\laragon\\www\\klini_mobile\\reference\\android-zip-review-2026-10-27\\klini-mobile\\package.json",
+    "pluginHistory": {
+      "expo-document-picker": {
+        "name": "expo-document-picker",
+        "version": "58.0.4"
+      },
+      "expo-notifications": {
+        "name": "expo-notifications",
+        "version": "58.1.8"
+      },
+      "expo-font": {
+        "name": "expo-font",
+        "version": "58.0.11"
+      },
+      "expo-sharing": {
+        "name": "expo-sharing",
+        "version": "58.0.22"
+      },
+      "expo-status-bar": {
+        "name": "expo-status-bar",
+        "version": "58.0.4"
+      },
+      "expo-camera": {
+        "name": "expo-camera",
+        "version": "58.0.14"
+      },
+      "expo-asset": {
+        "name": "expo-asset",
+        "version": "58.0.20"
+      },
+      "expo-image-picker": {
+        "name": "expo-image-picker",
+        "version": "58.0.10"
+      },
+      "@kingstinct/react-native-healthkit": {
+        "name": "@kingstinct/react-native-healthkit",
+        "version": "16.2.0"
+      },
+      "klini-jc-vital": {
+        "name": "klini-jc-vital",
+        "version": "0.1.0"
+      },
+      "klini-transtek": {
+        "name": "klini-transtek",
+        "version": "0.1.0"
+      },
+      "@stripe/stripe-react-native": {
+        "name": "@stripe/stripe-react-native",
+        "version": "0.81.0"
+      },
+      "react-native-maps": {
+        "name": "react-native-maps",
+        "version": "UNVERSIONED"
+      },
+      "expo-apple-authentication": {
+        "name": "expo-apple-authentication",
+        "version": "UNVERSIONED"
+      },
+      "expo-contacts": {
+        "name": "expo-contacts",
+        "version": "UNVERSIONED"
+      },
+      "expo-updates": {
+        "name": "expo-updates",
+        "version": "UNVERSIONED"
+      },
+      "expo-system-ui": {
+        "name": "expo-system-ui",
+        "version": "UNVERSIONED"
+      },
+      "expo-dev-menu": {
+        "name": "expo-dev-menu",
+        "version": "58.0.12"
+      },
+      "expo-dev-launcher": {
+        "name": "expo-dev-launcher",
+        "version": "58.0.18"
+      },
+      "expo-dev-client": {
+        "name": "expo-dev-client",
+        "version": "58.0.18"
+      },
+      "expo-file-system": {
+        "name": "expo-file-system",
+        "version": "58.0.13"
+      }
+    },
+    "autolinkedModules": [
+      "@expo/dom-webview",
+      "@expo/log-box",
+      "expo",
+      "expo-application",
+      "expo-asset",
+      "expo-blur",
+      "expo-camera",
+      "expo-constants",
+      "expo-dev-client",
+      "expo-dev-launcher",
+      "expo-dev-menu",
+      "expo-dev-menu-interface",
+      "expo-document-picker",
+      "expo-file-system",
+      "expo-font",
+      "expo-glass-effect",
+      "expo-image-loader",
+      "expo-image-picker",
+      "expo-json-utils",
+      "expo-keep-awake",
+      "expo-linear-gradient",
+      "expo-linking",
+      "expo-manifests",
+      "expo-modules-core",
+      "expo-modules-jsi",
+      "expo-notifications",
+      "expo-router",
+      "expo-sharing",
+      "expo-status-bar",
+      "expo-updates-interface",
+      "klini-jc-vital",
+      "klini-transtek"
+    ],
+    "modResults": {
+      "ios": {
+        "entitlements": {
+          "com.apple.developer.in-app-payments": [
+            "merchant.mx.klini.review"
+          ],
+          "com.apple.developer.healthkit": true,
+          "aps-environment": "development"
+        },
+        "infoPlist": {
+          "CFBundleDevelopmentRegion": "$(DEVELOPMENT_LANGUAGE)",
+          "CFBundleExecutable": "$(EXECUTABLE_NAME)",
+          "CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)",
+          "CFBundleName": "$(PRODUCT_NAME)",
+          "CFBundlePackageType": "$(PRODUCT_BUNDLE_PACKAGE_TYPE)",
+          "CFBundleInfoDictionaryVersion": "6.0",
+          "CFBundleSignature": "????",
+          "LSMinimumSystemVersion": "12.0",
+          "LSRequiresIPhoneOS": true,
+          "NSAppTransportSecurity": {
+            "NSAllowsArbitraryLoads": false,
+            "NSAllowsLocalNetworking": true
+          },
+          "UILaunchStoryboardName": "SplashScreen",
+          "UIRequiredDeviceCapabilities": [
+            "armv7"
+          ],
+          "UIViewControllerBasedStatusBarAppearance": false,
+          "UIStatusBarStyle": "UIStatusBarStyleDefault",
+          "CADisableMinimumFrameDurationOnPhone": true,
+          "NSLocalNetworkUsageDescription": "Klini se conecta al servidor de pruebas de tu red local para probar recargas con Apple Pay.",
+          "CFBundleAllowMixedLocalizations": true,
+          "CFBundleLocalizations": [
+            "es"
+          ],
+          "CFBundleShortVersionString": "1.0.0",
+          "CFBundleVersion": "26",
+          "RCTMetroPort": "$(RCT_METRO_PORT)",
+          "CFBundleURLTypes": [
+            {
+              "CFBundleURLSchemes": [
+                "klini-review",
+                "mx.klini.review"
+              ]
+            },
+            {
+              "CFBundleURLSchemes": [
+                "exp+klini"
+              ]
+            }
+          ],
+          "UISupportedInterfaceOrientations~ipad": [
+            "UIInterfaceOrientationPortrait",
+            "UIInterfaceOrientationPortraitUpsideDown",
+            "UIInterfaceOrientationLandscapeLeft",
+            "UIInterfaceOrientationLandscapeRight"
+          ],
+          "UIRequiresFullScreen": false,
+          "UISupportedInterfaceOrientations": [
+            "UIInterfaceOrientationPortrait",
+            "UIInterfaceOrientationPortraitUpsideDown"
+          ],
+          "CFBundleDisplayName": "Klini",
+          "NSBonjourServices": [
+            "_expo._tcp"
+          ],
+          "UIUserInterfaceStyle": "Light",
+          "NSBluetoothAlwaysUsageDescription": "Klini usa Bluetooth para vincular tu brazalete JC Vital V8 y tu báscula Transtek, recibir sus registros y administrar la conexión que elijas.",
+          "UIBackgroundModes": [
+            "bluetooth-central"
+          ],
+          "NSHealthShareUsageDescription": "Klini consulta las mediciones que elijas de frecuencia cardiaca, reposo, pasos, actividad y sueño para mostrarlas solo en tu iPhone, sin enviarlas al servidor ni a Klini IA.",
+          "NSPhotoLibraryUsageDescription": "Permite que Klini seleccione fotos para adjuntarlas a tus preguntas.",
+          "NSCameraUsageDescription": "Permite que Klini use la cámara para tus registros, preguntas y videos de identidad.",
+          "NSMicrophoneUsageDescription": "Permite que Klini grabe tu voz en los videos de identidad y aceptación que elijas crear.",
+          "NSUserActivityTypes": [
+            "$(PRODUCT_BUNDLE_IDENTIFIER).expo.index_route"
+          ]
+        },
+        "podfileProperties": {
+          "expo.inlineModules.watchedDirectories": "[]",
+          "expo.inlineModules.xcodeProjectTargets": "{\"mainTarget\":\"Klini\",\"targets\":[]}",
+          "ios.useFrameworks": "dynamic",
+          "ios.forceStaticLinking": "[]",
+          "EX_DEV_CLIENT_NETWORK_INSPECTOR": "true",
+          "apple.privacyManifestAggregationEnabled": "true",
+          "EXPO_USE_PRECOMPILED_MODULES": "true",
+          "expo.camera.barcode-scanner-enabled": "false"
+        },
+        "expoPlist": {
+          "EXUpdatesEnabled": false,
+          "EXUpdatesCheckOnLaunch": "ALWAYS",
+          "EXUpdatesLaunchWaitMs": 0,
+          "EXUpdatesEnableBsdiffPatchSupport": true
+        }
+      },
+      "android": {
+        "colors": {
+          "resources": {
+            "color": [
+              {
+                "$": {
+                  "name": "iconBackground"
+                },
+                "_": "#FFFFFF"
+              },
+              {
+                "$": {
+                  "name": "colorPrimary"
+                },
+                "_": "#023c69"
+              }
+            ]
+          }
+        },
+        "manifest": {
+          "manifest": {
+            "$": {
+              "xmlns:android": "http://schemas.android.com/apk/res/android",
+              "xmlns:tools": "http://schemas.android.com/tools",
+              "package": "mx.klini.review"
+            },
+            "uses-permission": [
+              {
+                "$": {
+                  "android:name": "android.permission.INTERNET"
+                }
+              },
+              {
+                "$": {
+                  "android:name": "android.permission.SYSTEM_ALERT_WINDOW"
+                }
+              },
+              {
+                "$": {
+                  "android:name": "android.permission.VIBRATE"
+                }
+              },
+              {
+                "$": {
+                  "android:name": "android.permission.READ_EXTERNAL_STORAGE",
+                  "android:maxSdkVersion": "32",
+                  "tools:replace": "android:maxSdkVersion"
+                }
+              },
+              {
+                "$": {
+                  "android:name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                  "android:maxSdkVersion": "32",
+                  "tools:replace": "android:maxSdkVersion"
+                }
+              },
+              {
+                "$": {
+                  "android:name": "android.permission.POST_NOTIFICATIONS"
+                }
+              },
+              {
+                "$": {
+                  "android:name": "android.permission.CAMERA"
+                }
+              },
+              {
+                "$": {
+                  "android:name": "android.permission.RECORD_AUDIO"
+                }
+              },
+              {
+                "$": {
+                  "android:name": "android.permission.BLUETOOTH",
+                  "android:maxSdkVersion": "30"
+                }
+              },
+              {
+                "$": {
+                  "android:name": "android.permission.BLUETOOTH_ADMIN",
+                  "android:maxSdkVersion": "30"
+                }
+              },
+              {
+                "$": {
+                  "android:name": "android.permission.ACCESS_FINE_LOCATION",
+                  "android:maxSdkVersion": "30"
+                }
+              },
+              {
+                "$": {
+                  "android:name": "android.permission.BLUETOOTH_SCAN",
+                  "android:usesPermissionFlags": "neverForLocation"
+                }
+              },
+              {
+                "$": {
+                  "android:name": "android.permission.BLUETOOTH_CONNECT"
+                }
+              }
+            ],
+            "queries": [
+              {
+                "intent": [
+                  {
+                    "action": [
+                      {
+                        "$": {
+                          "android:name": "android.intent.action.VIEW"
+                        }
+                      }
+                    ],
+                    "category": [
+                      {
+                        "$": {
+                          "android:name": "android.intent.category.BROWSABLE"
+                        }
+                      }
+                    ],
+                    "data": [
+                      {
+                        "$": {
+                          "android:scheme": "https"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "application": [
+              {
+                "$": {
+                  "android:name": ".MainApplication",
+                  "android:label": "@string/app_name",
+                  "android:icon": "@mipmap/ic_launcher",
+                  "android:roundIcon": "@mipmap/ic_launcher_round",
+                  "android:allowBackup": "true",
+                  "android:theme": "@style/AppTheme",
+                  "android:supportsRtl": "true",
+                  "android:enableOnBackInvokedCallback": "false"
+                },
+                "activity": [
+                  {
+                    "$": {
+                      "android:name": ".MainActivity",
+                      "android:configChanges": "keyboard|keyboardHidden|orientation|screenSize|screenLayout|uiMode|smallestScreenSize",
+                      "android:launchMode": "singleTask",
+                      "android:windowSoftInputMode": "adjustResize",
+                      "android:theme": "@style/Theme.App.SplashScreen",
+                      "android:exported": "true",
+                      "android:screenOrientation": "portrait"
+                    },
+                    "intent-filter": [
+                      {
+                        "action": [
+                          {
+                            "$": {
+                              "android:name": "android.intent.action.MAIN"
+                            }
+                          }
+                        ],
+                        "category": [
+                          {
+                            "$": {
+                              "android:name": "android.intent.category.LAUNCHER"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "action": [
+                          {
+                            "$": {
+                              "android:name": "android.intent.action.VIEW"
+                            }
+                          }
+                        ],
+                        "category": [
+                          {
+                            "$": {
+                              "android:name": "android.intent.category.DEFAULT"
+                            }
+                          },
+                          {
+                            "$": {
+                              "android:name": "android.intent.category.BROWSABLE"
+                            }
+                          }
+                        ],
+                        "data": [
+                          {
+                            "$": {
+                              "android:scheme": "klini-review"
+                            }
+                          },
+                          {
+                            "$": {
+                              "android:scheme": "exp+klini"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "meta-data": [
+                  {
+                    "$": {
+                      "android:name": "expo.modules.updates.ENABLED",
+                      "android:value": "false"
+                    }
+                  },
+                  {
+                    "$": {
+                      "android:name": "expo.modules.updates.EXPO_UPDATES_CHECK_ON_LAUNCH",
+                      "android:value": "ALWAYS"
+                    }
+                  },
+                  {
+                    "$": {
+                      "android:name": "expo.modules.updates.EXPO_UPDATES_LAUNCH_WAIT_MS",
+                      "android:value": "0"
+                    }
+                  },
+                  {
+                    "$": {
+                      "android:name": "expo.modules.updates.ENABLE_BSDIFF_PATCH_SUPPORT",
+                      "android:value": "true"
+                    }
+                  }
+                ]
+              }
+            ],
+            "uses-feature": [
+              {
+                "$": {
+                  "android:name": "android.hardware.bluetooth_le",
+                  "android:required": "false"
+                }
+              }
+            ]
+          }
+        },
+        "gradleProperties": [
+          {
+            "type": "property",
+            "key": "expo.inlineModules.watchedDirectories",
+            "value": "[]"
+          },
+          {
+            "type": "property",
+            "key": "EX_DEV_CLIENT_NETWORK_INSPECTOR",
+            "value": "true"
+          },
+          {
+            "type": "property",
+            "key": "expo.camera.barcode-scanner-enabled",
+            "value": "false"
+          }
+        ],
+        "colorsNight": {
+          "resources": {}
+        },
+        "styles": {
+          "resources": {
+            "$": {
+              "xmlns:tools": "http://schemas.android.com/tools"
+            },
+            "style": [
+              {
+                "$": {
+                  "name": "AppTheme",
+                  "parent": "Theme.AppCompat.Light.NoActionBar"
+                },
+                "item": [
+                  {
+                    "$": {
+                      "name": "colorPrimary"
+                    },
+                    "_": "@color/colorPrimary"
+                  },
+                  {
+                    "$": {
+                      "name": "android:statusBarColor"
+                    },
+                    "_": "@android:color/transparent"
+                  },
+                  {
+                    "$": {
+                      "name": "android:navigationBarColor"
+                    },
+                    "_": "@android:color/transparent"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "strings": {
+          "resources": {
+            "string": [
+              {
+                "$": {
+                  "name": "app_name"
+                },
+                "_": "Klini"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sdkVersion": "58.0.0",
+  "platforms": [
+    "ios",
+    "android",
+    "web"
+  ],
+  "mods": {
+    "ios": {},
+    "android": {}
+  }
+}

@@ -188,6 +188,7 @@ async function main() {
     await page.getByTestId("insurance-end-date").fill(dates[1]);
     await click("insurance-save-policy");
     await persisted((s) => s.policies.length === 2);
+    await click("insurance-manage");
     await page
       .getByRole("button", { name: "Registrar gasto", exact: true })
       .click();
@@ -203,7 +204,9 @@ async function main() {
     await persisted(
       (s) => !s.claims.some((c) => c.concept === "Gasto de prueba"),
     );
-    await close();
+    await click("insurance-close");
+    await page.getByTestId("insurance-summary-card").waitFor();
+    await click("insurance-close");
     console.log("PASS · póliza y seguimiento local de gastos");
 
     await page.getByRole("tab", { name: "Archivo", exact: true }).click();

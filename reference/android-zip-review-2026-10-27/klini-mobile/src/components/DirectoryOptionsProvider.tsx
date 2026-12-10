@@ -3,7 +3,7 @@ import { Keyboard, StyleSheet, View } from 'react-native';
 import type { Mode } from '../domain/types';
 import DirectoryOptionsPopup from './DirectoryOptionsPopup';
 
-export type DirectoryOptionField = 'country' | 'city' | 'specialty' | 'insurer';
+export type DirectoryOptionField = 'country' | 'city' | 'specialty' | 'insurer' | 'service';
 export type DirectoryFilterMode = Mode | 'Todas';
 type RequestBase = { restoreNativeFocus?: () => void };
 export type DirectoryOptionsRequest = RequestBase & ({

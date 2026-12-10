@@ -1,0 +1,50 @@
+Compiled from "SourceFile"
+class com.lifesense.plugin.ble.utils.d extends com.lifesense.plugin.ble.device.proto.h {
+  final java.lang.String a;
+
+  final com.lifesense.plugin.ble.OnSyncingListener b;
+
+  com.lifesense.plugin.ble.utils.d(java.lang.String, com.lifesense.plugin.ble.OnSyncingListener);
+    Code:
+       0: aload_0
+       1: dup
+       2: dup
+       3: aload_1
+       4: putfield      #15                 // Field a:Ljava/lang/String;
+       7: aload_2
+       8: putfield      #17                 // Field b:Lcom/lifesense/plugin/ble/OnSyncingListener;
+      11: invokespecial #20                 // Method com/lifesense/plugin/ble/device/proto/h."<init>":()V
+      14: return
+
+  public void b(java.lang.String, com.lifesense.plugin.ble.device.proto.g);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: getstatic     #27                 // Field java/lang/System.err:Ljava/io/PrintStream;
+       5: new           #29                 // class java/lang/StringBuilder
+       8: dup
+       9: invokespecial #30                 // Method java/lang/StringBuilder."<init>":()V
+      12: ldc           #32                 // String packet >>
+      14: invokevirtual #36                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      17: aload_2
+      18: invokevirtual #42                 // Method com/lifesense/plugin/ble/device/proto/g.toString:()Ljava/lang/String;
+      21: invokevirtual #36                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      24: invokevirtual #43                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      27: invokevirtual #49                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      30: invokevirtual #53                 // Method com/lifesense/plugin/ble/device/proto/g.c:()[B
+      33: aload_0
+      34: getfield      #15                 // Field a:Ljava/lang/String;
+      37: invokestatic  #59                 // Method com/lifesense/plugin/ble/data/tracker/ATDataProfile.parseData:([BLjava/lang/String;)Lcom/lifesense/plugin/ble/data/tracker/ATDeviceData;
+      40: astore_1
+      41: getfield      #17                 // Field b:Lcom/lifesense/plugin/ble/OnSyncingListener;
+      44: aload_1
+      45: aload_0
+      46: getfield      #15                 // Field a:Ljava/lang/String;
+      49: astore_0
+      50: invokevirtual #65                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.getCmd:()I
+      53: aload_0
+      54: swap
+      55: aload_1
+      56: invokevirtual #71                 // Method com/lifesense/plugin/ble/OnSyncingListener.onActivityTrackerDataUpdate:(Ljava/lang/String;ILcom/lifesense/plugin/ble/data/tracker/ATDeviceData;)V
+      59: return
+}

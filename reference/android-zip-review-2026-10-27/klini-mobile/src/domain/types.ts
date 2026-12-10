@@ -108,6 +108,10 @@ export interface Settings {
   meetingBaseUrl: string;
 }
 export interface AppState {
+  integralServiceRequests?: import('./integralServices').IntegralServiceRequest[];
+  parameterSources?: import('./parameterSources').ParameterSourceSelections;
+  heartRateSource?: import('./heartRateSource').HeartRateSourceSelection;
+  linkedHealthDevices?: import('./linkedHealthDevices').LinkedHealthDevice[];
   subscriptionPlan?: import('./subscriptionPlan').SubscriptionPlan;
   pharmacy?: import('./pharmacy').PharmacyState;
   medicationReminderDemoVersion?: 1;
@@ -131,15 +135,22 @@ export type ProfessionalProfileDescriptor =
   | Readonly<Omit<import('./managedProfiles').ManagedDoctorProfile, 'verification'>>
   | Readonly<Omit<import('./managedProfiles').ManagedLicensedProfile, 'verification'>>
   | Readonly<Omit<import('./managedProfiles').LegacyManagedProfessionalProfile, 'verification'>>;
-export type ProfileScope = Pick<AppState, 'profile' | 'appointments' | 'policies' | 'claims' | 'records' | 'medications' | 'messages' | 'favorites' | 'aiSubscription' | 'medicationCare' | 'pharmacy'> & { kind: string; professional?: ProfessionalProfileDescriptor };
+export type ProfileScope = Pick<AppState, 'profile' | 'appointments' | 'policies' | 'claims' | 'records' | 'medications' | 'messages' | 'favorites' | 'aiSubscription' | 'medicationCare' | 'pharmacy' | 'linkedHealthDevices' | 'heartRateSource' | 'parameterSources' | 'integralServiceRequests'> & { kind: string; professional?: ProfessionalProfileDescriptor };
 export type NewAppointment = Omit<Appointment, "id" | "createdAt">;
 export interface StoreContext {
+  addIntegralServiceRequestPersisted: (input: import('./integralServices').IntegralServiceRequestInput) => Promise<import('./integralServices').IntegralServiceRequest>;
+  setParameterSourcePersisted: (kind: import('./bodyParameters').BodyParameterKind, selection: import('./parameterSources').ParameterSourceSelection, targetProfileId?: string) => Promise<void>;
+  setHeartRateSourcePersisted: (selection: import('./heartRateSource').HeartRateSourceSelection, targetProfileId?: string) => Promise<void>;
+  linkHealthDevicePersisted: (device: import('./linkedHealthDevices').LinkedHealthDevice, targetProfileId?: string) => Promise<void>;
+  unlinkHealthDevicePersisted: (id: string, targetProfileId?: string) => Promise<void>;
   setPharmacyCartPersisted: (cart: import('./pharmacy').CartLine[]) => Promise<void>;
   createPharmacyDemoOrderPersisted: (input: import('./pharmacy').PharmacyDemoOrderInput) => Promise<string>;
   requestPharmacyProgramPersisted: (programId: string) => Promise<void>;
   cancelPharmacyDemoOrderPersisted: (id: string) => Promise<void>;
   togglePharmacyFavoritePersisted: (id: string) => Promise<void>;
   ownerProfile: Patient;
+  /** Runtime generation; never serialized into patient data. */
+  sessionEpoch: number;
   profileKind: string;
   professionalProfile?: ProfessionalProfileDescriptor;
   selectProfile: (profile?: import('../state/managedProfiles').ManagedProfile) => Promise<void>;

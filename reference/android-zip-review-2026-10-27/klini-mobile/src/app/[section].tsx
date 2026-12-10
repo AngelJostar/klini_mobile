@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { BlurView } from 'expo-blur';
 import { Button, colors, Icon, Sheet } from '../components/ui';
 import { menuItems, professionalMenuItems } from '../domain/navigation';
+import { doctorHomeModule, isDoctorHomeProfile } from '../domain/doctorHome';
 import { useAppStore } from '../state/store';
 import DirectoryFlow from '../screens/DirectoryFlow';
 import AgendaScreen from '../screens/AgendaScreen';
@@ -18,6 +19,8 @@ import WalletScreen from '../screens/WalletScreen';
 import AlertsScreen from '../screens/AlertsScreen';
 import PharmacyScreen from '../screens/PharmacyScreen';
 import MedicationsScreen from '../screens/MedicationsScreen';
+import IntegralServicesScreen from '../screens/IntegralServicesScreen';
+import DoctorModuleScreen from '../screens/DoctorModuleScreen';
 
 export default function SectionRoute() {
   return <PopupTransitionProvider><SectionContent /></PopupTransitionProvider>;
@@ -51,6 +54,16 @@ function SectionContent() {
   const professionalService = professionalMenuItems.find(item => item.destination.section === params.section);
   const requiresProfessional = !!professionalService && !professionalProfile;
   const pending = professionalService ?? menuItems.find((item) => item.destination.section === params.section);
+  const doctorModule = doctorHomeModule(params.section);
+  const doctorHome = isDoctorHomeProfile(professionalProfile);
+  // Agenda and office keep the existing licensed-profile menu behavior.
+  // New physician destinations never fall through to patient screens.
+  if (doctorModule && (doctorHome || !professionalService)) return <DoctorModuleScreen
+    module={doctorModule}
+    permitted={doctorHome}
+    onClose={close}
+    onSelectProfile={() => go('profile')}
+  />;
   if (params.section === 'archive' && params.archiveTab === 'medications') return <MedicationsScreen onClose={close} />;
   if (params.section === 'register' || params.section === 'archive') return (
     <ArchiveScreen
@@ -65,6 +78,7 @@ function SectionContent() {
   );
   if (params.section === 'pharmacy' || params.section === 'adherence-programs') return <PharmacyScreen onClose={close} initialTab={params.section === 'adherence-programs' ? 'programs' : 'products'} />;
   if (params.section === 'insurance') return <InsuranceScreen onClose={close} />;
+  if (params.section === 'professional-services' && !requiresProfessional) return <IntegralServicesScreen onClose={close} />;
   if (params.section === 'alerts') return <AlertsScreen onClose={close} initialTreatmentId={params.treatmentId} initialMedicationId={params.medicationId} activateOnSave={params.activateAlert === 'true'} />;
   if (params.section === 'body-parameters') return <BodyParametersScreen onClose={close} />;
   if (params.section === 'profile') return <ProfileScreen onClose={close} onProfileSelected={profileSelected} />;

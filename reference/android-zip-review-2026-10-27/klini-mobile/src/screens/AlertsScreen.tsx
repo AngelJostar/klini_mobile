@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import ArchivePopup from '../components/ArchivePopup';
 import AlertRecurrencePopup from '../components/AlertRecurrencePopup';
+import AlertFormPopup from '../components/AlertFormPopup';
 import { colors, confirmAction, Icon } from '../components/ui';
 import { emptyMedicationCare, type MedicationAlert } from '../domain/medicationCare';
 import { isMedicationAlertRecurrence, medicationAlertRecurrenceLabel } from '../domain/medicationRecurrence';
@@ -39,7 +40,7 @@ function AlertsContent({ onClose, initialTreatmentId, initialMedicationId, activ
   const lastSavedAt = useRef(0);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const medication = state.medications.find(item => item.id === draft.medicationId);
-  const title = page === 'form' ? editing ? 'Editar alerta' : 'Crear alerta' : 'Alertas';
+  const title = editing ? 'Editar alerta' : 'Crear alerta';
   const openForm = useCallback((alert?: MedicationAlert) => {
     if (pending.current || (!alert && Date.now() - lastSavedAt.current < 450)) return;
     setError(''); setEditing(alert?.id);
@@ -120,17 +121,22 @@ function AlertsContent({ onClose, initialTreatmentId, initialMedicationId, activ
   const saveButton = <Pressable testID="save-medication-alert" accessibilityRole="button" disabled={busy} accessibilityState={{ disabled: busy, busy }} onPress={() => void persistAlert(draft, editing)} style={({ pressed }) => [s.save, (pressed || busy) && s.dim]}><Text style={s.saveText}>{busy ? 'Guardando…' : 'Guardar alerta'}</Text></Pressable>;
   const list = care.alerts.filter(item => tab === 'active' ? item.enabled : !item.enabled);
   const closeRecurrence = useCallback(() => setRecurrenceOpen(false), []);
-  const back = () => { if (busy) return; setError(''); if (recurrenceOpen) closeRecurrence(); else if (page === 'form') setPage('list'); else onClose(); };
+  const closeForm = () => { if (busy) return; Keyboard.dismiss(); setError(''); setPage('list'); setEditing(undefined); };
+  const back = () => { if (busy) return; if (recurrenceOpen) closeRecurrence(); else if (page === 'form') closeForm(); else onClose(); };
 
-  return <ArchivePopup dismissible={!busy} title={title} titleAlign={page === 'list' ? 'center' : 'left'} titleTestID="medication-alert-title" onClose={busy ? () => undefined : onClose} onBack={back} avoidKeyboard contentKey={`alerts-${page}`} onOverlayDismiss={recurrenceOpen ? closeRecurrence : undefined} overlay={recurrenceOpen ? <AlertRecurrencePopup value={draft} onClose={closeRecurrence} onSelect={schedule => { setDraft(value => ({ ...value, days: [...schedule.days], recurrence: schedule.recurrence ? { ...schedule.recurrence } : undefined })); closeRecurrence(); }} /> : undefined} footer={
-    page === 'list' ? <View style={s.footer}>{createButton}</View> : page === 'form' ? <View style={s.footer}>{saveButton}</View> : undefined
-  }>
-    {page === 'list' && <View testID="alerts-folder">
+  return <View style={s.root}>
+    <View style={s.root} pointerEvents={page === 'form' ? 'none' : 'auto'} aria-hidden={page === 'form'} accessibilityElementsHidden={page === 'form'} importantForAccessibility={page === 'form' ? 'no-hide-descendants' : 'auto'}>
+    <ArchivePopup dismissible={!busy} title="Alertas" titleAlign="center" titleTestID={page === 'form' ? 'medication-alert-list-title' : 'medication-alert-title'} onClose={onClose} onBack={back} contentKey="alerts-list" onOverlayDismiss={page === 'form' ? back : undefined} overlay={page === 'form' ? <View pointerEvents="none" /> : undefined} footer={<View style={s.footer}>{createButton}</View>}>
+    <View testID="alerts-folder">
       <View style={s.tabs}>{(['active', 'paused'] as const).map(value => <Pressable key={value} testID={`medication-alert-tab-${value}`} accessibilityRole="tab" aria-selected={tab === value} accessibilityState={{ selected: tab === value }} onPress={() => setTab(value)} style={[s.tab, tab === value && s.tabSelected]}><Text style={[s.tabText, tab === value && s.tabTextSelected]}>{value === 'active' ? 'Activas' : 'Pausadas'}</Text></Pressable>)}</View>
       {care.alerts.length === 0 ? <View style={s.empty}><View style={s.emptyIcon}><Icon name="notifications" size={29} color="#8CA1B7" /></View><Text style={s.emptyText}>Aún no tienes alertas.</Text></View>
         : list.length ? list.map(renderAlert) : <View style={s.empty}><View style={s.emptyIcon}><Icon name="notifications" size={29} color="#8CA1B7" /></View><Text style={s.emptyText}>{tab === 'active' ? 'No tienes alertas activas.' : 'No tienes alertas pausadas.'}</Text></View>}
-    </View>}
-    {page === 'form' && <View testID="medication-alert-form" style={s.form}>
+    </View>
+    {page === 'list' && !!(error || storageError) && <Text testID="medication-alert-error" accessibilityRole="alert" style={s.error}>{error || storageError}</Text>}
+    </ArchivePopup>
+    </View>
+    {page === 'form' && <AlertFormPopup title={title} busy={busy} active={!recurrenceOpen} onClose={closeForm} footer={saveButton}>
+      <View testID="medication-alert-form" style={s.form}>
       <View style={s.textRow}>
         <Text style={s.label}>Medicamento</Text>
         <TextInput testID="alert-medication-name" accessibilityLabel="Medicamento" value={draft.medicationName ?? medication?.name ?? ''} placeholder="Escribe el medicamento" placeholderTextColor="#8CA1B7" onChangeText={medicationName => setDraft(value => {
@@ -147,23 +153,29 @@ function AlertsContent({ onClose, initialTreatmentId, initialMedicationId, activ
         <TextInput ref={concentrationInput} testID="alert-medication-concentration" accessibilityLabel="Concentración del medicamento" value={draft.concentration ?? ''} placeholder="Según el envase o receta" placeholderTextColor="#8CA1B7" onChangeText={concentration => setDraft(value => ({ ...value, concentration }))} maxLength={80} editable={!busy} autoCorrect={false} autoComplete="off" returnKeyType="done" underlineColorAndroid="transparent" style={s.freeInput} />
       </View>
         {draft.treatmentId && <View style={s.fieldRow}><View style={s.flex}><Text style={s.label}>Tratamiento</Text><Text style={s.fieldValue}>{care.treatments.find(item => item.id === draft.treatmentId)?.name ?? 'Sin tratamiento'}</Text></View></View>}
-        <View style={s.timeRow}><Text style={s.label}>Hora</Text><TextInput testID="alert-time" accessibilityLabel="Hora del recordatorio, formato HH:mm" value={draft.time} placeholder="09:00" placeholderTextColor="#8CA1B7" onChangeText={time => setDraft(value => ({ ...value, time }))} maxLength={5} editable={!busy} keyboardType="numbers-and-punctuation" autoCorrect={false} autoComplete="off" underlineColorAndroid="transparent" style={s.timeInput} /></View>
-        <Pressable testID="alert-repeat-picker" accessibilityRole="button" onPress={() => { Keyboard.dismiss(); setError(''); setRecurrenceOpen(true); }} disabled={busy} style={s.fieldRow}><View style={s.flex}><Text style={s.label}>Recurrencia</Text><Text testID="alert-recurrence-value" style={s.fieldValue}>{draft.days.length ? medicationAlertRecurrenceLabel(draft) : 'Seleccionar días'}</Text></View><Icon name="chevronRight" size={18} color={colors.navy} /></Pressable>
+        <View style={s.scheduleRow}>
+          <View style={s.flex}><Text style={s.label}>Hora</Text><View style={s.timeRow}><TextInput testID="alert-time" accessibilityLabel="Hora del recordatorio, formato HH:mm" value={draft.time} placeholder="09:00" placeholderTextColor="#8CA1B7" onChangeText={time => setDraft(value => ({ ...value, time }))} maxLength={5} editable={!busy} keyboardType="numbers-and-punctuation" autoCorrect={false} autoComplete="off" underlineColorAndroid="transparent" style={s.timeInput} /><Icon name="clock" size={18} color={colors.navy} /></View></View>
+          <View style={s.flex}><Text style={s.label}>Recurrencia</Text><Pressable testID="alert-repeat-picker" accessibilityRole="button" accessibilityLabel="Recurrencia" accessibilityValue={{ text: draft.days.length ? medicationAlertRecurrenceLabel(draft) : 'Seleccionar días' }} onPress={() => { Keyboard.dismiss(); setError(''); setRecurrenceOpen(true); }} disabled={busy} style={s.recurrence}><Text testID="alert-recurrence-value" numberOfLines={2} style={s.recurrenceValue}>{draft.days.length ? medicationAlertRecurrenceLabel(draft) : 'Seleccionar días'}</Text><Icon name="chevronRight" size={16} color={colors.navy} /></Pressable></View>
+        </View>
         {editing && <Pressable testID="delete-medication-alert" accessibilityRole="button" onPress={remove} disabled={busy} style={s.delete}><Text style={s.deleteText}>Eliminar alerta</Text></Pressable>}
-    </View>}
-    {!!(error || storageError) && <Text testID="medication-alert-error" accessibilityRole="alert" style={s.error}>{error || storageError}</Text>}
-  </ArchivePopup>;
+      </View>
+      {!!(error || storageError) && <Text testID="medication-alert-error" accessibilityRole="alert" style={s.error}>{error || storageError}</Text>}
+    </AlertFormPopup>}
+    {recurrenceOpen && <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={s.recurrenceOverlay}><View style={s.root}><AlertRecurrencePopup value={draft} onClose={closeRecurrence} onSelect={schedule => { setDraft(value => ({ ...value, days: [...schedule.days], recurrence: schedule.recurrence ? { ...schedule.recurrence } : undefined })); closeRecurrence(); }} /></View></KeyboardAvoidingView>}
+  </View>;
 }
 
 const s = StyleSheet.create({
+  root: { flex: 1 }, recurrenceOverlay: { ...StyleSheet.absoluteFill, zIndex: 40 },
   flex: { flex: 1, minWidth: 0 }, muted: { color: '#8CA1B7' }, dim: { opacity: 0.5 },
   recurrenceLabel: { color: '#8198B0', fontSize: 10, marginTop: 5 },
   empty: { alignItems: 'center', paddingTop: 64, gap: 14 }, emptyIcon: { width: 62, height: 62, borderRadius: 31, backgroundColor: '#F2F7F8', alignItems: 'center', justifyContent: 'center' }, emptyText: { color: '#8193A5', fontSize: 13, lineHeight: 20, textAlign: 'center' },
   create: { alignSelf: 'center', minHeight: 36, borderRadius: 20, backgroundColor: '#E0F6F4', paddingHorizontal: 16, paddingVertical: 8, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center' }, createText: { color: colors.tealDark, fontSize: 12, lineHeight: 18, fontWeight: '500' }, footer: { alignItems: 'center', justifyContent: 'center', minHeight: 42 },
   tabs: { alignSelf: 'center', flexDirection: 'row', borderRadius: 20, backgroundColor: '#EAF0F7', marginTop: 14, marginBottom: 22, padding: 3, minWidth: 204 }, tab: { flex: 1, alignItems: 'center', minHeight: 30, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 18 }, tabSelected: { backgroundColor: 'white', borderWidth: 1, borderColor: '#DDECEF' }, tabText: { fontSize: 11, color: '#8CA1B7' }, tabTextSelected: { color: colors.tealDark, fontWeight: '600' },
   alertRow: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderColor: '#EDF2F6', minHeight: 66, gap: 8, paddingVertical: 9 }, alertInfo: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 }, alertName: { color: colors.navy, fontWeight: '600', fontSize: 13, lineHeight: 18 }, alertRepeat: { color: '#8198B0', fontSize: 11, lineHeight: 17, marginTop: 2 }, alertTime: { color: colors.navy, fontSize: 12, fontWeight: '600' },
-  textRow: { borderBottomWidth: 1, borderColor: '#E7EEF3', paddingTop: 13, paddingBottom: 7 }, freeInput: { minHeight: 40, color: colors.navy, fontSize: 13, lineHeight: 20, paddingHorizontal: 0, paddingVertical: 8 },
-  form: { paddingTop: 22 }, fieldRow: { flexDirection: 'row', alignItems: 'center', gap: 12, borderBottomWidth: 1, borderColor: '#E7EEF3', paddingVertical: 13, minHeight: 68 }, label: { color: '#8198B0', fontSize: 11, lineHeight: 17, marginBottom: 3 }, fieldValue: { color: colors.navy, fontSize: 13, lineHeight: 20, fontWeight: '500' }, timeRow: { borderBottomWidth: 1, borderColor: '#E7EEF3', paddingTop: 13, paddingBottom: 8 }, timeInput: { minHeight: 34, color: colors.navy, fontSize: 14, lineHeight: 20, padding: 0, paddingBottom: 5 },
-  save: { backgroundColor: colors.navy, paddingHorizontal: 22, paddingVertical: 10, minHeight: 38, borderRadius: 22, alignItems: 'center', justifyContent: 'center' }, saveText: { color: 'white', fontWeight: '600', fontSize: 12, lineHeight: 18 }, delete: { alignSelf: 'center', marginTop: 12, minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 }, deleteText: { fontSize: 11, color: colors.danger },
+  textRow: { gap: 5 }, freeInput: { minHeight: 44, borderRadius: 12, backgroundColor: '#EDF1F7', color: colors.navy, fontSize: 13, lineHeight: 20, paddingHorizontal: 12, paddingVertical: 11 },
+  form: { gap: 14 }, fieldRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 4 }, label: { color: colors.navy, fontSize: 12, lineHeight: 18, fontWeight: '600' }, fieldValue: { color: colors.navy, fontSize: 13, lineHeight: 20, fontWeight: '500' },
+  scheduleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 }, timeRow: { minHeight: 44, borderRadius: 12, backgroundColor: '#EDF1F7', marginTop: 5, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, gap: 4 }, timeInput: { flex: 1, minWidth: 0, minHeight: 44, color: colors.navy, fontSize: 13, lineHeight: 20, padding: 0 }, recurrence: { minHeight: 44, borderRadius: 12, backgroundColor: '#EDF1F7', marginTop: 5, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, paddingVertical: 7, gap: 4 }, recurrenceValue: { flex: 1, color: colors.navy, fontSize: 12, lineHeight: 17, fontWeight: '500' },
+  save: { backgroundColor: colors.navy, paddingHorizontal: 24, paddingVertical: 12, minHeight: 44, borderRadius: 24, alignItems: 'center', justifyContent: 'center' }, saveText: { color: 'white', fontWeight: '600', fontSize: 13, lineHeight: 20 }, delete: { alignSelf: 'center', minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 }, deleteText: { fontSize: 11, color: colors.danger },
   error: { color: colors.danger, fontSize: 12, lineHeight: 18, marginTop: 16 },
 });

@@ -6,9 +6,11 @@ El usuario eligió **klini.us** y **recargas para consultas y servicios presenci
 
 Esta integración añade una billetera autenticada al backend Laravel y sustituye el flujo de Recargar cuando se selecciona explícitamente la API de cuenta. Las recargas solo se acreditan después de la verificación de Stripe en servidor. No se importan los **$300 MXN de TEST**, el ledger local de desarrollo ni el saldo ficticio de AsyncStorage.
 
-Las cuatro tablas de billetera ya se instalaron únicamente en MySQL de desarrollo local mediante la migración aditiva revisada. Las tres banderas de cobro/redención siguen desactivadas. La base del servidor de klini.us no se ha migrado.
+La instalación local documentada creó las cuatro tablas de billetera con las banderas de cobro/redención apagadas. El estado actual de las migraciones y la configuración del servidor remoto requiere acceso al alojamiento; no se puede deducir de una respuesta pública de la API.
 
-El dominio responde por HTTPS y `/api/mobile/v1/me` exige autenticación (HTTP401). En la comprobación de preparación, `/api/mobile/v1/patient/wallet` todavía devolvió HTTP404. No se ha desplegado esta integración ni habilitado cobros reales.
+El 10 de diciembre de 2026 se verificó por HTTPS: dominio HTTP200, `/api/mobile/v1/me` HTTP401 con `unauthenticated`, `/api/mobile/v1/patient/wallet` HTTP401 con `unauthenticated`, y GET `/api/integrations/stripe/wallet` HTTP405. Las rutas de billetera y webhook ya responden; esto sustituye el HTTP404 de la comprobación de noviembre. No confirma migraciones, claves LIVE, firma/entrega del webhook ni un pago. No se enviaron credenciales ni solicitudes de cobro.
+
+El usuario confirmó que desea **cobros reales en klini.us**. El conector Stripe disponible durante esta revisión solo contiene la cuenta de pruebas de Blyo; se solicitó conectar la cuenta LIVE de Klini y facilitar el proveedor o panel del alojamiento. No se utilizó la cuenta de Blyo ni se trasladaron las credenciales TEST históricas a LIVE.
 
 ## Flujo móvil
 
@@ -27,13 +29,17 @@ Web y Expo Go no muestran botones que imiten un pago nativo. La versión instala
 
 `payments.account.public.env.example` contiene únicamente la propuesta de configuración pública. No se copió a los archivos privados ni se cambiaron las variables de la compilación TEST actual. Una configuración de cuenta inválida muestra un error; nunca vuelve silenciosamente a una recarga de demostración.
 
+La app dispone del perfil EAS `payments-live`, independiente de `standalone`: Release para iPhone, distribución interna, entorno `production` e incremento del número de compilación. `npm run build:ios:payments-live` prepara ese perfil con la API HTTPS de klini.us, modo `live` y `merchant.mx.klini.review`. No incluye una clave Stripe ni un token: la clave publicable llega de la API después del acceso del paciente. El wrapper conserva el alcance del archivo a esta app y las credenciales de firma congeladas. No se ha ejecutado esa compilación remota.
+
+La validación previa rechaza un origen, modo o Merchant distintos, la carga de `.env`, la desactivación de variables públicas, configuración del diagnóstico TEST y credenciales privadas en variables públicas. Las claves publicables opcionales de otros perfiles deben corresponder a su modo. El perfil LIVE selecciona la billetera autenticada; no presenta los campos de servidor/token del diagnóstico.
+
 El servidor usa autenticación Sanctum, órdenes y movimientos SQL por usuario/modo, idempotencia y webhooks firmados. TEST y LIVE se separan explícitamente. El modo LIVE debe permanecer deshabilitado hasta disponer de:
 
 - API desplegada en klini.us y base de datos migrada con respaldo y revisión.
 - Cuenta Stripe LIVE de México habilitada, claves del mismo entorno y webhook HTTPS firmado, almacenados solo en el servidor.
 - Configuración Apple Pay de la cuenta LIVE verificada con el Merchant del binario.
 - Consumo de saldo vinculado a una reserva/servicio real en el servidor. La agenda local de demostración no descuenta este saldo ni acredita una reserva real.
-- Nueva compilación firmada de iPhone con este código y el modo correspondiente. El build11 instalado conserva el flujo TEST anterior.
+- Nueva compilación firmada de iPhone con este código, modo LIVE y Merchant correspondientes. Las compilaciones genéricas de demostración y el diagnóstico TEST no activan este flujo.
 
 La bandera de redención del servidor no se debe activar para saltarse el trabajo pendiente de reservas/consumo. No se realizaron cargos reales, cambios DNS, publicación, subida a EAS o despliegue como parte de esta preparación.
 
@@ -49,7 +55,7 @@ Cancelar la cita desde los paneles existentes devuelve exactamente el pago una s
 
 Rutas autenticadas adicionales: `GET /patient/wallet/consultations`, `POST /patient/wallet/consultations/{id}/quote`, `POST /patient/wallet/consultation-payments`. GET no crea cotizaciones. Repetir la misma clave devuelve el pago original; una clave nueva para una cotización pagada devuelve 409 y la app consulta el estado registrado. `payment_config.service_payments_enabled` controla redención de manera independiente a las recargas.
 
-Las migraciones aditivas `2026_11_12_000002_create_doctor_consultation_tariffs` y `2026_11_12_000003_create_wallet_consultation_payments` están preparadas y **no se han aplicado en MySQL local o remoto**. No se publicaron tarifas, consumieron fondos reales ni activaron banderas. Antes de LIVE faltan ejecutar/revisar esas migraciones, pruebas concurrentes en MySQL y aceptación completa en TEST, despliegue y configuración privada del servidor de klini.us, y una nueva compilación/prueba física.
+Las migraciones aditivas `2026_11_12_000002_create_doctor_consultation_tariffs` y `2026_11_12_000003_create_wallet_consultation_payments` están preparadas; la revisión de noviembre no las había aplicado. Hay que comprobar su estado actual en el destino antes de ejecutar una migración. Esta revisión no publicó tarifas, consumió fondos reales ni activó banderas. Antes de LIVE deben verificarse migraciones, concurrencia MySQL, aceptación completa en TEST, configuración privada y entrega firmada del webhook de klini.us, y una nueva compilación/prueba física.
 
 ## Fuentes
 

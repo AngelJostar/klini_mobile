@@ -1,0 +1,156 @@
+{
+  "archive": "JCVital V8 Smart Bracelet_Native iOS SDK_20260604.zip",
+  "archiveSha256": "7251b69e9c38ba9c1f4737aa7d7b0c9766fa9f202ef5fc95cd23c8c5e3a97fee",
+  "files": [
+    {
+      "path": "V8 IOS/V8 SDK \u03a6\u00bb\u2524\u00b5\u00ff\u00c4\u00b5\u00fb\u00e7\u00b5\u00ed\u00fa.docx",
+      "bytes": 65602,
+      "sha256": "c65d3d579ad78e1844d11a56c46aded4e2c24331fa28fb0b4e5b13799b2222c7"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/NewBle.m",
+      "bytes": 13851,
+      "sha256": "42a7b97246eca260ccb0f169c98447dc87115ecc75e169930c8794a6829958ea"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/NewBle.h",
+      "bytes": 2470,
+      "sha256": "14b6e914f10e00bccc3547716a0c1d4e71bbda7ce5cdf7678e088ee68f076076"
+    },
+    {
+      "path": "V8 IOS/BleSDK/BleSDK_Header_V8.h",
+      "bytes": 5574,
+      "sha256": "8de44a6f0b4f15d4279c177b8db3ffdc18e41f66a2373c478f43fc5fcff58ac7"
+    },
+    {
+      "path": "V8 IOS/BleSDK/.DS_Store",
+      "bytes": 6148,
+      "sha256": "f26cc9ebcc3b049cf5b3305b3f16a2bb7b0f7b86d57e7e9c20e3665782058db1"
+    },
+    {
+      "path": "V8 IOS/BleSDK/BleSDK_V8.h",
+      "bytes": 44850,
+      "sha256": "8a51c60cece7169a90caa6e111c13f62d46b218270019e34d49548efa37da7ee"
+    },
+    {
+      "path": "V8 IOS/BleSDK/DeviceData_V8.h",
+      "bytes": 339,
+      "sha256": "346f2f9b6880105d63992e373870f200483bc574f0da5160210987a886f38746"
+    },
+    {
+      "path": "V8 IOS/BleSDK/libBleSDK.a",
+      "bytes": 179888,
+      "sha256": "2a2bd122025c4d81f15bd292948947aba526d3fe3d7c4f973748577f4070b2a6"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/realtimeStep.m",
+      "bytes": 16374,
+      "sha256": "b2aac9958275a4f16ebcb2b8bf517a6b20cfd3812364f3875d815afeba4dbb65"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/spo2HistoryData.xib",
+      "bytes": 10412,
+      "sha256": "e48dfd2a385afc59d79fdea206c425507d5929add74ea9d2f22e2bdf6c565957"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/sleepHistoryData.h",
+      "bytes": 214,
+      "sha256": "367cea3bb7c5962f9e2590ac087ca83d7219b81492decf3443652ccee97468ce"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/temperatureHistoryData.h",
+      "bytes": 226,
+      "sha256": "56d3462114f08311d570b715f4c3e0ff4c216771134da32d58862d7d6ee7dca3"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/heartRateHistoryData.h",
+      "bytes": 222,
+      "sha256": "2864219b5456f2ef828c243f36ae746f3d6fb43e0b17b268a50ed60b9f6c15f3"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/otherDeviceInfo.xib",
+      "bytes": 10223,
+      "sha256": "abbbd56b40f74ffc869d2af49e82873ba9527f0be21b440d8b3a2315379d223b"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/otherDeviceInfo.m",
+      "bytes": 7923,
+      "sha256": "9d241a956f3a1935739a3ebeaf041e4dda29baf477ada729d469cbbd2fecc00b"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/mainView.m",
+      "bytes": 15061,
+      "sha256": "f3e7ccc101e7cf8844bba4a8cef4823d75767aec5401670a62f7e6f83c9a94de"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/spo2HistoryData.h",
+      "bytes": 212,
+      "sha256": "4c8611ebf7bfc39e929b241fcfe78c978c24abfebffdedda7ed582b3533b5f83"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/mainView.xib",
+      "bytes": 3681,
+      "sha256": "914b3a5a4ba39d366a5d58d0504b5dddbd3207fddd1c2a9c427b93f31a5cbc23"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/realtimeStep.h",
+      "bytes": 206,
+      "sha256": "54d644d8c97e5a809c1e7699aaaffda7c9bac0cdf432b97c8f9c2919540d20c1"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/temperatureHistoryData.xib",
+      "bytes": 10389,
+      "sha256": "09799098d8e630cf72cee544f12f90c695ecb628a1a7c93bac9a9aee8661f8fa"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/realtimeStep.xib",
+      "bytes": 27401,
+      "sha256": "2c9aa21b135a4216692b26695fe5975ba7e2efbfd6d5856ea6116158b1537b22"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/heartRateHistoryData.xib",
+      "bytes": 10924,
+      "sha256": "7ccbfd3ab7f5b143368f7a9af41c32e3f95bfbd2d257d0666cfa62beacfe2142"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/heartRateHistoryData.m",
+      "bytes": 7707,
+      "sha256": "e8e474534c473f8a4963c18e1ca5b5640b4b934134fca71e6b054501059c260f"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/temperatureHistoryData.m",
+      "bytes": 5464,
+      "sha256": "ca86f46a91b654abe6d51872821fdb03e6497989f2f777a1dc5ba5319887ace4"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/sleepHistoryData.m",
+      "bytes": 8111,
+      "sha256": "0e40a211044cce49844712764ed9bb8e0efbbd2a179c96d49ea59ea5331c9485"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/mainView.h",
+      "bytes": 198,
+      "sha256": "c6823432126b0fa2f8f711e41760721dfc98926be743ebb496296704dc2851ee"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/sleepHistoryData.xib",
+      "bytes": 11167,
+      "sha256": "c2c3ef418d220d7199e9e1e199d5748e777a7cfa47cff17563556e1e82eed1c0"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/otherDeviceInfo.h",
+      "bytes": 212,
+      "sha256": "0f6564e8dec19641060f9a5575381a579c79f8cd63562e73a1f208a1abcf61c1"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/Info.plist",
+      "bytes": 314,
+      "sha256": "85c4dd48978dc714957119feec9d2978f10b43b7f49801e7001292dfe570a416"
+    },
+    {
+      "path": "V8 IOS/Ble SDK Demo/Ble SDK Demo/spo2HistoryData.m",
+      "bytes": 5471,
+      "sha256": "6785aeae024cf54901d1ae8d7b6bd260e8169de198ba5cba57d3bfdba9629ac0"
+    }
+  ]
+}

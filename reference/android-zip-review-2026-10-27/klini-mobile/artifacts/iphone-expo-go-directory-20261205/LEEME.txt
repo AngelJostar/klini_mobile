@@ -1,0 +1,9 @@
+Klini · Expo Go · Directorio compacto · 5 de diciembre de 2026
+
+Escanea klini-expo-go-iphone.png con la cámara del iPhone y abre Expo Go. El iPhone y esta computadora deben compartir la misma red local.
+
+exp://192.168.100.250:8103
+
+Incluye la lista compacta, Filtros y mapa/lista en una barra, miniaturas de mapa y selector de ciudad. Servidor8103 activo; manifiesto y paquete iOS HTTP200 con huellas de código actuales verificadas. No es un instalador nativo nuevo ni una prueba física del iPhone.
+
+Apple Salud y JC Vital requieren la compilación nativa correspondiente. La integración física de Transtek sigue pendiente del SDK corregido del fabricante.

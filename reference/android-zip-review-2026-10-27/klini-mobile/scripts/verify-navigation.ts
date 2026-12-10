@@ -48,9 +48,8 @@ async function main() {
     await page.getByText('Mi archivo', { exact: true }).waitFor();
     await page.goBack();
     await page.getByTestId('header-menu').click();
-    await page.getByTestId('nav-devices').click();
-    await page.getByText('Este espacio está por llegar', { exact: true }).waitFor();
-    await page.getByRole('button', { name: 'Volver al inicio', exact: true }).click();
+    assert.equal(await page.getByTestId('header-panel').getByTestId('nav-devices').count(), 0);
+    await page.getByRole('button', { name: 'Cerrar panel', exact: true }).click();
     await page.setViewportSize({ width: 320, height: 640 });
     await page.getByTestId('header-menu').click();
     await page.getByTestId('nav-communities').scrollIntoViewIfNeeded();
@@ -69,7 +68,7 @@ async function main() {
     await page.getByText('Mi perfil', { exact: true }).waitFor();
     assert.deepEqual(errors, [], 'No uncaught browser errors');
     console.log(
-      'PASS: menu, submenu, outside dismissal, doctor search/navigation, empty state, clear, archive filter, pending section, 320px layout/profile',
+      'PASS: menu without devices shortcut, submenu, outside dismissal, doctor search/navigation, empty state, clear, archive filter, 320px layout/profile',
     );
   } finally {
     await browser.close();

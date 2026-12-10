@@ -288,6 +288,7 @@ async function verifyViewport(browser: Browser, viewport: Viewport) {
     await expect(id(page, 'alert-repeat-picker')).toContainText('Todos los lunes, miércoles y viernes');
     await capture(page, 'create-alert', viewport.width);
     await click(id(page, 'save-medication-alert'));
+    await expect(page.getByTestId('alert-form-popup')).toHaveCount(0);
     await expect(id(page, 'alerts-folder')).toBeVisible();
     const alert = (await careOf(page)).alerts.find(item => item.treatmentId === treatment.id)!;
     expect(alert).toMatchObject({ medicationId: 'qa-med-a', concentration: '50 mg', enabled: true, time: '10:30', days: [1, 3, 5] });
@@ -304,6 +305,7 @@ async function verifyViewport(browser: Browser, viewport: Viewport) {
     await expect(id(page, `medication-alert-${alert.id}`)).toContainText('10:30');
     await id(page, `medication-alert-${alert.id}`).getByRole('button').click();
     await click(id(page, 'delete-medication-alert'));
+    await expect(page.getByTestId('alert-form-popup')).toHaveCount(0);
     await expect(id(page, `medication-alert-${alert.id}`)).toHaveCount(0);
     expect((await careOf(page)).alerts.find(item => item.id === alert.id)).toBeUndefined();
     await expect(id(page, 'medication-alert-toggle-qa-alert-active').locator('input')).toBeChecked();
@@ -435,6 +437,7 @@ async function verifyStandaloneAlerts(browser: Browser, viewport: Viewport) {
     expect((await careOf(page)).alerts).toHaveLength(0);
     await capture(page, 'standalone-alert-form', viewport.width);
     await click(id(page, 'save-medication-alert'));
+    await expect(page.getByTestId('alert-form-popup')).toHaveCount(0);
     await expect(id(page, 'alerts-folder')).toBeVisible();
     let saved = await stateOf(page);
     const alert = saved.medicationCare!.alerts[0];
@@ -449,6 +452,7 @@ async function verifyStandaloneAlerts(browser: Browser, viewport: Viewport) {
     await id(page, 'alert-medication-name').fill('Vitamina ficticia QA editada');
     await id(page, 'alert-medication-concentration').fill('25 mg');
     await click(id(page, 'save-medication-alert'));
+    await expect(page.getByTestId('alert-form-popup')).toHaveCount(0);
     await expect(id(page, 'alerts-folder')).toBeVisible();
     expect((await careOf(page)).alerts).toHaveLength(1);
     expect((await careOf(page)).alerts[0]).toMatchObject({ id: alert.id, medicationName: 'Vitamina ficticia QA editada', concentration: '25 mg', enabled: false });
@@ -498,6 +502,7 @@ async function verifyStandaloneAlerts(browser: Browser, viewport: Viewport) {
     await id(page, 'alert-medication-concentration').fill('5 mcg');
     await id(page, 'alert-time').fill('10:05');
     await click(id(page, 'save-medication-alert'));
+    await expect(page.getByTestId('alert-form-popup')).toHaveCount(0);
     await expect(id(page, 'alerts-folder')).toBeVisible();
     saved = await stateOf(page);
     expect(saved.medications).toHaveLength(0);

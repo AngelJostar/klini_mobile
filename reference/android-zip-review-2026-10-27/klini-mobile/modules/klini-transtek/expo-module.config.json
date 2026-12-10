@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["KliniTranstekModule"], "podspecPath": "KliniTranstek.podspec" },
+  "android": { "modules": ["expo.modules.klinitranstek.KliniTranstekModule"] }
+}

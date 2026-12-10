@@ -1,0 +1,3269 @@
+Compiled from "SourceFile"
+public class com.lifesense.plugin.ble.device.logic.LSScanController extends com.lifesense.plugin.ble.link.log.c {
+  private static final java.lang.String TAG;
+
+  private static final int MSG_START_SCAN;
+
+  private static final int MSG_STOP_SCAN;
+
+  private static final int MSG_PARSE_SCAN_RESULTS;
+
+  private static final int MSG_SCAN_FAILURE;
+
+  private static final int MSG_SCAN_NO_RESPONSE;
+
+  private static java.util.List<com.lifesense.plugin.ble.data.LSDeviceType> DEFAULT_DEVICE_TYPES;
+
+  private static com.lifesense.plugin.ble.device.logic.LSScanController mScanCentre;
+
+  private boolean ENABLE_SCAN_CACHES;
+
+  private android.os.HandlerThread mScanThread;
+
+  private com.lifesense.plugin.ble.device.logic.k mScanHandler;
+
+  private com.lifesense.plugin.ble.data.other.BroadcastType mBroadcastType;
+
+  private java.util.List<com.lifesense.plugin.ble.data.LSDeviceType> mDeviceTypes;
+
+  private com.lifesense.plugin.ble.data.other.ScanMode mScanMode;
+
+  private java.util.List<java.lang.String> mBroadcastNameFilters;
+
+  private boolean enableSpecialConditions;
+
+  private java.util.List<java.lang.String> enableScanServicesUUID;
+
+  private boolean isInitialize;
+
+  private java.util.concurrent.ConcurrentSkipListMap<java.lang.String, com.lifesense.plugin.ble.data.LSDeviceInfo> mScanResultsMap;
+
+  private java.util.List<java.lang.String> targetMacAddressArray;
+
+  private java.util.concurrent.ConcurrentSkipListMap<java.lang.String, com.lifesense.plugin.ble.data.other.BleScanResults> mScanCacheMap;
+
+  private int scanCount;
+
+  private boolean isRunnableWorking;
+
+  private com.lifesense.plugin.ble.OnSearchingListener mOnSearchingListener;
+
+  private s.d mSyncScanListener;
+
+  private com.lifesense.plugin.ble.data.LSManagerStatus mScanState;
+
+  private boolean isScanning;
+
+  private java.util.Map<java.lang.String, java.util.List<com.lifesense.plugin.ble.data.other.DeviceFilterInfo>> deviceFitlerMap;
+
+  private com.lifesense.plugin.ble.data.LSScanIntervalConfig mScanIntervalConfig;
+
+  private com.lifesense.plugin.ble.data.LSScanIntervalConfig mDeviceConnectConfig;
+
+  private s.d mScanResultsListener;
+
+  private java.lang.Runnable reStartScanRunnable;
+
+  private java.lang.Runnable stopScanRunnable;
+
+  public static synchronized com.lifesense.plugin.ble.device.logic.LSScanController getInstance();
+    Code:
+       0: getstatic     #75                 // Field mScanCentre:Lcom/lifesense/plugin/ble/device/logic/LSScanController;
+       3: dup
+       4: astore_0
+       5: ifnonnull     20
+       8: new           #5                  // class com/lifesense/plugin/ble/device/logic/LSScanController
+      11: dup
+      12: dup
+      13: invokespecial #79                 // Method "<init>":()V
+      16: putstatic     #75                 // Field mScanCentre:Lcom/lifesense/plugin/ble/device/logic/LSScanController;
+      19: areturn
+      20: aload_0
+      21: areturn
+
+  private com.lifesense.plugin.ble.device.logic.LSScanController();
+    Code:
+       0: aload_0
+       1: dup
+       2: dup
+       3: dup2
+       4: dup2
+       5: invokespecial #80                 // Method com/lifesense/plugin/ble/link/log/c."<init>":()V
+       8: iconst_1
+       9: putfield      #82                 // Field ENABLE_SCAN_CACHES:Z
+      12: new           #84                 // class com/lifesense/plugin/ble/device/logic/h
+      15: dup
+      16: aload_0
+      17: invokespecial #87                 // Method com/lifesense/plugin/ble/device/logic/h."<init>":(Lcom/lifesense/plugin/ble/device/logic/LSScanController;)V
+      20: putfield      #89                 // Field mScanResultsListener:Ls/d;
+      23: new           #91                 // class com/lifesense/plugin/ble/device/logic/i
+      26: dup
+      27: aload_0
+      28: invokespecial #92                 // Method com/lifesense/plugin/ble/device/logic/i."<init>":(Lcom/lifesense/plugin/ble/device/logic/LSScanController;)V
+      31: putfield      #94                 // Field reStartScanRunnable:Ljava/lang/Runnable;
+      34: new           #96                 // class com/lifesense/plugin/ble/device/logic/j
+      37: dup
+      38: aload_0
+      39: invokespecial #97                 // Method com/lifesense/plugin/ble/device/logic/j."<init>":(Lcom/lifesense/plugin/ble/device/logic/LSScanController;)V
+      42: putfield      #99                 // Field stopScanRunnable:Ljava/lang/Runnable;
+      45: iconst_0
+      46: putfield      #101                // Field isInitialize:Z
+      49: new           #103                // class android/os/HandlerThread
+      52: dup
+      53: aload_0
+      54: swap
+      55: dup
+      56: ldc           #105                // String ScanThread
+      58: invokespecial #108                // Method android/os/HandlerThread."<init>":(Ljava/lang/String;)V
+      61: putfield      #110                // Field mScanThread:Landroid/os/HandlerThread;
+      64: invokevirtual #115                // Method java/lang/Thread.start:()V
+      67: new           #117                // class com/lifesense/plugin/ble/device/logic/k
+      70: dup
+      71: aload_0
+      72: dup
+      73: getfield      #110                // Field mScanThread:Landroid/os/HandlerThread;
+      76: invokevirtual #121                // Method android/os/HandlerThread.getLooper:()Landroid/os/Looper;
+      79: invokespecial #124                // Method com/lifesense/plugin/ble/device/logic/k."<init>":(Lcom/lifesense/plugin/ble/device/logic/LSScanController;Landroid/os/Looper;)V
+      82: putfield      #126                // Field mScanHandler:Lcom/lifesense/plugin/ble/device/logic/k;
+      85: return
+
+  private boolean checkingScanCaching(s.d);
+    Code:
+       0: aload_1
+       1: ifnonnull     6
+       4: iconst_0
+       5: ireturn
+       6: aload_0
+       7: dup
+       8: dup
+       9: getfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+      12: astore_0
+      13: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      16: aload_0
+      17: swap
+      18: invokespecial #136                // Method findScanResultsFromCaches:(Ljava/util/List;Ljava/util/Map;)Ljava/util/List;
+      21: dup
+      22: astore_0
+      23: ifnull        109
+      26: aload_0
+      27: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+      32: ifne          38
+      35: goto          109
+      38: aload_0
+      39: iconst_0
+      40: istore_0
+      41: invokeinterface #148,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      46: astore_2
+      47: aload_2
+      48: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      53: ifeq          107
+      56: aload_2
+      57: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      62: checkcast     #160                // class com/lifesense/plugin/ble/data/LSDeviceInfo
+      65: dup
+      66: astore_3
+      67: ifnull        89
+      70: getstatic     #166                // Field com/lifesense/plugin/ble/data/LSProtocolType.A3:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+      73: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+      76: aload_3
+      77: invokevirtual #175                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getProtocolType:()Ljava/lang/String;
+      80: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+      83: ifeq          89
+      86: goto          47
+      89: aload_3
+      90: ifnull        47
+      93: aload_1
+      94: aload_3
+      95: iconst_1
+      96: istore_0
+      97: invokevirtual #184                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getMacAddress:()Ljava/lang/String;
+     100: aload_3
+     101: invokevirtual #188                // Method s/d.a:(Ljava/lang/String;Lcom/lifesense/plugin/ble/data/LSDeviceInfo;)V
+     104: goto          47
+     107: iload_0
+     108: ireturn
+     109: iconst_0
+     110: ireturn
+
+  private void parsingBleScanResults(com.lifesense.plugin.ble.data.other.BleScanResults);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #194                // Method checkingScanResults:(Lcom/lifesense/plugin/ble/data/other/BleScanResults;)Z
+       5: ifne          11
+       8: goto          407
+      11: aload_0
+      12: aload_1
+      13: invokevirtual #200                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getScanRecord:()[B
+      16: dup
+      17: dup2
+      18: astore_2
+      19: aload_1
+      20: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+      23: astore_3
+      24: invokestatic  #209                // Method com/lifesense/plugin/ble/utils/DataParseUtils.parseGattServicesUUID:([B)Ljava/util/List;
+      27: astore        4
+      29: invokestatic  #215                // Method com/lifesense/plugin/ble/link/gatt/IBGattUtils.parseCompleteLocalName:([B)Ljava/lang/String;
+      32: aload         4
+      34: invokestatic  #219                // Method com/lifesense/plugin/ble/utils/DataParseUtils.parseDeviceProtocolType:(Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+      37: dup
+      38: astore        5
+      40: aload_3
+      41: invokestatic  #223                // Method com/lifesense/plugin/ble/utils/DataParseUtils.parseBroadcastName:([BLjava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      44: astore        6
+      46: aload         4
+      48: aload         6
+      50: invokespecial #227                // Method checkingScanFilter:(Ljava/util/List;Ljava/lang/String;)Z
+      53: ifne          59
+      56: goto          407
+      59: aload_0
+      60: aload_1
+      61: aload         5
+      63: aload         6
+      65: aload         4
+      67: invokespecial #233                // Method formatScanResults:(Lcom/lifesense/plugin/ble/data/other/BleScanResults;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lcom/lifesense/plugin/ble/data/LSDeviceInfo;
+      70: dup
+      71: astore        4
+      73: ifnonnull     79
+      76: goto          407
+      79: aload_1
+      80: invokevirtual #237                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getDevice:()Landroid/bluetooth/BluetoothDevice;
+      83: aload         4
+      85: swap
+      86: invokevirtual #241                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setBleDevice:(Landroid/bluetooth/BluetoothDevice;)V
+      89: invokestatic  #247                // Method java/lang/System.currentTimeMillis:()J
+      92: lstore        5
+      94: aload         4
+      96: lload         5
+      98: invokevirtual #251                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDiscoveryTime:(J)V
+     101: aload         4
+     103: invokevirtual #175                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getProtocolType:()Ljava/lang/String;
+     106: ifnull        175
+     109: getstatic     #166                // Field com/lifesense/plugin/ble/data/LSProtocolType.A3:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     112: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     115: aload         4
+     117: invokevirtual #175                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getProtocolType:()Ljava/lang/String;
+     120: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     123: ifne          175
+     126: aload_0
+     127: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+     130: aload         4
+     132: invokevirtual #184                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getMacAddress:()Ljava/lang/String;
+     135: invokevirtual #257                // Method java/util/concurrent/ConcurrentSkipListMap.containsKey:(Ljava/lang/Object;)Z
+     138: ifeq          160
+     141: aload_0
+     142: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+     145: aload         4
+     147: invokevirtual #184                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getMacAddress:()Ljava/lang/String;
+     150: invokevirtual #261                // Method java/util/concurrent/ConcurrentSkipListMap.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+     153: pop
+     154: goto          160
+     157: goto          373
+     160: aload_0
+     161: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+     164: aload         4
+     166: invokevirtual #184                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getMacAddress:()Ljava/lang/String;
+     169: aload         4
+     171: invokevirtual #267                // Method java/util/concurrent/ConcurrentSkipListMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     174: pop
+     175: aload         4
+     177: invokevirtual #175                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getProtocolType:()Ljava/lang/String;
+     180: ifnull        234
+     183: getstatic     #270                // Field com/lifesense/plugin/ble/data/LSProtocolType.A6:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     186: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     189: aload         4
+     191: invokevirtual #175                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getProtocolType:()Ljava/lang/String;
+     194: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     197: ifeq          234
+     200: aload_2
+     201: dup
+     202: invokestatic  #273                // Method com/lifesense/plugin/ble/utils/DataParseUtils.parseCompanyID:([B)Ljava/lang/String;
+     205: aload         4
+     207: swap
+     208: invokevirtual #276                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setCompanyID:(Ljava/lang/String;)V
+     211: invokestatic  #279                // Method com/lifesense/plugin/ble/utils/DataParseUtils.parseManufactureId:([B)Ljava/lang/String;
+     214: aload         4
+     216: swap
+     217: invokevirtual #282                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setManufactureId:(Ljava/lang/String;)V
+     220: aload         4
+     222: invokevirtual #285                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getManufactureData:()Ljava/lang/String;
+     225: invokestatic  #289                // Method com/lifesense/plugin/ble/utils/DataParseUtils.parseRegisterStatus:(Ljava/lang/String;)I
+     228: aload         4
+     230: swap
+     231: invokevirtual #293                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setRegisterStatus:(I)V
+     234: aload_0
+     235: getfield      #295                // Field mSyncScanListener:Ls/d;
+     238: ifnull        287
+     241: aload_0
+     242: aload         4
+     244: invokevirtual #298                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getDeviceName:()Ljava/lang/String;
+     247: invokespecial #301                // Method checkDeviceFitlers:(Ljava/lang/String;)Z
+     250: ifeq          287
+     253: aload_0
+     254: aload         4
+     256: invokevirtual #304                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getBroadcastData:()Ljava/lang/String;
+     259: astore_0
+     260: invokestatic  #310                // Method com/lifesense/plugin/ble/link/log/j.b:()Lcom/lifesense/plugin/ble/link/log/j;
+     263: aload         4
+     265: invokevirtual #184                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getMacAddress:()Ljava/lang/String;
+     268: getstatic     #316                // Field com/lifesense/plugin/ble/link/log/a.Scan_Results:Lcom/lifesense/plugin/ble/link/log/a;
+     271: iconst_1
+     272: aload_0
+     273: aconst_null
+     274: invokevirtual #319                // Method com/lifesense/plugin/ble/link/log/j.a:(Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;ZLjava/lang/String;Ljava/lang/String;)V
+     277: getfield      #295                // Field mSyncScanListener:Ls/d;
+     280: aload_3
+     281: aload         4
+     283: invokevirtual #188                // Method s/d.a:(Ljava/lang/String;Lcom/lifesense/plugin/ble/data/LSDeviceInfo;)V
+     286: return
+     287: aload_0
+     288: getfield      #321                // Field mOnSearchingListener:Lcom/lifesense/plugin/ble/OnSearchingListener;
+     291: ifnull        326
+     294: aload_0
+     295: getfield      #323                // Field mScanState:Lcom/lifesense/plugin/ble/data/LSManagerStatus;
+     298: getstatic     #328                // Field com/lifesense/plugin/ble/data/LSManagerStatus.Scanning:Lcom/lifesense/plugin/ble/data/LSManagerStatus;
+     301: if_acmpne     326
+     304: aload_0
+     305: aload         4
+     307: invokevirtual #298                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getDeviceName:()Ljava/lang/String;
+     310: invokespecial #301                // Method checkDeviceFitlers:(Ljava/lang/String;)Z
+     313: ifeq          407
+     316: aload_0
+     317: getfield      #321                // Field mOnSearchingListener:Lcom/lifesense/plugin/ble/OnSearchingListener;
+     320: aload         4
+     322: invokevirtual #334                // Method com/lifesense/plugin/ble/OnSearchingListener.onSearchResults:(Lcom/lifesense/plugin/ble/data/LSDeviceInfo;)V
+     325: return
+     326: aload_0
+     327: dup
+     328: new           #336                // class java/lang/StringBuilder
+     331: dup
+     332: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+     335: ldc_w         #339                // String failed to callback scan resutls:
+     338: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     341: aload         4
+     343: invokevirtual #298                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getDeviceName:()Ljava/lang/String;
+     346: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     349: ldc_w         #345                // String ;filter:
+     352: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     355: aload_0
+     356: getfield      #347                // Field deviceFitlerMap:Ljava/util/Map;
+     359: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     362: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     365: iconst_1
+     366: invokevirtual #355                // Method com/lifesense/plugin/ble/link/log/c.getPrintLogInfo:(Ljava/lang/String;I)Lcom/lifesense/plugin/ble/link/log/d;
+     369: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+     372: return
+     373: new           #336                // class java/lang/StringBuilder
+     376: dup
+     377: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+     380: ldc_w         #361                // String #onScanException=
+     383: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     386: aload_1
+     387: invokevirtual #362                // Method com/lifesense/plugin/ble/data/other/BleScanResults.toString:()Ljava/lang/String;
+     390: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     393: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     396: ldc_w         #364                // String LS-BLE
+     399: swap
+     400: invokestatic  #370                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I
+     403: pop
+     404: invokevirtual #375                // Method java/lang/Throwable.printStackTrace:()V
+     407: return
+    Exception table:
+       from    to  target type
+           0     5   157   Class java/lang/Exception
+          11    16   157   Class java/lang/Exception
+          19    23   157   Class java/lang/Exception
+          24    27   157   Class java/lang/Exception
+          29    37   157   Class java/lang/Exception
+          40    44   157   Class java/lang/Exception
+          46    53   157   Class java/lang/Exception
+          59    70   157   Class java/lang/Exception
+          79    92   157   Class java/lang/Exception
+          94   106   157   Class java/lang/Exception
+         109   123   157   Class java/lang/Exception
+         126   138   157   Class java/lang/Exception
+         141   153   157   Class java/lang/Exception
+         160   174   157   Class java/lang/Exception
+         175   180   157   Class java/lang/Exception
+         183   197   157   Class java/lang/Exception
+         200   238   157   Class java/lang/Exception
+         241   250   157   Class java/lang/Exception
+         253   259   157   Class java/lang/Exception
+         260   291   157   Class java/lang/Exception
+         294   301   157   Class java/lang/Exception
+         304   313   157   Class java/lang/Exception
+         316   373   157   Class java/lang/Exception
+
+  private com.lifesense.plugin.ble.data.LSDeviceInfo formatScanResults(com.lifesense.plugin.ble.data.other.BleScanResults, java.lang.String, java.lang.String, java.util.List<java.util.UUID>);
+    Code:
+       0: aload_1
+       1: ifnull        1168
+       4: aload_1
+       5: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+       8: ifnonnull     14
+      11: goto          1168
+      14: aload         4
+      16: new           #160                // class com/lifesense/plugin/ble/data/LSDeviceInfo
+      19: dup
+      20: astore        5
+      22: invokespecial #377                // Method com/lifesense/plugin/ble/data/LSDeviceInfo."<init>":()V
+      25: aload_1
+      26: invokevirtual #200                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getScanRecord:()[B
+      29: aload         5
+      31: swap
+      32: invokevirtual #381                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setScanRecord:([B)V
+      35: aload_1
+      36: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+      39: aload         5
+      41: swap
+      42: invokevirtual #384                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setMacAddress:(Ljava/lang/String;)V
+      45: aload_1
+      46: invokevirtual #387                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getRssi:()I
+      49: aload         5
+      51: swap
+      52: invokevirtual #390                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setRssi:(I)V
+      55: invokestatic  #395                // Method com/lifesense/plugin/ble/utils/c.b:(Ljava/util/List;)Ljava/util/List;
+      58: aload         5
+      60: swap
+      61: invokevirtual #399                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setServiceUuid:(Ljava/util/List;)V
+      64: aload         5
+      66: aload_3
+      67: invokevirtual #402                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDeviceName:(Ljava/lang/String;)V
+      70: aload_3
+      71: iconst_0
+      72: invokevirtual #406                // Method java/lang/String.charAt:(I)C
+      75: bipush        48
+      77: if_icmpne     154
+      80: aload_3
+      81: invokevirtual #409                // Method java/lang/String.length:()I
+      84: bipush        6
+      86: if_icmple     154
+      89: aload_3
+      90: iconst_1
+      91: invokevirtual #413                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      94: aload         5
+      96: swap
+      97: invokevirtual #402                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDeviceName:(Ljava/lang/String;)V
+     100: aload_3
+     101: invokevirtual #409                // Method java/lang/String.length:()I
+     104: bipush        8
+     106: isub
+     107: dup
+     108: istore        6
+     110: iflt          139
+     113: aload_3
+     114: invokevirtual #409                // Method java/lang/String.length:()I
+     117: istore        7
+     119: aload_3
+     120: iload         6
+     122: iload         7
+     124: invokevirtual #416                // Method java/lang/String.substring:(II)Ljava/lang/String;
+     127: aload         5
+     129: swap
+     130: invokevirtual #419                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setBroadcastID:(Ljava/lang/String;)V
+     133: goto          200
+     136: goto          1130
+     139: aload_3
+     140: bipush        6
+     142: invokevirtual #413                // Method java/lang/String.substring:(I)Ljava/lang/String;
+     145: aload         5
+     147: swap
+     148: invokevirtual #419                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setBroadcastID:(Ljava/lang/String;)V
+     151: goto          200
+     154: aload_3
+     155: iconst_0
+     156: invokevirtual #406                // Method java/lang/String.charAt:(I)C
+     159: bipush        49
+     161: if_icmpne     200
+     164: aload_1
+     165: invokevirtual #200                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getScanRecord:()[B
+     168: invokestatic  #215                // Method com/lifesense/plugin/ble/link/gatt/IBGattUtils.parseCompleteLocalName:([B)Ljava/lang/String;
+     171: iconst_1
+     172: invokevirtual #413                // Method java/lang/String.substring:(I)Ljava/lang/String;
+     175: aload         5
+     177: swap
+     178: invokevirtual #402                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDeviceName:(Ljava/lang/String;)V
+     181: aload_1
+     182: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+     185: ldc_w         #421                // String :
+     188: ldc_w         #423                // String
+     191: invokevirtual #427                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+     194: aload         5
+     196: swap
+     197: invokevirtual #419                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setBroadcastID:(Ljava/lang/String;)V
+     200: aload_3
+     201: invokevirtual #409                // Method java/lang/String.length:()I
+     204: bipush        6
+     206: if_icmplt     251
+     209: invokestatic  #432                // Method com/lifesense/plugin/ble/device/proto/e.a:()Lcom/lifesense/plugin/ble/device/proto/e;
+     212: aload_3
+     213: iconst_1
+     214: bipush        6
+     216: invokevirtual #416                // Method java/lang/String.substring:(II)Ljava/lang/String;
+     219: invokevirtual #436                // Method com/lifesense/plugin/ble/device/proto/e.c:(Ljava/lang/String;)Ljava/lang/String;
+     222: astore        6
+     224: getstatic     #439                // Field com/lifesense/plugin/ble/data/LSProtocolType.A3_1:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     227: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     230: aload_2
+     231: invokevirtual #442                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     234: ifeq          244
+     237: aload_3
+     238: iconst_1
+     239: invokevirtual #413                // Method java/lang/String.substring:(I)Ljava/lang/String;
+     242: astore        6
+     244: aload         5
+     246: aload         6
+     248: invokevirtual #445                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setModelNumber:(Ljava/lang/String;)V
+     251: aload_2
+     252: aload         4
+     254: invokestatic  #449                // Method com/lifesense/plugin/ble/utils/DataParseUtils.getDeviceTypeByServiceUuid:(Ljava/util/List;)Ljava/lang/String;
+     257: aload         5
+     259: swap
+     260: invokevirtual #452                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDeviceType:(Ljava/lang/String;)V
+     263: aload         5
+     265: aload_2
+     266: invokevirtual #455                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setProtocolType:(Ljava/lang/String;)V
+     269: aload_1
+     270: invokevirtual #458                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAdvData:()Ljava/lang/String;
+     273: aload         5
+     275: swap
+     276: invokevirtual #461                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setManufactureData:(Ljava/lang/String;)V
+     279: ifnull        1165
+     282: getstatic     #464                // Field com/lifesense/plugin/ble/data/LSProtocolType.UpgradeOfApollo:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     285: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     288: aload_2
+     289: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     292: ifne          306
+     295: ldc_w         #466                // String LsD
+     298: aload_3
+     299: swap
+     300: invokevirtual #469                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+     303: ifeq          362
+     306: aload_0
+     307: aload         5
+     309: invokevirtual #184                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getMacAddress:()Ljava/lang/String;
+     312: invokestatic  #472                // Method com/lifesense/plugin/ble/utils/DataParseUtils.parseDeviceSourceMacAddress:(Ljava/lang/String;)Ljava/lang/String;
+     315: astore        6
+     317: new           #336                // class java/lang/StringBuilder
+     320: dup
+     321: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+     324: ldc_w         #474                // String Warning,reset mac address on upgrade model,old address=
+     327: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     330: aload_1
+     331: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+     334: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     337: ldc_w         #476                // String ; new address=
+     340: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     343: aload         6
+     345: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     348: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     351: iconst_3
+     352: invokestatic  #481                // Method com/lifesense/plugin/ble/link/log/e.a:(Ljava/lang/Object;Ljava/lang/String;I)V
+     355: aload         5
+     357: aload         6
+     359: invokevirtual #384                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setMacAddress:(Ljava/lang/String;)V
+     362: aload_2
+     363: invokestatic  #484                // Method com/lifesense/plugin/ble/device/proto/e.f:(Ljava/lang/String;)Z
+     366: ifne          560
+     369: aload_3
+     370: invokestatic  #487                // Method com/lifesense/plugin/ble/utils/DataParseUtils.isUpgradeModelDevice:(Ljava/lang/String;)Z
+     373: ifeq          379
+     376: goto          560
+     379: aload_2
+     380: getstatic     #490                // Field com/lifesense/plugin/ble/data/LSProtocolType.Kitchen:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     383: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     386: invokevirtual #442                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     389: ifne          515
+     392: aload_2
+     393: getstatic     #493                // Field com/lifesense/plugin/ble/data/LSProtocolType.Universal:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     396: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     399: invokevirtual #442                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     402: ifeq          408
+     405: goto          515
+     408: aload_2
+     409: getstatic     #496                // Field com/lifesense/plugin/ble/data/LSProtocolType.BPMStart:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     412: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     415: invokevirtual #442                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     418: ifeq          475
+     421: aload_3
+     422: iconst_0
+     423: invokevirtual #406                // Method java/lang/String.charAt:(I)C
+     426: bipush        48
+     428: if_icmpne     475
+     431: aload_3
+     432: iconst_1
+     433: invokevirtual #413                // Method java/lang/String.substring:(I)Ljava/lang/String;
+     436: aload         5
+     438: swap
+     439: invokevirtual #402                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDeviceName:(Ljava/lang/String;)V
+     442: aload_1
+     443: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+     446: ifnonnull     452
+     449: goto          466
+     452: aload_1
+     453: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+     456: ldc_w         #421                // String :
+     459: ldc_w         #423                // String
+     462: invokevirtual #427                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+     465: astore_3
+     466: aload         5
+     468: aload_3
+     469: invokevirtual #419                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setBroadcastID:(Ljava/lang/String;)V
+     472: goto          743
+     475: ldc_w         #498                // String 0
+     478: aload_3
+     479: swap
+     480: invokevirtual #469                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+     483: ifne          497
+     486: ldc_w         #500                // String 1
+     489: aload_3
+     490: swap
+     491: invokevirtual #469                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+     494: ifeq          743
+     497: aload_3
+     498: iconst_0
+     499: iconst_1
+     500: invokevirtual #416                // Method java/lang/String.substring:(II)Ljava/lang/String;
+     503: invokestatic  #505                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+     506: aload         5
+     508: swap
+     509: invokevirtual #508                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setPairStatus:(I)V
+     512: goto          743
+     515: aload         5
+     517: aload_3
+     518: invokevirtual #402                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDeviceName:(Ljava/lang/String;)V
+     521: aload_1
+     522: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+     525: ifnonnull     531
+     528: goto          545
+     531: aload_1
+     532: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+     535: ldc_w         #421                // String :
+     538: ldc_w         #423                // String
+     541: invokevirtual #427                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+     544: astore_3
+     545: aload         5
+     547: aload_3
+     548: invokevirtual #419                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setBroadcastID:(Ljava/lang/String;)V
+     551: aload         5
+     553: iconst_0
+     554: invokevirtual #508                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setPairStatus:(I)V
+     557: goto          743
+     560: aload_1
+     561: invokevirtual #200                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getScanRecord:()[B
+     564: invokestatic  #215                // Method com/lifesense/plugin/ble/link/gatt/IBGattUtils.parseCompleteLocalName:([B)Ljava/lang/String;
+     567: aload         5
+     569: swap
+     570: invokevirtual #402                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDeviceName:(Ljava/lang/String;)V
+     573: aload         5
+     575: invokevirtual #298                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getDeviceName:()Ljava/lang/String;
+     578: aload         4
+     580: invokestatic  #511                // Method com/lifesense/plugin/ble/utils/DataParseUtils.parseDeviceType:(Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+     583: aload         5
+     585: swap
+     586: invokevirtual #452                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDeviceType:(Ljava/lang/String;)V
+     589: aload         5
+     591: aload_3
+     592: invokevirtual #419                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setBroadcastID:(Ljava/lang/String;)V
+     595: aload         5
+     597: iconst_0
+     598: invokevirtual #508                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setPairStatus:(I)V
+     601: aload         5
+     603: invokevirtual #285                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getManufactureData:()Ljava/lang/String;
+     606: invokestatic  #516                // Method com/lifesense/plugin/ble/utils/a.b:(Ljava/lang/String;)[B
+     609: dup
+     610: dup
+     611: astore_3
+     612: invokestatic  #519                // Method com/lifesense/plugin/ble/utils/DataParseUtils.parseCodeIdWithManufacturerData:([B)Ljava/lang/String;
+     615: astore        4
+     617: ifnull        679
+     620: aload_3
+     621: arraylength
+     622: bipush        11
+     624: if_icmplt     679
+     627: aload         4
+     629: aload_3
+     630: invokestatic  #523                // Method com/lifesense/plugin/ble/utils/DataParseUtils.parseHeartRateWithManufacturerData:([B)I
+     633: istore        4
+     635: aload_1
+     636: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+     639: invokestatic  #529                // Method b/f.d:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     642: dup
+     643: astore        6
+     645: invokestatic  #535                // Method android/text/TextUtils.isEmpty:(Ljava/lang/CharSequence;)Z
+     648: ifne          669
+     651: aload         6
+     653: aload         5
+     655: aload         6
+     657: invokevirtual #538                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDeviceId:(Ljava/lang/String;)V
+     660: invokestatic  #540                // Method b/f.f:(Ljava/lang/String;)Ljava/lang/String;
+     663: aload         5
+     665: swap
+     666: invokevirtual #543                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDeviceSn:(Ljava/lang/String;)V
+     669: aload         5
+     671: iload         4
+     673: invokevirtual #546                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setHeartRate:(I)V
+     676: goto          715
+     679: aload         4
+     681: aload_1
+     682: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+     685: invokestatic  #529                // Method b/f.d:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     688: dup
+     689: astore        4
+     691: invokestatic  #535                // Method android/text/TextUtils.isEmpty:(Ljava/lang/CharSequence;)Z
+     694: ifne          715
+     697: aload         4
+     699: aload         5
+     701: aload         4
+     703: invokevirtual #538                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDeviceId:(Ljava/lang/String;)V
+     706: invokestatic  #540                // Method b/f.f:(Ljava/lang/String;)Ljava/lang/String;
+     709: aload         5
+     711: swap
+     712: invokevirtual #543                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDeviceSn:(Ljava/lang/String;)V
+     715: aload         5
+     717: invokevirtual #549                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.isHeadsetDevice:()Z
+     720: ifeq          743
+     723: aload_3
+     724: dup
+     725: invokestatic  #553                // Method com/lifesense/plugin/ble/utils/DataParseUtils.parseHeadsetType:([B)Lcom/lifesense/plugin/ble/data/LSHeadsetType;
+     728: aload         5
+     730: swap
+     731: invokevirtual #557                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setHeadsetType:(Lcom/lifesense/plugin/ble/data/LSHeadsetType;)V
+     734: invokestatic  #560                // Method com/lifesense/plugin/ble/utils/DataParseUtils.parseHeadsetState:([B)I
+     737: aload         5
+     739: swap
+     740: invokevirtual #563                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setState:(I)V
+     743: aload_2
+     744: getstatic     #566                // Field com/lifesense/plugin/ble/data/LSProtocolType.WechatGlucoseMeter:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     747: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     750: invokevirtual #442                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     753: ifeq          806
+     756: aload_1
+     757: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+     760: ifnonnull     772
+     763: aload         5
+     765: invokevirtual #569                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getBroadcastID:()Ljava/lang/String;
+     768: astore_2
+     769: goto          788
+     772: aload_1
+     773: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+     776: ldc_w         #421                // String :
+     779: ldc_w         #423                // String
+     782: invokevirtual #427                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+     785: goto          768
+     788: aload         5
+     790: aload_2
+     791: invokevirtual #419                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setBroadcastID:(Ljava/lang/String;)V
+     794: ldc_w         #571                // String 06
+     797: aload         5
+     799: swap
+     800: invokevirtual #452                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDeviceType:(Ljava/lang/String;)V
+     803: aload         5
+     805: areturn
+     806: aload_2
+     807: getstatic     #574                // Field com/lifesense/plugin/ble/data/LSProtocolType.Standard:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     810: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     813: invokevirtual #442                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     816: ifne          1064
+     819: aload_2
+     820: getstatic     #577                // Field com/lifesense/plugin/ble/data/LSProtocolType.OP:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     823: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     826: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     829: ifne          1064
+     832: aload_2
+     833: getstatic     #580                // Field com/lifesense/plugin/ble/data/LSProtocolType.GHSP:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     836: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     839: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     842: ifeq          848
+     845: goto          1064
+     848: getstatic     #583                // Field com/lifesense/plugin/ble/data/LSProtocolType.CavoDfu:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     851: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     854: aload_2
+     855: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     858: ifeq          905
+     861: getstatic     #586                // Field com/lifesense/plugin/ble/data/LSProtocolType.Cavo:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     864: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     867: aload         5
+     869: swap
+     870: invokevirtual #455                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setProtocolType:(Ljava/lang/String;)V
+     873: aload_1
+     874: invokevirtual #458                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAdvData:()Ljava/lang/String;
+     877: invokevirtual #409                // Method java/lang/String.length:()I
+     880: bipush        12
+     882: isub
+     883: dup
+     884: istore_2
+     885: ifle          1165
+     888: aload_1
+     889: invokevirtual #458                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAdvData:()Ljava/lang/String;
+     892: iload_2
+     893: invokevirtual #413                // Method java/lang/String.substring:(I)Ljava/lang/String;
+     896: aload         5
+     898: swap
+     899: invokevirtual #419                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setBroadcastID:(Ljava/lang/String;)V
+     902: aload         5
+     904: areturn
+     905: getstatic     #166                // Field com/lifesense/plugin/ble/data/LSProtocolType.A3:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     908: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     911: aload_2
+     912: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     915: ifne          1030
+     918: getstatic     #589                // Field com/lifesense/plugin/ble/data/LSProtocolType.A2:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     921: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     924: aload_2
+     925: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     928: ifeq          934
+     931: goto          1030
+     934: getstatic     #270                // Field com/lifesense/plugin/ble/data/LSProtocolType.A6:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+     937: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+     940: aload_2
+     941: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     944: ifeq          989
+     947: aload         5
+     949: invokevirtual #592                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.isBloodGlucoseMeter:()Z
+     952: ifeq          967
+     955: getstatic     #598                // Field com/lifesense/plugin/ble/data/LSDeviceType.BloodGlucoseMeter:Lcom/lifesense/plugin/ble/data/LSDeviceType;
+     958: invokevirtual #601                // Method com/lifesense/plugin/ble/data/LSDeviceType.getValue:()Ljava/lang/String;
+     961: aload         5
+     963: swap
+     964: invokevirtual #452                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDeviceType:(Ljava/lang/String;)V
+     967: aload_1
+     968: invokevirtual #458                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAdvData:()Ljava/lang/String;
+     971: invokestatic  #604                // Method com/lifesense/plugin/ble/utils/DataParseUtils.parseDeviceUser:(Ljava/lang/String;)I
+     974: dup
+     975: istore_2
+     976: iconst_m1
+     977: if_icmpeq     1165
+     980: aload         5
+     982: iload_2
+     983: invokevirtual #607                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setDeviceUserNumber:(I)V
+     986: aload         5
+     988: areturn
+     989: aload_1
+     990: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+     993: ifnonnull     1005
+     996: aload         5
+     998: invokevirtual #569                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getBroadcastID:()Ljava/lang/String;
+    1001: astore_2
+    1002: goto          1021
+    1005: aload_1
+    1006: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+    1009: ldc_w         #421                // String :
+    1012: ldc_w         #423                // String
+    1015: invokevirtual #427                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+    1018: goto          1001
+    1021: aload         5
+    1023: aload_2
+    1024: invokevirtual #419                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setBroadcastID:(Ljava/lang/String;)V
+    1027: aload         5
+    1029: areturn
+    1030: ldc_w         #364                // String LS-BLE
+    1033: new           #336                // class java/lang/StringBuilder
+    1036: dup
+    1037: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+    1040: ldc_w         #609                // String #Scan.Device>>
+    1043: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1046: aload         5
+    1048: invokevirtual #610                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.toString:()Ljava/lang/String;
+    1051: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1054: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1057: invokestatic  #370                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I
+    1060: pop
+    1061: aload         5
+    1063: areturn
+    1064: aload_1
+    1065: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+    1068: ifnonnull     1080
+    1071: aload         5
+    1073: invokevirtual #569                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getBroadcastID:()Ljava/lang/String;
+    1076: astore_3
+    1077: goto          1096
+    1080: aload_1
+    1081: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+    1084: ldc_w         #421                // String :
+    1087: ldc_w         #423                // String
+    1090: invokevirtual #427                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+    1093: goto          1076
+    1096: aload_2
+    1097: aload         5
+    1099: aload_3
+    1100: invokevirtual #419                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.setBroadcastID:(Ljava/lang/String;)V
+    1103: getstatic     #580                // Field com/lifesense/plugin/ble/data/LSProtocolType.GHSP:Lcom/lifesense/plugin/ble/data/LSProtocolType;
+    1106: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+    1109: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+    1112: ifeq          1165
+    1115: aload_1
+    1116: invokevirtual #200                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getScanRecord:()[B
+    1119: aload         5
+    1121: swap
+    1122: invokestatic  #615                // Method m/a.a:(Lcom/lifesense/plugin/ble/data/LSDeviceInfo;[B)Z
+    1125: ifne          1165
+    1128: aconst_null
+    1129: areturn
+    1130: aload_0
+    1131: dup
+    1132: new           #336                // class java/lang/StringBuilder
+    1135: dup
+    1136: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+    1139: ldc_w         #617                // String failed to parse scan results,has exception >>
+    1142: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1145: aload_1
+    1146: invokevirtual #362                // Method com/lifesense/plugin/ble/data/other/BleScanResults.toString:()Ljava/lang/String;
+    1149: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1152: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1155: iconst_1
+    1156: invokevirtual #355                // Method com/lifesense/plugin/ble/link/log/c.getPrintLogInfo:(Ljava/lang/String;I)Lcom/lifesense/plugin/ble/link/log/d;
+    1159: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+    1162: invokevirtual #375                // Method java/lang/Throwable.printStackTrace:()V
+    1165: aload         5
+    1167: areturn
+    1168: aconst_null
+    1169: areturn
+    Exception table:
+       from    to  target type
+          64    75   136   Class java/lang/Exception
+          80    84   136   Class java/lang/Exception
+          89   104   136   Class java/lang/Exception
+         113   117   136   Class java/lang/Exception
+         119   136   136   Class java/lang/Exception
+         139   159   136   Class java/lang/Exception
+         164   204   136   Class java/lang/Exception
+         209   222   136   Class java/lang/Exception
+         224   234   136   Class java/lang/Exception
+         237   242   136   Class java/lang/Exception
+         244   279   136   Class java/lang/Exception
+         282   292   136   Class java/lang/Exception
+         295   303   136   Class java/lang/Exception
+         306   315   136   Class java/lang/Exception
+         317   366   136   Class java/lang/Exception
+         369   373   136   Class java/lang/Exception
+         379   389   136   Class java/lang/Exception
+         392   402   136   Class java/lang/Exception
+         408   418   136   Class java/lang/Exception
+         421   426   136   Class java/lang/Exception
+         431   446   136   Class java/lang/Exception
+         452   465   136   Class java/lang/Exception
+         466   483   136   Class java/lang/Exception
+         486   494   136   Class java/lang/Exception
+         497   525   136   Class java/lang/Exception
+         531   544   136   Class java/lang/Exception
+         545   609   136   Class java/lang/Exception
+         612   615   136   Class java/lang/Exception
+         620   622   136   Class java/lang/Exception
+         627   633   136   Class java/lang/Exception
+         635   642   136   Class java/lang/Exception
+         645   648   136   Class java/lang/Exception
+         651   688   136   Class java/lang/Exception
+         691   694   136   Class java/lang/Exception
+         697   720   136   Class java/lang/Exception
+         723   753   136   Class java/lang/Exception
+         756   760   136   Class java/lang/Exception
+         763   768   136   Class java/lang/Exception
+         772   816   136   Class java/lang/Exception
+         819   829   136   Class java/lang/Exception
+         832   842   136   Class java/lang/Exception
+         848   858   136   Class java/lang/Exception
+         861   880   136   Class java/lang/Exception
+         888   915   136   Class java/lang/Exception
+         918   928   136   Class java/lang/Exception
+         934   944   136   Class java/lang/Exception
+         947   952   136   Class java/lang/Exception
+         955   974   136   Class java/lang/Exception
+         980   993   136   Class java/lang/Exception
+         996  1001   136   Class java/lang/Exception
+        1005  1060   136   Class java/lang/Exception
+        1064  1068   136   Class java/lang/Exception
+        1071  1076   136   Class java/lang/Exception
+        1080  1112   136   Class java/lang/Exception
+        1115  1125   136   Class java/lang/Exception
+
+  private boolean checkingScanFilter(java.util.List<java.util.UUID>, java.lang.String);
+    Code:
+       0: aload_2
+       1: ifnull        132
+       4: aload_2
+       5: invokevirtual #409                // Method java/lang/String.length:()I
+       8: ifne          14
+      11: goto          132
+      14: aload_0
+      15: aload_2
+      16: iconst_0
+      17: invokevirtual #406                // Method java/lang/String.charAt:(I)C
+      20: istore_3
+      21: getfield      #620                // Field mBroadcastType:Lcom/lifesense/plugin/ble/data/other/BroadcastType;
+      24: dup
+      25: astore        4
+      27: getstatic     #625                // Field com/lifesense/plugin/ble/data/other/BroadcastType.UNKNOWN:Lcom/lifesense/plugin/ble/data/other/BroadcastType;
+      30: if_acmpne     35
+      33: iconst_1
+      34: ireturn
+      35: aload         4
+      37: getstatic     #628                // Field com/lifesense/plugin/ble/data/other/BroadcastType.ALL:Lcom/lifesense/plugin/ble/data/other/BroadcastType;
+      40: if_acmpne     54
+      43: aload_0
+      44: aload_1
+      45: invokespecial #632                // Method isLifesenseService:(Ljava/util/List;)Z
+      48: aload_2
+      49: invokestatic  #487                // Method com/lifesense/plugin/ble/utils/DataParseUtils.isUpgradeModelDevice:(Ljava/lang/String;)Z
+      52: ior
+      53: ireturn
+      54: aload         4
+      56: getstatic     #635                // Field com/lifesense/plugin/ble/data/other/BroadcastType.PAIR:Lcom/lifesense/plugin/ble/data/other/BroadcastType;
+      59: if_acmpne     110
+      62: iload_3
+      63: bipush        49
+      65: if_icmpne     110
+      68: aload_2
+      69: invokevirtual #409                // Method java/lang/String.length:()I
+      72: bipush        6
+      74: if_icmple     88
+      77: aload_2
+      78: iconst_1
+      79: bipush        6
+      81: invokevirtual #416                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      84: astore_2
+      85: goto          94
+      88: aload_2
+      89: iconst_1
+      90: invokevirtual #413                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      93: astore_2
+      94: aload_0
+      95: aload_2
+      96: invokespecial #638                // Method isBroadcastNameFilter:(Ljava/lang/String;)Z
+      99: ifeq          108
+     102: aload_0
+     103: aload_1
+     104: invokespecial #632                // Method isLifesenseService:(Ljava/util/List;)Z
+     107: ireturn
+     108: iconst_0
+     109: ireturn
+     110: aload         4
+     112: getstatic     #641                // Field com/lifesense/plugin/ble/data/other/BroadcastType.NORMAL:Lcom/lifesense/plugin/ble/data/other/BroadcastType;
+     115: if_acmpne     130
+     118: iload_3
+     119: bipush        48
+     121: if_icmpne     130
+     124: aload_0
+     125: aload_1
+     126: invokespecial #632                // Method isLifesenseService:(Ljava/util/List;)Z
+     129: ireturn
+     130: iconst_0
+     131: ireturn
+     132: iconst_0
+     133: ireturn
+
+  private boolean isBroadcastNameFilter(java.lang.String);
+    Code:
+       0: aload_1
+       1: ifnull        66
+       4: aload_1
+       5: invokevirtual #409                // Method java/lang/String.length:()I
+       8: ifle          66
+      11: aload_0
+      12: getfield      #643                // Field enableSpecialConditions:Z
+      15: ifeq          64
+      18: aload_0
+      19: getfield      #645                // Field mBroadcastNameFilters:Ljava/util/List;
+      22: dup
+      23: astore_2
+      24: ifnull        62
+      27: aload_2
+      28: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+      33: ifle          62
+      36: aload_1
+      37: invokevirtual #409                // Method java/lang/String.length:()I
+      40: iconst_5
+      41: if_icmple     51
+      44: aload_1
+      45: iconst_0
+      46: iconst_5
+      47: invokevirtual #416                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      50: astore_1
+      51: aload_0
+      52: getfield      #645                // Field mBroadcastNameFilters:Ljava/util/List;
+      55: aload_1
+      56: invokeinterface #648,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+      61: ireturn
+      62: iconst_0
+      63: ireturn
+      64: iconst_1
+      65: ireturn
+      66: iconst_0
+      67: ireturn
+
+  private boolean isLifesenseService(java.util.List<java.util.UUID>);
+    Code:
+       0: aload_1
+       1: ifnull        55
+       4: aload_1
+       5: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+      10: ifne          16
+      13: goto          55
+      16: aload_1
+      17: invokeinterface #148,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      22: astore_0
+      23: aload_0
+      24: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      29: ifeq          53
+      32: aload_0
+      33: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      38: checkcast     #651                // class java/util/UUID
+      41: invokestatic  #432                // Method com/lifesense/plugin/ble/device/proto/e.a:()Lcom/lifesense/plugin/ble/device/proto/e;
+      44: swap
+      45: invokevirtual #654                // Method com/lifesense/plugin/ble/device/proto/e.a:(Ljava/util/UUID;)Ljava/util/UUID;
+      48: ifnull        23
+      51: iconst_1
+      52: ireturn
+      53: iconst_0
+      54: ireturn
+      55: iconst_0
+      56: ireturn
+
+  private boolean isOldSdkConnectionProfiles(java.lang.String, java.lang.String);
+    Code:
+       0: aload_2
+       1: invokestatic  #535                // Method android/text/TextUtils.isEmpty:(Ljava/lang/CharSequence;)Z
+       4: ifne          97
+       7: aload_1
+       8: invokestatic  #535                // Method android/text/TextUtils.isEmpty:(Ljava/lang/CharSequence;)Z
+      11: ifeq          17
+      14: goto          97
+      17: aload_2
+      18: ldc_w         #498                // String 0
+      21: invokevirtual #469                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      24: ifne          29
+      27: iconst_0
+      28: ireturn
+      29: aload_2
+      30: invokevirtual #409                // Method java/lang/String.length:()I
+      33: bipush        8
+      35: isub
+      36: dup
+      37: istore_0
+      38: iflt          95
+      41: iload_0
+      42: aload_2
+      43: invokevirtual #409                // Method java/lang/String.length:()I
+      46: if_icmple     52
+      49: goto          95
+      52: aload_2
+      53: iload_0
+      54: invokevirtual #413                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      57: invokevirtual #659                // Method java/lang/String.toUpperCase:()Ljava/lang/String;
+      60: dup
+      61: astore_0
+      62: aload_1
+      63: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+      66: ifne          93
+      69: aload_1
+      70: aload_0
+      71: invokevirtual #661                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      74: ifne          93
+      77: aload_1
+      78: aload_0
+      79: invokevirtual #664                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      82: ifeq          88
+      85: goto          93
+      88: iconst_0
+      89: ireturn
+      90: goto          99
+      93: iconst_1
+      94: ireturn
+      95: iconst_0
+      96: ireturn
+      97: iconst_0
+      98: ireturn
+      99: invokevirtual #375                // Method java/lang/Throwable.printStackTrace:()V
+     102: iconst_0
+     103: ireturn
+    Exception table:
+       from    to  target type
+           0     4    90   Class java/lang/Exception
+           7    11    90   Class java/lang/Exception
+          17    24    90   Class java/lang/Exception
+          29    33    90   Class java/lang/Exception
+          41    46    90   Class java/lang/Exception
+          52    60    90   Class java/lang/Exception
+          62    66    90   Class java/lang/Exception
+          69    74    90   Class java/lang/Exception
+          77    82    90   Class java/lang/Exception
+
+  private boolean checkingScanResults(com.lifesense.plugin.ble.data.other.BleScanResults);
+    Code:
+       0: aload_1
+       1: ifnonnull     6
+       4: iconst_0
+       5: ireturn
+       6: aload_1
+       7: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+      10: ifnull        194
+      13: aload_1
+      14: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+      17: invokevirtual #409                // Method java/lang/String.length:()I
+      20: ifne          26
+      23: goto          194
+      26: aload_1
+      27: invokevirtual #200                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getScanRecord:()[B
+      30: ifnull        192
+      33: aload_1
+      34: invokevirtual #200                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getScanRecord:()[B
+      37: arraylength
+      38: ifne          44
+      41: goto          192
+      44: getstatic     #669                // Field com/lifesense/plugin/ble/data/other/ScanMode.DeviceSync:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      47: aload_0
+      48: getfield      #671                // Field mScanMode:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      51: if_acmpne     190
+      54: aload_0
+      55: getfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+      58: dup
+      59: astore_2
+      60: ifnull        188
+      63: aload_2
+      64: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+      69: ifle          188
+      72: aload_0
+      73: getfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+      76: invokeinterface #148,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      81: astore_2
+      82: aload_2
+      83: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      88: ifeq          186
+      91: aload_2
+      92: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      97: checkcast     #177                // class java/lang/String
+     100: dup
+     101: astore_3
+     102: invokevirtual #659                // Method java/lang/String.toUpperCase:()Ljava/lang/String;
+     105: dup
+     106: astore        4
+     108: aload_1
+     109: invokevirtual #203                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAddress:()Ljava/lang/String;
+     112: ldc_w         #421                // String :
+     115: ldc_w         #423                // String
+     118: invokevirtual #427                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+     121: invokevirtual #659                // Method java/lang/String.toUpperCase:()Ljava/lang/String;
+     124: dup
+     125: astore        5
+     127: invokevirtual #661                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     130: ifne          184
+     133: aload         4
+     135: aload         5
+     137: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     140: ifeq          146
+     143: goto          184
+     146: aload_1
+     147: invokevirtual #458                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAdvData:()Ljava/lang/String;
+     150: ifnull        170
+     153: aload_1
+     154: invokevirtual #458                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getAdvData:()Ljava/lang/String;
+     157: invokevirtual #659                // Method java/lang/String.toUpperCase:()Ljava/lang/String;
+     160: aload         4
+     162: invokevirtual #661                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     165: ifeq          170
+     168: iconst_1
+     169: ireturn
+     170: aload_0
+     171: aload_3
+     172: aload_1
+     173: invokevirtual #674                // Method com/lifesense/plugin/ble/data/other/BleScanResults.getName:()Ljava/lang/String;
+     176: invokespecial #676                // Method isOldSdkConnectionProfiles:(Ljava/lang/String;Ljava/lang/String;)Z
+     179: ifeq          82
+     182: iconst_1
+     183: ireturn
+     184: iconst_1
+     185: ireturn
+     186: iconst_0
+     187: ireturn
+     188: iconst_0
+     189: ireturn
+     190: iconst_1
+     191: ireturn
+     192: iconst_0
+     193: ireturn
+     194: iconst_0
+     195: ireturn
+
+  private void addEnableScanServicesByDeviceType(java.util.List<com.lifesense.plugin.ble.data.LSDeviceType>);
+    Code:
+       0: aload_1
+       1: invokeinterface #148,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       6: astore_1
+       7: aload_1
+       8: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      13: ifeq          83
+      16: aload_1
+      17: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      22: checkcast     #594                // class com/lifesense/plugin/ble/data/LSDeviceType
+      25: dup
+      26: astore_2
+      27: ifnull        7
+      30: aload_2
+      31: getstatic     #681                // Field com/lifesense/plugin/ble/data/LSDeviceType.Unknown:Lcom/lifesense/plugin/ble/data/LSDeviceType;
+      34: if_acmpeq     7
+      37: invokestatic  #432                // Method com/lifesense/plugin/ble/device/proto/e.a:()Lcom/lifesense/plugin/ble/device/proto/e;
+      40: aload_2
+      41: invokevirtual #684                // Method com/lifesense/plugin/ble/device/proto/e.a:(Lcom/lifesense/plugin/ble/data/LSDeviceType;)Ljava/lang/String;
+      44: invokestatic  #432                // Method com/lifesense/plugin/ble/device/proto/e.a:()Lcom/lifesense/plugin/ble/device/proto/e;
+      47: swap
+      48: invokevirtual #687                // Method com/lifesense/plugin/ble/device/proto/e.d:(Ljava/lang/String;)Ljava/util/List;
+      51: dup
+      52: astore_2
+      53: ifnull        7
+      56: aload_0
+      57: getfield      #689                // Field enableScanServicesUUID:Ljava/util/List;
+      60: aload_2
+      61: invokeinterface #693,  2          // InterfaceMethod java/util/List.containsAll:(Ljava/util/Collection;)Z
+      66: ifne          7
+      69: aload_0
+      70: getfield      #689                // Field enableScanServicesUUID:Ljava/util/List;
+      73: aload_2
+      74: invokeinterface #696,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+      79: pop
+      80: goto          7
+      83: return
+
+  private java.util.List<com.lifesense.plugin.ble.data.LSDeviceInfo> findScanResultsFromCaches(java.util.List<java.lang.String>, java.util.Map<java.lang.String, com.lifesense.plugin.ble.data.LSDeviceInfo>);
+    Code:
+       0: aload_1
+       1: ifnull        222
+       4: aload_1
+       5: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+      10: ifne          16
+      13: goto          222
+      16: aload_2
+      17: ifnull        220
+      20: aload_2
+      21: invokeinterface #700,  1          // InterfaceMethod java/util/Map.size:()I
+      26: ifne          32
+      29: goto          220
+      32: aload_1
+      33: aload_2
+      34: new           #702                // class java/util/ArrayList
+      37: dup
+      38: astore_1
+      39: invokespecial #703                // Method java/util/ArrayList."<init>":()V
+      42: invokeinterface #707,  1          // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+      47: astore_3
+      48: invokeinterface #148,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      53: astore        4
+      55: aload         4
+      57: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      62: ifeq          207
+      65: aload_3
+      66: aload         4
+      68: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      73: checkcast     #177                // class java/lang/String
+      76: astore        5
+      78: invokeinterface #710,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      83: astore        6
+      85: aload         6
+      87: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      92: ifeq          55
+      95: aload         5
+      97: aload         6
+      99: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     104: checkcast     #177                // class java/lang/String
+     107: astore        7
+     109: invokevirtual #659                // Method java/lang/String.toUpperCase:()Ljava/lang/String;
+     112: dup
+     113: astore        8
+     115: aload         7
+     117: ldc_w         #421                // String :
+     120: ldc_w         #423                // String
+     123: invokevirtual #427                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+     126: invokevirtual #659                // Method java/lang/String.toUpperCase:()Ljava/lang/String;
+     129: dup
+     130: astore        9
+     132: invokevirtual #661                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     135: ifne          148
+     138: aload         8
+     140: aload         9
+     142: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     145: ifeq          85
+     148: aload_1
+     149: aload_2
+     150: aload         7
+     152: aload_0
+     153: dup
+     154: aload         7
+     156: new           #336                // class java/lang/StringBuilder
+     159: dup
+     160: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+     163: ldc_w         #712                // String success to get device form scan caching,mac =
+     166: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     169: aload         7
+     171: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     174: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     177: getstatic     #715                // Field com/lifesense/plugin/ble/link/log/a.Scan_Caching:Lcom/lifesense/plugin/ble/link/log/a;
+     180: swap
+     181: swap
+     182: aconst_null
+     183: iconst_1
+     184: invokevirtual #719                // Method com/lifesense/plugin/ble/link/log/c.getSupperLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+     187: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+     190: invokeinterface #722,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     195: checkcast     #160                // class com/lifesense/plugin/ble/data/LSDeviceInfo
+     198: invokeinterface #725,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     203: pop
+     204: goto          85
+     207: aload_1
+     208: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+     213: ifne          218
+     216: aconst_null
+     217: areturn
+     218: aload_1
+     219: areturn
+     220: aconst_null
+     221: areturn
+     222: aconst_null
+     223: areturn
+
+  private void handleScanEventWithoutTargetBroadcast();
+    Code:
+       0: aload_0
+       1: getfield      #295                // Field mSyncScanListener:Ls/d;
+       4: ifnull        525
+       7: getstatic     #669                // Field com/lifesense/plugin/ble/data/other/ScanMode.DeviceSync:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      10: aload_0
+      11: getfield      #671                // Field mScanMode:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      14: if_acmpeq     20
+      17: goto          525
+      20: aload_0
+      21: getfield      #82                 // Field ENABLE_SCAN_CACHES:Z
+      24: ifne          77
+      27: new           #336                // class java/lang/StringBuilder
+      30: dup
+      31: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+      34: ldc_w         #728                // String no permission to use scan caching,call back scan failure, scan count =
+      37: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      40: aload_0
+      41: getfield      #730                // Field scanCount:I
+      44: invokevirtual #733                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      47: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      50: astore_1
+      51: getstatic     #736                // Field com/lifesense/plugin/ble/link/log/a.Scan_Message:Lcom/lifesense/plugin/ble/link/log/a;
+      54: astore_2
+      55: aload_0
+      56: aconst_null
+      57: aload_1
+      58: aload_2
+      59: aconst_null
+      60: iconst_0
+      61: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+      64: aload_0
+      65: swap
+      66: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+      69: aload_0
+      70: getfield      #295                // Field mSyncScanListener:Ls/d;
+      73: invokevirtual #741                // Method s/d.a:()V
+      76: return
+      77: aload_0
+      78: getfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+      81: aload_0
+      82: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      85: astore_1
+      86: aload_0
+      87: swap
+      88: aload_1
+      89: invokespecial #136                // Method findScanResultsFromCaches:(Ljava/util/List;Ljava/util/Map;)Ljava/util/List;
+      92: dup
+      93: astore_1
+      94: ifnull        425
+      97: aload_1
+      98: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+     103: ifle          425
+     106: aload_1
+     107: iconst_0
+     108: istore_2
+     109: invokeinterface #148,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     114: astore_3
+     115: aload_3
+     116: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     121: ifeq          312
+     124: aload_3
+     125: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     130: checkcast     #160                // class com/lifesense/plugin/ble/data/LSDeviceInfo
+     133: dup
+     134: astore        4
+     136: invokestatic  #746                // Method com/lifesense/plugin/ble/device/logic/a.d:()Lcom/lifesense/plugin/ble/device/logic/a;
+     139: aload         4
+     141: invokevirtual #569                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getBroadcastID:()Ljava/lang/String;
+     144: invokevirtual #748                // Method com/lifesense/plugin/ble/device/logic/a.b:(Ljava/lang/String;)Z
+     147: istore        5
+     149: invokevirtual #298                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getDeviceName:()Ljava/lang/String;
+     152: aload_0
+     153: swap
+     154: invokespecial #301                // Method checkDeviceFitlers:(Ljava/lang/String;)Z
+     157: ifeq          235
+     160: iload         5
+     162: ifne          235
+     165: aload         4
+     167: iconst_1
+     168: istore_2
+     169: new           #336                // class java/lang/StringBuilder
+     172: dup
+     173: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+     176: ldc_w         #750                // String get device from scan caching,scan count =
+     179: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     182: aload_0
+     183: getfield      #730                // Field scanCount:I
+     186: invokevirtual #733                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     189: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     192: astore        5
+     194: invokevirtual #184                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getMacAddress:()Ljava/lang/String;
+     197: getstatic     #736                // Field com/lifesense/plugin/ble/link/log/a.Scan_Message:Lcom/lifesense/plugin/ble/link/log/a;
+     200: astore        6
+     202: aload_0
+     203: swap
+     204: aload         5
+     206: aload         6
+     208: aconst_null
+     209: iconst_1
+     210: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+     213: aload_0
+     214: swap
+     215: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+     218: aload_0
+     219: getfield      #295                // Field mSyncScanListener:Ls/d;
+     222: aload         4
+     224: invokevirtual #184                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getMacAddress:()Ljava/lang/String;
+     227: aload         4
+     229: invokevirtual #188                // Method s/d.a:(Ljava/lang/String;Lcom/lifesense/plugin/ble/data/LSDeviceInfo;)V
+     232: goto          115
+     235: new           #336                // class java/lang/StringBuilder
+     238: dup
+     239: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+     242: ldc_w         #752                // String no permission to callback scan results from caching:
+     245: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     248: aload         4
+     250: invokevirtual #298                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getDeviceName:()Ljava/lang/String;
+     253: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     256: ldc_w         #754                // String [
+     259: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     262: aload         4
+     264: invokevirtual #184                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getMacAddress:()Ljava/lang/String;
+     267: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     270: ldc_w         #756                // String ];filter:
+     273: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     276: aload_0
+     277: getfield      #347                // Field deviceFitlerMap:Ljava/util/Map;
+     280: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     283: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     286: astore        4
+     288: getstatic     #736                // Field com/lifesense/plugin/ble/link/log/a.Scan_Message:Lcom/lifesense/plugin/ble/link/log/a;
+     291: astore        5
+     293: aload_0
+     294: aconst_null
+     295: aload         4
+     297: aload         5
+     299: aconst_null
+     300: iconst_1
+     301: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+     304: aload_0
+     305: swap
+     306: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+     309: goto          115
+     312: iload_2
+     313: ifne          424
+     316: aload_0
+     317: getfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+     320: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+     325: aload_1
+     326: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+     331: if_icmpeq     424
+     334: aload_0
+     335: invokespecial #759                // Method hasDeviceFitlers:()Z
+     338: ifne          424
+     341: new           #336                // class java/lang/StringBuilder
+     344: dup
+     345: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+     348: ldc_w         #761                // String no scan caching,scan count =
+     351: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     354: aload_0
+     355: getfield      #730                // Field scanCount:I
+     358: invokevirtual #733                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     361: ldc_w         #763                // String ; tarDevices=
+     364: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     367: aload_0
+     368: getfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+     371: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+     376: invokevirtual #733                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     379: ldc_w         #765                // String ; cacheDevices=
+     382: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     385: aload_1
+     386: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+     391: invokevirtual #733                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     394: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     397: astore_1
+     398: getstatic     #736                // Field com/lifesense/plugin/ble/link/log/a.Scan_Message:Lcom/lifesense/plugin/ble/link/log/a;
+     401: astore_2
+     402: aload_0
+     403: aconst_null
+     404: aload_1
+     405: aload_2
+     406: aconst_null
+     407: iconst_0
+     408: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+     411: aload_0
+     412: swap
+     413: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+     416: aload_0
+     417: getfield      #295                // Field mSyncScanListener:Ls/d;
+     420: invokevirtual #741                // Method s/d.a:()V
+     423: return
+     424: return
+     425: aload_0
+     426: invokespecial #759                // Method hasDeviceFitlers:()Z
+     429: ifne          482
+     432: new           #336                // class java/lang/StringBuilder
+     435: dup
+     436: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+     439: ldc_w         #767                // String no scan caching, call back scan response:
+     442: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     445: aload_0
+     446: getfield      #730                // Field scanCount:I
+     449: invokevirtual #733                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     452: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     455: astore_1
+     456: getstatic     #736                // Field com/lifesense/plugin/ble/link/log/a.Scan_Message:Lcom/lifesense/plugin/ble/link/log/a;
+     459: astore_2
+     460: aload_0
+     461: aconst_null
+     462: aload_1
+     463: aload_2
+     464: aconst_null
+     465: iconst_0
+     466: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+     469: aload_0
+     470: swap
+     471: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+     474: aload_0
+     475: getfield      #295                // Field mSyncScanListener:Ls/d;
+     478: invokevirtual #741                // Method s/d.a:()V
+     481: return
+     482: new           #336                // class java/lang/StringBuilder
+     485: dup
+     486: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+     489: ldc_w         #769                // String no permission to callback scan results from caching;filter info=
+     492: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     495: aload_0
+     496: getfield      #347                // Field deviceFitlerMap:Ljava/util/Map;
+     499: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     502: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     505: astore_1
+     506: getstatic     #736                // Field com/lifesense/plugin/ble/link/log/a.Scan_Message:Lcom/lifesense/plugin/ble/link/log/a;
+     509: astore_2
+     510: aload_0
+     511: aconst_null
+     512: aload_1
+     513: aload_2
+     514: aconst_null
+     515: iconst_1
+     516: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+     519: aload_0
+     520: swap
+     521: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+     524: return
+     525: new           #336                // class java/lang/StringBuilder
+     528: dup
+     529: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+     532: ldc_w         #771                // String failed to handle scan failure event, scanMode=
+     535: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     538: aload_0
+     539: getfield      #671                // Field mScanMode:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+     542: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     545: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     548: astore_1
+     549: getstatic     #774                // Field com/lifesense/plugin/ble/link/log/a.Warning_Message:Lcom/lifesense/plugin/ble/link/log/a;
+     552: astore_2
+     553: aload_0
+     554: aconst_null
+     555: aload_1
+     556: aload_2
+     557: aconst_null
+     558: iconst_0
+     559: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+     562: aload_0
+     563: swap
+     564: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+     567: return
+
+  private void removeScanHandlerRunnable();
+    Code:
+       0: aload_0
+       1: getfield      #126                // Field mScanHandler:Lcom/lifesense/plugin/ble/device/logic/k;
+       4: dup
+       5: astore_1
+       6: ifnull        34
+       9: aload_0
+      10: aload_1
+      11: aload_0
+      12: dup
+      13: iconst_0
+      14: putfield      #777                // Field isRunnableWorking:Z
+      17: getfield      #94                 // Field reStartScanRunnable:Ljava/lang/Runnable;
+      20: invokevirtual #783                // Method android/os/Handler.removeCallbacks:(Ljava/lang/Runnable;)V
+      23: getfield      #126                // Field mScanHandler:Lcom/lifesense/plugin/ble/device/logic/k;
+      26: aload_0
+      27: getfield      #99                 // Field stopScanRunnable:Ljava/lang/Runnable;
+      30: invokevirtual #783                // Method android/os/Handler.removeCallbacks:(Ljava/lang/Runnable;)V
+      33: return
+      34: return
+
+  private boolean checkDeviceFitlers(java.lang.String);
+    Code:
+       0: aload_0
+       1: getfield      #347                // Field deviceFitlerMap:Ljava/util/Map;
+       4: dup
+       5: astore_2
+       6: ifnull        100
+       9: aload_2
+      10: invokeinterface #700,  1          // InterfaceMethod java/util/Map.size:()I
+      15: ifne          21
+      18: goto          100
+      21: aload_0
+      22: dup
+      23: getfield      #671                // Field mScanMode:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      26: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+      29: invokevirtual #659                // Method java/lang/String.toUpperCase:()Ljava/lang/String;
+      32: astore_0
+      33: getfield      #347                // Field deviceFitlerMap:Ljava/util/Map;
+      36: aload_0
+      37: invokeinterface #722,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      42: checkcast     #138                // class java/util/List
+      45: dup
+      46: astore_0
+      47: ifnull        98
+      50: aload_0
+      51: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+      56: ifne          62
+      59: goto          98
+      62: aload_0
+      63: invokeinterface #148,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      68: astore_0
+      69: aload_0
+      70: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      75: ifeq          96
+      78: aload_1
+      79: aload_0
+      80: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      85: checkcast     #785                // class com/lifesense/plugin/ble/data/other/DeviceFilterInfo
+      88: invokestatic  #788                // Method com/lifesense/plugin/ble/utils/c.a:(Ljava/lang/String;Lcom/lifesense/plugin/ble/data/other/DeviceFilterInfo;)Z
+      91: ifeq          69
+      94: iconst_1
+      95: ireturn
+      96: iconst_0
+      97: ireturn
+      98: iconst_1
+      99: ireturn
+     100: iconst_1
+     101: ireturn
+
+  private boolean hasDeviceFitlers();
+    Code:
+       0: aload_0
+       1: getfield      #347                // Field deviceFitlerMap:Ljava/util/Map;
+       4: dup
+       5: astore_1
+       6: ifnull        66
+       9: aload_1
+      10: invokeinterface #700,  1          // InterfaceMethod java/util/Map.size:()I
+      15: ifne          21
+      18: goto          66
+      21: aload_0
+      22: dup
+      23: getfield      #671                // Field mScanMode:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      26: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+      29: invokevirtual #659                // Method java/lang/String.toUpperCase:()Ljava/lang/String;
+      32: astore_0
+      33: getfield      #347                // Field deviceFitlerMap:Ljava/util/Map;
+      36: aload_0
+      37: invokeinterface #722,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      42: checkcast     #138                // class java/util/List
+      45: dup
+      46: astore_0
+      47: ifnull        64
+      50: aload_0
+      51: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+      56: ifne          62
+      59: goto          64
+      62: iconst_1
+      63: ireturn
+      64: iconst_0
+      65: ireturn
+      66: iconst_0
+      67: ireturn
+
+  private void handleStartScanMsg();
+    Code:
+       0: aload_0
+       1: invokespecial #791                // Method removeScanHandlerRunnable:()V
+       4: aload_0
+       5: invokevirtual #795                // Method getScanState:()Lcom/lifesense/plugin/ble/data/LSManagerStatus;
+       8: dup
+       9: astore_1
+      10: getstatic     #798                // Field com/lifesense/plugin/ble/data/LSManagerStatus.Free:Lcom/lifesense/plugin/ble/data/LSManagerStatus;
+      13: if_acmpne     79
+      16: aload_0
+      17: getfield      #671                // Field mScanMode:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      20: getstatic     #801                // Field com/lifesense/plugin/ble/data/other/ScanMode.BluetoothSearch:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      23: if_acmpne     79
+      26: new           #336                // class java/lang/StringBuilder
+      29: dup
+      30: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+      33: ldc_w         #803                // String no permission to start scan,status error=
+      36: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      39: aload_1
+      40: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      43: ldc_w         #805                // String ; scanMode=
+      46: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      49: aload_0
+      50: getfield      #671                // Field mScanMode:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      53: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      56: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      59: astore_1
+      60: getstatic     #774                // Field com/lifesense/plugin/ble/link/log/a.Warning_Message:Lcom/lifesense/plugin/ble/link/log/a;
+      63: astore_2
+      64: aload_0
+      65: aconst_null
+      66: aload_1
+      67: aload_2
+      68: aconst_null
+      69: iconst_1
+      70: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+      73: aload_0
+      74: swap
+      75: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+      78: return
+      79: new           #336                // class java/lang/StringBuilder
+      82: dup
+      83: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+      86: ldc_w         #807                // String #StartScan,scanMode=
+      89: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      92: aload_0
+      93: getfield      #671                // Field mScanMode:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      96: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      99: ldc_w         #809                // String ; count=
+     102: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     105: aload_0
+     106: getfield      #730                // Field scanCount:I
+     109: invokevirtual #733                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     112: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     115: astore_1
+     116: getstatic     #812                // Field com/lifesense/plugin/ble/link/log/a.Operating_Msg:Lcom/lifesense/plugin/ble/link/log/a;
+     119: astore_2
+     120: aload_0
+     121: aconst_null
+     122: aload_1
+     123: aload_2
+     124: aconst_null
+     125: iconst_1
+     126: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+     129: aload_0
+     130: swap
+     131: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+     134: getstatic     #669                // Field com/lifesense/plugin/ble/data/other/ScanMode.DeviceSync:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+     137: aload_0
+     138: getfield      #671                // Field mScanMode:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+     141: if_acmpne     260
+     144: aload_0
+     145: getfield      #82                 // Field ENABLE_SCAN_CACHES:Z
+     148: ifeq          240
+     151: aload_0
+     152: getfield      #295                // Field mSyncScanListener:Ls/d;
+     155: aload_0
+     156: swap
+     157: invokespecial #814                // Method checkingScanCaching:(Ls/d;)Z
+     160: ifne          240
+     163: aload_0
+     164: getfield      #816                // Field mDeviceConnectConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+     167: dup
+     168: astore_1
+     169: ifnull        240
+     172: aload_1
+     173: invokevirtual #822                // Method com/lifesense/plugin/ble/data/LSScanIntervalConfig.getPairDevice:()Lcom/lifesense/plugin/ble/data/LSDeviceInfo;
+     176: ifnull        240
+     179: new           #336                // class java/lang/StringBuilder
+     182: dup
+     183: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+     186: ldc_w         #824                // String #ConnectConfig,direct connection=
+     189: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     192: aload_0
+     193: getfield      #816                // Field mDeviceConnectConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+     196: invokevirtual #822                // Method com/lifesense/plugin/ble/data/LSScanIntervalConfig.getPairDevice:()Lcom/lifesense/plugin/ble/data/LSDeviceInfo;
+     199: invokevirtual #569                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getBroadcastID:()Ljava/lang/String;
+     202: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     205: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     208: astore_1
+     209: getstatic     #774                // Field com/lifesense/plugin/ble/link/log/a.Warning_Message:Lcom/lifesense/plugin/ble/link/log/a;
+     212: astore_2
+     213: aload_0
+     214: aconst_null
+     215: aload_1
+     216: aload_2
+     217: aconst_null
+     218: iconst_1
+     219: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+     222: aload_0
+     223: swap
+     224: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+     227: aload_0
+     228: aconst_null
+     229: putfield      #816                // Field mDeviceConnectConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+     232: aload_0
+     233: getfield      #295                // Field mSyncScanListener:Ls/d;
+     236: invokevirtual #741                // Method s/d.a:()V
+     239: return
+     240: aload_0
+     241: getfield      #730                // Field scanCount:I
+     244: iconst_1
+     245: iadd
+     246: aload_0
+     247: swap
+     248: putfield      #730                // Field scanCount:I
+     251: aload_0
+     252: getfield      #295                // Field mSyncScanListener:Ls/d;
+     255: aload_0
+     256: swap
+     257: invokespecial #828                // Method checkConnectedDevicesForSync:(Ls/d;)V
+     260: getstatic     #801                // Field com/lifesense/plugin/ble/data/other/ScanMode.BluetoothSearch:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+     263: aload_0
+     264: getfield      #671                // Field mScanMode:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+     267: if_acmpne     284
+     270: aload_0
+     271: getfield      #321                // Field mOnSearchingListener:Lcom/lifesense/plugin/ble/OnSearchingListener;
+     274: dup
+     275: astore_1
+     276: ifnull        284
+     279: aload_0
+     280: aload_1
+     281: invokespecial #832                // Method checkConnectedDevicesForSearch:(Lcom/lifesense/plugin/ble/OnSearchingListener;)V
+     284: new           #253                // class java/util/concurrent/ConcurrentSkipListMap
+     287: dup
+     288: astore_1
+     289: invokespecial #833                // Method java/util/concurrent/ConcurrentSkipListMap."<init>":()V
+     292: aload_0
+     293: aload_1
+     294: putfield      #835                // Field mScanCacheMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+     297: invokestatic  #840                // Method s/g.c:()Ls/g;
+     300: invokevirtual #843                // Method s/g.h:()Z
+     303: ifeq          313
+     306: invokestatic  #840                // Method s/g.c:()Ls/g;
+     309: invokevirtual #846                // Method s/g.j:()Z
+     312: pop
+     313: aload_0
+     314: iconst_1
+     315: putfield      #777                // Field isRunnableWorking:Z
+     318: aload_0
+     319: invokespecial #849                // Method initPausesTime:()V
+     322: invokestatic  #840                // Method s/g.c:()Ls/g;
+     325: aload_0
+     326: getfield      #89                 // Field mScanResultsListener:Ls/d;
+     329: invokevirtual #851                // Method s/g.a:(Ls/d;)Z
+     332: pop
+     333: return
+
+  private void initPausesTime();
+    Code:
+       0: aload_0
+       1: getfield      #853                // Field mScanIntervalConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+       4: dup
+       5: astore_1
+       6: ifnonnull     25
+       9: aload_0
+      10: getfield      #126                // Field mScanHandler:Lcom/lifesense/plugin/ble/device/logic/k;
+      13: aload_0
+      14: getfield      #99                 // Field stopScanRunnable:Ljava/lang/Runnable;
+      17: ldc2_w        #854                // long 10000l
+      20: invokevirtual #859                // Method android/os/Handler.postDelayed:(Ljava/lang/Runnable;J)Z
+      23: pop
+      24: return
+      25: aload_1
+      26: invokevirtual #862                // Method com/lifesense/plugin/ble/data/LSScanIntervalConfig.isEnable:()Z
+      29: ifeq          72
+      32: aload_0
+      33: ldc2_w        #854                // long 10000l
+      36: lstore_1
+      37: getfield      #853                // Field mScanIntervalConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+      40: invokevirtual #865                // Method com/lifesense/plugin/ble/data/LSScanIntervalConfig.getScanTime:()J
+      43: ldc2_w        #854                // long 10000l
+      46: lcmp
+      47: ifle          58
+      50: aload_0
+      51: getfield      #853                // Field mScanIntervalConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+      54: invokevirtual #865                // Method com/lifesense/plugin/ble/data/LSScanIntervalConfig.getScanTime:()J
+      57: lstore_1
+      58: aload_0
+      59: getfield      #126                // Field mScanHandler:Lcom/lifesense/plugin/ble/device/logic/k;
+      62: aload_0
+      63: getfield      #99                 // Field stopScanRunnable:Ljava/lang/Runnable;
+      66: lload_1
+      67: invokevirtual #859                // Method android/os/Handler.postDelayed:(Ljava/lang/Runnable;J)Z
+      70: pop
+      71: return
+      72: return
+
+  private void initRestartScanTime();
+    Code:
+       0: aload_0
+       1: getfield      #853                // Field mScanIntervalConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+       4: dup
+       5: astore_1
+       6: ifnonnull     25
+       9: aload_0
+      10: getfield      #126                // Field mScanHandler:Lcom/lifesense/plugin/ble/device/logic/k;
+      13: aload_0
+      14: getfield      #94                 // Field reStartScanRunnable:Ljava/lang/Runnable;
+      17: ldc2_w        #854                // long 10000l
+      20: invokevirtual #859                // Method android/os/Handler.postDelayed:(Ljava/lang/Runnable;J)Z
+      23: pop
+      24: return
+      25: aload_1
+      26: invokevirtual #862                // Method com/lifesense/plugin/ble/data/LSScanIntervalConfig.isEnable:()Z
+      29: ifeq          72
+      32: aload_0
+      33: ldc2_w        #854                // long 10000l
+      36: lstore_1
+      37: getfield      #853                // Field mScanIntervalConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+      40: invokevirtual #869                // Method com/lifesense/plugin/ble/data/LSScanIntervalConfig.getPausesTime:()J
+      43: ldc2_w        #870                // long 3000l
+      46: lcmp
+      47: ifle          58
+      50: aload_0
+      51: getfield      #853                // Field mScanIntervalConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+      54: invokevirtual #869                // Method com/lifesense/plugin/ble/data/LSScanIntervalConfig.getPausesTime:()J
+      57: lstore_1
+      58: aload_0
+      59: getfield      #126                // Field mScanHandler:Lcom/lifesense/plugin/ble/device/logic/k;
+      62: aload_0
+      63: getfield      #94                 // Field reStartScanRunnable:Ljava/lang/Runnable;
+      66: lload_1
+      67: invokevirtual #859                // Method android/os/Handler.postDelayed:(Ljava/lang/Runnable;J)Z
+      70: pop
+      71: return
+      72: return
+
+  private long getPausesTime();
+    Code:
+       0: aload_0
+       1: getfield      #853                // Field mScanIntervalConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+       4: dup
+       5: astore_0
+       6: ifnull        14
+       9: aload_0
+      10: invokevirtual #869                // Method com/lifesense/plugin/ble/data/LSScanIntervalConfig.getPausesTime:()J
+      13: lreturn
+      14: ldc2_w        #854                // long 10000l
+      17: lreturn
+
+  private long getScanningTime();
+    Code:
+       0: aload_0
+       1: getfield      #853                // Field mScanIntervalConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+       4: dup
+       5: astore_0
+       6: ifnull        14
+       9: aload_0
+      10: invokevirtual #865                // Method com/lifesense/plugin/ble/data/LSScanIntervalConfig.getScanTime:()J
+      13: lreturn
+      14: ldc2_w        #854                // long 10000l
+      17: lreturn
+
+  private void checkConnectedDevicesForSearch(com.lifesense.plugin.ble.OnSearchingListener);
+    Code:
+       0: aload_1
+       1: ifnonnull     7
+       4: goto          172
+       7: aload_0
+       8: getfield      #671                // Field mScanMode:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      11: getstatic     #801                // Field com/lifesense/plugin/ble/data/other/ScanMode.BluetoothSearch:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      14: if_acmpne     172
+      17: invokestatic  #840                // Method s/g.c:()Ls/g;
+      20: invokevirtual #875                // Method s/g.e:()Ljava/util/List;
+      23: dup
+      24: astore_2
+      25: ifnull        103
+      28: aload_2
+      29: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+      34: ifle          103
+      37: aload_2
+      38: invokeinterface #148,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      43: astore_2
+      44: aload_2
+      45: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      50: ifeq          103
+      53: aload_2
+      54: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      59: checkcast     #877                // class android/bluetooth/BluetoothDevice
+      62: dup
+      63: astore_3
+      64: ifnull        44
+      67: aload_3
+      68: invokevirtual #878                // Method android/bluetooth/BluetoothDevice.getAddress:()Ljava/lang/String;
+      71: ifnull        44
+      74: aload_0
+      75: aload_3
+      76: invokevirtual #879                // Method android/bluetooth/BluetoothDevice.getName:()Ljava/lang/String;
+      79: invokespecial #301                // Method checkDeviceFitlers:(Ljava/lang/String;)Z
+      82: ifeq          44
+      85: aload_1
+      86: aload_3
+      87: dup
+      88: invokevirtual #879                // Method android/bluetooth/BluetoothDevice.getName:()Ljava/lang/String;
+      91: astore_3
+      92: invokevirtual #878                // Method android/bluetooth/BluetoothDevice.getAddress:()Ljava/lang/String;
+      95: aload_3
+      96: swap
+      97: invokevirtual #883                // Method com/lifesense/plugin/ble/OnSearchingListener.onSystemConnectedDevice:(Ljava/lang/String;Ljava/lang/String;)V
+     100: goto          44
+     103: invokestatic  #840                // Method s/g.c:()Ls/g;
+     106: invokevirtual #885                // Method s/g.d:()Ljava/util/Set;
+     109: dup
+     110: astore_2
+     111: ifnull        172
+     114: aload_2
+     115: invokeinterface #886,  1          // InterfaceMethod java/util/Set.size:()I
+     120: ifle          172
+     123: aload_2
+     124: invokeinterface #710,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     129: astore_2
+     130: aload_2
+     131: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     136: ifeq          172
+     139: aload_2
+     140: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     145: checkcast     #877                // class android/bluetooth/BluetoothDevice
+     148: dup
+     149: astore_3
+     150: ifnull        130
+     153: aload_0
+     154: aload_3
+     155: invokevirtual #879                // Method android/bluetooth/BluetoothDevice.getName:()Ljava/lang/String;
+     158: invokespecial #301                // Method checkDeviceFitlers:(Ljava/lang/String;)Z
+     161: ifeq          130
+     164: aload_1
+     165: aload_3
+     166: invokevirtual #889                // Method com/lifesense/plugin/ble/OnSearchingListener.onSystemBondDevice:(Landroid/bluetooth/BluetoothDevice;)V
+     169: goto          130
+     172: return
+
+  private void checkConnectedDevicesForSync(s.d);
+    Code:
+       0: aload_0
+       1: getfield      #671                // Field mScanMode:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+       4: getstatic     #669                // Field com/lifesense/plugin/ble/data/other/ScanMode.DeviceSync:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+       7: if_acmpne     368
+      10: aload_1
+      11: ifnull        368
+      14: invokestatic  #840                // Method s/g.c:()Ls/g;
+      17: invokevirtual #875                // Method s/g.e:()Ljava/util/List;
+      20: dup
+      21: astore_2
+      22: ifnull        191
+      25: aload_2
+      26: invokeinterface #891,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      31: ifne          191
+      34: aload_2
+      35: invokeinterface #148,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      40: astore_2
+      41: aload_2
+      42: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      47: ifeq          191
+      50: aload_2
+      51: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      56: checkcast     #877                // class android/bluetooth/BluetoothDevice
+      59: dup
+      60: astore_3
+      61: ifnull        41
+      64: aload_3
+      65: invokevirtual #878                // Method android/bluetooth/BluetoothDevice.getAddress:()Ljava/lang/String;
+      68: ifnull        41
+      71: aload_0
+      72: aload_3
+      73: new           #196                // class com/lifesense/plugin/ble/data/other/BleScanResults
+      76: dup
+      77: astore        4
+      79: aload_3
+      80: aload         4
+      82: aload_3
+      83: aload         4
+      85: aload_3
+      86: aload         4
+      88: invokespecial #892                // Method com/lifesense/plugin/ble/data/other/BleScanResults."<init>":()V
+      91: invokevirtual #895                // Method com/lifesense/plugin/ble/data/other/BleScanResults.setDevice:(Landroid/bluetooth/BluetoothDevice;)V
+      94: invokevirtual #878                // Method android/bluetooth/BluetoothDevice.getAddress:()Ljava/lang/String;
+      97: invokevirtual #898                // Method com/lifesense/plugin/ble/data/other/BleScanResults.setAddress:(Ljava/lang/String;)V
+     100: invokevirtual #879                // Method android/bluetooth/BluetoothDevice.getName:()Ljava/lang/String;
+     103: invokevirtual #901                // Method com/lifesense/plugin/ble/data/other/BleScanResults.setName:(Ljava/lang/String;)V
+     106: invokevirtual #878                // Method android/bluetooth/BluetoothDevice.getAddress:()Ljava/lang/String;
+     109: invokespecial #904                // Method isTargetDevice:(Ljava/lang/String;)Z
+     112: dup
+     113: istore        5
+     115: aload_0
+     116: dup
+     117: new           #336                // class java/lang/StringBuilder
+     120: dup
+     121: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+     124: ldc_w         #906                // String #onDeviceConnected.Scan=
+     127: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     130: aload_3
+     131: invokevirtual #879                // Method android/bluetooth/BluetoothDevice.getName:()Ljava/lang/String;
+     134: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     137: ldc_w         #754                // String [
+     140: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     143: aload_3
+     144: invokevirtual #878                // Method android/bluetooth/BluetoothDevice.getAddress:()Ljava/lang/String;
+     147: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     150: ldc_w         #908                // String ], isTarget=
+     153: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     156: iload         5
+     158: invokevirtual #911                // Method java/lang/StringBuilder.append:(Z)Ljava/lang/StringBuilder;
+     161: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     164: getstatic     #774                // Field com/lifesense/plugin/ble/link/log/a.Warning_Message:Lcom/lifesense/plugin/ble/link/log/a;
+     167: astore_3
+     168: aconst_null
+     169: swap
+     170: aload_3
+     171: aconst_null
+     172: iconst_1
+     173: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+     176: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+     179: ifeq          41
+     182: aload_1
+     183: aload         4
+     185: invokevirtual #913                // Method s/d.a:(Lcom/lifesense/plugin/ble/data/other/BleScanResults;)V
+     188: goto          41
+     191: invokestatic  #840                // Method s/g.c:()Ls/g;
+     194: invokevirtual #885                // Method s/g.d:()Ljava/util/Set;
+     197: dup
+     198: astore_2
+     199: ifnull        368
+     202: aload_2
+     203: invokeinterface #914,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+     208: ifne          368
+     211: aload_2
+     212: invokeinterface #710,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     217: astore_2
+     218: aload_2
+     219: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     224: ifeq          368
+     227: aload_2
+     228: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     233: checkcast     #877                // class android/bluetooth/BluetoothDevice
+     236: dup
+     237: astore_3
+     238: ifnull        218
+     241: aload_3
+     242: invokevirtual #878                // Method android/bluetooth/BluetoothDevice.getAddress:()Ljava/lang/String;
+     245: ifnull        218
+     248: aload_0
+     249: aload_3
+     250: new           #196                // class com/lifesense/plugin/ble/data/other/BleScanResults
+     253: dup
+     254: astore        4
+     256: aload_3
+     257: aload         4
+     259: aload_3
+     260: aload         4
+     262: aload_3
+     263: aload         4
+     265: invokespecial #892                // Method com/lifesense/plugin/ble/data/other/BleScanResults."<init>":()V
+     268: invokevirtual #895                // Method com/lifesense/plugin/ble/data/other/BleScanResults.setDevice:(Landroid/bluetooth/BluetoothDevice;)V
+     271: invokevirtual #878                // Method android/bluetooth/BluetoothDevice.getAddress:()Ljava/lang/String;
+     274: invokevirtual #898                // Method com/lifesense/plugin/ble/data/other/BleScanResults.setAddress:(Ljava/lang/String;)V
+     277: invokevirtual #879                // Method android/bluetooth/BluetoothDevice.getName:()Ljava/lang/String;
+     280: invokevirtual #901                // Method com/lifesense/plugin/ble/data/other/BleScanResults.setName:(Ljava/lang/String;)V
+     283: invokevirtual #878                // Method android/bluetooth/BluetoothDevice.getAddress:()Ljava/lang/String;
+     286: invokespecial #904                // Method isTargetDevice:(Ljava/lang/String;)Z
+     289: dup
+     290: istore        5
+     292: aload_0
+     293: dup
+     294: new           #336                // class java/lang/StringBuilder
+     297: dup
+     298: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+     301: ldc_w         #916                // String #onDeviceBond.Scan=
+     304: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     307: aload_3
+     308: invokevirtual #879                // Method android/bluetooth/BluetoothDevice.getName:()Ljava/lang/String;
+     311: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     314: ldc_w         #754                // String [
+     317: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     320: aload_3
+     321: invokevirtual #878                // Method android/bluetooth/BluetoothDevice.getAddress:()Ljava/lang/String;
+     324: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     327: ldc_w         #908                // String ], isTarget=
+     330: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     333: iload         5
+     335: invokevirtual #911                // Method java/lang/StringBuilder.append:(Z)Ljava/lang/StringBuilder;
+     338: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     341: getstatic     #774                // Field com/lifesense/plugin/ble/link/log/a.Warning_Message:Lcom/lifesense/plugin/ble/link/log/a;
+     344: astore_3
+     345: aconst_null
+     346: swap
+     347: aload_3
+     348: aconst_null
+     349: iconst_1
+     350: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+     353: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+     356: ifeq          218
+     359: aload_1
+     360: aload         4
+     362: invokevirtual #913                // Method s/d.a:(Lcom/lifesense/plugin/ble/data/other/BleScanResults;)V
+     365: goto          218
+     368: return
+
+  private boolean isTargetDevice(java.lang.String);
+    Code:
+       0: aload_1
+       1: invokestatic  #535                // Method android/text/TextUtils.isEmpty:(Ljava/lang/CharSequence;)Z
+       4: ifeq          9
+       7: iconst_0
+       8: ireturn
+       9: aload_0
+      10: getfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+      13: dup
+      14: astore_2
+      15: ifnull        99
+      18: aload_2
+      19: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+      24: ifne          30
+      27: goto          99
+      30: aload_0
+      31: getfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+      34: invokeinterface #148,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      39: astore_0
+      40: aload_0
+      41: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      46: ifeq          97
+      49: aload_0
+      50: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      55: checkcast     #177                // class java/lang/String
+      58: ldc_w         #421                // String :
+      61: ldc_w         #423                // String
+      64: invokevirtual #427                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      67: dup
+      68: astore_2
+      69: aload_1
+      70: ldc_w         #421                // String :
+      73: ldc_w         #423                // String
+      76: invokevirtual #427                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      79: dup
+      80: astore_3
+      81: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+      84: ifne          95
+      87: aload_2
+      88: aload_3
+      89: invokevirtual #661                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      92: ifeq          40
+      95: iconst_1
+      96: ireturn
+      97: iconst_0
+      98: ireturn
+      99: iconst_0
+     100: ireturn
+
+  static com.lifesense.plugin.ble.device.logic.k access$000(com.lifesense.plugin.ble.device.logic.LSScanController);
+    Code:
+       0: aload_0
+       1: getfield      #126                // Field mScanHandler:Lcom/lifesense/plugin/ble/device/logic/k;
+       4: areturn
+
+  static long access$100(com.lifesense.plugin.ble.device.logic.LSScanController);
+    Code:
+       0: aload_0
+       1: invokespecial #921                // Method getPausesTime:()J
+       4: lreturn
+
+  static com.lifesense.plugin.ble.data.other.ScanMode access$200(com.lifesense.plugin.ble.device.logic.LSScanController);
+    Code:
+       0: aload_0
+       1: getfield      #671                // Field mScanMode:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+       4: areturn
+
+  static boolean access$300(com.lifesense.plugin.ble.device.logic.LSScanController);
+    Code:
+       0: aload_0
+       1: getfield      #777                // Field isRunnableWorking:Z
+       4: ireturn
+
+  static com.lifesense.plugin.ble.link.log.d access$400(com.lifesense.plugin.ble.device.logic.LSScanController, java.lang.String, int);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokevirtual #355                // Method com/lifesense/plugin/ble/link/log/c.getPrintLogInfo:(Ljava/lang/String;I)Lcom/lifesense/plugin/ble/link/log/d;
+       6: areturn
+
+  static void access$500(com.lifesense.plugin.ble.device.logic.LSScanController, com.lifesense.plugin.ble.link.log.d);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+       5: return
+
+  static long access$600(com.lifesense.plugin.ble.device.logic.LSScanController);
+    Code:
+       0: aload_0
+       1: invokespecial #932                // Method getScanningTime:()J
+       4: lreturn
+
+  static void access$700(com.lifesense.plugin.ble.device.logic.LSScanController);
+    Code:
+       0: aload_0
+       1: invokespecial #935                // Method initRestartScanTime:()V
+       4: return
+
+  static java.util.concurrent.ConcurrentSkipListMap access$800(com.lifesense.plugin.ble.device.logic.LSScanController);
+    Code:
+       0: aload_0
+       1: getfield      #835                // Field mScanCacheMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+       4: areturn
+
+  static java.util.List access$900(com.lifesense.plugin.ble.device.logic.LSScanController);
+    Code:
+       0: aload_0
+       1: getfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+       4: areturn
+
+  static int access$1000(com.lifesense.plugin.ble.device.logic.LSScanController);
+    Code:
+       0: aload_0
+       1: getfield      #730                // Field scanCount:I
+       4: ireturn
+
+  static com.lifesense.plugin.ble.link.log.d access$1100(com.lifesense.plugin.ble.device.logic.LSScanController, java.lang.String, java.lang.String, com.lifesense.plugin.ble.link.log.a, java.lang.String, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aload         4
+       6: iload         5
+       8: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+      11: areturn
+
+  static void access$1200(com.lifesense.plugin.ble.device.logic.LSScanController, com.lifesense.plugin.ble.link.log.d);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+       5: return
+
+  static void access$1300(com.lifesense.plugin.ble.device.logic.LSScanController);
+    Code:
+       0: aload_0
+       1: invokespecial #947                // Method handleScanEventWithoutTargetBroadcast:()V
+       4: return
+
+  static void access$1400(com.lifesense.plugin.ble.device.logic.LSScanController);
+    Code:
+       0: aload_0
+       1: invokespecial #950                // Method handleStartScanMsg:()V
+       4: return
+
+  static void access$1500(com.lifesense.plugin.ble.device.logic.LSScanController);
+    Code:
+       0: aload_0
+       1: invokespecial #791                // Method removeScanHandlerRunnable:()V
+       4: return
+
+  static void access$1600(com.lifesense.plugin.ble.device.logic.LSScanController, com.lifesense.plugin.ble.data.other.BleScanResults);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #955                // Method parsingBleScanResults:(Lcom/lifesense/plugin/ble/data/other/BleScanResults;)V
+       5: return
+
+  static com.lifesense.plugin.ble.link.log.d access$1700(com.lifesense.plugin.ble.device.logic.LSScanController, java.lang.String, java.lang.String, com.lifesense.plugin.ble.link.log.a, java.lang.String, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aload         4
+       6: iload         5
+       8: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+      11: areturn
+
+  static void access$1800(com.lifesense.plugin.ble.device.logic.LSScanController, com.lifesense.plugin.ble.link.log.d);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+       5: return
+
+  static s.d access$1900(com.lifesense.plugin.ble.device.logic.LSScanController);
+    Code:
+       0: aload_0
+       1: getfield      #295                // Field mSyncScanListener:Ls/d;
+       4: areturn
+
+  static com.lifesense.plugin.ble.link.log.d access$2000(com.lifesense.plugin.ble.device.logic.LSScanController, java.lang.String, java.lang.String, com.lifesense.plugin.ble.link.log.a, java.lang.String, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aload         4
+       6: iload         5
+       8: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+      11: areturn
+
+  static void access$2100(com.lifesense.plugin.ble.device.logic.LSScanController, com.lifesense.plugin.ble.link.log.d);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+       5: return
+
+  static {};
+    Code:
+       0: new           #702                // class java/util/ArrayList
+       3: dup
+       4: dup
+       5: dup2
+       6: dup2
+       7: dup2
+       8: invokespecial #703                // Method java/util/ArrayList."<init>":()V
+      11: getstatic     #965                // Field com/lifesense/plugin/ble/data/LSDeviceType.FatScale:Lcom/lifesense/plugin/ble/data/LSDeviceType;
+      14: invokeinterface #725,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      19: pop
+      20: getstatic     #968                // Field com/lifesense/plugin/ble/data/LSDeviceType.WeightScale:Lcom/lifesense/plugin/ble/data/LSDeviceType;
+      23: invokeinterface #725,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      28: pop
+      29: getstatic     #971                // Field com/lifesense/plugin/ble/data/LSDeviceType.HeightMeter:Lcom/lifesense/plugin/ble/data/LSDeviceType;
+      32: invokeinterface #725,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      37: pop
+      38: getstatic     #974                // Field com/lifesense/plugin/ble/data/LSDeviceType.ActivityTracker:Lcom/lifesense/plugin/ble/data/LSDeviceType;
+      41: invokeinterface #725,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      46: pop
+      47: getstatic     #977                // Field com/lifesense/plugin/ble/data/LSDeviceType.KitchenScale:Lcom/lifesense/plugin/ble/data/LSDeviceType;
+      50: invokeinterface #725,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      55: pop
+      56: getstatic     #980                // Field com/lifesense/plugin/ble/data/LSDeviceType.BloodPressureMeter:Lcom/lifesense/plugin/ble/data/LSDeviceType;
+      59: invokeinterface #725,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      64: pop
+      65: getstatic     #598                // Field com/lifesense/plugin/ble/data/LSDeviceType.BloodGlucoseMeter:Lcom/lifesense/plugin/ble/data/LSDeviceType;
+      68: invokeinterface #725,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      73: pop
+      74: invokestatic  #985                // Method java/util/Collections.unmodifiableList:(Ljava/util/List;)Ljava/util/List;
+      77: putstatic     #987                // Field DEFAULT_DEVICE_TYPES:Ljava/util/List;
+      80: return
+
+  public synchronized void setScanWorking(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #991                // Field isScanning:Z
+       5: return
+
+  public synchronized com.lifesense.plugin.ble.data.LSManagerStatus getScanState();
+    Code:
+       0: aload_0
+       1: getfield      #323                // Field mScanState:Lcom/lifesense/plugin/ble/data/LSManagerStatus;
+       4: areturn
+
+  public synchronized boolean isScanWorking();
+    Code:
+       0: aload_0
+       1: getfield      #991                // Field isScanning:Z
+       4: ireturn
+
+  public synchronized void setScanState(com.lifesense.plugin.ble.data.LSManagerStatus, java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_0
+       3: dup
+       4: new           #336                // class java/lang/StringBuilder
+       7: dup
+       8: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+      11: ldc_w         #996                // String #onScanStateUpdate=
+      14: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      17: aload_0
+      18: getfield      #323                // Field mScanState:Lcom/lifesense/plugin/ble/data/LSManagerStatus;
+      21: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      24: ldc_w         #998                // String , to=
+      27: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      30: aload_1
+      31: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      34: ldc_w         #1000               // String ; from=
+      37: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      40: aload_2
+      41: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      44: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      47: getstatic     #774                // Field com/lifesense/plugin/ble/link/log/a.Warning_Message:Lcom/lifesense/plugin/ble/link/log/a;
+      50: astore_0
+      51: aconst_null
+      52: swap
+      53: aload_0
+      54: aconst_null
+      55: iconst_1
+      56: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+      59: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+      62: putfield      #323                // Field mScanState:Lcom/lifesense/plugin/ble/data/LSManagerStatus;
+      65: return
+
+  public void initControler(android.content.Context);
+    Code:
+       0: aload_0
+       1: getfield      #101                // Field isInitialize:Z
+       4: ifeq          8
+       7: return
+       8: aload_0
+       9: dup
+      10: dup2
+      11: dup2
+      12: dup2
+      13: dup2
+      14: dup2
+      15: dup2
+      16: getstatic     #798                // Field com/lifesense/plugin/ble/data/LSManagerStatus.Free:Lcom/lifesense/plugin/ble/data/LSManagerStatus;
+      19: putfield      #323                // Field mScanState:Lcom/lifesense/plugin/ble/data/LSManagerStatus;
+      22: getstatic     #801                // Field com/lifesense/plugin/ble/data/other/ScanMode.BluetoothSearch:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      25: putfield      #671                // Field mScanMode:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      28: getstatic     #628                // Field com/lifesense/plugin/ble/data/other/BroadcastType.ALL:Lcom/lifesense/plugin/ble/data/other/BroadcastType;
+      31: putfield      #620                // Field mBroadcastType:Lcom/lifesense/plugin/ble/data/other/BroadcastType;
+      34: getstatic     #987                // Field DEFAULT_DEVICE_TYPES:Ljava/util/List;
+      37: putfield      #1005               // Field mDeviceTypes:Ljava/util/List;
+      40: iconst_1
+      41: putfield      #101                // Field isInitialize:Z
+      44: iconst_0
+      45: putfield      #991                // Field isScanning:Z
+      48: iconst_0
+      49: putfield      #777                // Field isRunnableWorking:Z
+      52: iconst_0
+      53: putfield      #730                // Field scanCount:I
+      56: iconst_0
+      57: putfield      #643                // Field enableSpecialConditions:Z
+      60: aconst_null
+      61: putfield      #645                // Field mBroadcastNameFilters:Ljava/util/List;
+      64: aconst_null
+      65: putfield      #689                // Field enableScanServicesUUID:Ljava/util/List;
+      68: aconst_null
+      69: putfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+      72: new           #253                // class java/util/concurrent/ConcurrentSkipListMap
+      75: dup
+      76: invokespecial #833                // Method java/util/concurrent/ConcurrentSkipListMap."<init>":()V
+      79: putfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      82: new           #253                // class java/util/concurrent/ConcurrentSkipListMap
+      85: dup
+      86: invokespecial #833                // Method java/util/concurrent/ConcurrentSkipListMap."<init>":()V
+      89: putfield      #835                // Field mScanCacheMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      92: return
+
+  public void searchDevice(com.lifesense.plugin.ble.data.other.BroadcastType, java.util.List<com.lifesense.plugin.ble.data.LSDeviceType>, com.lifesense.plugin.ble.OnSearchingListener);
+    Code:
+       0: aload_3
+       1: ifnonnull     5
+       4: return
+       5: aload_0
+       6: invokevirtual #795                // Method getScanState:()Lcom/lifesense/plugin/ble/data/LSManagerStatus;
+       9: dup
+      10: astore        4
+      12: getstatic     #798                // Field com/lifesense/plugin/ble/data/LSManagerStatus.Free:Lcom/lifesense/plugin/ble/data/LSManagerStatus;
+      15: if_acmpeq     49
+      18: aload_0
+      19: dup
+      20: new           #336                // class java/lang/StringBuilder
+      23: dup
+      24: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+      27: ldc_w         #1010               // String failed to scan ble device,status error >>
+      30: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      33: aload         4
+      35: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      38: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      41: iconst_1
+      42: invokevirtual #355                // Method com/lifesense/plugin/ble/link/log/c.getPrintLogInfo:(Ljava/lang/String;I)Lcom/lifesense/plugin/ble/link/log/d;
+      45: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+      48: return
+      49: aload_0
+      50: dup
+      51: aload_1
+      52: aload_0
+      53: dup
+      54: aload_3
+      55: putfield      #321                // Field mOnSearchingListener:Lcom/lifesense/plugin/ble/OnSearchingListener;
+      58: getstatic     #328                // Field com/lifesense/plugin/ble/data/LSManagerStatus.Scanning:Lcom/lifesense/plugin/ble/data/LSManagerStatus;
+      61: ldc_w         #1012               // String App.StartSearch
+      64: invokevirtual #1014               // Method setScanState:(Lcom/lifesense/plugin/ble/data/LSManagerStatus;Ljava/lang/String;)V
+      67: aload_2
+      68: invokevirtual #1018               // Method setScanFilter:(Lcom/lifesense/plugin/ble/data/other/BroadcastType;Ljava/util/List;)V
+      71: getstatic     #801                // Field com/lifesense/plugin/ble/data/other/ScanMode.BluetoothSearch:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      74: aconst_null
+      75: invokevirtual #1022               // Method startScan:(Lcom/lifesense/plugin/ble/data/other/ScanMode;Ls/d;)V
+      78: return
+
+  public void stopSearch();
+    Code:
+       0: aload_0
+       1: dup
+       2: aconst_null
+       3: putfield      #321                // Field mOnSearchingListener:Lcom/lifesense/plugin/ble/OnSearchingListener;
+       6: invokevirtual #795                // Method getScanState:()Lcom/lifesense/plugin/ble/data/LSManagerStatus;
+       9: getstatic     #798                // Field com/lifesense/plugin/ble/data/LSManagerStatus.Free:Lcom/lifesense/plugin/ble/data/LSManagerStatus;
+      12: dup
+      13: astore_1
+      14: if_acmpne     18
+      17: return
+      18: aload_0
+      19: dup
+      20: aload_1
+      21: ldc_w         #1025               // String App.StopSearch
+      24: invokevirtual #1014               // Method setScanState:(Lcom/lifesense/plugin/ble/data/LSManagerStatus;Ljava/lang/String;)V
+      27: invokevirtual #1028               // Method stopScan:()V
+      30: return
+
+  public void startScan(com.lifesense.plugin.ble.data.other.ScanMode, s.d);
+    Code:
+       0: aload_0
+       1: dup
+       2: dup
+       3: aload_1
+       4: aload_0
+       5: aload_2
+       6: aload_0
+       7: iconst_1
+       8: invokevirtual #1030               // Method setScanWorking:(Z)V
+      11: putfield      #295                // Field mSyncScanListener:Ls/d;
+      14: putfield      #671                // Field mScanMode:Lcom/lifesense/plugin/ble/data/other/ScanMode;
+      17: getfield      #126                // Field mScanHandler:Lcom/lifesense/plugin/ble/device/logic/k;
+      20: invokevirtual #1034               // Method android/os/Handler.obtainMessage:()Landroid/os/Message;
+      23: dup
+      24: astore_0
+      25: iconst_1
+      26: putfield      #1039               // Field android/os/Message.arg1:I
+      29: getfield      #126                // Field mScanHandler:Lcom/lifesense/plugin/ble/device/logic/k;
+      32: aload_0
+      33: invokevirtual #1043               // Method android/os/Handler.sendMessage:(Landroid/os/Message;)Z
+      36: pop
+      37: return
+
+  public void stopScan();
+    Code:
+       0: aload_0
+       1: dup
+       2: invokestatic  #840                // Method s/g.c:()Ls/g;
+       5: invokevirtual #846                // Method s/g.j:()Z
+       8: pop
+       9: invokespecial #791                // Method removeScanHandlerRunnable:()V
+      12: invokevirtual #1045               // Method isScanWorking:()Z
+      15: ifne          19
+      18: return
+      19: aload_0
+      20: dup
+      21: dup
+      22: iconst_0
+      23: invokevirtual #1030               // Method setScanWorking:(Z)V
+      26: getfield      #126                // Field mScanHandler:Lcom/lifesense/plugin/ble/device/logic/k;
+      29: invokevirtual #1034               // Method android/os/Handler.obtainMessage:()Landroid/os/Message;
+      32: dup
+      33: astore_0
+      34: iconst_2
+      35: putfield      #1039               // Field android/os/Message.arg1:I
+      38: getfield      #126                // Field mScanHandler:Lcom/lifesense/plugin/ble/device/logic/k;
+      41: aload_0
+      42: invokevirtual #1043               // Method android/os/Handler.sendMessage:(Landroid/os/Message;)Z
+      45: pop
+      46: return
+
+  public void setScanFilter(com.lifesense.plugin.ble.data.other.BroadcastType, java.util.List<com.lifesense.plugin.ble.data.LSDeviceType>);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getstatic     #628                // Field com/lifesense/plugin/ble/data/other/BroadcastType.ALL:Lcom/lifesense/plugin/ble/data/other/BroadcastType;
+       5: putfield      #620                // Field mBroadcastType:Lcom/lifesense/plugin/ble/data/other/BroadcastType;
+       8: ifnull        16
+      11: aload_0
+      12: aload_1
+      13: putfield      #620                // Field mBroadcastType:Lcom/lifesense/plugin/ble/data/other/BroadcastType;
+      16: aload_2
+      17: aload_0
+      18: getstatic     #987                // Field DEFAULT_DEVICE_TYPES:Ljava/util/List;
+      21: putfield      #1005               // Field mDeviceTypes:Ljava/util/List;
+      24: ifnull        41
+      27: aload_2
+      28: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+      33: ifle          41
+      36: aload_0
+      37: aload_2
+      38: putfield      #1005               // Field mDeviceTypes:Ljava/util/List;
+      41: aload_0
+      42: dup
+      43: dup
+      44: new           #702                // class java/util/ArrayList
+      47: dup
+      48: invokespecial #703                // Method java/util/ArrayList."<init>":()V
+      51: putfield      #689                // Field enableScanServicesUUID:Ljava/util/List;
+      54: getfield      #1005               // Field mDeviceTypes:Ljava/util/List;
+      57: invokespecial #1048               // Method addEnableScanServicesByDeviceType:(Ljava/util/List;)V
+      60: return
+
+  public void setScanTargetDevices(java.util.Map<java.lang.String, com.lifesense.plugin.ble.data.LSDeviceInfo>);
+    Code:
+       0: aload_1
+       1: ifnull        129
+       4: aload_1
+       5: invokeinterface #700,  1          // InterfaceMethod java/util/Map.size:()I
+      10: ifle          129
+      13: aload_1
+      14: invokeinterface #707,  1          // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+      19: dup
+      20: astore_2
+      21: aload_0
+      22: new           #702                // class java/util/ArrayList
+      25: dup
+      26: astore_3
+      27: aload_2
+      28: invokespecial #1054               // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+      31: aload_3
+      32: putfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+      35: invokeinterface #710,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      40: astore_2
+      41: aload_2
+      42: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      47: ifeq          129
+      50: aload_1
+      51: aload_2
+      52: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      57: checkcast     #177                // class java/lang/String
+      60: dup
+      61: astore_3
+      62: invokeinterface #722,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      67: checkcast     #160                // class com/lifesense/plugin/ble/data/LSDeviceInfo
+      70: dup
+      71: astore        4
+      73: invokevirtual #184                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getMacAddress:()Ljava/lang/String;
+      76: ifnull        41
+      79: aload_3
+      80: aload         4
+      82: invokevirtual #184                // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getMacAddress:()Ljava/lang/String;
+      85: ldc_w         #421                // String :
+      88: ldc_w         #423                // String
+      91: invokevirtual #427                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      94: dup
+      95: astore        4
+      97: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     100: ifne          41
+     103: aload_0
+     104: dup
+     105: getfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+     108: aload_3
+     109: invokeinterface #1056,  2         // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+     114: pop
+     115: getfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+     118: aload         4
+     120: invokeinterface #725,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     125: pop
+     126: goto          41
+     129: return
+
+  public void addScanTargetDevice(java.lang.String);
+    Code:
+       0: aload_1
+       1: invokestatic  #1059               // Method com/lifesense/plugin/ble/utils/c.a:(Ljava/lang/String;)Ljava/lang/String;
+       4: dup
+       5: astore_1
+       6: ifnull        52
+       9: aload_0
+      10: getfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+      13: dup
+      14: astore_2
+      15: ifnull        52
+      18: aload_2
+      19: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+      24: ifle          52
+      27: aload_0
+      28: getfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+      31: aload_1
+      32: invokeinterface #648,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+      37: ifne          52
+      40: aload_0
+      41: getfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+      44: aload_1
+      45: invokeinterface #725,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      50: pop
+      51: return
+      52: return
+
+  public void clearScanResultsCaches();
+    Code:
+       0: aload_0
+       1: getfield      #130                // Field targetMacAddressArray:Ljava/util/List;
+       4: dup
+       5: astore_1
+       6: ifnull        15
+       9: aload_1
+      10: invokeinterface #1063,  1         // InterfaceMethod java/util/List.clear:()V
+      15: aload_0
+      16: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      19: dup
+      20: astore_1
+      21: ifnull        41
+      24: aload_0
+      25: aload_1
+      26: invokevirtual #1064               // Method java/util/concurrent/ConcurrentSkipListMap.clear:()V
+      29: new           #253                // class java/util/concurrent/ConcurrentSkipListMap
+      32: dup
+      33: astore_1
+      34: invokespecial #833                // Method java/util/concurrent/ConcurrentSkipListMap."<init>":()V
+      37: aload_1
+      38: putfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      41: aload_0
+      42: getfield      #126                // Field mScanHandler:Lcom/lifesense/plugin/ble/device/logic/k;
+      45: dup
+      46: astore_1
+      47: ifnull        70
+      50: aload_0
+      51: aload_1
+      52: aload_0
+      53: getfield      #94                 // Field reStartScanRunnable:Ljava/lang/Runnable;
+      56: invokevirtual #783                // Method android/os/Handler.removeCallbacks:(Ljava/lang/Runnable;)V
+      59: getfield      #126                // Field mScanHandler:Lcom/lifesense/plugin/ble/device/logic/k;
+      62: aload_0
+      63: getfield      #99                 // Field stopScanRunnable:Ljava/lang/Runnable;
+      66: invokevirtual #783                // Method android/os/Handler.removeCallbacks:(Ljava/lang/Runnable;)V
+      69: return
+      70: return
+
+  public com.lifesense.plugin.ble.data.LSDeviceInfo getDeviceFromScanCaches(java.lang.String);
+    Code:
+       0: aload_1
+       1: invokestatic  #1059               // Method com/lifesense/plugin/ble/utils/c.a:(Ljava/lang/String;)Ljava/lang/String;
+       4: dup
+       5: astore_1
+       6: ifnull        50
+       9: aload_0
+      10: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      13: dup
+      14: astore_2
+      15: ifnull        50
+      18: aload_2
+      19: invokevirtual #1067               // Method java/util/concurrent/ConcurrentSkipListMap.size:()I
+      22: ifle          50
+      25: aload_0
+      26: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      29: aload_1
+      30: invokevirtual #257                // Method java/util/concurrent/ConcurrentSkipListMap.containsKey:(Ljava/lang/Object;)Z
+      33: ifeq          48
+      36: aload_0
+      37: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      40: aload_1
+      41: invokevirtual #1068               // Method java/util/concurrent/ConcurrentSkipListMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      44: checkcast     #160                // class com/lifesense/plugin/ble/data/LSDeviceInfo
+      47: areturn
+      48: aconst_null
+      49: areturn
+      50: aconst_null
+      51: areturn
+
+  public void removeScanCaching(java.lang.String);
+    Code:
+       0: aload_1
+       1: invokestatic  #1059               // Method com/lifesense/plugin/ble/utils/c.a:(Ljava/lang/String;)Ljava/lang/String;
+       4: dup
+       5: astore_1
+       6: ifnull        46
+       9: aload_0
+      10: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      13: dup
+      14: astore_2
+      15: ifnull        46
+      18: aload_2
+      19: invokevirtual #1067               // Method java/util/concurrent/ConcurrentSkipListMap.size:()I
+      22: ifle          46
+      25: aload_0
+      26: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      29: aload_1
+      30: invokevirtual #257                // Method java/util/concurrent/ConcurrentSkipListMap.containsKey:(Ljava/lang/Object;)Z
+      33: ifeq          46
+      36: aload_0
+      37: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      40: aload_1
+      41: invokevirtual #261                // Method java/util/concurrent/ConcurrentSkipListMap.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      44: pop
+      45: return
+      46: return
+
+  public boolean addScanFilter(java.util.List<com.lifesense.plugin.ble.data.other.DeviceFilterInfo>, com.lifesense.plugin.ble.data.other.ScanMode);
+    Code:
+       0: aload_0
+       1: getfield      #347                // Field deviceFitlerMap:Ljava/util/Map;
+       4: ifnonnull     20
+       7: aload_0
+       8: new           #1074               // class java/util/HashMap
+      11: dup
+      12: astore_3
+      13: invokespecial #1075               // Method java/util/HashMap."<init>":()V
+      16: aload_3
+      17: putfield      #347                // Field deviceFitlerMap:Ljava/util/Map;
+      20: aload_1
+      21: aload_2
+      22: invokevirtual #172                // Method java/lang/Object.toString:()Ljava/lang/String;
+      25: invokevirtual #659                // Method java/lang/String.toUpperCase:()Ljava/lang/String;
+      28: astore_3
+      29: ifnonnull     45
+      32: aload_0
+      33: getfield      #347                // Field deviceFitlerMap:Ljava/util/Map;
+      36: aload_3
+      37: invokeinterface #1076,  2         // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      42: pop
+      43: iconst_1
+      44: ireturn
+      45: aload_1
+      46: invokeinterface #142,  1          // InterfaceMethod java/util/List.size:()I
+      51: ifle          137
+      54: aload_0
+      55: dup
+      56: dup2
+      57: getfield      #347                // Field deviceFitlerMap:Ljava/util/Map;
+      60: aload_3
+      61: invokeinterface #1076,  2         // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      66: pop
+      67: getfield      #347                // Field deviceFitlerMap:Ljava/util/Map;
+      70: aload_3
+      71: aload_1
+      72: invokeinterface #1077,  3         // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      77: pop
+      78: new           #336                // class java/lang/StringBuilder
+      81: dup
+      82: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+      85: ldc_w         #1079               // String add device\'s filter{
+      88: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      91: aload_2
+      92: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      95: ldc_w         #421                // String :
+      98: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     101: aload_0
+     102: getfield      #347                // Field deviceFitlerMap:Ljava/util/Map;
+     105: invokestatic  #1082               // Method com/lifesense/plugin/ble/utils/c.a:(Ljava/util/Map;)Ljava/lang/String;
+     108: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     111: ldc_w         #1084               // String }
+     114: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     117: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     120: getstatic     #1087               // Field com/lifesense/plugin/ble/link/log/a.Device_Filter:Lcom/lifesense/plugin/ble/link/log/a;
+     123: astore_0
+     124: aconst_null
+     125: swap
+     126: aload_0
+     127: aconst_null
+     128: iconst_1
+     129: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+     132: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+     135: iconst_1
+     136: ireturn
+     137: iconst_0
+     138: ireturn
+
+  public java.util.Map<java.lang.String, java.util.List<com.lifesense.plugin.ble.data.other.DeviceFilterInfo>> getDeviceFilterInfo();
+    Code:
+       0: aload_0
+       1: getfield      #347                // Field deviceFitlerMap:Ljava/util/Map;
+       4: areturn
+
+  public com.lifesense.plugin.ble.data.LSDeviceInfo getDeviceScanCache(java.lang.String);
+    Code:
+       0: aload_1
+       1: invokestatic  #1059               // Method com/lifesense/plugin/ble/utils/c.a:(Ljava/lang/String;)Ljava/lang/String;
+       4: dup
+       5: astore_1
+       6: ifnull        82
+       9: aload_0
+      10: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      13: dup
+      14: astore_2
+      15: ifnull        82
+      18: aload_2
+      19: invokevirtual #1067               // Method java/util/concurrent/ConcurrentSkipListMap.size:()I
+      22: ifne          28
+      25: goto          82
+      28: aload_0
+      29: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      32: invokevirtual #1094               // Method java/util/concurrent/ConcurrentSkipListMap.keySet:()Ljava/util/NavigableSet;
+      35: invokeinterface #710,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      40: astore_2
+      41: aload_2
+      42: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      47: ifeq          80
+      50: aload_1
+      51: aload_2
+      52: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      57: checkcast     #177                // class java/lang/String
+      60: dup
+      61: astore_3
+      62: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+      65: ifeq          41
+      68: aload_0
+      69: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      72: aload_3
+      73: invokevirtual #1068               // Method java/util/concurrent/ConcurrentSkipListMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      76: checkcast     #160                // class com/lifesense/plugin/ble/data/LSDeviceInfo
+      79: areturn
+      80: aconst_null
+      81: areturn
+      82: aconst_null
+      83: areturn
+
+  public java.lang.String getDeviceScanCacheTime(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #1097               // Method getDeviceScanCache:(Ljava/lang/String;)Lcom/lifesense/plugin/ble/data/LSDeviceInfo;
+       5: dup
+       6: astore_0
+       7: ifnull        30
+      10: aload_0
+      11: invokevirtual #1100               // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getDiscoveryTime:()J
+      14: lconst_0
+      15: lcmp
+      16: ifgt          22
+      19: goto          30
+      22: aload_0
+      23: invokevirtual #1100               // Method com/lifesense/plugin/ble/data/LSDeviceInfo.getDiscoveryTime:()J
+      26: invokestatic  #1103               // Method com/lifesense/plugin/ble/utils/c.c:(J)Ljava/lang/String;
+      29: areturn
+      30: ldc_w         #1105               // String null
+      33: areturn
+
+  public void setScanIntervalConfig(com.lifesense.plugin.ble.data.IBManagerConfig);
+    Code:
+       0: aload_1
+       1: ifnonnull     15
+       4: aload_0
+       5: dup
+       6: aconst_null
+       7: putfield      #853                // Field mScanIntervalConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+      10: aconst_null
+      11: putfield      #816                // Field mDeviceConnectConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+      14: return
+      15: aload_1
+      16: instanceof    #818                // class com/lifesense/plugin/ble/data/LSScanIntervalConfig
+      19: ifeq          46
+      22: aload_1
+      23: checkcast     #818                // class com/lifesense/plugin/ble/data/LSScanIntervalConfig
+      26: dup
+      27: astore_1
+      28: invokevirtual #822                // Method com/lifesense/plugin/ble/data/LSScanIntervalConfig.getPairDevice:()Lcom/lifesense/plugin/ble/data/LSDeviceInfo;
+      31: ifnull        40
+      34: aload_0
+      35: aload_1
+      36: putfield      #816                // Field mDeviceConnectConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+      39: return
+      40: aload_0
+      41: aload_1
+      42: putfield      #853                // Field mScanIntervalConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+      45: return
+      46: return
+
+  public java.lang.String getScanIntervalConfig();
+    Code:
+       0: aload_0
+       1: getfield      #853                // Field mScanIntervalConfig:Lcom/lifesense/plugin/ble/data/LSScanIntervalConfig;
+       4: dup
+       5: astore_0
+       6: ifnonnull     13
+       9: ldc_w         #1110               // String LSScanIntervalConfig: default
+      12: areturn
+      13: aload_0
+      14: invokevirtual #1111               // Method com/lifesense/plugin/ble/data/LSScanIntervalConfig.toString:()Ljava/lang/String;
+      17: areturn
+
+  public java.lang.String getScanCacheTime(java.lang.String);
+    Code:
+       0: aload_1
+       1: invokestatic  #535                // Method android/text/TextUtils.isEmpty:(Ljava/lang/CharSequence;)Z
+       4: ifeq          14
+       7: ldc_w         #1114               // String NULL
+      10: areturn
+      11: goto          99
+      14: aload_0
+      15: getfield      #835                // Field mScanCacheMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      18: dup
+      19: astore_2
+      20: ifnull        95
+      23: aload_2
+      24: invokevirtual #1115               // Method java/util/concurrent/ConcurrentSkipListMap.isEmpty:()Z
+      27: ifeq          33
+      30: goto          95
+      33: aload_0
+      34: getfield      #835                // Field mScanCacheMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      37: invokevirtual #1094               // Method java/util/concurrent/ConcurrentSkipListMap.keySet:()Ljava/util/NavigableSet;
+      40: invokeinterface #710,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      45: astore_2
+      46: aload_2
+      47: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      52: ifeq          91
+      55: aload_2
+      56: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      61: checkcast     #177                // class java/lang/String
+      64: dup
+      65: astore_3
+      66: aload_1
+      67: invokevirtual #181                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+      70: ifeq          46
+      73: aload_0
+      74: getfield      #835                // Field mScanCacheMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      77: aload_3
+      78: invokevirtual #1068               // Method java/util/concurrent/ConcurrentSkipListMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      81: checkcast     #196                // class com/lifesense/plugin/ble/data/other/BleScanResults
+      84: invokevirtual #1118               // Method com/lifesense/plugin/ble/data/other/BleScanResults.getBroadcastTime:()J
+      87: invokestatic  #1103               // Method com/lifesense/plugin/ble/utils/c.c:(J)Ljava/lang/String;
+      90: areturn
+      91: ldc_w         #1114               // String NULL
+      94: areturn
+      95: ldc_w         #1114               // String NULL
+      98: areturn
+      99: invokevirtual #375                // Method java/lang/Throwable.printStackTrace:()V
+     102: ldc_w         #1114               // String NULL
+     105: areturn
+    Exception table:
+       from    to  target type
+           0     4    11   Class java/lang/Exception
+           7    11    11   Class java/lang/Exception
+          14    18    11   Class java/lang/Exception
+          23    27    11   Class java/lang/Exception
+          33    45    11   Class java/lang/Exception
+          46    52    11   Class java/lang/Exception
+          55    64    11   Class java/lang/Exception
+          66    70    11   Class java/lang/Exception
+          73    90    11   Class java/lang/Exception
+          91    99    11   Class java/lang/Exception
+
+  public void clearScanCaches();
+    Code:
+       0: aload_0
+       1: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+       4: ifnull        68
+       7: aload_0
+       8: dup
+       9: dup2
+      10: new           #336                // class java/lang/StringBuilder
+      13: dup
+      14: invokespecial #337                // Method java/lang/StringBuilder."<init>":()V
+      17: ldc_w         #1121               // String #OnScanCaches.Clear=
+      20: invokevirtual #343                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      23: aload_0
+      24: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      27: invokevirtual #1067               // Method java/util/concurrent/ConcurrentSkipListMap.size:()I
+      30: invokevirtual #733                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      33: invokevirtual #351                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      36: getstatic     #812                // Field com/lifesense/plugin/ble/link/log/a.Operating_Msg:Lcom/lifesense/plugin/ble/link/log/a;
+      39: astore_0
+      40: aconst_null
+      41: swap
+      42: aload_0
+      43: aconst_null
+      44: iconst_1
+      45: invokevirtual #739                // Method com/lifesense/plugin/ble/link/log/c.getGeneralLogInfo:(Ljava/lang/String;Ljava/lang/String;Lcom/lifesense/plugin/ble/link/log/a;Ljava/lang/String;Z)Lcom/lifesense/plugin/ble/link/log/d;
+      48: invokevirtual #359                // Method com/lifesense/plugin/ble/link/log/c.printLogMessage:(Lcom/lifesense/plugin/ble/link/log/d;)V
+      51: getfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      54: invokevirtual #1064               // Method java/util/concurrent/ConcurrentSkipListMap.clear:()V
+      57: new           #253                // class java/util/concurrent/ConcurrentSkipListMap
+      60: dup
+      61: invokespecial #833                // Method java/util/concurrent/ConcurrentSkipListMap."<init>":()V
+      64: putfield      #132                // Field mScanResultsMap:Ljava/util/concurrent/ConcurrentSkipListMap;
+      67: return
+      68: return
+}

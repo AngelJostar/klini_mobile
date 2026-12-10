@@ -1,0 +1,911 @@
+Compiled from "SourceFile"
+public class com.lifesense.plugin.ble.data.scale.BFConfigSetting extends com.lifesense.plugin.ble.data.LSDeviceSyncSetting implements com.lifesense.plugin.ble.data.scale.BFConfigProfile {
+  private static final byte NEG_SECURITY_SET_TOTAL_LENGTH;
+
+  private static final byte NEG_SECURITY_SET_ALL_DATA;
+
+  private static final int DEFAULT_PACKAGE_LENGTH;
+
+  private static final int PACKAGE_HEADER_LENGTH;
+
+  private static final int MIN_PACKAGE_LENGTH;
+
+  private static final java.lang.String AES_TRANSFORMATION;
+
+  private int seqNum;
+
+  private com.lifesense.plugin.ble.data.scale.BFConfigCmd configCmd;
+
+  private byte[] mAESKey;
+
+  private boolean mEncrypted;
+
+  private boolean mChecksum;
+
+  private boolean mRequireAck;
+
+  private byte[] customData;
+
+  private int mBlufiMTU;
+
+  private int deviceMode;
+
+  private com.lifesense.plugin.ble.data.scale.BFSecurityKey securityKey;
+
+  public com.lifesense.plugin.ble.data.scale.BFConfigSetting(com.lifesense.plugin.ble.data.scale.BFConfigCmd);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: dup
+       3: dup
+       4: dup2
+       5: aload_1
+       6: aload_0
+       7: invokespecial #43                 // Method com/lifesense/plugin/ble/data/LSDeviceSyncSetting."<init>":()V
+      10: putfield      #45                 // Field configCmd:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+      13: iconst_0
+      14: putfield      #47                 // Field mChecksum:Z
+      17: iconst_0
+      18: putfield      #49                 // Field mEncrypted:Z
+      21: iconst_0
+      22: putfield      #51                 // Field mRequireAck:Z
+      25: bipush        20
+      27: putfield      #53                 // Field mBlufiMTU:I
+      30: getstatic     #58                 // Field com/lifesense/plugin/ble/data/scale/BFConfigCmd.NegSecurity:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+      33: if_acmpne     50
+      36: aload_0
+      37: new           #60                 // class com/lifesense/plugin/ble/data/scale/BFSecurityKey
+      40: dup
+      41: astore_0
+      42: invokespecial #61                 // Method com/lifesense/plugin/ble/data/scale/BFSecurityKey."<init>":()V
+      45: aload_0
+      46: putfield      #63                 // Field securityKey:Lcom/lifesense/plugin/ble/data/scale/BFSecurityKey;
+      49: return
+      50: return
+
+  private byte[] generateAESIV(int);
+    Code:
+       0: bipush        16
+       2: newarray       byte
+       4: dup
+       5: iload_1
+       6: i2b
+       7: iconst_0
+       8: swap
+       9: bastore
+      10: areturn
+
+  private byte[] formatCmd(boolean, boolean, boolean, int, byte[], int);
+    Code:
+       0: aload         5
+       2: ifnull        31
+       5: aload         5
+       7: arraylength
+       8: ifne          14
+      11: goto          31
+      14: aload_0
+      15: iload_1
+      16: iload_2
+      17: iload_3
+      18: iload         4
+      20: aload         5
+      22: iload         6
+      24: invokespecial #70                 // Method postContainData:(ZZZI[BI)[B
+      27: areturn
+      28: goto          45
+      31: aload_0
+      32: iload         4
+      34: iload_1
+      35: iload_2
+      36: iload_3
+      37: iconst_0
+      38: iload         6
+      40: aconst_null
+      41: invokespecial #76                 // Method getPostBytes:(IZZZZI[B)[B
+      44: areturn
+      45: invokevirtual #81                 // Method java/lang/Throwable.printStackTrace:()V
+      48: aconst_null
+      49: areturn
+    Exception table:
+       from    to  target type
+           5     8    28   Class java/lang/Exception
+          14    27    28   Class java/lang/Exception
+          31    44    28   Class java/lang/Exception
+
+  private byte[] getPostBytes(int, boolean, boolean, boolean, boolean, int, byte[]);
+    Code:
+       0: aload         7
+       2: new           #83                 // class java/io/ByteArrayOutputStream
+       5: dup
+       6: astore        8
+       8: invokespecial #84                 // Method java/io/ByteArrayOutputStream."<init>":()V
+      11: ifnonnull     20
+      14: iconst_0
+      15: istore        9
+      17: goto          25
+      20: aload         7
+      22: arraylength
+      23: istore        9
+      25: iload_3
+      26: aload         8
+      28: dup
+      29: dup2
+      30: iload_2
+      31: iload_3
+      32: iconst_0
+      33: iload         4
+      35: iload         5
+      37: invokestatic  #90                 // Method i/c.a:(ZZIZZ)I
+      40: istore_3
+      41: iload_1
+      42: invokevirtual #94                 // Method java/io/ByteArrayOutputStream.write:(I)V
+      45: iload_3
+      46: invokevirtual #94                 // Method java/io/ByteArrayOutputStream.write:(I)V
+      49: iload         6
+      51: invokevirtual #94                 // Method java/io/ByteArrayOutputStream.write:(I)V
+      54: iload         9
+      56: invokevirtual #94                 // Method java/io/ByteArrayOutputStream.write:(I)V
+      59: aconst_null
+      60: astore_1
+      61: ifeq          132
+      64: iload         9
+      66: dup
+      67: iload         6
+      69: i2b
+      70: istore_1
+      71: i2b
+      72: istore_3
+      73: iconst_2
+      74: newarray       byte
+      76: dup
+      77: dup
+      78: astore        4
+      80: iconst_0
+      81: iload_1
+      82: bastore
+      83: iconst_1
+      84: iload_3
+      85: bastore
+      86: iconst_0
+      87: aload         4
+      89: invokestatic  #99                 // Method j/b.a:(I[B)I
+      92: istore_1
+      93: ifle          103
+      96: iload_1
+      97: aload         7
+      99: invokestatic  #99                 // Method j/b.a:(I[B)I
+     102: istore_1
+     103: iconst_2
+     104: newarray       byte
+     106: dup
+     107: astore_3
+     108: iload_1
+     109: aload_3
+     110: iload_1
+     111: sipush        255
+     114: iand
+     115: i2b
+     116: iconst_0
+     117: swap
+     118: bastore
+     119: bipush        8
+     121: ishr
+     122: sipush        255
+     125: iand
+     126: i2b
+     127: iconst_1
+     128: swap
+     129: bastore
+     130: aload_3
+     131: astore_1
+     132: iload_2
+     133: ifeq          177
+     136: aload         7
+     138: ifnull        177
+     141: aload         7
+     143: arraylength
+     144: ifle          177
+     147: new           #102                // class j/a
+     150: dup
+     151: aload_0
+     152: dup
+     153: getfield      #104                // Field mAESKey:[B
+     156: astore_0
+     157: iload         6
+     159: invokespecial #106                // Method generateAESIV:(I)[B
+     162: astore_2
+     163: aload_0
+     164: ldc           #24                 // String AES/CFB/NoPadding
+     166: aload_2
+     167: invokespecial #109                // Method j/a."<init>":([BLjava/lang/String;[B)V
+     170: aload         7
+     172: invokevirtual #113                // Method j/a.b:([B)[B
+     175: astore        7
+     177: aload         7
+     179: ifnull        195
+     182: aload         8
+     184: aload         7
+     186: arraylength
+     187: istore_0
+     188: aload         7
+     190: iconst_0
+     191: iload_0
+     192: invokevirtual #116                // Method java/io/ByteArrayOutputStream.write:([BII)V
+     195: aload_1
+     196: ifnull        215
+     199: aload         8
+     201: aload_1
+     202: aload         8
+     204: aload_1
+     205: iconst_0
+     206: baload
+     207: invokevirtual #94                 // Method java/io/ByteArrayOutputStream.write:(I)V
+     210: iconst_1
+     211: baload
+     212: invokevirtual #94                 // Method java/io/ByteArrayOutputStream.write:(I)V
+     215: aload         8
+     217: invokevirtual #120                // Method java/io/ByteArrayOutputStream.toByteArray:()[B
+     220: areturn
+
+  private byte[] postContainData(boolean, boolean, boolean, int, byte[], int);
+    Code:
+       0: aload_0
+       1: new           #122                // class java/io/ByteArrayInputStream
+       4: dup
+       5: astore        7
+       7: aload         5
+       9: invokespecial #125                // Method java/io/ByteArrayInputStream."<init>":([B)V
+      12: new           #83                 // class java/io/ByteArrayOutputStream
+      15: dup
+      16: astore        5
+      18: invokespecial #84                 // Method java/io/ByteArrayOutputStream."<init>":()V
+      21: getfield      #53                 // Field mBlufiMTU:I
+      24: dup
+      25: istore        8
+      27: ifle          33
+      30: goto          37
+      33: bipush        20
+      35: istore        8
+      37: iload_2
+      38: iload         8
+      40: dup
+      41: iconst_4
+      42: isub
+      43: istore        9
+      45: getstatic     #131                // Field java/lang/System.err:Ljava/io/PrintStream;
+      48: new           #133                // class java/lang/StringBuilder
+      51: dup
+      52: invokespecial #134                // Method java/lang/StringBuilder."<init>":()V
+      55: ldc           #136                // String pkgLengthLimit >>
+      57: invokevirtual #140                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      60: iload         8
+      62: invokevirtual #143                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      65: ldc           #145                // String ; postSize=
+      67: invokevirtual #140                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      70: iload         9
+      72: invokevirtual #143                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      75: ldc           #147                // String ; mtu=
+      77: invokevirtual #140                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      80: aload_0
+      81: getfield      #53                 // Field mBlufiMTU:I
+      84: invokevirtual #143                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      87: invokevirtual #151                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      90: invokevirtual #157                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      93: bipush        6
+      95: isub
+      96: istore        9
+      98: ifeq          108
+     101: iload         8
+     103: bipush        8
+     105: isub
+     106: istore        9
+     108: aload         7
+     110: iload         9
+     112: newarray       byte
+     114: dup
+     115: astore        8
+     117: iconst_0
+     118: iload         9
+     120: invokevirtual #161                // Method java/io/ByteArrayInputStream.read:([BII)I
+     123: dup
+     124: istore        9
+     126: iconst_m1
+     127: if_icmpne     132
+     130: aconst_null
+     131: areturn
+     132: aload         7
+     134: aload         5
+     136: aload         8
+     138: iconst_0
+     139: iload         9
+     141: invokevirtual #116                // Method java/io/ByteArrayOutputStream.write:([BII)V
+     144: invokevirtual #165                // Method java/io/ByteArrayInputStream.available:()I
+     147: ifle          187
+     150: aload         7
+     152: invokevirtual #165                // Method java/io/ByteArrayInputStream.available:()I
+     155: iconst_2
+     156: if_icmpgt     187
+     159: aload         5
+     161: aload         7
+     163: dup
+     164: invokevirtual #165                // Method java/io/ByteArrayInputStream.available:()I
+     167: istore        9
+     169: aload         8
+     171: iconst_0
+     172: iload         9
+     174: invokevirtual #161                // Method java/io/ByteArrayInputStream.read:([BII)I
+     177: istore        9
+     179: aload         8
+     181: iconst_0
+     182: iload         9
+     184: invokevirtual #116                // Method java/io/ByteArrayOutputStream.write:([BII)V
+     187: aload         7
+     189: invokevirtual #165                // Method java/io/ByteArrayInputStream.available:()I
+     192: ifle          201
+     195: iconst_1
+     196: istore        8
+     198: goto          204
+     201: iconst_0
+     202: istore        8
+     204: iload         8
+     206: ifeq          264
+     209: aload         5
+     211: dup
+     212: dup
+     213: invokevirtual #168                // Method java/io/ByteArrayOutputStream.size:()I
+     216: aload         7
+     218: invokevirtual #165                // Method java/io/ByteArrayInputStream.available:()I
+     221: iadd
+     222: istore        7
+     224: invokevirtual #120                // Method java/io/ByteArrayOutputStream.toByteArray:()[B
+     227: dup
+     228: aload         5
+     230: iload         7
+     232: aload         5
+     234: iload         7
+     236: aload         5
+     238: invokevirtual #171                // Method java/io/ByteArrayOutputStream.reset:()V
+     241: sipush        255
+     244: iand
+     245: invokevirtual #94                 // Method java/io/ByteArrayOutputStream.write:(I)V
+     248: bipush        8
+     250: ishr
+     251: sipush        255
+     254: iand
+     255: invokevirtual #94                 // Method java/io/ByteArrayOutputStream.write:(I)V
+     258: arraylength
+     259: iconst_0
+     260: swap
+     261: invokevirtual #116                // Method java/io/ByteArrayOutputStream.write:([BII)V
+     264: aload_0
+     265: iload         4
+     267: aload         5
+     269: invokevirtual #120                // Method java/io/ByteArrayOutputStream.toByteArray:()[B
+     272: astore_0
+     273: iload_1
+     274: iload_2
+     275: iload_3
+     276: iload         8
+     278: iload         6
+     280: aload_0
+     281: invokespecial #76                 // Method getPostBytes:(IZZZZI[B)[B
+     284: aload         5
+     286: invokevirtual #171                // Method java/io/ByteArrayOutputStream.reset:()V
+     289: areturn
+
+  private byte[] formatNegSecurity();
+    Code:
+       0: aload_0
+       1: getfield      #63                 // Field securityKey:Lcom/lifesense/plugin/ble/data/scale/BFSecurityKey;
+       4: ifnonnull     20
+       7: aload_0
+       8: new           #60                 // class com/lifesense/plugin/ble/data/scale/BFSecurityKey
+      11: dup
+      12: astore_1
+      13: invokespecial #61                 // Method com/lifesense/plugin/ble/data/scale/BFSecurityKey."<init>":()V
+      16: aload_1
+      17: putfield      #63                 // Field securityKey:Lcom/lifesense/plugin/ble/data/scale/BFSecurityKey;
+      20: new           #83                 // class java/io/ByteArrayOutputStream
+      23: dup
+      24: dup
+      25: dup2
+      26: aload_0
+      27: swap
+      28: invokespecial #84                 // Method java/io/ByteArrayOutputStream."<init>":()V
+      31: getfield      #63                 // Field securityKey:Lcom/lifesense/plugin/ble/data/scale/BFSecurityKey;
+      34: invokevirtual #175                // Method com/lifesense/plugin/ble/data/scale/BFSecurityKey.getSize:()I
+      37: bipush        6
+      39: iadd
+      40: dup
+      41: bipush        8
+      43: ishr
+      44: sipush        255
+      47: iand
+      48: istore_0
+      49: sipush        255
+      52: iand
+      53: istore_1
+      54: iconst_0
+      55: invokevirtual #94                 // Method java/io/ByteArrayOutputStream.write:(I)V
+      58: iload_0
+      59: i2b
+      60: invokevirtual #94                 // Method java/io/ByteArrayOutputStream.write:(I)V
+      63: iload_1
+      64: i2b
+      65: invokevirtual #94                 // Method java/io/ByteArrayOutputStream.write:(I)V
+      68: invokevirtual #120                // Method java/io/ByteArrayOutputStream.toByteArray:()[B
+      71: areturn
+
+  public com.lifesense.plugin.ble.data.scale.BFSecurityKey getSecurityKey();
+    Code:
+       0: aload_0
+       1: getfield      #63                 // Field securityKey:Lcom/lifesense/plugin/ble/data/scale/BFSecurityKey;
+       4: areturn
+
+  public void setSecurityKey(com.lifesense.plugin.ble.data.scale.BFSecurityKey);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #63                 // Field securityKey:Lcom/lifesense/plugin/ble/data/scale/BFSecurityKey;
+       5: return
+
+  public int getBlufiMTU();
+    Code:
+       0: aload_0
+       1: getfield      #53                 // Field mBlufiMTU:I
+       4: ireturn
+
+  public void setBlufiMTU(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #53                 // Field mBlufiMTU:I
+       5: return
+
+  public int getDeviceMode();
+    Code:
+       0: aload_0
+       1: getfield      #184                // Field deviceMode:I
+       4: ireturn
+
+  public void setDeviceMode(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #184                // Field deviceMode:I
+       5: return
+
+  public byte[] getCustomData();
+    Code:
+       0: aload_0
+       1: getfield      #188                // Field customData:[B
+       4: areturn
+
+  public void setCustomData(byte[]);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #188                // Field customData:[B
+       5: return
+
+  public com.lifesense.plugin.ble.data.scale.BFConfigCmd getConfigCmd();
+    Code:
+       0: aload_0
+       1: getfield      #45                 // Field configCmd:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+       4: areturn
+
+  public void setConfigCmd(com.lifesense.plugin.ble.data.scale.BFConfigCmd);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #45                 // Field configCmd:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+       5: return
+
+  public byte[] getAESKey();
+    Code:
+       0: aload_0
+       1: getfield      #104                // Field mAESKey:[B
+       4: areturn
+
+  public void setAESKey(byte[]);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #104                // Field mAESKey:[B
+       5: return
+
+  public boolean isEncrypted();
+    Code:
+       0: aload_0
+       1: getfield      #49                 // Field mEncrypted:Z
+       4: ireturn
+
+  public void setEncrypted(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #49                 // Field mEncrypted:Z
+       5: return
+
+  public boolean isChecksum();
+    Code:
+       0: aload_0
+       1: getfield      #47                 // Field mChecksum:Z
+       4: ireturn
+
+  public void setChecksum(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #47                 // Field mChecksum:Z
+       5: return
+
+  public boolean isRequireAck();
+    Code:
+       0: aload_0
+       1: getfield      #51                 // Field mRequireAck:Z
+       4: ireturn
+
+  public void setRequireAck(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #51                 // Field mRequireAck:Z
+       5: return
+
+  public int getSeqNum();
+    Code:
+       0: aload_0
+       1: getfield      #205                // Field seqNum:I
+       4: ireturn
+
+  public void setSeqNum(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #205                // Field seqNum:I
+       5: return
+
+  public java.lang.String toString();
+    Code:
+       0: new           #133                // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #134                // Method java/lang/StringBuilder."<init>":()V
+       7: ldc           #208                // String BFConfigSetting{, configCmd=
+       9: invokevirtual #140                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      12: aload_0
+      13: getfield      #45                 // Field configCmd:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+      16: invokevirtual #211                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      19: ldc           #213                // String , mAESKey=
+      21: invokevirtual #140                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      24: aload_0
+      25: getfield      #104                // Field mAESKey:[B
+      28: invokestatic  #218                // Method java/util/Arrays.toString:([B)Ljava/lang/String;
+      31: invokevirtual #140                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      34: ldc           #220                // String , mEncrypted=
+      36: invokevirtual #140                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      39: aload_0
+      40: getfield      #49                 // Field mEncrypted:Z
+      43: invokevirtual #223                // Method java/lang/StringBuilder.append:(Z)Ljava/lang/StringBuilder;
+      46: ldc           #225                // String , mChecksum=
+      48: invokevirtual #140                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      51: aload_0
+      52: getfield      #47                 // Field mChecksum:Z
+      55: invokevirtual #223                // Method java/lang/StringBuilder.append:(Z)Ljava/lang/StringBuilder;
+      58: ldc           #227                // String , mRequireAck=
+      60: invokevirtual #140                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      63: aload_0
+      64: getfield      #51                 // Field mRequireAck:Z
+      67: invokevirtual #223                // Method java/lang/StringBuilder.append:(Z)Ljava/lang/StringBuilder;
+      70: ldc           #229                // String , customData=
+      72: invokevirtual #140                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      75: aload_0
+      76: getfield      #188                // Field customData:[B
+      79: invokestatic  #218                // Method java/util/Arrays.toString:([B)Ljava/lang/String;
+      82: invokevirtual #140                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      85: ldc           #231                // String , mBlufiMTU=
+      87: invokevirtual #140                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      90: aload_0
+      91: getfield      #53                 // Field mBlufiMTU:I
+      94: invokevirtual #143                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      97: ldc           #233                // String , deviceMode=
+      99: invokevirtual #140                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     102: aload_0
+     103: getfield      #184                // Field deviceMode:I
+     106: invokevirtual #143                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     109: bipush        125
+     111: invokevirtual #236                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+     114: invokevirtual #151                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     117: areturn
+
+  public byte[] encodeCmdBytes();
+    Code:
+       0: getstatic     #240                // Field com/lifesense/plugin/ble/data/scale/BFConfigCmd.GetVersion:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+       3: aload_0
+       4: getfield      #45                 // Field configCmd:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+       7: dup
+       8: astore_1
+       9: if_acmpne     45
+      12: aload_1
+      13: aload_0
+      14: getfield      #49                 // Field mEncrypted:Z
+      17: istore_1
+      18: aload_0
+      19: getfield      #47                 // Field mChecksum:Z
+      22: istore_2
+      23: invokevirtual #243                // Method com/lifesense/plugin/ble/data/scale/BFConfigCmd.getType:()I
+      26: istore_3
+      27: aload_0
+      28: getfield      #205                // Field seqNum:I
+      31: istore        4
+      33: aload_0
+      34: iload_1
+      35: iload_2
+      36: iconst_0
+      37: iload_3
+      38: aconst_null
+      39: iload         4
+      41: invokespecial #245                // Method formatCmd:(ZZZI[BI)[B
+      44: areturn
+      45: getstatic     #248                // Field com/lifesense/plugin/ble/data/scale/BFConfigCmd.GetWifiStatus:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+      48: aload_1
+      49: if_acmpne     85
+      52: aload_1
+      53: aload_0
+      54: getfield      #49                 // Field mEncrypted:Z
+      57: istore_1
+      58: aload_0
+      59: getfield      #47                 // Field mChecksum:Z
+      62: istore_2
+      63: invokevirtual #243                // Method com/lifesense/plugin/ble/data/scale/BFConfigCmd.getType:()I
+      66: istore_3
+      67: aload_0
+      68: getfield      #205                // Field seqNum:I
+      71: istore        4
+      73: aload_0
+      74: iload_1
+      75: iload_2
+      76: iconst_0
+      77: iload_3
+      78: aconst_null
+      79: iload         4
+      81: invokespecial #245                // Method formatCmd:(ZZZI[BI)[B
+      84: areturn
+      85: getstatic     #58                 // Field com/lifesense/plugin/ble/data/scale/BFConfigCmd.NegSecurity:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+      88: aload_1
+      89: if_acmpne     128
+      92: aload_0
+      93: invokespecial #250                // Method formatNegSecurity:()[B
+      96: astore_1
+      97: aload_0
+      98: getfield      #51                 // Field mRequireAck:Z
+     101: istore_2
+     102: aload_0
+     103: getfield      #45                 // Field configCmd:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+     106: invokevirtual #243                // Method com/lifesense/plugin/ble/data/scale/BFConfigCmd.getType:()I
+     109: istore_3
+     110: aload_0
+     111: getfield      #205                // Field seqNum:I
+     114: istore        4
+     116: aload_0
+     117: iconst_0
+     118: iconst_0
+     119: iload_2
+     120: iload_3
+     121: aload_1
+     122: iload         4
+     124: invokespecial #245                // Method formatCmd:(ZZZI[BI)[B
+     127: areturn
+     128: getstatic     #253                // Field com/lifesense/plugin/ble/data/scale/BFConfigCmd.SetConfigMode:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+     131: aload_1
+     132: if_acmpne     184
+     135: aload_1
+     136: aload_0
+     137: getfield      #184                // Field deviceMode:I
+     140: i2b
+     141: istore_1
+     142: iconst_1
+     143: newarray       byte
+     145: dup
+     146: astore_2
+     147: iconst_0
+     148: iload_1
+     149: bastore
+     150: aload_0
+     151: getfield      #49                 // Field mEncrypted:Z
+     154: istore_1
+     155: aload_0
+     156: getfield      #47                 // Field mChecksum:Z
+     159: istore_3
+     160: invokevirtual #243                // Method com/lifesense/plugin/ble/data/scale/BFConfigCmd.getType:()I
+     163: istore        4
+     165: aload_0
+     166: getfield      #205                // Field seqNum:I
+     169: istore        5
+     171: aload_0
+     172: iload_1
+     173: iload_3
+     174: iconst_1
+     175: iload         4
+     177: aload_2
+     178: iload         5
+     180: invokespecial #245                // Method formatCmd:(ZZZI[BI)[B
+     183: areturn
+     184: getstatic     #256                // Field com/lifesense/plugin/ble/data/scale/BFConfigCmd.ScanWifi:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+     187: aload_1
+     188: if_acmpne     231
+     191: aload_1
+     192: aload_0
+     193: getfield      #49                 // Field mEncrypted:Z
+     196: istore_1
+     197: aload_0
+     198: getfield      #47                 // Field mChecksum:Z
+     201: istore_2
+     202: aload_0
+     203: getfield      #51                 // Field mRequireAck:Z
+     206: istore_3
+     207: invokevirtual #243                // Method com/lifesense/plugin/ble/data/scale/BFConfigCmd.getType:()I
+     210: istore        4
+     212: aload_0
+     213: getfield      #205                // Field seqNum:I
+     216: istore        5
+     218: aload_0
+     219: iload_1
+     220: iload_2
+     221: iload_3
+     222: iload         4
+     224: aconst_null
+     225: iload         5
+     227: invokespecial #245                // Method formatCmd:(ZZZI[BI)[B
+     230: areturn
+     231: getstatic     #259                // Field com/lifesense/plugin/ble/data/scale/BFConfigCmd.PostCustomData:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+     234: aload_1
+     235: if_acmpne     304
+     238: aload_0
+     239: getfield      #188                // Field customData:[B
+     242: dup
+     243: astore_2
+     244: ifnull        302
+     247: aload_2
+     248: arraylength
+     249: ifne          255
+     252: goto          302
+     255: aload_1
+     256: aload_0
+     257: getfield      #49                 // Field mEncrypted:Z
+     260: istore_1
+     261: aload_0
+     262: getfield      #47                 // Field mChecksum:Z
+     265: istore_2
+     266: aload_0
+     267: getfield      #51                 // Field mRequireAck:Z
+     270: istore_3
+     271: invokevirtual #243                // Method com/lifesense/plugin/ble/data/scale/BFConfigCmd.getType:()I
+     274: istore        4
+     276: aload_0
+     277: getfield      #188                // Field customData:[B
+     280: astore        5
+     282: aload_0
+     283: getfield      #205                // Field seqNum:I
+     286: istore        6
+     288: aload_0
+     289: iload_1
+     290: iload_2
+     291: iload_3
+     292: iload         4
+     294: aload         5
+     296: iload         6
+     298: invokespecial #245                // Method formatCmd:(ZZZI[BI)[B
+     301: areturn
+     302: aconst_null
+     303: areturn
+     304: getstatic     #262                // Field com/lifesense/plugin/ble/data/scale/BFConfigCmd.NegSecurityConfirm:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+     307: aload_1
+     308: if_acmpne     370
+     311: aload_0
+     312: getfield      #188                // Field customData:[B
+     315: dup
+     316: astore_2
+     317: ifnull        368
+     320: aload_2
+     321: arraylength
+     322: ifne          328
+     325: goto          368
+     328: aload_1
+     329: aload_0
+     330: getfield      #49                 // Field mEncrypted:Z
+     333: istore_1
+     334: aload_0
+     335: getfield      #51                 // Field mRequireAck:Z
+     338: istore_2
+     339: invokevirtual #243                // Method com/lifesense/plugin/ble/data/scale/BFConfigCmd.getType:()I
+     342: istore_3
+     343: aload_0
+     344: getfield      #188                // Field customData:[B
+     347: astore        4
+     349: aload_0
+     350: getfield      #205                // Field seqNum:I
+     353: istore        5
+     355: aload_0
+     356: iload_1
+     357: iconst_1
+     358: iload_2
+     359: iload_3
+     360: aload         4
+     362: iload         5
+     364: invokespecial #245                // Method formatCmd:(ZZZI[BI)[B
+     367: areturn
+     368: aconst_null
+     369: areturn
+     370: getstatic     #265                // Field com/lifesense/plugin/ble/data/scale/BFConfigCmd.Disconnect:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+     373: aload_1
+     374: if_acmpne     398
+     377: aload_1
+     378: invokevirtual #243                // Method com/lifesense/plugin/ble/data/scale/BFConfigCmd.getType:()I
+     381: istore_1
+     382: aload_0
+     383: getfield      #205                // Field seqNum:I
+     386: istore_2
+     387: aload_0
+     388: iconst_0
+     389: iconst_0
+     390: iconst_0
+     391: iload_1
+     392: aconst_null
+     393: iload_2
+     394: invokespecial #245                // Method formatCmd:(ZZZI[BI)[B
+     397: areturn
+     398: aconst_null
+     399: areturn
+
+  public int getCmd();
+    Code:
+       0: aload_0
+       1: getfield      #45                 // Field configCmd:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+       4: dup
+       5: astore_1
+       6: ifnull        20
+       9: aload_1
+      10: invokevirtual #243                // Method com/lifesense/plugin/ble/data/scale/BFConfigCmd.getType:()I
+      13: dup
+      14: aload_0
+      15: swap
+      16: putfield      #271                // Field com/lifesense/plugin/ble/data/IDeviceSetting.cmd:I
+      19: ireturn
+      20: aload_0
+      21: iconst_0
+      22: putfield      #271                // Field com/lifesense/plugin/ble/data/IDeviceSetting.cmd:I
+      25: iconst_0
+      26: ireturn
+
+  public byte[] getSecurityKeyBytes();
+    Code:
+       0: aload_0
+       1: getfield      #63                 // Field securityKey:Lcom/lifesense/plugin/ble/data/scale/BFSecurityKey;
+       4: dup
+       5: astore_1
+       6: ifnonnull     11
+       9: aconst_null
+      10: areturn
+      11: aload_0
+      12: dup
+      13: dup2
+      14: aload_1
+      15: invokevirtual #275                // Method com/lifesense/plugin/ble/data/scale/BFSecurityKey.formatKeyBytes:()[B
+      18: astore_0
+      19: getfield      #51                 // Field mRequireAck:Z
+      22: istore_1
+      23: getfield      #45                 // Field configCmd:Lcom/lifesense/plugin/ble/data/scale/BFConfigCmd;
+      26: invokevirtual #243                // Method com/lifesense/plugin/ble/data/scale/BFConfigCmd.getType:()I
+      29: istore_2
+      30: getfield      #205                // Field seqNum:I
+      33: istore_3
+      34: iconst_0
+      35: iconst_0
+      36: iload_1
+      37: iload_2
+      38: aload_0
+      39: iload_3
+      40: invokespecial #245                // Method formatCmd:(ZZZI[BI)[B
+      43: areturn
+}

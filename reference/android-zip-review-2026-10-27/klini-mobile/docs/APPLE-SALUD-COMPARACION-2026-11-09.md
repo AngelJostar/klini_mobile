@@ -33,3 +33,13 @@ Los resultados ejecutados están registrados en [VALIDACION.md](VALIDACION.md). 
 Falta la comprobación física de esta revisión en una compilación compatible del iPhone: permisos, datos disponibles en Salud, sincronización Watch → iPhone, reanudación y contraste con las lecturas originales. Expo Go Android no puede acreditar esos pasos. No se generó un nuevo IPA ni se publicó una actualización.
 
 La lectura sigue siendo voluntaria y solo de consulta. Las muestras son temporales, se limpian al cerrar/ir al fondo y no se envían a Laravel ni a Klini IA. No hay entrega en segundo plano ni garantía de tiempo real; denegación y ausencia de muestras no pueden distinguirse como permisos concedidos. Favoritos/filtros actuales afectan a registros guardados; las filas fijadas de Salud conservan su comportamiento anterior.
+
+## Visualización homologada — 30 de noviembre de 2026
+
+La captura aportada nuevamente coincide con los componentes existentes de esta app Expo58. Se reutilizó AppleHealthReadingsList en vez de sustituir el código por la copia antigua de Expo55 o extraer datos del iPhone.
+
+En Todos, sin filtros y desde el titular, Pasos y Sueño también se muestran cuando Salud no está activo. Son filas de disponibilidad: valor «—» y segunda línea Sin medición. La disponibilidad en iPhone o necesidad de conectar Salud se conserva en accesibilidad y al abrir la información u opciones existentes; no autoriza ni consulta Salud automáticamente. La frecuencia cardiaca guardada se presenta primero, seguida de Pasos, Sueño y los cinco parámetros restantes: ocho filas en la demo del titular.
+
+No se montan lectores/observadores nativos fuera de la condición canUseAppleHealthRuntime. El switch sigue apagado y deshabilitado en entornos incompatibles, incluso si se recuperan preferencias activas de otro entorno. Con Salud activo en iPhone se conservan categorías/fuentes elegidas, valores temporales, historial, consolidación de pasos y duración/etapa del último segmento de sueño, sin duplicar la frecuencia cardiaca guardada. Las filas de disponibilidad no se fijan en Favoritos, al filtrar ni en perfiles familiares, y no crean mediciones o tipos manuales nuevos.
+
+Por el ajuste de diseño posterior del mismo día, todos los renglones comparten altura y dos líneas: nombre del parámetro y nombre del dispositivo/fuente; la captura manual muestra únicamente Manual. Las fuentes largas se truncan visualmente en una línea y siguen completas para lectores de pantalla. Fechas, total diario de pasos y etapa/intervalo de sueño se conservan en accesibilidad y detalles, sin incrementar el alto del resumen. El aviso de datos de ejemplo permanece al pie.

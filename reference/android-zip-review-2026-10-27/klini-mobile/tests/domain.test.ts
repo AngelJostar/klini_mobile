@@ -15,7 +15,17 @@ import {
 
 const now = new Date(2030, 0, 15, 8, 0).getTime();
 const seed = () => createDemoState(new Date(now));
-const empty = (): AppState => ({ ...seed(), appointments: [], messages: [] });
+const empty = (): AppState => {
+  const state = seed();
+  // These insurance rule fixtures need coverage in 2030, independent of demo expiry.
+  return {
+    ...state,
+    appointments: [],
+    messages: [],
+    policies: state.policies.map(policy => ({ ...policy, startDate: "2029-12-16", endDate: "2030-12-16" })),
+    claims: state.claims.map(claim => ({ ...claim, date: "2030-01-08" })),
+  };
+};
 const appointment = (patch: Partial<Appointment> = {}): Appointment => ({
   id: "test-appointment",
   doctorId: "doctor-elena",

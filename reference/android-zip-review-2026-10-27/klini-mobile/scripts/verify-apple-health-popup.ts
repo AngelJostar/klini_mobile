@@ -115,11 +115,13 @@ async function main() {
       await page.route('**/*', route => ['127.0.0.1', 'localhost', '192.168.100.250'].includes(new URL(route.request().url()).hostname) ? route.continue() : route.abort());
       page.on('requestfailed', request => console.log('Fixture request failed:', new URL(request.url()).pathname));
       await page.goto('http://127.0.0.1:8101');
+      // This branch renders AppleHealthPanel alone; BodyParametersScreen uses
+      // the linked-device menu exercised below.
       const toggle = page.getByTestId('apple-health-toggle').locator('input');
       await expect(toggle).toBeEnabled({ timeout: 60000 });
       await expect(page.getByTestId('apple-health-options')).toHaveCount(0);
       await expect.poll(() => page.getByTestId('archive-popup').evaluate(element => Math.abs(new DOMMatrixReadOnly(getComputedStyle(element).transform).m42))).toBeLessThanOrEqual(.5);
-      await toggle.check();
+      await toggle.click();
       const popup = page.getByTestId('apple-health-options-popup');
       await expect(popup).toBeInViewport();
       await expect(popup.getByRole('switch')).toHaveCount(5);
@@ -134,7 +136,7 @@ async function main() {
       await page.getByTestId('apple-health-options-close').click();
       await expect(popup).toHaveCount(0);
       await expect(toggle).not.toBeChecked();
-      await toggle.check();
+      await toggle.click();
       await expect(heart).not.toBeChecked();
       for (const input of await popup.getByRole('switch').all()) {
         await input.uncheck();
@@ -173,8 +175,10 @@ async function main() {
       const value = await values.getByTestId('apple-health-row-HKQuantityTypeIdentifierHeartRate-value').boundingBox();
       expect(icon!.x + icon!.width).toBeLessThan(value!.x);
       await expect(values.getByTestId('apple-health-row-HKQuantityTypeIdentifierStepCount-value')).toContainText('0');
-      await expect(values.getByTestId('apple-health-row-HKQuantityTypeIdentifierRestingHeartRate-value')).toHaveText('Sin lectura');
-      await expect(values.getByTestId('apple-health-row-HKCategoryTypeIdentifierSleepAnalysis-date')).toContainText('REM');
+      await expect(values.getByTestId('apple-health-row-HKQuantityTypeIdentifierRestingHeartRate-value')).toHaveText('—');
+      await expect(values.getByTestId('apple-health-row-HKQuantityTypeIdentifierRestingHeartRate-source')).toHaveText('Sin medición');
+      await expect(values.getByTestId('apple-health-row-HKCategoryTypeIdentifierSleepAnalysis-date')).toHaveCount(0);
+      await expect(values.getByTestId('apple-health-row-HKCategoryTypeIdentifierSleepAnalysis')).toHaveAttribute('aria-label', /REM/);
       expect(await values.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
       await expect.poll(() => values.getByTestId('archive-popup').evaluate(element => Math.abs(new DOMMatrixReadOnly(getComputedStyle(element).transform).m42))).toBeLessThanOrEqual(.5);
       await values.screenshot({path:'test-results/apple-health-rows-' + width + '.png'});
@@ -230,7 +234,9 @@ async function main() {
     await expect(body.getByTestId('body-history-title')).toContainText('Frecuencia cardiaca');
     await body.goto('http://127.0.0.1:8101?body');
     await expect(body.getByTestId('apple-health-row-HKQuantityTypeIdentifierHeartRate')).toBeVisible();
+    await body.getByTestId('linked-devices-open').click();
     await body.getByTestId('apple-health-toggle').locator('input').uncheck();
+    await body.getByTestId('linked-devices-close').click();
     await expect(body.getByTestId('apple-health-row-HKQuantityTypeIdentifierHeartRate')).toHaveCount(0);
     await expect(body.getByTestId('body-row-heart-rate')).toBeVisible();
     await expect.poll(() => body.evaluate(() => JSON.parse(localStorage.getItem('@klini/app-state:v1')!).settings.appleHealth.enabled)).toBe(false);
@@ -241,18 +247,31 @@ async function main() {
       unsupported.on('pageerror', error => errors.push(error.message));
       await unsupported.goto('http://127.0.0.1:8101?body&' + runtime);
       await expect(unsupported.getByTestId('body-row-heart-rate')).toBeVisible();
-      await expect(unsupported.getByTestId('apple-health-pinned-readings')).toHaveCount(0);
+      await expect(unsupported.getByTestId('apple-health-pinned-readings')).toHaveCount(1);
+      for (const category of ['HKQuantityTypeIdentifierStepCount', 'HKCategoryTypeIdentifierSleepAnalysis']) {
+        await expect(unsupported.getByTestId(`apple-health-row-${category}-value`)).toHaveText('—');
+        await expect(unsupported.getByTestId(`apple-health-row-${category}-date`)).toHaveCount(0);
+        await expect(unsupported.getByTestId(`apple-health-row-${category}-source`)).toHaveText('Sin medición');
+        await expect(unsupported.getByTestId(`apple-health-row-${category}`)).toHaveAttribute('aria-label', /Disponible en iPhone/);
+      }
+      await unsupported.getByTestId('linked-devices-open').click();
       const toggle = unsupported.getByTestId('apple-health-toggle').locator('input');
       await expect(toggle).not.toBeChecked();
-      await expect(toggle).toBeDisabled();
-      await expect(unsupported.getByText('Conectar con Apple Health', { exact:true })).toBeVisible();
+      await expect(toggle).toBeEnabled();
+      await expect(unsupported.getByTestId('apple-health-open')).toContainText('Apple Salud');
       const preferences = await unsupported.evaluate(() => JSON.parse(localStorage.getItem('@klini/app-state:v1')!).settings.appleHealth);
       expect(preferences.enabled).toBe(true);
       expect(preferences.selected).toEqual(['HKQuantityTypeIdentifierHeartRate']);
-      await unsupported.getByRole('button', { name:'Conectar con Apple Health', exact:true }).click();
+      await toggle.click();
       await expect(unsupported.getByTestId('apple-health-options-popup')).toBeVisible();
-      await expect(unsupported.getByTestId('apple-health-connect')).toHaveAttribute('aria-disabled', 'true');
+      await unsupported.getByTestId('apple-health-options-info').click();
+      await expect(unsupported.getByTestId('apple-health-availability')).toContainText('Expo Go');
+      await unsupported.getByTestId('apple-health-about-back').click();
+      await expect(unsupported.getByTestId('apple-health-connect')).toBeEnabled();
       await unsupported.getByTestId('apple-health-options-close').click();
+      await expect(unsupported.getByTestId('linked-devices-popup')).toBeVisible();
+      await expect(toggle).not.toBeChecked();
+      await unsupported.getByTestId('linked-devices-close').click();
       await expect(unsupported.getByTestId('body-row-heart-rate')).toBeVisible();
       expect(await unsupported.evaluate(() => JSON.parse(localStorage.getItem('@klini/app-state:v1')!).settings.appleHealth)).toEqual(preferences);
       await unsupported.close();

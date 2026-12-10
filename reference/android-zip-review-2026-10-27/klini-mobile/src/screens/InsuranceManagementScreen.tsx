@@ -94,27 +94,38 @@ function Notice({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function InsuranceManagementScreen({ onClose, initialCreate = false, initialPolicyId, onPolicySaved }: {
-  onClose: () => void; initialCreate?: boolean; initialPolicyId?: string; onPolicySaved?: (id: string) => void;
+export default function InsuranceManagementScreen({ onClose, initialCreate = false, initialPolicyId, initialRenewalPolicyId, onPolicySaved }: {
+  onClose: () => void; initialCreate?: boolean; initialPolicyId?: string; initialRenewalPolicyId?: string; onPolicySaved?: (id: string) => void;
 }) {
   const store = useAppStore();
   const { state, ready, storageError } = store;
-  const [page, setPage] = useState<Page>(initialCreate ? "policyForm" : initialPolicyId ? "policy" : "list");
+  const initialRenewalPolicy = state.policies.find((item) => item.id === initialRenewalPolicyId);
+  const [page, setPage] = useState<Page>(initialCreate || initialRenewalPolicyId ? "policyForm" : initialPolicyId ? "policy" : "list");
   const [tab, setTab] = useState<"policies" | "claims">("policies");
-  const [policyId, setPolicyId] = useState<string | null>(initialPolicyId ?? null);
+  const [policyId, setPolicyId] = useState<string | null>(initialRenewalPolicyId ?? initialPolicyId ?? null);
   const [claimId, setClaimId] = useState<string | null>(null);
-  const [editingPolicyId, setEditingPolicyId] = useState<string | null>(null);
+  const [editingPolicyId, setEditingPolicyId] = useState<string | null>(initialRenewalPolicyId ?? null);
+  const [renewing, setRenewing] = useState(!!initialRenewalPolicyId);
   const [editingClaimId, setEditingClaimId] = useState<string | null>(null);
   const [formReturn, setFormReturn] = useState<Page>("list");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [phoneInput, setPhoneInput] = useState("");
-  const [policyForm, setPolicyForm] = useState<PolicyForm>({
+  const [policyForm, setPolicyForm] = useState<PolicyForm>(initialRenewalPolicy ? {
+    insurer: initialRenewalPolicy.insurer,
+    number: initialRenewalPolicy.number,
+    holder: initialRenewalPolicy.holder,
+    startDate: initialRenewalPolicy.startDate,
+    endDate: initialRenewalPolicy.endDate,
+    coverage: initialRenewalPolicy.coverage,
+    phone: initialRenewalPolicy.phone,
+    notes: initialRenewalPolicy.notes,
+  } : {
     insurer: "",
     number: "",
     holder: state.profile.name,
-    startDate: todayISO(),
-    endDate: addDays(todayISO(), 365),
+    startDate: initialRenewalPolicyId ? "" : todayISO(),
+    endDate: initialRenewalPolicyId ? "" : addDays(todayISO(), 365),
     coverage: "",
     phone: "",
     notes: "",
@@ -128,6 +139,7 @@ export default function InsuranceManagementScreen({ onClose, initialCreate = fal
   });
 
   const policy = state.policies.find((item) => item.id === policyId);
+  const renewalPolicy = renewing ? state.policies.find((item) => item.id === initialRenewalPolicyId) : undefined;
   const claim = state.claims.find((item) => item.id === claimId);
   const claimPolicy = state.policies.find(
     (item) => item.id === claim?.policyId,
@@ -162,6 +174,7 @@ export default function InsuranceManagementScreen({ onClose, initialCreate = fal
     setPage("claim");
   }
   function beginPolicy(existing?: Policy) {
+    setRenewing(false);
     setEditingPolicyId(existing?.id || null);
     setFormReturn(existing ? "policy" : "list");
     setPolicyForm(
@@ -222,6 +235,10 @@ export default function InsuranceManagementScreen({ onClose, initialCreate = fal
     setPage("claimForm");
   }
   function savePolicy() {
+    if (renewing && !renewalPolicy) {
+      setError("Esta póliza ya no está disponible. Vuelve a Mi seguro para consultarla.");
+      return;
+    }
     const next: PolicyForm = Object.fromEntries(
       Object.entries(policyForm).map(([key, value]) => [key, value.trim()]),
     ) as PolicyForm;
@@ -233,6 +250,8 @@ export default function InsuranceManagementScreen({ onClose, initialCreate = fal
     else if (next.endDate < next.startDate)
       issue =
         "La fecha de fin debe ser igual o posterior a la fecha de inicio.";
+    else if (renewalPolicy && next.endDate <= renewalPolicy.endDate)
+      issue = "La nueva vigencia debe terminar después del vencimiento actual de tu póliza.";
     else if (next.phone && !validPhone(next.phone))
       issue = "Revisa el teléfono: debe contener entre 7 y 15 dígitos.";
     else if (
@@ -268,11 +287,12 @@ export default function InsuranceManagementScreen({ onClose, initialCreate = fal
             );
       } else id = store.addPolicy(next);
       setPolicyId(id);
+      setRenewing(false);
       setError("");
       setPage("policy");
       onPolicySaved?.(id);
       notify(
-        "Póliza guardada",
+        renewing ? "Vigencia guardada" : "Póliza guardada",
         "La información se guardó en este dispositivo.",
       );
     } catch (err) {
@@ -440,9 +460,10 @@ export default function InsuranceManagementScreen({ onClose, initialCreate = fal
   }
   function back() {
     setError("");
-    if (initialCreate && page === "policyForm" && !editingPolicyId) onClose();
+    if (page === "policyForm" && (renewing || initialCreate && !editingPolicyId)) onClose();
     else if (page === "policyForm" || page === "claimForm") setPage(formReturn);
     else if (page === "contact") setPage("policy");
+    else if (page === "policy" && initialPolicyId) onClose();
     else {
       setPage("list");
       if (page === "claim") setTab("claims");
@@ -471,7 +492,7 @@ export default function InsuranceManagementScreen({ onClose, initialCreate = fal
   let title = "Mis seguros";
   if (page === "policy") title = "Mi póliza";
   if (page === "policyForm")
-    title = editingPolicyId ? "Editar póliza" : "Agregar póliza";
+    title = renewing ? "Renovar póliza" : editingPolicyId ? "Editar póliza" : "Agregar póliza";
   if (page === "claim") title = "Seguimiento local";
   if (page === "claimForm")
     title = editingClaimId ? "Editar seguimiento" : "Registrar gasto";
@@ -488,10 +509,10 @@ export default function InsuranceManagementScreen({ onClose, initialCreate = fal
         }
       />
     );
-  if (page === "policyForm")
+  if (page === "policyForm" && (!renewing || renewalPolicy))
     footer = (
       <Button
-        title="Guardar póliza"
+        title={renewing ? "Guardar vigencia" : "Guardar póliza"}
         icon="check"
         onPress={savePolicy}
         testID="insurance-save-policy"
@@ -796,11 +817,12 @@ export default function InsuranceManagementScreen({ onClose, initialCreate = fal
               />
             ))}
 
-          {page === "policyForm" && (
+          {page === "policyForm" && (renewing && !renewalPolicy ? (
+            <Empty title="Póliza no disponible" action="Volver a Mi seguro" onAction={onClose} />
+          ) : (
             <>
               <Text style={[styles.body, { marginBottom: 15 }]}>
-                Registra los datos tal como aparecen en tu contrato. Las fechas
-                se escriben como AAAA-MM-DD.
+                {renewing ? "Registra la nueva vigencia confirmada por tu aseguradora." : "Registra los datos tal como aparecen en tu contrato."} Las fechas se escriben como AAAA-MM-DD.
               </Text>
               <TextField
                 label="Aseguradora *"
@@ -840,7 +862,7 @@ export default function InsuranceManagementScreen({ onClose, initialCreate = fal
                 testID="insurance-start-date"
               />
               <TextField
-                label="Fin de vigencia *"
+                label={renewing ? "Nuevo fin de vigencia *" : "Fin de vigencia *"}
                 placeholder="AAAA-MM-DD"
                 value={policyForm.endDate}
                 onChangeText={(value) =>
@@ -880,7 +902,7 @@ export default function InsuranceManagementScreen({ onClose, initialCreate = fal
                 * Campos obligatorios. Guardar no contacta a la aseguradora.
               </Text>
             </>
-          )}
+          ))}
 
           {page === "contact" && policy && (
             <>

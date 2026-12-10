@@ -9,10 +9,14 @@ const photos: Record<string, ImageSourcePropType> = {
   'doctor-lucia': require('../../assets/doctor-lucia.png'),
   'doctor-mateo': require('../../assets/doctor-mateo.png'),
 };
+export function doctorPortraitSource(id: string): ImageSourcePropType | undefined {
+  return Object.hasOwn(photos, id) ? photos[id] : undefined;
+}
 export default function DoctorPortrait({ doctor, size = 48 }: { doctor: Doctor; size?: number }) {
-  return photos[doctor.id] ? (
+  const source = doctorPortraitSource(doctor.id);
+  return source ? (
     <Image
-      source={photos[doctor.id]}
+      source={source}
       style={{ width: size, height: size, borderRadius: size / 2 }}
     />
   ) : (

@@ -1,0 +1,289 @@
+[
+  {
+    "id": "cef6c2b7-461a-4cff-bdd6-17fdac364d2c",
+    "status": "FINISHED",
+    "platform": "IOS",
+    "artifacts": {
+      "buildUrl": "https://expo.dev/artifacts/eas/Oq4QYLfRz9KXP2BH3yjNTj3shd0PWKPbHCFT5rlbT74.ipa",
+      "xcodeBuildLogsUrl": "https://storage.googleapis.com/eas-workflows-production/logs/e6eec200-1155-4dc5-94d0-4d596afcd755/cef6c2b7-461a-4cff-bdd6-17fdac364d2c/2026-12-06T15%3A25%3A06Z-cef6c2b7-461a-4cff-bdd6-17fdac364d2c-xcode.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20261210%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261210T175645Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=a308b015b4d852a6ae180a1caa5c5008274b2c5d7da83e21bf52c8ae20764263f25a24dca635bfe6a5136a1a510bf4003b90c576d6a0cc2be8bdc88f730937360b2aa0ad5f31a1544d0a961b1170e7a16b560ff884405a12141fa2f99df85a48956e2544d864812247ac2f5e1b3274f98d6f953f1b2f368d438cf8cc534afe3ac3db8a940494f059645b31ab31a32ddfeb95626f87d1a00f7b1602225133c00e2bab9dd9d67c9affb04b61771ff894f76b125248d08fb4ca15d1bc6e8ee1f80373d40ee39578660e188b65e50de00c0567de5bdbdb96f0f59b6c9acd540c9844ffef89868117074b5559f399da77600a82b6cf97c4a1fef5316044738e5c141c",
+      "applicationArchiveUrl": "https://expo.dev/artifacts/eas/Oq4QYLfRz9KXP2BH3yjNTj3shd0PWKPbHCFT5rlbT74.ipa"
+    },
+    "fingerprint": {
+      "id": "01a24723-a7b6-7c7d-ba62-28b70576863a",
+      "hash": "6724edf9fa2ecad13c98940227f827fb5a378d78"
+    },
+    "initiatingActor": {
+      "id": "675e9290-5fc8-41df-a820-ad7f418c8661",
+      "displayName": "guillermogherzig"
+    },
+    "logFileUrls": [
+      "https://storage.googleapis.com/eas-workflows-production/logs/e6eec200-1155-4dc5-94d0-4d596afcd755/cef6c2b7-461a-4cff-bdd6-17fdac364d2c/2026-12-06T15%3A25%3A06Z-a71fc510-b750-43fa-874c-5e1630fcfc9e.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20261210%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261210T175645Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=92c5be267a3f0ebd034d643d2a3897c5e525d682fcbdc3e62920c855fc007f0ef4680927ec701f453e73c28cdd74e67276da0f2480224a347a7dd1d3ba18b6a401c32682eda66dff2bf8e31e00b08373cac43464245f453a6009696124723d289cc4c9f803ce15e89c70b91c1b431d18d3d90884f396f75be7874104af066533488440e50d0a8aba046cd284e9469e1d8be5ac81d5717c7602970e4d1fe827cc0ad7ee8d0133f8b01e5299ea5dd810e5bd9daffe989f26459de0b019acc2811fe25216cc3740d5b3beaad2fed7052bef74940c75cdc1bc3d0e1fa2f3277cafa0a1bdd8c91049b492ec1c0cd47705751ba1374303504eacabbde446b84376b40f"
+    ],
+    "app": {
+      "id": "e6eec200-1155-4dc5-94d0-4d596afcd755",
+      "name": "Klini",
+      "slug": "klini",
+      "ownerAccount": {
+        "id": "9b243642-9416-4cfb-9c0c-ebc60d88f67f",
+        "name": "guillermogherzigs-team"
+      }
+    },
+    "distribution": "INTERNAL",
+    "buildProfile": "standalone",
+    "appIdentifier": "mx.klini.review",
+    "sdkVersion": "58.0.0",
+    "appVersion": "1.0.0",
+    "appBuildVersion": "27",
+    "priority": "NORMAL",
+    "createdAt": "2026-12-06T15:25:01.735Z",
+    "updatedAt": "2026-12-06T18:40:09.928Z",
+    "completedAt": "2026-12-06T15:33:07.948Z",
+    "expirationDate": "2026-12-20T15:25:01.798Z",
+    "isForIosSimulator": false,
+    "metrics": {
+      "buildWaitTime": 4346,
+      "buildQueueTime": 23776,
+      "buildDuration": 458091
+    }
+  },
+  {
+    "id": "7f2d1081-1185-4c84-bb60-bde0b2e4c464",
+    "status": "FINISHED",
+    "platform": "IOS",
+    "artifacts": {
+      "buildUrl": "https://expo.dev/artifacts/eas/axdWq3ZD_HtIntWNImHZ1FMEsP_zbDFdHUbgjX4PkDQ.ipa",
+      "xcodeBuildLogsUrl": "https://storage.googleapis.com/eas-workflows-production/logs/e6eec200-1155-4dc5-94d0-4d596afcd755/7f2d1081-1185-4c84-bb60-bde0b2e4c464/2026-12-05T23%3A56%3A36Z-7f2d1081-1185-4c84-bb60-bde0b2e4c464-xcode.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20261210%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261210T175645Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=04fcff55cbdbe1168d4f06a72496cd35301468eb81c99af1dd8d68106206424057138ccf41137e90d7ab523c79cc7eddabefdcaf9c87fcc330b64bce5cbcca824894216c0b344ab18dae5700038ba0e4c9478443be1e058e03c0291d5ec740fe660c4b9e574e27cd4b541dfdec4f886b756e19af672b7534d363979b73fb9ef3c943c8e171a802d06aac96c4ec8fd9e4d0f93094dcfdd5acf70bfec7904caf8a761722a7b23bf0cadcead95ec9116a99ec018c863313fc28650d05f3ad4e95b65c51db8072b7f15c6b88ab8a6f3b0a8c749c8aeb686b56c77e2f3f8beccee24d57c1ab762f7b8f8b7e01ef2277cdf2517fa78f16f3cee947c77653df8b2d22ab",
+      "applicationArchiveUrl": "https://expo.dev/artifacts/eas/axdWq3ZD_HtIntWNImHZ1FMEsP_zbDFdHUbgjX4PkDQ.ipa"
+    },
+    "fingerprint": {
+      "id": "01a24723-a7b6-7c7d-ba62-28b70576863a",
+      "hash": "6724edf9fa2ecad13c98940227f827fb5a378d78"
+    },
+    "initiatingActor": {
+      "id": "675e9290-5fc8-41df-a820-ad7f418c8661",
+      "displayName": "guillermogherzig"
+    },
+    "logFileUrls": [
+      "https://storage.googleapis.com/eas-workflows-production/logs/e6eec200-1155-4dc5-94d0-4d596afcd755/7f2d1081-1185-4c84-bb60-bde0b2e4c464/2026-12-05T23%3A56%3A36Z-9f90d32c-065a-4e56-b790-1abb88adfeef.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20261210%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261210T175645Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=70999d318976c79e71293ec0f37294445133f112c79bfcd742ca23aa19c120248d82f6c7b60f1ea91ca275b072d0ff8a64e276f090c86f09ee61e293a01910fd4be9b48f2a0259fcbcd155a80cf0b8ed590d8de73310b72dacb8df447ce58ec7b39976d804392664c36da6b5de3a223d0b96206d9655104e1e6bcf53decbeb8ab94f996f666bf243236cdf61b3399ad1141ec9e54d70d775aa38161ef74359e8fd2948d382e6b6c78fc4fca419775604254da4629415fd1144455a157d3251fe0f1ea13790cebceef59c82dcba8ec5026972cdfddd731702478f796e1a779d27956bfa94c61cbb0230712e93698d428fe6822f86643756e25533351c9f7e392f"
+    ],
+    "app": {
+      "id": "e6eec200-1155-4dc5-94d0-4d596afcd755",
+      "name": "Klini",
+      "slug": "klini",
+      "ownerAccount": {
+        "id": "9b243642-9416-4cfb-9c0c-ebc60d88f67f",
+        "name": "guillermogherzigs-team"
+      }
+    },
+    "distribution": "INTERNAL",
+    "buildProfile": "standalone",
+    "appIdentifier": "mx.klini.review",
+    "sdkVersion": "58.0.0",
+    "appVersion": "1.0.0",
+    "appBuildVersion": "26",
+    "priority": "NORMAL",
+    "createdAt": "2026-12-05T23:56:33.908Z",
+    "updatedAt": "2026-12-06T03:10:05.169Z",
+    "message": "Klini 26: tarjeta y logotipos verificados en Android y web",
+    "completedAt": "2026-12-06T00:02:43.857Z",
+    "expirationDate": "2026-12-19T23:56:33.931Z",
+    "isForIosSimulator": false,
+    "metrics": {
+      "buildWaitTime": 2185,
+      "buildQueueTime": 9008,
+      "buildDuration": 358756
+    }
+  },
+  {
+    "id": "35d99e01-e4aa-464b-ab8a-33461bd46f6f",
+    "status": "FINISHED",
+    "platform": "IOS",
+    "artifacts": {
+      "buildUrl": "https://expo.dev/artifacts/eas/2ZCYtk1yncc9GcjHJmKWgRLXZVtMXOZnrlWSqRHKJsg.ipa",
+      "xcodeBuildLogsUrl": "https://storage.googleapis.com/eas-workflows-production/logs/e6eec200-1155-4dc5-94d0-4d596afcd755/35d99e01-e4aa-464b-ab8a-33461bd46f6f/2026-12-05T23%3A46%3A41Z-35d99e01-e4aa-464b-ab8a-33461bd46f6f-xcode.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20261210%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261210T175645Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=569641bdfb1239f4811c99c3dc856124869615ff4a1af43aff2622f8f34608a5b3a4e21dbbb22ef8b295ed8ef9aa1da11b816711708754c8b21fdcca3d4b9d05b46331b818082aaacc8dc6cc2a4785cb3b6bb289c3844c79073f5b6bcd8a7072e3a535fc9209a7c750bf45b7e814946a9f94681b8314050101cd04e1c285bf80d625545569a0810ed3ef8bacf2c47f8334169a40b4a67a077d93f6eea041f12e1ee23131b76a2d04d9bb102b95d47b4110a60ec9cf3a7329bfdb3eea32275726a24011dcf92a02c4f61341fa66aa81463da736b636458f2db2ba228ec1cbfe0aa161def8fb45f9538d6ad9e3497a0a2d92fa505826796e4bf7d14b0d0f9604f2",
+      "applicationArchiveUrl": "https://expo.dev/artifacts/eas/2ZCYtk1yncc9GcjHJmKWgRLXZVtMXOZnrlWSqRHKJsg.ipa"
+    },
+    "fingerprint": {
+      "id": "01a24723-a7b6-7c7d-ba62-28b70576863a",
+      "hash": "6724edf9fa2ecad13c98940227f827fb5a378d78"
+    },
+    "initiatingActor": {
+      "id": "675e9290-5fc8-41df-a820-ad7f418c8661",
+      "displayName": "guillermogherzig"
+    },
+    "logFileUrls": [
+      "https://storage.googleapis.com/eas-workflows-production/logs/e6eec200-1155-4dc5-94d0-4d596afcd755/35d99e01-e4aa-464b-ab8a-33461bd46f6f/2026-12-05T23%3A46%3A41Z-c5329c3b-c156-4e4b-b474-ad84e88861e8.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20261210%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261210T175645Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=8de444648f898f6965007268117477dd5c1b2ef35f64ef891e9934a48dcdec3d4c589fe5940939ed71ae00ebf29b7b915ad724644dbc2b8aad687c74f85cb224d803b12d7367deb583ddaed86eb9e5fa6a21cbf80e110d0c6c67884b11f6c2424f5839b702117a41997277317a584d5c071bec95885c087a4e32539a034967693ebbd2c919f79e344b5a36af7c45c1ae39fc5ace36bacb664a2529d24deab59f9183a198178a3954eea28a76d089f6f7019f5f436ecb91345e8583e91c53b60b8620da6d19be974b0b349021f2646969a4040cddda33a04ded53ed5abeecc1ae6e0940215336383dbbf2a02127751c3bd3c111df3a4da32f4a8aa64ee849c1c7"
+    ],
+    "app": {
+      "id": "e6eec200-1155-4dc5-94d0-4d596afcd755",
+      "name": "Klini",
+      "slug": "klini",
+      "ownerAccount": {
+        "id": "9b243642-9416-4cfb-9c0c-ebc60d88f67f",
+        "name": "guillermogherzigs-team"
+      }
+    },
+    "distribution": "INTERNAL",
+    "buildProfile": "standalone",
+    "appIdentifier": "mx.klini.review",
+    "sdkVersion": "58.0.0",
+    "appVersion": "1.0.0",
+    "appBuildVersion": "25",
+    "priority": "NORMAL",
+    "createdAt": "2026-12-05T23:46:40.599Z",
+    "updatedAt": "2026-12-06T03:00:07.275Z",
+    "message": "Klini 25: tarjeta de seguro Klini, logos hospitalarios y Red médica",
+    "completedAt": "2026-12-05T23:53:10.047Z",
+    "expirationDate": "2026-12-19T23:46:40.625Z",
+    "isForIosSimulator": false,
+    "metrics": {
+      "buildWaitTime": 683,
+      "buildQueueTime": 8914,
+      "buildDuration": 379851
+    }
+  },
+  {
+    "id": "514d1d8f-f7bf-4519-bc9a-998ae696a7fe",
+    "status": "FINISHED",
+    "platform": "IOS",
+    "artifacts": {
+      "buildUrl": "https://expo.dev/artifacts/eas/HR_NNws_pExLcXyI_GsXudcpCwpakNbWdYBPbeS3fOY.ipa",
+      "xcodeBuildLogsUrl": "https://storage.googleapis.com/eas-workflows-production/logs/e6eec200-1155-4dc5-94d0-4d596afcd755/514d1d8f-f7bf-4519-bc9a-998ae696a7fe/2026-12-05T23%3A24%3A46Z-514d1d8f-f7bf-4519-bc9a-998ae696a7fe-xcode.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20261210%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261210T175645Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=5a8b2b54bbacea985c6577693f71200abf85769560165efa9a8b31c93df016da24afcb0701ea6be254fde5a398fe77c5e2c7add64d3bf9d37650835b50bbc9c5ba386e61ca249b0126d0557ef9459256f740b3d73851211d7a97249716fbeea274c9cdbbee1910da610c8eb4cbd8f803c023c48443298b285dbb455a8b2fe5760b52c2a1fa516f15636e413e94bdad660abe82e1ce13829e7098632c30b088dbc033dcfba11ab908a4fcc2ffaef81467a28e0e1af7ecd9aea10f3c350aec7138422d4967e867be8bf5d444282eda254f608eee0033a133e2f300eaa05d162be0be236e0184a67b3f7e46846c1927a05751bdc4971975f80e8673e80ef646e43e",
+      "applicationArchiveUrl": "https://expo.dev/artifacts/eas/HR_NNws_pExLcXyI_GsXudcpCwpakNbWdYBPbeS3fOY.ipa"
+    },
+    "fingerprint": {
+      "id": "01a24723-a7b6-7c7d-ba62-28b70576863a",
+      "hash": "6724edf9fa2ecad13c98940227f827fb5a378d78"
+    },
+    "initiatingActor": {
+      "id": "675e9290-5fc8-41df-a820-ad7f418c8661",
+      "displayName": "guillermogherzig"
+    },
+    "logFileUrls": [
+      "https://storage.googleapis.com/eas-workflows-production/logs/e6eec200-1155-4dc5-94d0-4d596afcd755/514d1d8f-f7bf-4519-bc9a-998ae696a7fe/2026-12-05T23%3A24%3A46Z-7af18f52-6bb4-44a7-960d-d026c911919e.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20261210%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261210T175645Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=a090c8343652d75be7ad96f30b1c4263a8b4b72129d477e30d118ee283b26dd55e4b598127f23b8cf3fed39b6c9956ea56d19e0e9d12c5ade68062aa40297401cf143c1918de4c3fe6e2c9057a4d70d9cc8718c319857b3e3db47ddc0890562e177fd540f0e0d55945230c155ad967db144701bd1c190b2bc7b36b1562f86d5d553440077c07696ae6004cbb2738c28757b142494b3f69805b67e84f0db68484587b0f729600e850ecaeff6c94292b3133b84e858b21f533f6219429e6bfa122563d247b53e7619c56a6c7fb8a6a9d48947f4679e49802e457760915cc45b95d1b753ddca257e0b9addddf412453380bb37c9c85f554fb239eb4fef0f35d791e"
+    ],
+    "app": {
+      "id": "e6eec200-1155-4dc5-94d0-4d596afcd755",
+      "name": "Klini",
+      "slug": "klini",
+      "ownerAccount": {
+        "id": "9b243642-9416-4cfb-9c0c-ebc60d88f67f",
+        "name": "guillermogherzigs-team"
+      }
+    },
+    "distribution": "INTERNAL",
+    "buildProfile": "standalone",
+    "appIdentifier": "mx.klini.review",
+    "sdkVersion": "58.0.0",
+    "appVersion": "1.0.0",
+    "appBuildVersion": "24",
+    "priority": "NORMAL",
+    "createdAt": "2026-12-05T23:24:41.293Z",
+    "updatedAt": "2026-12-06T02:40:02.299Z",
+    "message": "Klini 24: Red médica con Médicos Hospitales, lista y mapa",
+    "completedAt": "2026-12-05T23:31:41.098Z",
+    "expirationDate": "2026-12-19T23:24:41.328Z",
+    "isForIosSimulator": false,
+    "metrics": {
+      "buildWaitTime": 4771,
+      "buildQueueTime": 9692,
+      "buildDuration": 405342
+    }
+  },
+  {
+    "id": "a466093a-aa3d-4167-b282-48a7be495db5",
+    "status": "FINISHED",
+    "platform": "IOS",
+    "artifacts": {
+      "buildUrl": "https://expo.dev/artifacts/eas/-d8ZfOEaS_nUr8RttL9W6UKtpMuWodbsYdPjmtr2f64.ipa",
+      "xcodeBuildLogsUrl": "https://storage.googleapis.com/eas-workflows-production/logs/e6eec200-1155-4dc5-94d0-4d596afcd755/a466093a-aa3d-4167-b282-48a7be495db5/2026-12-05T23%3A03%3A06Z-a466093a-aa3d-4167-b282-48a7be495db5-xcode.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20261210%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261210T175645Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=2debd536a58d1ba2db3853e830caa71c88d5b0c31735eda400474e48fbdf9f08cef1214bd4bbae6aed519c5b7f341aa23b584b4ab877a28e0dbff0417ab339748615b4b752a7df42641a06c1901c2202215c5668ba002c2e6cae06f13893df8d5aa77c22f950b3887697ad6b47dd02496d923c2430f8a99e670a7bb5fcf6aed17d0a41fd8c1e0b370640f6356a8d6aa1c489dc46d4210db2b3e203256c5591fe666da7f0750cd464a1f40ab35a565044b42c7004da921f373f9afe5ac64935fed725b7c429fb0510017510f34ddbb20adb1a85f30bcbbc7da765677dc49151f249c37c4ebab037965932d7a3564572884e94941936ea05f892a4a2d927fd399a",
+      "applicationArchiveUrl": "https://expo.dev/artifacts/eas/-d8ZfOEaS_nUr8RttL9W6UKtpMuWodbsYdPjmtr2f64.ipa"
+    },
+    "fingerprint": {
+      "id": "01a24723-a7b6-7c7d-ba62-28b70576863a",
+      "hash": "6724edf9fa2ecad13c98940227f827fb5a378d78"
+    },
+    "initiatingActor": {
+      "id": "675e9290-5fc8-41df-a820-ad7f418c8661",
+      "displayName": "guillermogherzig"
+    },
+    "logFileUrls": [
+      "https://storage.googleapis.com/eas-workflows-production/logs/e6eec200-1155-4dc5-94d0-4d596afcd755/a466093a-aa3d-4167-b282-48a7be495db5/2026-12-05T23%3A03%3A06Z-bd651f9d-56e6-46a9-877a-a3b7493404da.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20261210%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261210T175645Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=48a7a3f49dad46ab7fd66100d09a78c5ab31e942ca30010b71475c45d61a787767fb97cbad15b8f075891916e5dcdb4cfa19500439f608b6fa9e4b78ec4cbbbbc976b737b2b7c58e6be3cdbf9b282bbca34dcff765e8b7f67ab7c4e7e20bf9460d13861fc5941bca10af45ac7cf49c540c9b23f8698b7cb79463d05d951c3a194400e8cb8dfa063e1940ceed174560e8ccd3ed04617955b21da4dd49768446be3b2778c3e9fdb75f00ce81f6119429305dc88134a1a47c4f7bce568607f0c2485dde3757f7f3087ae0307b38460c5a982fd6e5e10a5b828c79f0dfc3347f03c0b5fe29e2d18a3b48cee5f41914f7de8dc3bae8e36b7fd7c86fe48bf406cb8d19"
+    ],
+    "app": {
+      "id": "e6eec200-1155-4dc5-94d0-4d596afcd755",
+      "name": "Klini",
+      "slug": "klini",
+      "ownerAccount": {
+        "id": "9b243642-9416-4cfb-9c0c-ebc60d88f67f",
+        "name": "guillermogherzigs-team"
+      }
+    },
+    "distribution": "INTERNAL",
+    "buildProfile": "standalone",
+    "appIdentifier": "mx.klini.review",
+    "sdkVersion": "58.0.0",
+    "appVersion": "1.0.0",
+    "appBuildVersion": "23",
+    "priority": "NORMAL",
+    "createdAt": "2026-12-05T23:03:01.246Z",
+    "updatedAt": "2026-12-06T02:10:18.600Z",
+    "message": "Klini 23: mapa circular y menu simplificado",
+    "completedAt": "2026-12-05T23:09:12.170Z",
+    "expirationDate": "2026-12-19T23:03:01.275Z",
+    "isForIosSimulator": false,
+    "metrics": {
+      "buildWaitTime": 4843,
+      "buildQueueTime": 10464,
+      "buildDuration": 355617
+    }
+  },
+  {
+    "id": "78529d85-8175-47a2-956b-587c8209286a",
+    "status": "FINISHED",
+    "platform": "IOS",
+    "artifacts": {
+      "buildUrl": "https://expo.dev/artifacts/eas/FK2m2xPW6ySBX5xSAEGhTbjkujoaCLHTLvbrjJFoLwA.ipa",
+      "xcodeBuildLogsUrl": "https://storage.googleapis.com/eas-workflows-production/logs/e6eec200-1155-4dc5-94d0-4d596afcd755/78529d85-8175-47a2-956b-587c8209286a/2026-12-05T22%3A53%3A31Z-78529d85-8175-47a2-956b-587c8209286a-xcode.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20261210%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261210T175645Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=5f9f9ef573091a037c711f6e2a6cf7a4bd12c81ac9f5dfdf7988b07828bab4140bdd31247a8e8b5ebff6a4a977dd1aef520438f3c859c40bcbbcdd6a4b1c07f2ecc864c9193baacaf4abb4f3989a9c9a16b1a25a7b04f884fd6be00d8e87fbea143467836a84bb305f54e65bf8567ffa7fe7fa53f7c8756914b588115cd7db3b39ac917144de51725d911aeb5cfbe4691b77f818d07d145b40c1f8273c724df4ae2c800fdc02a4bf5045d80da130abedd74398d5e5d10b2d7cf6d687c8932fcbaa31877ba0650d0acefa409b2f40667e9b5cf47957fcc32c898928e0f4e5f9a8f3677fe5ef92850037f1757be9d619232dfaf4410eafc266b383a611e42b34b0",
+      "applicationArchiveUrl": "https://expo.dev/artifacts/eas/FK2m2xPW6ySBX5xSAEGhTbjkujoaCLHTLvbrjJFoLwA.ipa"
+    },
+    "fingerprint": {
+      "id": "01a24723-a7b6-7c7d-ba62-28b70576863a",
+      "hash": "6724edf9fa2ecad13c98940227f827fb5a378d78"
+    },
+    "initiatingActor": {
+      "id": "675e9290-5fc8-41df-a820-ad7f418c8661",
+      "displayName": "guillermogherzig"
+    },
+    "logFileUrls": [
+      "https://storage.googleapis.com/eas-workflows-production/logs/e6eec200-1155-4dc5-94d0-4d596afcd755/78529d85-8175-47a2-956b-587c8209286a/2026-12-05T22%3A53%3A31Z-de426551-49a5-459d-b34c-a310b5a3973f.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20261210%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261210T175645Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=5098912661a59268afceb0337dcd93f734295efe0526edea417e3072cf45c24624c8a3517a3f952246f640f3a7396edb7c7a9e16c06df45403ac03351fe5161fc352355f801fd44e7b2ead24d889bd09b023d2107cfe9812a2c09affe1ea53f8c2002df787b641bf9a20a82e189ee5a706ffcdd5c58f309e7f6eb32810dcabda2a5a01bc0ff69c54116bea1fb8a0f2bc24ba4bc7cd9cf934af6d24ee9d5c848b457ed28205ed5146d381aae2284b9941a463916faa662ea356eecef41065c78564510adc88dac2ef5fd384fd8b466c9d4d42097efb3d6b4a57f974dd06cc3d2a56fe0637c364c055ba0a01efddb93db2aecb5b40d1f0b7ed18ad8b8cfc4bf97b"
+    ],
+    "app": {
+      "id": "e6eec200-1155-4dc5-94d0-4d596afcd755",
+      "name": "Klini",
+      "slug": "klini",
+      "ownerAccount": {
+        "id": "9b243642-9416-4cfb-9c0c-ebc60d88f67f",
+        "name": "guillermogherzigs-team"
+      }
+    },
+    "distribution": "INTERNAL",
+    "buildProfile": "standalone",
+    "appIdentifier": "mx.klini.review",
+    "sdkVersion": "58.0.0",
+    "appVersion": "1.0.0",
+    "appBuildVersion": "22",
+    "priority": "NORMAL",
+    "createdAt": "2026-12-05T22:53:28.412Z",
+    "updatedAt": "2026-12-06T02:00:17.783Z",
+    "message": "Klini 22: retratos circulares en mapa",
+    "completedAt": "2026-12-05T23:00:08.338Z",
+    "expirationDate": "2026-12-19T22:53:28.435Z",
+    "isForIosSimulator": false,
+    "metrics": {
+      "buildWaitTime": 2794,
+      "buildQueueTime": 11487,
+      "buildDuration": 385645
+    }
+  }
+]

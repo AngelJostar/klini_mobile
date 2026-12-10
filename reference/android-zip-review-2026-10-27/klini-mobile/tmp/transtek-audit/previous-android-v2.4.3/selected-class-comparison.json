@@ -1,0 +1,32 @@
+[
+  {
+    "class": "e/h.class",
+    "sha256Previous": "ba04e2701370ef57c0b2554118e42733d217fc5da6587d4fa09ef99dbf78717f",
+    "identicalToLatest": false
+  },
+  {
+    "class": "e/d.class",
+    "sha256Previous": "512d91fd51b4c1d59ad33d810dcaaeb8915d5cdf5307a93b43b98a1c27e9641a",
+    "identicalToLatest": false
+  },
+  {
+    "class": "e/k.class",
+    "sha256Previous": "04e341a6068f633861272cf5a33a16fd97205d231dbcc7cfc805cc633bbd9ede",
+    "identicalToLatest": false
+  },
+  {
+    "class": "e/i.class",
+    "sha256Previous": "5393d40bee2af6cda2697e884caced4df81e7a5c29c9b3a5d05529c3cadee1a4",
+    "identicalToLatest": false
+  },
+  {
+    "class": "com/lifesense/plugin/ble/data/LSLoggerConfig.class",
+    "sha256Previous": "7d944e1744f16951bc17228736edb52d53132c5213958af212e3e0de6a045cc1",
+    "identicalToLatest": false
+  },
+  {
+    "class": "com/lifesense/plugin/ble/link/log/e.class",
+    "sha256Previous": "99a7ced8da4258e39ddd5424ca0904b8d67e91aa7a15ae9d3f10a88f54ba6e8c",
+    "identicalToLatest": false
+  }
+]

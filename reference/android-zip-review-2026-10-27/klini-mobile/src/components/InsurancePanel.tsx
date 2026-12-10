@@ -25,6 +25,7 @@ export default function InsurancePanel({
   children,
   footer,
   inlineTitle = false,
+  contentKey,
 }: PropsWithChildren<{
   title: string;
   onClose: () => void;
@@ -32,6 +33,7 @@ export default function InsurancePanel({
   footer?: ReactNode;
   step?: number;
   inlineTitle?: boolean;
+  contentKey?: string;
 }>) {
   const alreadyOpen = usePopupAlreadyOpen();
   const [progress] = useState(() => new Animated.Value(alreadyOpen ? 1 : 0));
@@ -141,7 +143,7 @@ export default function InsurancePanel({
             </Pressable>
           </View>
           <ScrollView
-            key={title}
+            key={contentKey ?? title}
             style={s.scroll}
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={s.content}

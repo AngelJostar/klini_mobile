@@ -1,0 +1,15 @@
+{
+  "mode": "live",
+  "merchant": "merchant.mx.klini.review",
+  "bundleIdentifier": "mx.klini.review",
+  "applePayEntitlement": [
+    "merchant.mx.klini.review"
+  ],
+  "stripePlugin": [
+    "@stripe/stripe-react-native",
+    {
+      "merchantIdentifier": "merchant.mx.klini.review",
+      "enableGooglePay": false
+    }
+  ]
+}

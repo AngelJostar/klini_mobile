@@ -1,0 +1,15 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'mx.klini'
+version = '0.1.0'
+
+android {
+  namespace 'expo.modules.klinijcvital'
+}
+
+dependencies {
+  implementation files('libs/v8sdk2.0.jar')
+}

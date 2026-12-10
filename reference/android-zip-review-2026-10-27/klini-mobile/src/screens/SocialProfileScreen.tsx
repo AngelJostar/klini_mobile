@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, Keyboard, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import AccountProfileForm from '../components/AccountProfileForm';
 import ProfessionalProfileFlow from '../components/ProfessionalProfileFlow';
 import ProfileDrawer from '../components/ProfileDrawer';
 import ProfileInfoPopup from '../components/ProfileInfoPopup';
 import ProfileEditPopup, { type EditableProfile } from '../components/ProfileEditPopup';
-import { Button, Icon, TextField, colors } from '../components/ui';
+import { Button, Icon, colors } from '../components/ui';
 import { useManagedProfiles, isProfessionalProfile, professionalProfileLabel, type ManagedPatientProfile, type ManagedProfile, type ManagedProfessionalProfile } from '../state/managedProfiles';
 import { useAppStore } from '../state/store';
 import { createId } from '../domain/reducer';
@@ -40,12 +40,13 @@ function ProfileContent({ onClose, onProfileSelected, busy, setBusy }: { onClose
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const [editing, setEditing] = useState<EditableProfile | null>(null);
   const [infoId, setInfoId] = useState<string | null>(null);
-  const [name, setName] = useState(ownerProfile.name);
   const [error, setError] = useState('');
   const selecting = useRef(false);
   useEffect(() => () => setBusy(false), [setBusy]);
   const back = () => {
     if (busy) return;
+    Keyboard.dismiss();
+    setEditing(null);
     setError('');
     setPage('home');
   };
@@ -55,6 +56,8 @@ function ProfileContent({ onClose, onProfileSelected, busy, setBusy }: { onClose
       if (busy) return true;
       if (page === 'home') onClose();
       else {
+        Keyboard.dismiss();
+        setEditing(null);
         setPage('home');
         setError('');
       }
@@ -62,22 +65,17 @@ function ProfileContent({ onClose, onProfileSelected, busy, setBusy }: { onClose
     });
     return () => sub.remove();
   }, [page, onClose, busy]);
-  async function changeName() {
-    if (!name.trim()) {
-      setError('Escribe tu nombre.');
-      return;
-    }
-    setBusy(true);
-    setError('');
-    try {
-      await editFamilyProfile(ownerProfile.id, { name: name.trim() });
-      setPage('home');
-    } catch {
-      setError('No se pudo guardar el nombre. Intenta de nuevo.');
-    } finally {
-      setBusy(false);
-    }
-  }
+  useEffect(() => {
+    if (Platform.OS !== 'web' || page !== 'edit') return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (!busy) { setEditing(null); setError(''); setPage('home'); }
+    };
+    window.addEventListener('keydown', escape, true);
+    return () => window.removeEventListener('keydown', escape, true);
+  }, [page, busy]);
   async function saveManaged(profile: ManagedProfile) {
     await managed.save({ ...profile, id: profile.id || createId('profile') });
     setPage('home');
@@ -136,7 +134,7 @@ function ProfileContent({ onClose, onProfileSelected, busy, setBusy }: { onClose
             disabled={busy}
             style={s.close}
           >
-            <Icon name="back" />
+            <View testID={page === 'edit' ? 'profile-edit-close' : undefined} accessible={false}><Icon name="back" /></View>
           </Pressable>
         )}
         <Text style={s.heading}>Tu cuenta</Text>
@@ -171,6 +169,7 @@ function ProfileContent({ onClose, onProfileSelected, busy, setBusy }: { onClose
               onPress={() => {
                 setEditing({ ...ownerProfile, kind: 'Perfil principal' });
                 setError('');
+                setPage('edit');
               }}
               style={s.profileActions}
             >
@@ -203,7 +202,7 @@ function ProfileContent({ onClose, onProfileSelected, busy, setBusy }: { onClose
                 disabled={busy}
                 onPress={() => {
                   if (isProfessionalProfile(profile)) editProfessional(profile);
-                  else setEditing({ ...profile });
+                  else { setEditing({ ...profile }); setPage('edit'); }
                   setError('');
                 }}
                 style={s.profileActions}
@@ -267,26 +266,7 @@ function ProfileContent({ onClose, onProfileSelected, busy, setBusy }: { onClose
         )}
         {page === 'managed' && <AccountProfileForm mode="family" profile={managedDraft} busy={busy} onBusyChange={setBusy} onSave={saveManaged} />}
         {page === 'professional' && <ProfessionalProfileFlow profile={professionalDraft} ownerName={ownerProfile.name} busy={busy} onBusyChange={setBusy} onSave={saveProfessional} onReturn={back} />}
-        {page === 'edit' && (
-          <View style={s.form}>
-            <Text style={s.section}>Cambiar perfil</Text>
-            <TextField
-              testID="profile-name"
-              label="Nombre"
-              value={name}
-              onChangeText={setName}
-              maxLength={255}
-            />
-            <Text style={s.muted}>Actualiza el nombre visible de tu propia cuenta.</Text>
-            <Button
-              testID="profile-save"
-              title="Guardar cambios"
-              onPress={() => void changeName()}
-              disabled={busy}
-            />
-            <Button title="Cancelar" secondary onPress={back} />
-          </View>
-        )}
+        {page === 'edit' && editing && <ProfileEditPopup key={editing.id} profile={editing} busy={busy} onBusyChange={setBusy} onClose={() => { setEditing(null); setPage('home'); }} onSave={saveProfile} />}
         {page === 'logout' && (
           <View style={s.form}>
             <Text style={s.section}>¿Quieres cerrar tu sesión?</Text>
@@ -311,7 +291,6 @@ function ProfileContent({ onClose, onProfileSelected, busy, setBusy }: { onClose
           </Text>
         )}
       </ScrollView>
-      {editing && <ProfileEditPopup profile={editing} onClose={() => setEditing(null)} onSave={saveProfile} />}
       {infoId && <ProfileInfoPopup
         profile={infoId === ownerProfile.id ? { ...ownerProfile, kind: 'Perfil principal' } : managed.profiles.find(profile => profile.id === infoId)!}
         onClose={() => setInfoId(null)}

@@ -68,11 +68,13 @@ async function main(){
   await expect(page.getByTestId('pharmacy-seller-popup')).toBeVisible();
   await page.getByTestId('pharmacy-seller-option-'+fixtureProduct.id).click();
   await page.getByTestId('pharmacy-seller-add').click();
+  await expect(page.getByTestId('pharmacy-cart-added-popup')).toBeVisible();
+  await page.getByTestId('pharmacy-cart-added-confirm').click();
+  await expect(page.getByTestId('pharmacy-cart-added-popup')).toHaveCount(0);
   await page.getByTestId('pharmacy-cart').click();await page.getByTestId('pharmacy-checkout').click();
  };
- const address=async(name:string)=>{
-  await page.getByLabel('Nombre',{exact:true}).fill(name);
-  await page.getByLabel('Calle y número',{exact:true}).fill(name+' calle privada QA');
+ const address=async(marker:string)=>{
+  await page.getByLabel('Calle y número',{exact:true}).fill(marker+' calle privada QA');
   await page.getByLabel('Colonia',{exact:true}).fill('Colonia ficticia');
   await page.getByLabel('Código postal',{exact:true}).fill('03100');
   await page.getByTestId('pharmacy-address-next').click();
@@ -112,7 +114,6 @@ async function main(){
   await expect(page.getByLabel('Folio de receta en tu cuenta Klini',{exact:true})).toHaveValue('');
   await page.getByLabel('Folio de receta en tu cuenta Klini',{exact:true}).fill('22');
   await page.getByRole('button',{name:'Continuar a revisión',exact:true}).click();
-  await expect(page.getByLabel('Nombre',{exact:true})).toHaveValue('');
   await expect(page.getByLabel('Calle y número',{exact:true})).toHaveValue('');
   await address('PII-AccountB');
   await expect(page.getByRole('checkbox',{name:'Acepto las condiciones de la solicitud',exact:true})).not.toBeChecked();

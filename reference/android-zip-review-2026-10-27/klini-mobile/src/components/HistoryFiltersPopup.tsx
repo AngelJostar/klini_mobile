@@ -1,122 +1,201 @@
-import React, { useState } from 'react';
-import { Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AccessibilityInfo, BackHandler, FlatList, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, Icon } from './ui';
+import HistoryFilterDateWheel from './HistoryFilterDateWheel';
 import { emptyHistoryFilters, filterDateToISO, type HistoryFilters } from '../domain/historyFilters';
 import { parseDate, todayISO } from '../domain/dates';
-import { specialtyOptions, specialtySearchKey } from '../domain/medicalSpecialties';
+import { specialtySearchKey } from '../domain/medicalSpecialties';
 
-const displayDate = (iso: string) => iso ? iso.split('-').reverse().join('/') : '';
+type Step = 'main' | 'date' | 'specialty' | 'institution';
+type DateRange = Pick<HistoryFilters, 'from' | 'to'>;
+const shortDate = (iso: string) => parseDate(iso).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }).replace(/\./g, '');
+const dateError = ({ from, to }: DateRange) => {
+  if ([from, to].some(value => value && filterDateToISO(value.split('-').reverse().join('/')) === null)) return 'Selecciona fechas válidas.';
+  return from && to && from > to ? 'La fecha Desde debe ser anterior o igual a Hasta.' : '';
+};
+const rangeLabel = ({ from, to }: DateRange) => {
+  if (from && to) {
+    if (from === to) return shortDate(from);
+    const start = parseDate(from), end = parseDate(to);
+    if (from.slice(0, 7) === to.slice(0, 7)) return `${start.getDate()}–${shortDate(to)}`;
+    if (start.getFullYear() === end.getFullYear()) return `${start.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }).replace(/\./g, '')} – ${shortDate(to)}`;
+    return `${shortDate(from)} – ${shortDate(to)}`;
+  }
+  return from ? `Desde ${shortDate(from)}` : to ? `Hasta ${shortDate(to)}` : 'Cualquier fecha';
+};
+
+/** Sibling overlay inside the route's existing native modal. All edits remain local until Apply. */
 export default function HistoryFiltersPopup({ value, specialties, institutions, onApply, onClose }: {
   value: HistoryFilters; specialties: string[]; institutions: string[];
   onApply: (filters: HistoryFilters) => void; onClose: () => void;
 }) {
-  const [draft, setDraft] = useState(value);
-  const [from, setFrom] = useState(displayDate(value.from));
-  const [to, setTo] = useState(displayDate(value.to));
-  const [open, setOpen] = useState<'from' | 'to' | 'specialty' | 'institution' | null>(null);
-  const [month, setMonth] = useState(() => parseDate(todayISO()));
+  const insets = useSafeAreaInsets();
+  const { height, width } = useWindowDimensions();
+  const [draft, setDraft] = useState<HistoryFilters>(() => ({ ...value }));
+  const [step, setStep] = useState<Step>('main');
+  const [dates, setDates] = useState<DateRange>({ from: value.from, to: value.to });
+  const [dateField, setDateField] = useState<keyof DateRange>('from');
+  const [datesBusy, setDatesBusy] = useState(false);
+  const [query, setQuery] = useState('');
   const [error, setError] = useState('');
-  const [specialtyQuery, setSpecialtyQuery] = useState('');
-  const availableSpecialties = specialtyOptions(specialties).filter(option => specialtySearchKey(option).includes(specialtySearchKey(specialtyQuery)));
-  function apply() {
-    const start = filterDateToISO(from), end = filterDateToISO(to);
-    if (start === null || end === null) return setError('Escribe fechas válidas con formato dd/mm/aaaa.');
-    if (start && end && start > end) return setError('La fecha Desde debe ser anterior o igual a Hasta.');
-    onApply({ ...draft, from: start, to: end });
-  }
-  function calendar(field: 'from' | 'to') {
-    Keyboard.dismiss();
-    const current = filterDateToISO(field === 'from' ? from : to);
-    setMonth(parseDate(current || todayISO()));
-    setOpen(open === field ? null : field);
-  }
-  function selectField(field: 'specialty' | 'institution', label: string, placeholder: string) {
-    return <View style={s.section}>
-      <Text style={s.label}>{label}</Text>
-      <Pressable testID={`filter-${field}`} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ expanded: open === field }} onPress={() => { Keyboard.dismiss(); setSpecialtyQuery(''); setOpen(field); }} style={s.select}>
-        <Text style={s.value}>{draft[field] || placeholder}</Text><Icon name={open === field ? 'chevronUp' : 'chevronDown'} size={16} color={colors.teal} />
-      </Pressable>
+  const card = useRef<React.ComponentRef<typeof View>>(null);
+  const navigation = useRef({ step, onClose });
+  useEffect(() => { navigation.current = { step, onClose }; }, [step, onClose]);
+  const compact = height < 500;
+  const closeSelection = () => { Keyboard.dismiss(); setDatesBusy(false); setError(''); setQuery(''); setStep('main'); };
+  const leave = () => { Keyboard.dismiss(); if (navigation.current.step === 'main') navigation.current.onClose(); else closeSelection(); };
+  const leaveRef = useRef(leave);
+  useEffect(() => { leaveRef.current = leave; });
 
-    </View>;
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    return () => { if (previous?.isConnected) previous.focus({ preventScroll: true }); };
+  }, []);
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => { leaveRef.current(); return true; });
+    if (Platform.OS !== 'web') {
+      const frame = requestAnimationFrame(() => { if (card.current) AccessibilityInfo.sendAccessibilityEvent(card.current, 'focus'); });
+      return () => { subscription.remove(); cancelAnimationFrame(frame); };
+    }
+    const node = card.current as unknown as HTMLElement | null;
+    const frame = requestAnimationFrame(() => node?.querySelector<HTMLElement>('[data-testid="history-filter-close"], [data-testid="history-filter-selector-close"]')?.focus({ preventScroll: true }));
+    const keydown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); event.stopImmediatePropagation(); leaveRef.current(); return; }
+      if (event.key !== 'Tab' || !node) return;
+      const controls = Array.from(node.querySelectorAll<HTMLElement>('button,input,[tabindex="0"]')).filter(element => element.tabIndex >= 0 && element.getClientRects().length && element.getAttribute('aria-disabled') !== 'true' && !element.hasAttribute('disabled'));
+      const first = controls[0], last = controls[controls.length - 1];
+      if (!node.contains(document.activeElement)) { event.preventDefault(); (event.shiftKey ? last : first)?.focus(); }
+      else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    window.addEventListener('keydown', keydown, true);
+    return () => { subscription.remove(); cancelAnimationFrame(frame); window.removeEventListener('keydown', keydown, true); };
+  }, [step]);
+
+  const options = useMemo(() => {
+    if (step !== 'specialty' && step !== 'institution') return [];
+    const source = step === 'specialty' ? specialties : institutions;
+    return [...new Set([...source, draft[step]].filter(option => !!option.trim()))].sort((a, b) => a.localeCompare(b, 'es')).filter(option => specialtySearchKey(option).includes(specialtySearchKey(query)));
+  }, [step, specialties, institutions, draft, query]);
+  function open(next: Exclude<Step, 'main'>) {
+    Keyboard.dismiss(); setError(''); setQuery('');
+    if (next === 'date') { setDates({ from: draft.from, to: draft.to }); setDateField('from'); setDatesBusy(false); }
+    setStep(next);
   }
-  const first = new Date(month.getFullYear(), month.getMonth(), 1, 12);
-  const offset = (first.getDay() + 6) % 7;
-  return <Modal transparent animationType="fade" onRequestClose={() => open ? setOpen(null) : onClose()}>
-    <KeyboardAvoidingView style={s.overlay} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Cerrar filtros sin aplicar" onPress={onClose} style={StyleSheet.absoluteFill} />
-      <View pointerEvents={open ? 'none' : 'auto'} accessibilityElementsHidden={!!open} importantForAccessibility={open ? 'no-hide-descendants' : 'auto'} style={[s.card, s.filterCard]} accessibilityViewIsModal testID="history-filter-panel">
-        <View style={s.header}><View style={{ flex: 1 }}><Text style={s.title}>Filtros</Text></View><Pressable testID="history-filter-close" accessibilityRole="button" accessibilityLabel="Cerrar filtros" onPress={onClose} style={s.close}><Icon name="close" size={18} /></Pressable></View>
-        <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-          <Text style={s.label}>Fecha</Text>
-          <View style={s.dates}>
-            {(['from', 'to'] as const).map(field => <View key={field} style={{ flex: 1, minWidth: 0 }}><Text style={s.dateLabel}>{field === 'from' ? 'Desde' : 'Hasta'}</Text><View style={s.dateInput}>
-              <TextInput testID={`filter-${field}`} accessibilityLabel={field === 'from' ? 'Fecha desde' : 'Fecha hasta'} value={field === 'from' ? from : to} onChangeText={field === 'from' ? setFrom : setTo} placeholder="dd/mm/aaaa" placeholderTextColor="#8BA0B1" maxLength={10} keyboardType="numbers-and-punctuation" style={s.input} />
-              <Pressable testID={`calendar-${field}`} accessibilityRole="button" accessibilityLabel={`Elegir fecha ${field === 'from' ? 'desde' : 'hasta'}`} onPress={() => calendar(field)} style={s.calendarButton}><Icon name="calendar" size={16} color={colors.teal} /></Pressable>
-            </View></View>)}
+  function apply() {
+    const problem = dateError(draft);
+    if (problem) { setError(problem); return; }
+    Keyboard.dismiss(); onApply({ ...draft });
+  }
+  function finishDates() {
+    if (datesBusy) return;
+    const problem = dateError(dates);
+    if (problem) { setError(problem); return; }
+    setDraft(current => ({ ...current, ...dates })); closeSelection();
+  }
+  function selectDateField(field: keyof DateRange) {
+    setDateField(field); setError('');
+    setDates(current => ({ ...current, [field]: current[field] || current.from || current.to || todayISO() }));
+  }
+  function mainRow(field: Exclude<Step, 'main'>, label: string, selection: string, icon: React.ReactNode) {
+    return <Pressable testID={`filter-${field}`} accessibilityRole="button" accessibilityLabel={`${label}: ${selection}`} onPress={() => open(field)} style={({ pressed }) => [s.row, compact && s.compactRow, pressed && s.pressed]}>
+      <View style={s.rowIcon}>{icon}</View>
+      <Text style={[s.rowLabel, width < 360 && s.smallLabel]}>{label}</Text>
+      <Text numberOfLines={2} style={s.rowValue}>{selection}</Text>
+      <Icon name="chevronRight" size={19} color="#536C83" />
+    </Pressable>;
+  }
+  const title = step === 'main' ? 'Filtros' : step === 'date' ? 'Fecha' : step === 'specialty' ? 'Especialidad' : 'Institución u hospital';
+  const isList = step === 'specialty' || step === 'institution';
+  return <View testID="history-filter-overlay" style={s.overlay}>
+    <Pressable testID="history-filter-backdrop" accessibilityRole="button" accessibilityLabel={step === 'main' ? 'Cerrar filtros sin aplicar' : 'Volver a filtros sin cambiar selección'} onPress={leave} style={StyleSheet.absoluteFill} />
+    <KeyboardAvoidingView pointerEvents="box-none" behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={s.keyboard}>
+      <View pointerEvents="box-none" style={[s.position, { paddingHorizontal: width < 360 ? 16 : 22, paddingTop: Math.max(insets.top, 16), paddingBottom: Math.max(insets.bottom, 16) }]}>
+        <View ref={card} role="dialog" aria-modal accessibilityViewIsModal accessibilityLabel={title} onAccessibilityEscape={leave} testID="history-filter-panel" style={[s.card, isList && s.listCard, compact && s.compactCard]}>
+          <View testID={step === 'main' ? 'history-filter-main' : 'history-filter-selector'} style={s.surface}>
+            <View style={s.header}>
+              {step !== 'main' && <Pressable testID="history-filter-selector-close" accessibilityRole="button" accessibilityLabel="Volver a filtros sin cambiar selección" onPress={closeSelection} style={s.back}><Icon name="back" size={21} /></Pressable>}
+              <Text accessibilityRole="header" style={[s.title, step !== 'main' && s.subTitle]}>{title}</Text>
+              {step === 'main' && <Pressable testID="history-filter-close" accessibilityRole="button" accessibilityLabel="Cerrar filtros sin aplicar" onPress={() => { Keyboard.dismiss(); onClose(); }} style={({ pressed }) => [s.close, pressed && s.pressed]}><Icon name="close" size={22} /></Pressable>}
+            </View>
+            {step === 'main' && <>
+              <ScrollView style={s.scroll} showsVerticalScrollIndicator={false} contentContainerStyle={s.mainContent}>
+                {mainRow('date', 'Fecha', rangeLabel(draft), <Icon name="calendar" size={24} color={colors.tealDark} />)}
+                {mainRow('specialty', 'Especialidad', draft.specialty || 'Todas', <FontAwesome name="stethoscope" size={26} color={colors.tealDark} />)}
+                {mainRow('institution', 'Institución u hospital', draft.institution || 'Cualquiera', <FontAwesome name="hospital-o" size={25} color={colors.tealDark} />)}
+                {!!error && <Text accessibilityRole="alert" style={s.error}>{error}</Text>}
+              </ScrollView>
+              <View style={[s.footer, compact && s.compactFooter]}>
+                <Pressable testID="history-filter-done" accessibilityRole="button" accessibilityLabel="Aplicar filtros" onPress={apply} style={({ pressed }) => [s.apply, pressed && s.pressed]}><Text style={s.applyText}>Aplicar filtros</Text></Pressable>
+                <Pressable testID="history-filter-reset" accessibilityRole="button" accessibilityLabel="Limpiar filtros del borrador" onPress={() => { setDraft({ ...emptyHistoryFilters }); setError(''); }} style={s.clear}><Text style={s.clearText}>Limpiar</Text></Pressable>
+              </View>
+            </>}
+            {step === 'date' && <>
+              <ScrollView style={s.scroll} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+                <View style={s.dateRows}>{(['from', 'to'] as const).map(field => <Pressable key={field} testID={`filter-${field}`} accessibilityRole="button" disabled={datesBusy} accessibilityState={{ selected: dateField === field, disabled: datesBusy }} accessibilityLabel={`${field === 'from' ? 'Desde' : 'Hasta'}: ${dates[field] ? shortDate(dates[field]) : 'Elegir fecha'}`} onPress={() => selectDateField(field)} style={[s.dateRow, dateField === field && s.selected]}>
+                  <Text style={s.dateLabel}>{field === 'from' ? 'Desde' : 'Hasta'}</Text><Text style={s.dateValue}>{dates[field] ? shortDate(dates[field]) : 'Elegir fecha'}</Text><Icon name="chevronRight" size={17} color="#536C83" />
+                </Pressable>)}</View>
+                <HistoryFilterDateWheel key={dateField} value={dates[dateField] || todayISO()} onChange={iso => { setDates(current => ({ ...current, [dateField]: iso })); setError(''); }} onBusyChange={setDatesBusy} />
+                {!!error && <Text testID="history-filter-date-error" accessibilityRole="alert" style={s.error}>{error}</Text>}
+                <Pressable testID="history-filter-dates-clear" accessibilityRole="button" disabled={datesBusy} accessibilityLabel="Quitar las fechas del borrador" onPress={() => { setDates({ from: '', to: '' }); setError(''); }} style={[s.dateClear, datesBusy && s.pressed]}><Text style={s.clearText}>Quitar fechas</Text></Pressable>
+              </ScrollView>
+              <View style={s.dateFooter}><Pressable testID="history-filter-dates-done" accessibilityRole="button" disabled={datesBusy} accessibilityState={{ disabled: datesBusy, busy: datesBusy }} accessibilityLabel="Listo, conservar fechas en el borrador" onPress={finishDates} style={({ pressed }) => [s.apply, (pressed || datesBusy) && s.pressed]}><Text style={s.applyText}>Listo</Text></Pressable></View>
+            </>}
+            {isList && <>
+              <View style={s.search}><Icon name="search" size={17} color="#61788E" /><TextInput testID={step === 'specialty' ? 'specialty-catalog-search' : 'institution-catalog-search'} accessibilityLabel={step === 'specialty' ? 'Buscar especialidad' : 'Buscar institución u hospital'} placeholder={step === 'specialty' ? 'Buscar especialidad' : 'Buscar institución'} placeholderTextColor="#758A9E" value={query} onChangeText={setQuery} autoCorrect={false} autoCapitalize="none" returnKeyType="search" style={s.searchInput} />{!!query && <Pressable testID="history-filter-search-clear" accessibilityRole="button" accessibilityLabel="Borrar búsqueda" onPress={() => setQuery('')} style={s.searchClear}><Icon name="close" size={15} color="#61788E" /></Pressable>}</View>
+              <FlatList testID="filter-options-scroll" style={s.optionScroll} keyboardShouldPersistTaps="handled" data={['', ...options]} keyExtractor={option => option || 'all'} showsVerticalScrollIndicator renderItem={({ item: option }) => <Pressable testID={`history-filter-option-${option || 'all'}`} accessibilityRole="button" accessibilityLabel={option || (step === 'specialty' ? 'Todas' : 'Cualquiera')} accessibilityState={{ selected: draft[step] === option }} aria-pressed={draft[step] === option} onPress={() => { setDraft(current => ({ ...current, [step]: option })); closeSelection(); }} style={({ pressed }) => [s.option, draft[step] === option && s.selected, pressed && s.pressed]}><Text style={s.optionLabel}>{option || (step === 'specialty' ? 'Todas' : 'Cualquiera')}</Text>{draft[step] === option && <Icon name="check" size={20} color={colors.tealDark} />}</Pressable>} ListFooterComponent={!options.length ? <Text testID="history-filter-empty" style={s.empty}>{query ? 'No se encontraron resultados.' : step === 'specialty' ? 'Aún no hay especialidades en tu historial.' : 'Aún no hay instituciones en tu historial.'}</Text> : undefined} />
+            </>}
           </View>
-          {selectField('specialty', 'Especialidad', 'Todas las especialidades')}
-          {selectField('institution', 'Institución u hospital', 'Cualquiera')}
-          {!!error && <Text accessibilityRole="alert" style={s.error}>{error}</Text>}
-        </ScrollView>
-        <View style={s.footer}><Pressable testID="history-filter-reset" accessibilityRole="button" accessibilityLabel="Limpiar filtros" onPress={() => { setDraft(emptyHistoryFilters); setFrom(''); setTo(''); setOpen(null); setError(''); }} style={s.clear}><Text style={{ color: colors.teal, fontSize: 13 }}>Limpiar</Text></Pressable><Pressable testID="history-filter-done" accessibilityRole="button" accessibilityLabel="Aplicar filtros" onPress={apply} style={s.apply}><Text style={{ color: colors.navy, fontSize: 12 }}>Aplicar</Text></Pressable></View>
-      </View>
-      {!!open && <View style={[StyleSheet.absoluteFill, s.selectorOverlay]}>
-        <Pressable style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel="Cerrar selección" onPress={() => setOpen(null)} />
-        <View style={[s.card, open === 'specialty' && s.specialtyCard]} accessibilityViewIsModal testID="history-filter-selector">
-          <View style={s.header}><Text style={[s.label, { flex: 1 }]}>{open === 'from' ? 'Fecha desde' : open === 'to' ? 'Fecha hasta' : open === 'specialty' ? 'Especialidad' : 'Institución u hospital'}</Text><Pressable testID="history-filter-selector-close" accessibilityRole="button" accessibilityLabel="Cerrar selección" onPress={() => setOpen(null)} style={s.close}><Icon name="close" size={18} /></Pressable></View>
-          {open === 'specialty' && <TextInput testID="specialty-catalog-search" accessibilityLabel="Buscar especialidad o subespecialidad" placeholder="Buscar especialidad o subespecialidad" placeholderTextColor="#68839B" value={specialtyQuery} onChangeText={setSpecialtyQuery} style={[s.select, { fontSize: 12, color: colors.navy, marginTop: 0, marginBottom: 8 }]} />}
-          <ScrollView testID="filter-options-scroll" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator persistentScrollbar nestedScrollEnabled style={open === 'specialty' ? s.specialtyList : undefined}>
-          {(open === 'from' || open === 'to') && <View style={s.calendar}>
-            <View style={s.monthRow}><Pressable accessibilityRole="button" accessibilityLabel="Mes anterior" onPress={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1, 12))} style={s.monthArrow}><Icon name="back" size={18} /></Pressable><Text style={s.label}>{month.toLocaleDateString('es-MX', { month: 'long', year: 'numeric' })}</Text><Pressable accessibilityRole="button" accessibilityLabel="Mes siguiente" onPress={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1, 12))} style={s.monthArrow}><Icon name="chevronRight" size={18} /></Pressable></View>
-            <View style={s.days}>{['L','M','X','J','V','S','D'].map(day => <Text key={day} style={s.weekday}>{day}</Text>)}{Array.from({ length: 42 }, (_, index) => {
-              const date = new Date(month.getFullYear(), month.getMonth(), index - offset + 1, 12);
-              const text = `${String(date.getDate()).padStart(2,'0')}/${String(date.getMonth()+1).padStart(2,'0')}/${date.getFullYear()}`;
-              const selected = text === (open === 'from' ? from : to);
-              return <Pressable key={index} accessibilityRole="button" accessibilityLabel={text} accessibilityState={{ selected }} onPress={() => { if (open === 'from') setFrom(text); else setTo(text); setOpen(null); }} style={s.day}><View style={[s.dayCircle, selected && { backgroundColor: colors.teal }]}><Text style={{ fontSize: 11, color: selected ? 'white' : date.getMonth() === month.getMonth() ? colors.navy : '#A4B4C1' }}>{date.getDate()}</Text></View></Pressable>;
-            })}</View>
-          </View>}
-      {(open === 'specialty' || open === 'institution') && <View style={s.options}>
-        {['', ...(open === 'specialty' ? availableSpecialties : institutions)].map(option => <Pressable key={option} accessibilityRole="button" accessibilityState={{ selected: draft[open! as 'specialty' | 'institution'] === option }} onPress={() => { Keyboard.dismiss(); setDraft(current => ({ ...current, [open!]: option })); setOpen(null); }} style={s.option}><Text style={s.value}>{option || (open === 'specialty' ? 'Todas las especialidades' : 'Cualquiera')}</Text>{draft[open! as 'specialty' | 'institution'] === option && <Icon name="check" size={16} color={colors.teal} />}</Pressable>)}
-        {open === 'specialty' && !availableSpecialties.length && <Text style={s.empty}>No se encontraron especialidades.</Text>}
-        {open === 'institution' && !institutions.length && <Text style={s.empty}>Aún no hay instituciones registradas.</Text>}
-      </View>}
-          </ScrollView>
         </View>
-      </View>}
+      </View>
     </KeyboardAvoidingView>
-  </Modal>;
+  </View>;
 }
+
 const s = StyleSheet.create({
-  specialtyCard: { height: 440 },
-  specialtyList: { flex: 1, minHeight: 0 },
-  selectorOverlay: { justifyContent: 'center', alignItems: 'center', padding: 32, backgroundColor: 'rgba(8,25,39,.24)' },
-  overlay: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 12, backgroundColor: 'rgba(8,25,39,.38)' },
-  card: { width: '100%', maxWidth: 310, maxHeight: '88%', borderRadius: 18, padding: 18, backgroundColor: 'white', boxShadow: '0 12px 30px rgba(8,36,65,.14)' },
-  filterCard: { maxWidth: 360, padding: 20 },
-  header: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 24 },
-  title: { color: colors.navy, fontSize: 22, fontWeight: '600' },
-  close: { width: 34, height: 34, borderRadius: 17, backgroundColor: '#E9F5F8', alignItems: 'center', justifyContent: 'center' },
-  label: { color: colors.navy, fontSize: 13, fontWeight: '500', lineHeight: 19 },
-  dates: { flexDirection: 'row', gap: 10, marginTop: 3 },
-  dateLabel: { color: '#738BA2', fontSize: 11, marginBottom: 5 },
-  dateInput: { flexDirection: 'row', alignItems: 'center', height: 37, backgroundColor: '#F3FBFC', borderRadius: 9, paddingLeft: 12 },
-  input: { flex: 1, minWidth: 0, color: colors.navy, fontSize: 12, paddingVertical: 0 },
-  calendarButton: { width: 30, height: 35, alignItems: 'center', justifyContent: 'center' },
-  section: { marginTop: 24 },
-  select: { flexDirection: 'row', gap: 8, alignItems: 'center', minHeight: 38, paddingHorizontal: 12, borderRadius: 9, backgroundColor: '#F3FBFC', marginTop: 7 },
-  value: { color: '#68839B', fontSize: 12, flex: 1, lineHeight: 18 },
-  options: { padding: 8, borderColor: '#DEEFF3', borderWidth: 1, borderRadius: 9, marginTop: 5 },
-  option: { minHeight: 42, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 3 },
-  empty: { color: '#849AB0', fontSize: 11, lineHeight: 16, padding: 4 },
-  calendar: { marginTop: 10, padding: 4, borderWidth: 1, borderColor: '#DEEFF3', borderRadius: 12 },
-  monthRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  monthArrow: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
-  days: { flexDirection: 'row', flexWrap: 'wrap' },
-  weekday: { width: '14.2857%', textAlign: 'center', color: '#849AB0', fontSize: 10, lineHeight: 24 },
-  day: { width: '14.2857%', height: 32, alignItems: 'center', justifyContent: 'center' },
-  dayCircle: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  footer: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 28 },
-  clear: { minHeight: 40, justifyContent: 'center', paddingRight: 12 },
-  apply: { minHeight: 36, borderRadius: 20, backgroundColor: '#DDF3F5', paddingHorizontal: 23, justifyContent: 'center' },
-  error: { color: colors.danger, fontSize: 11, lineHeight: 17, marginTop: 10 },
+  overlay: { ...StyleSheet.absoluteFill, zIndex: 60, backgroundColor: 'rgba(8,36,65,.34)' },
+  keyboard: { flex: 1 },
+  position: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  card: { width: '100%', maxWidth: 390, maxHeight: '100%', flexShrink: 1, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 26, backgroundColor: 'white', boxShadow: '0 16px 42px rgba(8,36,65,.20)' },
+  compactCard: { paddingVertical: 8 },
+  listCard: { height: 420 },
+  surface: { flexShrink: 1, minHeight: 0 },
+  header: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 2, marginBottom: 8, flexShrink: 0 },
+  title: { flex: 1, color: colors.navy, fontSize: 26, lineHeight: 32, fontWeight: '700' },
+  subTitle: { fontSize: 19, lineHeight: 25 },
+  close: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#EDF2F7', alignItems: 'center', justifyContent: 'center' },
+  back: { width: 44, height: 44, alignItems: 'flex-start', justifyContent: 'center' },
+  scroll: { flexGrow: 0, flexShrink: 1, minHeight: 0 },
+  mainContent: { paddingTop: 2 },
+  row: { minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: 10, borderBottomWidth: 1, borderBottomColor: '#E5ECF1', paddingVertical: 12 },
+  compactRow: { minHeight: 60, paddingVertical: 8 },
+  rowIcon: { width: 27, alignItems: 'center' },
+  rowLabel: { flex: 1, flexShrink: 1, color: colors.navy, fontSize: 16, lineHeight: 22, fontWeight: '600' },
+  smallLabel: { fontSize: 14, lineHeight: 19 },
+  rowValue: { maxWidth: '42%', flexShrink: 1, color: '#59718A', fontSize: 14, lineHeight: 20 },
+  footer: { alignItems: 'center', paddingTop: 24, paddingBottom: 0, flexShrink: 0 },
+  compactFooter: { paddingTop: 14 },
+  apply: { minHeight: 44, borderRadius: 24, backgroundColor: '#008C88', paddingHorizontal: 27, alignItems: 'center', justifyContent: 'center' },
+  applyText: { color: 'white', fontWeight: '600', fontSize: 15, lineHeight: 21 },
+  clear: { minHeight: 44, marginTop: 6, paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center' },
+  clearText: { color: '#60768F', fontSize: 14, lineHeight: 20 },
+  dateRows: { marginBottom: 15 },
+  dateRow: { minHeight: 45, paddingHorizontal: 10, flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 9, borderBottomColor: '#E5ECF1', borderBottomWidth: StyleSheet.hairlineWidth },
+  dateLabel: { flex: 1, color: colors.navy, fontSize: 14, fontWeight: '600' },
+  dateValue: { color: colors.navy, fontSize: 14 },
+  selected: { backgroundColor: '#DDF3EF', borderBottomColor: 'transparent' },
+  dateClear: { minHeight: 44, alignItems: 'center', justifyContent: 'center', marginTop: 6 },
+  dateFooter: { paddingTop: 10, paddingBottom: 4, alignItems: 'center', flexShrink: 0 },
+  error: { color: colors.danger, fontSize: 12, lineHeight: 18, paddingTop: 10, paddingHorizontal: 3 },
+  search: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, minHeight: 42, borderRadius: 13, backgroundColor: '#EFF4F7', gap: 8, marginBottom: 12, flexShrink: 0 },
+  searchInput: { flex: 1, minWidth: 0, paddingVertical: 10, color: colors.navy, fontSize: 13, lineHeight: 18 },
+  searchClear: { width: 28, height: 36, justifyContent: 'center', alignItems: 'center' },
+  optionScroll: { flexGrow: 1, flexShrink: 1, minHeight: 0 },
+  option: { minHeight: 47, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 11, paddingVertical: 11, borderRadius: 9, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#E5ECF1' },
+  optionLabel: { flex: 1, color: colors.navy, fontSize: 14, lineHeight: 21 },
+  empty: { padding: 12, color: '#698097', fontSize: 13, lineHeight: 20 },
+  pressed: { opacity: .65 },
 });

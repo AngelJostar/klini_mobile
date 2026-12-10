@@ -27,6 +27,7 @@ export default function TeleconsultPopup({
   onBack,
   children,
   footer,
+  fixedHeader,
   overlay,
   onOverlayDismiss,
   footerAlignment = 'center',
@@ -44,6 +45,7 @@ export default function TeleconsultPopup({
   onClose: () => void;
   onBack?: () => void;
   footer?: ReactNode;
+  fixedHeader?: ReactNode;
   overlay?: ReactNode;
   onOverlayDismiss?: () => void;
   footerAlignment?: 'center' | 'right';
@@ -184,7 +186,9 @@ export default function TeleconsultPopup({
               <Icon name="close" size={25} />
             </Pressable>
           </View>
+          {fixedHeader && <View style={s.fixedHeader} accessibilityElementsHidden={!!overlay} importantForAccessibility={overlay ? 'no-hide-descendants' : 'auto'} aria-hidden={!!overlay} pointerEvents={overlay ? 'none' : 'auto'}>{fixedHeader}</View>}
           <ScrollView
+            testID={`${variant}-content-scroll`}
             style={{ flex: 1 }}
             key={contentKey}
             accessibilityElementsHidden={!!overlay}
@@ -234,6 +238,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   content: { paddingHorizontal: 24, paddingBottom: 14 },
+  fixedHeader: { paddingHorizontal: 24, flexShrink: 0 },
   eyebrow: { color: '#527AA1', fontSize: 11, letterSpacing: 2, marginBottom: 6 },
   title: {
     color: colors.navy,

@@ -89,12 +89,11 @@ async function verifyRecurrences(browser: Browser, viewport: Viewport) {
       const popup = id(page, 'alert-recurrence-popup');
       await expect(popup).toBeVisible();
       await expect(id(page, 'alert-recurrence-title')).toHaveText('Recurrencia');
-      const bounds = await popup.boundingBox(), panel = await id(page, 'archive-popup').last().boundingBox();
+      const bounds = await popup.boundingBox();
       expect(bounds).not.toBeNull();
-      expect(panel).not.toBeNull();
       expect(Math.abs(bounds!.x + bounds!.width / 2 - viewport.width / 2)).toBeLessThanOrEqual(2);
-      expect(Math.abs(bounds!.y + bounds!.height / 2 - (panel!.y + panel!.height / 2))).toBeLessThanOrEqual(24);
-      expect(bounds!.y).toBeGreaterThanOrEqual(panel!.y);
+      expect(Math.abs(bounds!.y + bounds!.height / 2 - viewport.height / 2)).toBeLessThanOrEqual(24);
+      expect(bounds!.y).toBeGreaterThanOrEqual(0);
       expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(viewport.height);
       await expect(popup).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       const labelColor = await popup.getByText('Todos los días', { exact: true }).evaluate(element => getComputedStyle(element).color);
@@ -118,7 +117,8 @@ async function verifyRecurrences(browser: Browser, viewport: Viewport) {
       await expect(id(page, 'alert-time')).toHaveValue('22:00');
       expect((await readState(page)).medicationCare).toEqual(beforeCancel);
     }
-    await id(page, 'archive-detail-back').click();
+    await id(page, 'alert-form-close').click();
+    await expect(page.getByTestId('alert-form-popup')).toHaveCount(0);
     checks.push('Centered white/gray popup with readable labels; X/backdrop/Escape cancel local changes and preserve the underlying form and stored alert');
     for (const [mode, days, label] of [
       ['alert-repeat-every-day', [0, 1, 2, 3, 4, 5, 6], 'Todos los días'],
@@ -133,6 +133,7 @@ async function verifyRecurrences(browser: Browser, viewport: Viewport) {
       await id(page, mode).click();
       await expect(id(page, 'alert-recurrence-value')).toHaveText(label);
       await id(page, 'save-medication-alert').click();
+      await expect(page.getByTestId('alert-form-popup')).toHaveCount(0);
       await expect(id(page, 'alerts-folder')).toBeVisible();
       const alert = (await readState(page)).medicationCare!.alerts.find(item => item.id === 'qa-manual')!;
       expect(alert.days).toEqual(days);
@@ -152,6 +153,7 @@ async function verifyRecurrences(browser: Browser, viewport: Viewport) {
     await id(page, 'alert-repeat-done').click();
     await expect(id(page, 'alert-recurrence-value')).toHaveText('Todos los lunes, miércoles y viernes');
     await id(page, 'save-medication-alert').click();
+    await expect(page.getByTestId('alert-form-popup')).toHaveCount(0);
     await page.reload();
     await expect(id(page, 'alerts-folder')).toBeVisible();
     await id(page, 'medication-alert-tab-paused').click();
@@ -183,6 +185,7 @@ async function verifyRecurrences(browser: Browser, viewport: Viewport) {
     await expect(id(page, 'alert-recurrence-value')).toHaveText('El 9 de cada mes');
     expect((await readState(page)).medicationCare!.alerts).toHaveLength(2);
     await id(page, 'save-medication-alert').click();
+    await expect(page.getByTestId('alert-form-popup')).toHaveCount(0);
     await expect(id(page, 'alerts-folder')).toBeVisible();
     let state = await readState(page);
     const monthly = state.medicationCare!.alerts.find(item => item.medicationName === 'Mensual ficticio QA')!;
@@ -202,6 +205,7 @@ async function verifyRecurrences(browser: Browser, viewport: Viewport) {
     await expect(id(page, 'alert-recurrence-value')).toHaveText('Cada 6 meses, el día 9');
     await page.screenshot({ path: `${output}/six-month-form-${viewport.width}.png` });
     await id(page, 'save-medication-alert').click();
+    await expect(page.getByTestId('alert-form-popup')).toHaveCount(0);
     await expect(id(page, 'alerts-folder')).toBeVisible();
     const semiannual = (await readState(page)).medicationCare!.alerts.find(item => item.medicationName === 'Semestral ficticio QA')!;
     expect(semiannual).toMatchObject({ recurrence: { type: 'monthly', intervalMonths: 6, anchorDate: '2026-11-09' }, days: [0, 1, 2, 3, 4, 5, 6], enabled: false });

@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import InsurancePanel from '../components/InsurancePanel';
 import InsuranceServicePopup from '../components/InsuranceServicePopup';
+import InsuranceMemberCard from '../components/InsuranceMemberCard';
 import BookingFooterButton from '../components/BookingFooterButton';
 import { colors, Icon } from '../components/ui';
-import { insuranceExpiryLabel, insurancePlanName, insuranceStatus, maskedPolicyNumber } from '../domain/insurancePresentation';
+import { insuranceExpiryBadge, insurancePlanName, insuranceStatus, isInsuranceRenewalDue, maskedPolicyNumber } from '../domain/insurancePresentation';
 import { todayISO } from '../domain/dates';
 import type { ClinicalRecord, Policy } from '../domain/types';
 import { openAttachment, pickAttachment } from '../services/files';
@@ -12,18 +13,54 @@ import { useAppStore } from '../state/store';
 import InsuranceManagementScreen from './InsuranceManagementScreen';
 import InsuranceEnrollmentScreen from './InsuranceEnrollmentScreen';
 
-type Page = 'home' | 'policies' | 'summary' | 'add' | 'manage' | 'explore';
+type Page = 'home' | 'summary' | 'add' | 'manage' | 'renew' | 'explore';
 type Service = 'credential' | 'coverage' | 'network' | 'documents';
-const services: { key: Service; title: string; icon: string }[] = [
-  { key: 'credential', title: 'Credencial', icon: 'id-card-outline' },
-  { key: 'coverage', title: 'Coberturas', icon: 'shield-outline' },
-  { key: 'network', title: 'Red médica', icon: 'business-outline' },
-  { key: 'documents', title: 'Documentos', icon: 'file' },
+const services: { key: Service; title: string }[] = [
+  { key: 'coverage', title: 'Coberturas' },
+  { key: 'network', title: 'Red médica' },
 ];
 
-function PolicyStatus({ policy }: { policy: Policy }) {
-  const status = insuranceStatus(policy);
-  return <View style={s.status}><View style={[s.dot, status !== 'Vigente' && { backgroundColor: colors.muted }]} /><Text style={[s.statusText, status !== 'Vigente' && { color: colors.muted }]}>{status}</Text></View>;
+function PolicyRow({ policy, onOpen, onRenew }: { policy: Policy; onOpen: () => void; onRenew: () => void }) {
+  const expiry = insuranceExpiryBadge(policy);
+  const renewalDue = isInsuranceRenewalDue(policy);
+  const [expiryBottom, setExpiryBottom] = useState<number | null>(null);
+
+  return <View style={s.policyGroup}>
+    <Pressable
+      testID={`insurance-select-${policy.id}`}
+      accessibilityRole="button"
+      accessibilityLabel={`Ver seguro ${insurancePlanName(policy)}, póliza ${maskedPolicyNumber(policy)}, ${insuranceStatus(policy)}, ${expiry.label} ${expiry.date}. Titular: ${policy.holder}. Aseguradora: ${policy.insurer}.`}
+      accessibilityHint="Abre Coberturas y Red médica"
+      onPress={onOpen}
+      style={({ pressed }) => [s.policyOpen, pressed && s.policyPressed]}
+    >
+      <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <View style={[s.menuRow, s.policyRow, renewalDue && expiryBottom !== null && { minHeight: expiryBottom + 48 }]}>
+          <Icon name="shield-outline" size={30} color={colors.teal} />
+          <View style={[s.flex, s.policyText]}><Text style={s.menuTitle}>{insurancePlanName(policy)}</Text><Text style={s.secondary}>{policy.insurer}</Text><Text style={s.small}>Póliza {maskedPolicyNumber(policy)}</Text></View>
+          <View
+            testID={`insurance-expiry-${policy.id}`}
+            style={s.expiryBadge}
+            onLayout={renewalDue ? ({ nativeEvent: { layout } }) => setExpiryBottom(layout.y + layout.height) : undefined}
+          >
+            <Text style={s.expiryLabel}>{expiry.label}</Text>
+            <Text style={s.expiryDate}>{expiry.date}</Text>
+          </View>
+          <Icon name="chevronRight" size={16} color={colors.muted} />
+        </View>
+        <View style={s.homeMemberCard}>
+          <InsuranceMemberCard policy={policy} testID={`insurance-home-card-${policy.id}`} />
+        </View>
+      </View>
+    </Pressable>
+    {renewalDue && expiryBottom !== null && <Pressable
+      testID={`insurance-renew-${policy.id}`}
+      accessibilityRole="button"
+      accessibilityLabel={`Renovar póliza ${insurancePlanName(policy)}, ${maskedPolicyNumber(policy)}`}
+      onPress={onRenew}
+      style={({ pressed }) => [s.renewAction, { top: expiryBottom, opacity: pressed ? .75 : 1 }]}
+    ><Text style={s.link}>Renovar</Text></Pressable>}
+  </View>;
 }
 
 export default function InsuranceScreen({ onClose }: { onClose: () => void }) {
@@ -33,11 +70,10 @@ export default function InsuranceScreen({ onClose }: { onClose: () => void }) {
   const [service, setService] = useState<Service | null>(null);
   const policy = state.policies.find(item => item.id === selectedId) ?? state.policies[0];
   const records = policy ? state.records.filter(record => record.title === `Póliza · ${policy.insurer} · ${policy.number}` && record.attachment) : [];
-  const title = page === 'policies' ? 'Tus seguros' : page === 'explore' ? 'Contratar un seguro nuevo' : 'Mi seguro';
 
   function back() {
     if (page === 'home') onClose();
-    else setPage(page === 'summary' ? 'policies' : 'home');
+    else setPage('home');
   }
   async function attachDocument() {
     if (!policy) return;
@@ -50,11 +86,12 @@ export default function InsuranceScreen({ onClose }: { onClose: () => void }) {
     await openAttachment(record.attachment);
   }
 
-  if (page === 'add' || page === 'manage') return <InsuranceManagementScreen
-    key={page}
+  if (page === 'add' || page === 'manage' || page === 'renew') return <InsuranceManagementScreen
+    key={`${page}-${selectedId}`}
     initialCreate={page === 'add'}
     initialPolicyId={page === 'manage' ? policy?.id : undefined}
-    onClose={() => setPage(page === 'add' ? 'policies' : 'summary')}
+    initialRenewalPolicyId={page === 'renew' ? selectedId : undefined}
+    onClose={() => setPage(page === 'manage' && state.policies.some(item => item.id === selectedId) ? 'summary' : 'home')}
     onPolicySaved={id => { setSelectedId(id); setPage('summary'); }}
   />;
 
@@ -63,49 +100,30 @@ export default function InsuranceScreen({ onClose }: { onClose: () => void }) {
 
   return <View style={{ flex: 1 }}>
     <View style={{ flex: 1 }} pointerEvents={service ? 'none' : 'auto'} accessibilityElementsHidden={!!service} importantForAccessibility={service ? 'no-hide-descendants' : 'auto'}>
-      <InsurancePanel title={title} onClose={onClose} onBack={back}>
+      <InsurancePanel title="Mi seguro" contentKey={page} onClose={onClose} onBack={back}>
         {!!storageError && <Text accessibilityRole="alert" style={s.error}>{storageError}</Text>}
         {page === 'home' && <>
-          <Text style={s.question}>¿Qué deseas hacer?</Text>
-          <Pressable testID="insurance-view-my" accessibilityRole="button" onPress={() => setPage('policies')} style={s.menuRow}>
-            <Icon name="shield-outline" size={32} color={colors.teal} />
-            <View style={s.flex}><Text style={s.menuTitle}>Ver mi seguro</Text><Text style={s.secondary}>Póliza y servicios</Text></View>
-            <Icon name="chevronRight" size={20} color={colors.muted} />
-          </Pressable>
-          <Pressable testID="insurance-new" accessibilityRole="button" onPress={() => setPage('explore')} style={s.menuRow}>
-            <Icon name="shield-outline" size={32} color={colors.teal} />
+          {state.policies.map(item => <PolicyRow
+            key={item.id}
+            policy={item}
+            onOpen={() => { setSelectedId(item.id); setPage('summary'); }}
+            onRenew={() => { setSelectedId(item.id); setPage('renew'); }}
+          />)}
+          {!state.policies.length && <Text style={s.secondary}>Agrega una póliza para consultar tu seguro.</Text>}
+          <Pressable testID="insurance-add-policy" accessibilityRole="button" onPress={() => setPage('add')} style={s.textButton}><Icon name="plus" size={19} color={colors.tealDark} /><Text style={s.link}>Agregar póliza</Text></Pressable>
+          <Pressable testID="insurance-new" accessibilityRole="button" onPress={() => setPage('explore')} style={[s.menuRow, s.newPolicyRow]}>
+            <Icon name="shield-outline" size={30} color={colors.teal} />
             <View style={s.flex}><Text style={s.menuTitle}>Contratar un seguro nuevo</Text><Text style={s.secondary}>Explorar opciones</Text></View>
             <Icon name="chevronRight" size={20} color={colors.muted} />
           </Pressable>
-          {policy ? <View style={s.current}><Text style={s.currentText}>{insurancePlanName(policy)} · Póliza {maskedPolicyNumber(policy)}</Text><PolicyStatus policy={policy} /></View> : <Text style={s.secondary}>Todavía no tienes pólizas registradas.</Text>}
-        </>}
-
-        {page === 'policies' && <>
-          <Text style={s.subtitle}>Elige la póliza que deseas consultar.</Text>
-          {state.policies.map(item => <Pressable key={item.id} testID={`insurance-select-${item.id}`} accessibilityRole="button" accessibilityLabel={`Ver seguro ${insurancePlanName(item)}, póliza ${maskedPolicyNumber(item)}`} onPress={() => { setSelectedId(item.id); setPage('summary'); }} style={({ pressed }) => [s.menuRow, pressed && s.policyPressed]}>
-            <Icon name="shield-outline" size={30} color={colors.teal} />
-            <View style={s.flex}><Text style={s.menuTitle}>{insurancePlanName(item)}</Text><Text style={s.secondary}>{item.insurer}</Text><Text style={s.small}>Póliza {maskedPolicyNumber(item)}</Text></View>
-            {insuranceStatus(item) === 'Vigente' && <Text style={s.statusBadge}>Vigente</Text>}
-            <Icon name="chevronRight" size={20} color={colors.muted} />
-          </Pressable>)}
-          {!state.policies.length && <Text style={s.secondary}>Agrega una póliza para consultar tu seguro.</Text>}
-          <Pressable testID="insurance-add-policy" accessibilityRole="button" onPress={() => setPage('add')} style={s.textButton}><Icon name="plus" size={19} color={colors.tealDark} /><Text style={s.link}>Agregar póliza</Text></Pressable>
         </>}
 
         {page === 'summary' && (policy ? <>
-          <View style={s.policyHeading}><Icon name="shield-outline" size={34} color={colors.teal} /><View style={s.flex}><Text style={s.planName}>{insurancePlanName(policy)}</Text><Text style={s.secondary}>{policy.insurer}</Text></View></View>
-          <View style={s.policyCard} testID="insurance-summary-card">
-            <View style={s.holderRow}><Text style={s.holder}>{policy.holder}</Text><PolicyStatus policy={policy} /></View>
-            <Text style={s.secondary}>Póliza {maskedPolicyNumber(policy)}</Text>
-            <Text style={s.secondary}>Vigencia: {insuranceExpiryLabel(policy)}</Text>
-          </View>
           <View style={s.services}>
-            {services.map(item => <Pressable key={item.key} testID={`insurance-service-${item.key}`} accessibilityRole="button" accessibilityLabel={item.title} onPress={() => setService(item.key)} style={s.service}>
-              <View style={s.serviceIcon}><Icon name={item.icon} size={27} color={colors.teal} /></View><Text style={s.serviceLabel}>{item.title}</Text>
+            {services.map((item, index) => <Pressable key={item.key} testID={`insurance-service-${item.key}`} accessibilityRole="button" accessibilityLabel={item.title} onPress={() => setService(item.key)} style={({ pressed }) => [s.serviceRow, index === 0 && s.serviceDivider, pressed && s.policyPressed]}>
+              <Text style={s.serviceLabel}>{item.title}</Text><Icon name="chevronRight" size={20} color={colors.navy} />
             </Pressable>)}
           </View>
-          <Pressable testID="insurance-change-policy" accessibilityRole="button" onPress={() => setPage('policies')} style={s.change}><Text style={s.link}>Cambiar seguro</Text></Pressable>
-          <Pressable testID="insurance-manage" accessibilityRole="button" onPress={() => setPage('manage')} style={s.manage}><Text style={s.small}>Administrar póliza y gastos</Text></Pressable>
         </> : <>
           <Text style={s.subtitle}>No hay pólizas registradas.</Text>
           <BookingFooterButton title="Agregar póliza" icon="plus" onPress={() => setPage('add')} />
@@ -121,30 +139,26 @@ export default function InsuranceScreen({ onClose }: { onClose: () => void }) {
 const s = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   error: { color: colors.danger, fontSize: 12, marginBottom: 12 },
-  question: { color: colors.navy, fontSize: 16, marginBottom: 12 },
   subtitle: { color: colors.muted, fontSize: 13, lineHeight: 20, marginBottom: 12 },
   menuRow: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 20, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
+  policyGroup: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
+  policyOpen: { marginHorizontal: -24, paddingHorizontal: 24 },
+  homeMemberCard: { paddingTop: 8, paddingBottom: 18 },
+  policyRow: { gap: 10, borderBottomWidth: 0 },
+  policyText: { alignSelf: 'flex-start' },
+  renewAction: { position: 'absolute', right: 26, width: 92, minHeight: 44, paddingTop: 4, alignItems: 'center', justifyContent: 'flex-start' },
+  newPolicyRow: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line, borderBottomWidth: 0 },
   policyPressed: { backgroundColor: '#F2FAF9', opacity: .8 },
   menuTitle: { fontSize: 14, fontWeight: '600', color: colors.navy, lineHeight: 20 },
   secondary: { fontSize: 12, color: colors.muted, lineHeight: 19 },
   small: { fontSize: 10, color: '#8497AA', lineHeight: 17 },
-  current: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, justifyContent: 'space-between', paddingTop: 15 },
-  currentText: { color: colors.navy, fontSize: 11, flexShrink: 1 },
-  status: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.teal },
-  statusText: { fontSize: 10, color: colors.tealDark },
-  statusBadge: { color: colors.tealDark, backgroundColor: '#E0F7F6', paddingHorizontal: 9, paddingVertical: 4, borderRadius: 15, fontSize: 9 },
+  expiryBadge: { width: 92, flexShrink: 0, alignSelf: 'flex-start', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8, paddingVertical: 0 },
+  expiryLabel: { color: colors.tealDark, fontSize: 10, lineHeight: 14, textAlign: 'center' },
+  expiryDate: { color: colors.tealDark, fontSize: 11, fontWeight: '500', lineHeight: 15, textAlign: 'center' },
   textButton: { flexDirection: 'row', alignItems: 'center', gap: 7, alignSelf: 'flex-start', paddingVertical: 15 },
   link: { color: colors.tealDark, fontSize: 12 },
-  policyHeading: { flexDirection: 'row', alignItems: 'center', gap: 13, marginTop: 4, marginBottom: 20 },
-  planName: { color: colors.navy, fontSize: 16, fontWeight: '700', lineHeight: 22 },
-  policyCard: { backgroundColor: '#EDF8F8', padding: 15, borderRadius: 13, gap: 2, marginBottom: 16 },
-  holderRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  holder: { color: colors.navy, fontSize: 13, fontWeight: '600', flex: 1 },
-  services: { flexDirection: 'row', gap: 8, justifyContent: 'space-between', marginTop: 3 },
-  service: { flex: 1, alignItems: 'center', gap: 7, paddingVertical: 8 },
-  serviceIcon: { width: 54, height: 50, borderRadius: 13, backgroundColor: '#EFF9F9', alignItems: 'center', justifyContent: 'center' },
-  serviceLabel: { color: '#476987', fontSize: 10, textAlign: 'center' },
-  change: { alignSelf: 'center', padding: 15, marginTop: 12 },
-  manage: { alignSelf: 'center', padding: 12 },
+  services: { marginTop: 3 },
+  serviceRow: { minHeight: 76, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 22 },
+  serviceDivider: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
+  serviceLabel: { color: colors.navy, fontSize: 18, lineHeight: 24, fontWeight: '600' },
 });

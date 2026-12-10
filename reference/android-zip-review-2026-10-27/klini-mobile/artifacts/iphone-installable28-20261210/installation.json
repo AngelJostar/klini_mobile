@@ -1,0 +1,15 @@
+{
+  "buildNumber": "28",
+  "buildId": "59aff94f-0f6c-4f8b-8188-5976da082ee1",
+  "url": "https://expo.dev/accounts/guillermogherzigs-team/projects/klini/builds/59aff94f-0f6c-4f8b-8188-5976da082ee1",
+  "status": "FINISHED",
+  "platform": "iPhone",
+  "app": "Klini",
+  "completedAt": "2026-12-10T18:04:46.630Z",
+  "ipaBytes": 27218321,
+  "ipaSHA256": "71c563a8f197055327d8866d765fb12ea60fe7570855ffbf888f38710829acb5",
+  "nativeBuild": true,
+  "requiresExpoGo": false,
+  "requiresLocalNetwork": false,
+  "physicalIPhoneVerified": false
+}

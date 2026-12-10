@@ -1,4 +1,13 @@
-import { chromium, expect } from '@playwright/test';
+import { chromium, expect, type Page } from '@playwright/test';
+async function selectDate(page: Page, field: 'from' | 'to', iso: string) {
+  await page.getByTestId(`filter-${field}`).click();
+  const [year, month, day] = iso.split('-').map(Number);
+  for (const [column, value] of [['year', year], ['month', month], ['day', day]] as const) {
+    const option = page.getByTestId(`history-filter-wheel-${column}-${value}`);
+    await option.scrollIntoViewIfNeeded(); await option.click();
+    await expect(option).toHaveAttribute('aria-pressed', 'true');
+  }
+}
 async function main() {
   const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -13,7 +22,8 @@ async function main() {
     await page.goto(origin);
     await page.getByTestId('home-tab-archive').click();
     await page.getByTestId('menu-history').click();
-    await expect(page.getByTestId('history-categories').getByRole('button')).toHaveCount(8);
+    await expect(page.getByTestId('history-categories').getByRole('button')).toHaveCount(4);
+    await expect(page.getByTestId('history-records')).toBeVisible();
     await page.waitForTimeout(450);
     const box = await page.getByTestId('archive-popup').boundingBox();
     const searchBox = await page.getByTestId('archive-search').boundingBox();
@@ -21,12 +31,13 @@ async function main() {
     await expect(page.getByTestId('history-filter-panel')).toBeVisible();
     await page.waitForTimeout(350);
     const filterBox = await page.getByTestId('history-filter-panel').boundingBox();
-    for (const trigger of ['calendar-from', 'calendar-to', 'filter-specialty', 'filter-institution']) {
+    for (const trigger of ['filter-date', 'filter-specialty', 'filter-institution']) {
       await page.getByTestId(trigger).click();
       await expect(page.getByTestId('history-filter-selector')).toBeVisible();
-      expect(await page.getByTestId('history-filter-panel').boundingBox()).toEqual(filterBox);
+      expect(await page.getByTestId('archive-popup').boundingBox()).toEqual(box);
       await page.getByTestId('history-filter-selector-close').click();
       await expect(page.getByTestId('history-filter-selector')).toHaveCount(0);
+      expect(await page.getByTestId('history-filter-panel').boundingBox()).toEqual(filterBox);
     }
     await page.screenshot({ path: 'test-results/history-filters-popup.png' });
     await page.getByTestId('filter-specialty').click();
@@ -34,24 +45,31 @@ async function main() {
     const specialtySearchBox = await page.getByTestId('specialty-catalog-search').boundingBox();
     await page.getByTestId('filter-options-scroll').evaluate(element => { element.scrollTop = 500; });
     expect(await page.getByTestId('specialty-catalog-search').boundingBox()).toEqual(specialtySearchBox);
-    await page.getByTestId('specialty-catalog-search').fill('cardiologia pediatrica');
+    const storedOptions = page.getByTestId(/^history-filter-option-/);
+    const savedLabel = await storedOptions.nth(await storedOptions.count() > 1 ? 1 : 0).getAttribute('aria-label');
+    await page.getByTestId('specialty-catalog-search').fill(savedLabel === 'Todas' ? '' : savedLabel!.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
     expect(await page.getByTestId('history-filter-selector').boundingBox()).toEqual(specialtyBox);
-    await page.getByRole('button', { name: 'Cardiología Pediátrica', exact: true }).click();
-    await expect(page.getByTestId('filter-specialty')).toContainText('Cardiología Pediátrica');
+    await page.getByRole('button', { name: savedLabel!, exact: true }).click();
+    await expect(page.getByTestId('filter-specialty')).toContainText(savedLabel!);
     await expect(page.getByTestId('history-filter-selector')).toHaveCount(0);
     await page.getByTestId('filter-specialty').click();
-    await page.getByRole('button', { name: 'Todas las especialidades', exact: true }).click();
-    await page.getByTestId('filter-from').fill('01/01/2099');
+    await page.getByRole('button', { name: 'Todas', exact: true }).click();
+    await page.getByTestId('filter-date').click();
+    await selectDate(page, 'from', '2099-01-01');
+    await page.getByTestId('history-filter-dates-done').click();
     await page.getByTestId('history-filter-close').click();
     await expect(page.getByTestId('history-search-results')).toHaveCount(0);
     await page.getByTestId('history-filter-button').click();
-    await expect(page.getByTestId('filter-from')).toHaveValue('');
-    await page.getByTestId('filter-from').fill('31/02/2026');
+    await expect(page.getByTestId('filter-date')).toContainText('Cualquier fecha');
+    await page.getByTestId('filter-date').click();
+    await selectDate(page, 'from', '2099-01-02');
+    await selectDate(page, 'to', '2099-01-01');
+    await page.getByTestId('history-filter-dates-done').click();
+    await expect(page.getByRole('alert')).toContainText('Desde debe ser anterior');
+    await selectDate(page, 'from', '2099-01-01');
+    await page.getByTestId('history-filter-dates-done').click();
     await page.getByTestId('history-filter-done').click();
-    await expect(page.getByRole('alert')).toContainText('fechas válidas');
-    await page.getByTestId('filter-from').fill('01/01/2099');
-    await page.getByTestId('history-filter-done').click();
-    await expect(page.getByTestId('history-categories')).toHaveCount(0);
+    await expect(page.getByTestId('history-categories').getByRole('button')).toHaveCount(4);
     await expect(page.getByText('Mi historial', { exact: true })).toBeVisible();
     await expect(page.getByTestId('history-records')).toBeVisible();
     await expect(page.getByTestId('history-records').getByTestId(/^history-row-/)).toHaveCount(0);
@@ -61,14 +79,14 @@ async function main() {
     await page.getByTestId('history-clear-filters').click();
     await expect(page.getByTestId('history-clear-filters')).toHaveCount(0);
     await expect(page.getByText('Mi historial', { exact: true })).toBeVisible();
-    await expect(page.getByTestId('history-categories')).toHaveCount(0);
+    await expect(page.getByTestId('history-categories').getByRole('button')).toHaveCount(4);
     await expect(page.getByTestId('history-search-results')).toHaveCount(0);
     await expect(page.getByTestId('history-records').getByTestId(/^history-row-/)).not.toHaveCount(0);
     expect((await page.getByTestId('history-records').boundingBox())!.y).toBeCloseTo(filteredResultsBox!.y, 0);
-    await page.getByTestId('archive-detail-back').click();
+    await page.getByTestId('history-category-Todos').click();
     await expect(page.getByTestId('history-categories')).toBeVisible();
     await page.screenshot({ path: 'test-results/history-categories.png' });
-    await page.getByTestId('history-category-Alergia').click();
+    await page.getByTestId('history-category-Todos').click();
     await page.getByTestId('add-archive-item').click();
     await page.getByTestId('registration-document').click();
     await expect(page.getByTestId('record-entry-screen')).toBeVisible();
@@ -97,9 +115,9 @@ async function main() {
     await page.getByTestId('record-review-edit').click();
     await page.getByTestId('save-record').click();
     await expect(page.getByText('Alergia de prueba', { exact: true })).toBeVisible();
-    await page.getByTestId('archive-detail-back').click();
+    await page.getByTestId('history-category-Todos').click();
     await page.getByTestId('archive-search').fill('Alergia de prueba');
-    await expect(page.getByTestId('history-search-results')).toContainText('Alergia de prueba');
+    await expect(page.getByTestId('history-records')).toContainText('Alergia de prueba');
     expect((await page.getByTestId('archive-popup').boundingBox())!.y).toBeCloseTo(box!.y, 0);
     await page.getByTestId('archive-search').fill('');
     await page.setViewportSize({ width: 320, height: 700 });

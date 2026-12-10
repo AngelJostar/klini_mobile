@@ -9,6 +9,8 @@ import MedicationReminderProvider from '../components/MedicationReminderProvider
 import StripeTestProvider from '../components/StripeTestProvider';
 import WalletPaymentProvider from '../components/WalletPaymentProvider';
 import WalletAccountSessionProvider from '../state/walletAccountSession';
+import JcVitalProvider from '../state/JcVitalProvider';
+import TranstekProvider from '../state/TranstekProvider';
 
 export const unstable_settings = { anchor: 'index' };
 
@@ -51,7 +53,7 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <AppProvider>
-        <WalletAccountSessionProvider><WalletPaymentProvider><StripeTestProvider><MedicationReminderProvider><Navigation /></MedicationReminderProvider></StripeTestProvider></WalletPaymentProvider></WalletAccountSessionProvider>
+        <JcVitalProvider><TranstekProvider><WalletAccountSessionProvider><WalletPaymentProvider><StripeTestProvider><MedicationReminderProvider><Navigation /></MedicationReminderProvider></StripeTestProvider></WalletPaymentProvider></WalletAccountSessionProvider></TranstekProvider></JcVitalProvider>
       </AppProvider>
     </SafeAreaProvider>
   );

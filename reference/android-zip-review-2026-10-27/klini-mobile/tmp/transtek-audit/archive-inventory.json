@@ -1,0 +1,73 @@
+{
+  "archive": "C:\\laragon\\www\\klini_mobile\\reference\\android-zip-review-2026-10-27\\klini-mobile\\.local\\transtek-sdk-20261201\\Transtek.zip",
+  "bytes": 291856630,
+  "sha256": "df27cbcf6ee254a9dacabfb5669d85e089893be48013a8c679bdeb98052ec3b1",
+  "files": 13,
+  "entries": [
+    {
+      "path": "/",
+      "bytes": 0,
+      "compressedBytes": 0
+    },
+    {
+      "path": "sample-master.zip",
+      "bytes": 12322268,
+      "compressedBytes": 12322268
+    },
+    {
+      "path": "transtektest-master.zip",
+      "bytes": 41352926,
+      "compressedBytes": 41352926
+    },
+    {
+      "path": "bluetoothtest-master.zip",
+      "bytes": 4699772,
+      "compressedBytes": 4699772
+    },
+    {
+      "path": "iOS-Bluetooth-SDK-v2.3.1.zip",
+      "bytes": 41693255,
+      "compressedBytes": 41693255
+    },
+    {
+      "path": "iOS-Bluetooth-SDK-v2.3.3.zip",
+      "bytes": 42049048,
+      "compressedBytes": 42049048
+    },
+    {
+      "path": "iOS-Bluetooth-SDK-v2.3.4.zip",
+      "bytes": 37902983,
+      "compressedBytes": 37902983
+    },
+    {
+      "path": "Android-Bluetooth-SDK-v2.4.0.zip",
+      "bytes": 24556851,
+      "compressedBytes": 24556851
+    },
+    {
+      "path": "Android-Bluetooth-SDK-v2.4.1.zip",
+      "bytes": 24675036,
+      "compressedBytes": 24675036
+    },
+    {
+      "path": "Android-Bluetooth-SDK-v2.4.3.zip",
+      "bytes": 27467212,
+      "compressedBytes": 27467212
+    },
+    {
+      "path": "iOS-Bluetooth-SDK-v1.7.9-beta1.zip",
+      "bytes": 18430236,
+      "compressedBytes": 18430236
+    },
+    {
+      "path": "Android-Bluetooth-SDK-v1.9.5-en.zip",
+      "bytes": 11212927,
+      "compressedBytes": 11212927
+    },
+    {
+      "path": "rn-lifesense-device-plugin-1.1.0.zip",
+      "bytes": 5491980,
+      "compressedBytes": 5491980
+    }
+  ]
+}

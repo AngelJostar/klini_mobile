@@ -8,6 +8,10 @@ export const BODY_PARAMETERS = [
   { kind: 'glucose', label: 'Glucosa', unit: 'mg/dL', icon: 'water-outline', min: 1, max: 1500, decimals: 1 },
   { kind: 'oxygen', label: 'Oxigenación', unit: '%', icon: 'pulse-outline', min: 0, max: 100, decimals: 1 },
   { kind: 'temperature', label: 'Temperatura', unit: '°C', icon: 'thermometer-outline', min: 20, max: 50, decimals: 1 },
+  { kind: 'steps', label: 'Pasos', unit: 'pasos', icon: 'walk-outline', min: 0, max: 10_000_000, decimals: 0 },
+  { kind: 'sleep', label: 'Sueño', unit: 'min', icon: 'moon-outline', min: 0, max: 10_080, decimals: 1 },
+  { kind: 'resting-heart-rate', label: 'Frecuencia en reposo', unit: 'lpm', icon: 'heart-outline', min: 1, max: 350, decimals: 0 },
+  { kind: 'activity', label: 'Actividad', unit: 'kcal', icon: 'flame-outline', min: 0, max: 100_000, decimals: 1 },
 ] as const;
 export type BodyParameterKind = typeof BODY_PARAMETERS[number]['kind'];
 export type BodyParameterSource = 'Manual' | 'Apple Watch' | 'Abbott' | 'Oxímetro' | 'Báscula inteligente';
@@ -64,7 +68,7 @@ export function newBodyParameterDraft(now = new Date()): BodyParameterDraft {
 }
 
 export function bodyParameterFromDraft(draft: BodyParameterDraft, favorite = false, now = new Date()): BodyParameterInput {
-  const number = (text: string) => /^\d{1,4}(?:[.,]\d{1,2})?$/.test(text.trim()) ? Number(text.trim().replace(',', '.')) : NaN;
+  const number = (text: string) => /^\d{1,10}(?:[.,]\d{1,2})?$/.test(text.trim()) ? Number(text.trim().replace(',', '.')) : NaN;
   return validateBodyParameter({
     kind: draft.kind, value: number(draft.value),
     ...(draft.kind === 'blood-pressure' && { secondary: number(draft.secondary) }),
@@ -169,7 +173,7 @@ function normalizedFilters(filters: BodyParameterFilters, kind?: BodyParameterKi
   if (filters.source !== 'all' && !sources.includes(filters.source)) throw new Error('Selecciona una fuente válida.');
   const number = (text: string) => {
     if (!text.trim()) return '';
-    const value = /^\d{1,5}(?:[.,]\d{1,2})?$/.test(text.trim()) ? Number(text.trim().replace(',', '.')) : NaN;
+    const value = /^\d{1,10}(?:[.,]\d{1,2})?$/.test(text.trim()) ? Number(text.trim().replace(',', '.')) : NaN;
     if (!Number.isFinite(value) || value < 0 || (definition && value > definition.max)) throw new Error(`Captura un límite de valor válido${definition ? ` en ${definition.unit}` : ''}.`);
     return String(value);
   };

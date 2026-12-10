@@ -30,8 +30,8 @@ function canonicalProfessionalScope(scope: ProfileScope, ownerName: string): Pro
 }
 
 export function captureProfile(state: AppState, kind: string): ProfileScope {
-  const { profile, appointments, policies, claims, records, medications, messages, favorites, aiSubscription, medicationCare, pharmacy } = state;
-  const scope = { profile, appointments, policies, claims, records, medications, messages, favorites, aiSubscription, medicationCare, pharmacy, kind };
+  const { profile, appointments, policies, claims, records, medications, messages, favorites, aiSubscription, medicationCare, pharmacy, linkedHealthDevices, heartRateSource, parameterSources, integralServiceRequests } = state;
+  const scope = { profile, appointments, policies, claims, records, medications, messages, favorites, aiSubscription, medicationCare, pharmacy, linkedHealthDevices, heartRateSource, parameterSources, integralServiceRequests, kind };
   return kind === professionalKind
     ? canonicalProfessionalScope({ ...scope, professional: state.family?.profiles[profile.id]?.professional }, accountOwner(state).name)
     : scope;
@@ -50,7 +50,7 @@ function activateScope(state: AppState, profiles: Record<string, ProfileScope>, 
   if (id === ownerId && destination.kind === professionalKind) throw new Error('El titular debe conservar su perfil general.');
   if (destination.profile.id !== id) throw new Error('Revisa el identificador del perfil guardado.');
   profiles[id] = destination;
-  return { ...state, profile: destination.profile, appointments: destination.appointments, policies: destination.policies, claims: destination.claims, records: destination.records, medications: destination.medications, messages: destination.messages, favorites: destination.favorites, aiSubscription: destination.aiSubscription, medicationCare: destination.medicationCare, pharmacy: destination.pharmacy, family: { ownerId, profiles } };
+  return { ...state, profile: destination.profile, appointments: destination.appointments, policies: destination.policies, claims: destination.claims, records: destination.records, medications: destination.medications, messages: destination.messages, favorites: destination.favorites, aiSubscription: destination.aiSubscription, medicationCare: destination.medicationCare, pharmacy: destination.pharmacy, linkedHealthDevices: destination.linkedHealthDevices, heartRateSource: destination.heartRateSource, parameterSources: destination.parameterSources, integralServiceRequests: destination.integralServiceRequests, family: { ownerId, profiles } };
 }
 
 export function switchProfile(state: AppState, target?: ManagedProfile): AppState {

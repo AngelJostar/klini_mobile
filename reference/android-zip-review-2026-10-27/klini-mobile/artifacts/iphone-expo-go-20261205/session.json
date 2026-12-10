@@ -1,0 +1,16 @@
+{
+  "createdAt": "2026-12-05T13:57:24.297Z",
+  "name": "Klini",
+  "sdkVersion": "58.0.0",
+  "expoURL": "exp://192.168.100.250:8103",
+  "manifestURL": "http://192.168.100.250:8103",
+  "iosBundleURL": "http://192.168.100.250:8103/node_modules/expo-router/entry.bundle?platform=ios&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.bytecode=1&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable",
+  "nativeBuild": false,
+  "physicalIPhoneVerified": false,
+  "localNetworkOnly": true,
+  "manifestStatus": 200,
+  "iosBundleStatus": 200,
+  "iosBundleBytes": 9763665,
+  "qrPath": "C:\\laragon\\www\\klini_mobile\\reference\\android-zip-review-2026-10-27\\klini-mobile\\artifacts\\iphone-expo-go-20261205\\klini-expo-go-iphone.png",
+  "sourceAppSHA256": "6233ee0c8e34e4067c563813faa7b98ea6f9c7da50d036a93576f177c6766a06"
+}

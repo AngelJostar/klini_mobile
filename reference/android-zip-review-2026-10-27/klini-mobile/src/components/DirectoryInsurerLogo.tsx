@@ -18,8 +18,21 @@ const logos: Record<DirectoryInsurerId, ImageSourcePropType> = {
   zurich: require('../../assets/insurers/zurich.png'),
 };
 
+const insurerKey = (name: string) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').replace(/[^a-z0-9]+/g, ' ').trim();
+
+export function resolveDirectoryInsurer(name: string) {
+  const key = insurerKey(name);
+  return directoryInsurers.find(item => insurerKey(item.name) === key || insurerKey(item.id) === key);
+}
+
+/** Resolve only an existing local logo for a recognized insurer name or catalog id. */
+export function directoryInsurerLogoSource(name: string): ImageSourcePropType | undefined {
+  const insurer = resolveDirectoryInsurer(name);
+  return insurer ? logos[insurer.id] : undefined;
+}
+
 export default function DirectoryInsurerLogo({ name }: { name: string }) {
-  const insurer = directoryInsurers.find(item => item.name === name);
+  const insurer = resolveDirectoryInsurer(name);
   return <View accessible={false} style={[s.tile, insurer?.id === 'banorte' && s.darkTile]}>
     {insurer ? <Image testID={`directory-insurer-logo-${insurer.id}`} accessible={false} source={logos[insurer.id]} resizeMode="contain" style={s.logo} /> : <Icon name="shield" size={23} color={colors.muted} />}
   </View>;

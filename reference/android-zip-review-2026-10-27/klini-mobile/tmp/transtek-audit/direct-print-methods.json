@@ -1,0 +1,212 @@
+[
+  {
+    "class": "com.lifesense.plugin.ble.data.bgm.BloodGlucose",
+    "calls": [
+      {
+        "method": "public com.lifesense.plugin.ble.data.bgm.BloodGlucose(byte[]);",
+        "call": "42: invokevirtual #143                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      },
+      {
+        "method": "public com.lifesense.plugin.ble.data.bgm.BloodGlucose(boolean, byte[]);",
+        "call": "191: invokevirtual #143                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      },
+      {
+        "method": "public com.lifesense.plugin.ble.data.bgm.BloodGlucose(boolean, byte[]);",
+        "call": "231: invokevirtual #143                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      },
+      {
+        "method": "public com.lifesense.plugin.ble.data.bgm.BloodGlucose(boolean, byte[]);",
+        "call": "324: invokevirtual #143                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.data.scale.BFConfigSetting",
+    "calls": [
+      {
+        "method": "private byte[] postContainData(boolean, boolean, boolean, int, byte[], int);",
+        "call": "90: invokevirtual #157                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.data.tracker.ATBurnCodeData",
+    "calls": [
+      {
+        "method": "public void parse(byte[]);",
+        "call": "50: invokevirtual #141                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      },
+      {
+        "method": "public void parse(byte[]);",
+        "call": "167: invokevirtual #141                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.data.tracker.ATExerciseData",
+    "calls": [
+      {
+        "method": "private void parseRunningData(byte[], int);",
+        "call": "284: invokevirtual #185                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      },
+      {
+        "method": "private void parseNewExerciseData(byte[]);",
+        "call": "567: invokevirtual #185                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.data.tracker.ATLoginInfo",
+    "calls": [
+      {
+        "method": "public void parse(byte[]);",
+        "call": "87: invokevirtual #89                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.data.tracker.ATStatisticalData",
+    "calls": [
+      {
+        "method": "public void parse(byte[]);",
+        "call": "168: invokevirtual #133                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.data.tracker.m6.ATCavoDataProfile",
+    "calls": [
+      {
+        "method": "public static com.lifesense.plugin.ble.data.tracker.ATSleepReportData mergeSleepData(java.util.List<com.lifesense.plugin.ble.data.tracker.ATSleepReportItem>, int);",
+        "call": "111: invokevirtual #637                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      },
+      {
+        "method": "public static com.lifesense.plugin.ble.data.tracker.ATSleepReportData mergeSleepData(java.util.List<com.lifesense.plugin.ble.data.tracker.ATSleepReportItem>, int);",
+        "call": "184: invokevirtual #637                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      },
+      {
+        "method": "public static com.lifesense.plugin.ble.data.tracker.ATSleepReportData mergeSleepData(java.util.List<com.lifesense.plugin.ble.data.tracker.ATSleepReportItem>, int);",
+        "call": "241: invokevirtual #637                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      },
+      {
+        "method": "public static com.lifesense.plugin.ble.data.tracker.ATSleepReportData mergeSleepData(java.util.List<com.lifesense.plugin.ble.data.tracker.ATSleepReportItem>, int);",
+        "call": "426: invokevirtual #637                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.data.tracker.m6.ATCavoSettingProfile",
+    "calls": [
+      {
+        "method": "public static com.lifesense.plugin.ble.data.tracker.setting.ATEventClockItem parseClockItem(byte[]);",
+        "call": "234: invokevirtual #642                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.data.tracker.m6.ATCavoSwitchSummary",
+    "calls": [
+      {
+        "method": "public void parse(byte[]);",
+        "call": "19: invokevirtual #92                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.data.tracker.setting.ATWeatherInfoSetting",
+    "calls": [
+      {
+        "method": "public byte[] formatLouisWeatherBytes();",
+        "call": "99: invokevirtual #208                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.device.proto.k",
+    "calls": [
+      {
+        "method": "protected void parseCharacteristicReadResults(java.util.UUID, java.util.UUID, byte[]);",
+        "call": "312: invokevirtual #407                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.utils.d",
+    "calls": [
+      {
+        "method": "public void b(java.lang.String, com.lifesense.plugin.ble.device.proto.g);",
+        "call": "27: invokevirtual #49                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.utils.e",
+    "calls": [
+      {
+        "method": "public static java.util.List b();",
+        "call": "38: invokevirtual #372                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      },
+      {
+        "method": "public static void d(java.lang.String, int, int, com.lifesense.plugin.ble.OnSyncingListener);",
+        "call": "246: invokevirtual #372                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      },
+      {
+        "method": "public static void d(java.lang.String, int, int, com.lifesense.plugin.ble.OnSyncingListener);",
+        "call": "361: invokevirtual #372                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      },
+      {
+        "method": "public static void e(java.lang.String, int, int, com.lifesense.plugin.ble.OnSyncingListener);",
+        "call": "135: invokevirtual #372                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      },
+      {
+        "method": "public static void f(java.lang.String, int, int, com.lifesense.plugin.ble.OnSyncingListener);",
+        "call": "246: invokevirtual #372                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "com.lifesense.plugin.ble.utils.g",
+    "calls": [
+      {
+        "method": "public static java.lang.String a(android.content.Context, java.lang.String);",
+        "call": "165: invokevirtual #119                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "e.h",
+    "calls": [
+      {
+        "method": "public e.h(byte[]);",
+        "call": "91: invokevirtual #85                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "l.e",
+    "calls": [
+      {
+        "method": "private void c(byte[]);",
+        "call": "695: invokevirtual #203                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "l.f",
+    "calls": [
+      {
+        "method": "public void a(byte[]);",
+        "call": "38: invokevirtual #173                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  {
+    "class": "n.d",
+    "calls": [
+      {
+        "method": "public void a(byte[]);",
+        "call": "186: invokevirtual #215                // Method java/io/PrintStream.println:(Ljava/lang/String;)V"
+      }
+    ]
+  }
+]

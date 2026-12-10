@@ -1,0 +1,1076 @@
+Compiled from "SourceFile"
+public class com.lifesense.plugin.ble.data.bgm.BloodGlucose extends com.lifesense.plugin.ble.data.IDeviceData {
+  public static final java.lang.String UNIT_MMOL;
+
+  public static final java.lang.String UNIT_MG;
+
+  public static final int BASE_TIME_ZONE;
+
+  private float value;
+
+  private java.lang.String unit;
+
+  private long utc;
+
+  private int status;
+
+  private int dataType;
+
+  private boolean historicalData;
+
+  private int flag;
+
+  private int remainingRecords;
+
+  private int bloodKetones;
+
+  private int uricAcid;
+
+  private int bloodLipids;
+
+  private int userIndex;
+
+  private int enzymes;
+
+  private int sampleCategory;
+
+  private int mealTag;
+
+  private int timeZone;
+
+  public com.lifesense.plugin.ble.data.bgm.BloodGlucose();
+    Code:
+       0: aload_0
+       1: invokespecial #40                 // Method com/lifesense/plugin/ble/data/IDeviceData."<init>":()V
+       4: return
+
+  public com.lifesense.plugin.ble.data.bgm.BloodGlucose(byte[], java.lang.String, boolean);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokespecial #40                 // Method com/lifesense/plugin/ble/data/IDeviceData."<init>":()V
+       5: ifnull        346
+       8: aload_1
+       9: arraylength
+      10: ifgt          16
+      13: goto          346
+      16: iload_3
+      17: aload_0
+      18: dup
+      19: aload_1
+      20: putfield      #48                 // Field com/lifesense/plugin/ble/data/IDeviceData.srcData:[B
+      23: aload_2
+      24: putfield      #50                 // Field unit:Ljava/lang/String;
+      27: ifeq          159
+      30: aload_1
+      31: arraylength
+      32: iconst_4
+      33: if_icmplt     159
+      36: aload_2
+      37: aload_0
+      38: aload_1
+      39: aload_0
+      40: iconst_0
+      41: putfield      #52                 // Field historicalData:Z
+      44: invokestatic  #58                 // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+      47: getstatic     #64                 // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+      50: invokevirtual #68                 // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      53: astore_1
+      54: invokestatic  #74                 // Method java/lang/System.currentTimeMillis:()J
+      57: ldc2_w        #75                 // long 1000l
+      60: ldiv
+      61: putfield      #78                 // Field utc:J
+      64: ifnull        102
+      67: ldc           #14                 // String mg/dL
+      69: aload_2
+      70: invokevirtual #82                 // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+      73: ifeq          102
+      76: aload_0
+      77: aload_1
+      78: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+      81: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      84: bipush        100
+      86: imul
+      87: aload_1
+      88: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+      91: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      94: iadd
+      95: i2f
+      96: putfield      #94                 // Field value:F
+      99: goto          136
+     102: aload_0
+     103: aload_1
+     104: aload_0
+     105: ldc           #11                 // String mmol/L
+     107: putfield      #50                 // Field unit:Ljava/lang/String;
+     110: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     113: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     116: bipush        100
+     118: imul
+     119: aload_1
+     120: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     123: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     126: iadd
+     127: i2d
+     128: ldc2_w        #95                 // double 0.1d
+     131: dmul
+     132: d2f
+     133: putfield      #94                 // Field value:F
+     136: aload_0
+     137: aload_1
+     138: aload_0
+     139: aload_1
+     140: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     143: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     146: putfield      #98                 // Field status:I
+     149: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     152: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     155: putfield      #100                // Field dataType:I
+     158: return
+     159: aload_2
+     160: aload_0
+     161: dup
+     162: aload_1
+     163: aload_0
+     164: iconst_1
+     165: putfield      #52                 // Field historicalData:Z
+     168: invokestatic  #58                 // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+     171: getstatic     #64                 // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+     174: invokevirtual #68                 // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+     177: dup
+     178: astore_1
+     179: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     182: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     185: sipush        2000
+     188: iadd
+     189: aload_1
+     190: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     193: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     196: aload_1
+     197: dup
+     198: dup
+     199: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     202: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     205: istore_3
+     206: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     209: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     212: istore        4
+     214: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     217: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     220: istore        5
+     222: iload_3
+     223: iload         4
+     225: iload         5
+     227: invokestatic  #106                // Method com/lifesense/plugin/ble/data/other/CurrentTime.formatTime:(IIIII)J
+     230: dup2
+     231: lstore        4
+     233: putfield      #78                 // Field utc:J
+     236: lload         4
+     238: invokestatic  #110                // Method com/lifesense/plugin/ble/data/IDeviceData.formatUtc:(J)Ljava/lang/String;
+     241: putfield      #113                // Field com/lifesense/plugin/ble/data/IDeviceData.measureTime:Ljava/lang/String;
+     244: ifnull        282
+     247: ldc           #14                 // String mg/dL
+     249: aload_2
+     250: invokevirtual #82                 // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     253: ifeq          282
+     256: aload_0
+     257: aload_1
+     258: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     261: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     264: bipush        100
+     266: imul
+     267: aload_1
+     268: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     271: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     274: iadd
+     275: i2f
+     276: putfield      #94                 // Field value:F
+     279: goto          316
+     282: aload_0
+     283: aload_1
+     284: aload_0
+     285: ldc           #11                 // String mmol/L
+     287: putfield      #50                 // Field unit:Ljava/lang/String;
+     290: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     293: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     296: bipush        100
+     298: imul
+     299: aload_1
+     300: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     303: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     306: iadd
+     307: i2d
+     308: ldc2_w        #95                 // double 0.1d
+     311: dmul
+     312: d2f
+     313: putfield      #94                 // Field value:F
+     316: aload_0
+     317: aload_1
+     318: aload_0
+     319: dup
+     320: aload_1
+     321: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     324: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     327: dup
+     328: istore_0
+     329: putfield      #98                 // Field status:I
+     332: iload_0
+     333: putfield      #115                // Field mealTag:I
+     336: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     339: invokestatic  #92                 // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     342: putfield      #100                // Field dataType:I
+     345: return
+     346: return
+
+  public com.lifesense.plugin.ble.data.bgm.BloodGlucose(byte[]);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokespecial #40                 // Method com/lifesense/plugin/ble/data/IDeviceData."<init>":()V
+       5: ifnull        555
+       8: aload_1
+       9: arraylength
+      10: ifne          16
+      13: goto          555
+      16: aload_1
+      17: getstatic     #120                // Field java/lang/System.err:Ljava/io/PrintStream;
+      20: new           #122                // class java/lang/StringBuilder
+      23: dup
+      24: invokespecial #123                // Method java/lang/StringBuilder."<init>":()V
+      27: ldc           #125                // String bg.Data >>
+      29: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      32: aload_1
+      33: invokestatic  #133                // Method com/lifesense/plugin/ble/utils/a.d:([B)Ljava/lang/String;
+      36: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      39: invokevirtual #137                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      42: invokevirtual #143                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      45: aload_0
+      46: aload_1
+      47: putfield      #48                 // Field com/lifesense/plugin/ble/data/IDeviceData.srcData:[B
+      50: invokestatic  #58                 // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+      53: getstatic     #64                 // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+      56: invokevirtual #68                 // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      59: dup
+      60: astore_1
+      61: invokevirtual #147                // Method java/nio/ByteBuffer.getShort:()S
+      64: aload_0
+      65: swap
+      66: invokevirtual #151                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(S)I
+      69: dup
+      70: istore_2
+      71: aload_0
+      72: iload_2
+      73: putfield      #153                // Field flag:I
+      76: iconst_1
+      77: iand
+      78: iconst_1
+      79: if_icmpne     91
+      82: ldc           #11                 // String mmol/L
+      84: astore_3
+      85: goto          96
+      88: goto          552
+      91: ldc           #14                 // String mg/dL
+      93: goto          84
+      96: iload_2
+      97: aload_0
+      98: aload_3
+      99: putfield      #50                 // Field unit:Ljava/lang/String;
+     102: iconst_1
+     103: ishr
+     104: iconst_1
+     105: iand
+     106: iconst_1
+     107: if_icmpne     115
+     110: iconst_1
+     111: istore_3
+     112: goto          117
+     115: iconst_0
+     116: istore_3
+     117: iload_2
+     118: iconst_2
+     119: ishr
+     120: iconst_1
+     121: iand
+     122: iconst_1
+     123: if_icmpne     132
+     126: iconst_1
+     127: istore        4
+     129: goto          135
+     132: iconst_0
+     133: istore        4
+     135: iload_2
+     136: iconst_3
+     137: ishr
+     138: iconst_1
+     139: iand
+     140: iconst_1
+     141: if_icmpne     150
+     144: iconst_1
+     145: istore        5
+     147: goto          153
+     150: iconst_0
+     151: istore        5
+     153: iload_2
+     154: iconst_4
+     155: ishr
+     156: iconst_1
+     157: iand
+     158: iconst_1
+     159: if_icmpne     168
+     162: iconst_1
+     163: istore        6
+     165: goto          171
+     168: iconst_0
+     169: istore        6
+     171: iload_2
+     172: iconst_5
+     173: ishr
+     174: iconst_1
+     175: iand
+     176: iconst_1
+     177: if_icmpne     186
+     180: iconst_1
+     181: istore        7
+     183: goto          189
+     186: iconst_0
+     187: istore        7
+     189: iload_2
+     190: bipush        6
+     192: ishr
+     193: iconst_1
+     194: iand
+     195: iconst_1
+     196: if_icmpne     205
+     199: iconst_1
+     200: istore        8
+     202: goto          208
+     205: iconst_0
+     206: istore        8
+     208: iload_2
+     209: bipush        7
+     211: ishr
+     212: iconst_1
+     213: iand
+     214: iconst_1
+     215: if_icmpne     224
+     218: iconst_1
+     219: istore        9
+     221: goto          227
+     224: iconst_0
+     225: istore        9
+     227: iload_2
+     228: bipush        8
+     230: ishr
+     231: iconst_1
+     232: iand
+     233: iconst_1
+     234: if_icmpne     243
+     237: iconst_1
+     238: istore        10
+     240: goto          246
+     243: iconst_0
+     244: istore        10
+     246: iload_2
+     247: bipush        9
+     249: ishr
+     250: iconst_1
+     251: iand
+     252: iconst_1
+     253: if_icmpne     262
+     256: iconst_1
+     257: istore        11
+     259: goto          265
+     262: iconst_0
+     263: istore        11
+     265: iload_2
+     266: bipush        10
+     268: ishr
+     269: iconst_1
+     270: iand
+     271: iconst_1
+     272: if_icmpne     280
+     275: iconst_1
+     276: istore_2
+     277: goto          282
+     280: iconst_0
+     281: istore_2
+     282: iload_3
+     283: aload_1
+     284: invokevirtual #147                // Method java/nio/ByteBuffer.getShort:()S
+     287: aload_0
+     288: swap
+     289: invokevirtual #151                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(S)I
+     292: aload_0
+     293: swap
+     294: putfield      #157                // Field remainingRecords:I
+     297: ifeq          342
+     300: aload_1
+     301: invokevirtual #147                // Method java/nio/ByteBuffer.getShort:()S
+     304: aload_0
+     305: swap
+     306: invokevirtual #151                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(S)I
+     309: i2f
+     310: aload_0
+     311: swap
+     312: putfield      #94                 // Field value:F
+     315: ldc           #11                 // String mmol/L
+     317: aload_0
+     318: getfield      #50                 // Field unit:Ljava/lang/String;
+     321: invokevirtual #82                 // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     324: ifeq          342
+     327: aload_0
+     328: getfield      #94                 // Field value:F
+     331: f2d
+     332: ldc2_w        #95                 // double 0.1d
+     335: dmul
+     336: d2f
+     337: aload_0
+     338: swap
+     339: putfield      #94                 // Field value:F
+     342: iload         4
+     344: ifeq          361
+     347: aload_1
+     348: invokevirtual #147                // Method java/nio/ByteBuffer.getShort:()S
+     351: aload_0
+     352: swap
+     353: invokevirtual #151                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(S)I
+     356: aload_0
+     357: swap
+     358: putfield      #159                // Field bloodKetones:I
+     361: iload         5
+     363: ifeq          380
+     366: aload_1
+     367: invokevirtual #147                // Method java/nio/ByteBuffer.getShort:()S
+     370: aload_0
+     371: swap
+     372: invokevirtual #151                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(S)I
+     375: aload_0
+     376: swap
+     377: putfield      #161                // Field uricAcid:I
+     380: iload         6
+     382: ifeq          399
+     385: aload_1
+     386: invokevirtual #147                // Method java/nio/ByteBuffer.getShort:()S
+     389: aload_0
+     390: swap
+     391: invokevirtual #151                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(S)I
+     394: aload_0
+     395: swap
+     396: putfield      #163                // Field bloodLipids:I
+     399: iload         7
+     401: ifeq          418
+     404: aload_1
+     405: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     408: aload_0
+     409: swap
+     410: invokevirtual #165                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(B)I
+     413: aload_0
+     414: swap
+     415: putfield      #167                // Field userIndex:I
+     418: iload         8
+     420: ifeq          437
+     423: aload_1
+     424: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     427: aload_0
+     428: swap
+     429: invokevirtual #165                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(B)I
+     432: aload_0
+     433: swap
+     434: putfield      #169                // Field enzymes:I
+     437: iload         9
+     439: ifeq          456
+     442: aload_1
+     443: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     446: aload_0
+     447: swap
+     448: invokevirtual #165                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(B)I
+     451: aload_0
+     452: swap
+     453: putfield      #171                // Field sampleCategory:I
+     456: iload         10
+     458: ifeq          475
+     461: aload_1
+     462: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     465: aload_0
+     466: swap
+     467: invokevirtual #165                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(B)I
+     470: aload_0
+     471: swap
+     472: putfield      #115                // Field mealTag:I
+     475: iload         11
+     477: ifeq          503
+     480: aload_1
+     481: invokevirtual #175                // Method java/nio/ByteBuffer.getInt:()I
+     484: invokestatic  #178                // Method com/lifesense/plugin/ble/utils/a.d:(I)J
+     487: lstore_3
+     488: aload_0
+     489: lload_3
+     490: putfield      #78                 // Field utc:J
+     493: aload_0
+     494: lload_3
+     495: invokevirtual #181                // Method com/lifesense/plugin/ble/data/IDeviceData.formatUtcTime:(J)Ljava/lang/String;
+     498: aload_0
+     499: swap
+     500: putfield      #113                // Field com/lifesense/plugin/ble/data/IDeviceData.measureTime:Ljava/lang/String;
+     503: iload_2
+     504: ifeq          555
+     507: aload_1
+     508: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     511: aload_0
+     512: swap
+     513: invokevirtual #165                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(B)I
+     516: istore_1
+     517: aload_0
+     518: iload_1
+     519: putfield      #183                // Field timeZone:I
+     522: aload_0
+     523: getfield      #78                 // Field utc:J
+     526: lstore_2
+     527: aload_0
+     528: lload_2
+     529: iload_1
+     530: invokespecial #187                // Method resetUtc:(JI)J
+     533: lstore_2
+     534: ldc           #189                // String UTC
+     536: invokestatic  #195                // Method java/util/TimeZone.getTimeZone:(Ljava/lang/String;)Ljava/util/TimeZone;
+     539: astore_1
+     540: aload_0
+     541: lload_2
+     542: aload_1
+     543: invokevirtual #198                // Method com/lifesense/plugin/ble/data/IDeviceData.formatUtcTime:(JLjava/util/TimeZone;)Ljava/lang/String;
+     546: aload_0
+     547: swap
+     548: putfield      #113                // Field com/lifesense/plugin/ble/data/IDeviceData.measureTime:Ljava/lang/String;
+     551: return
+     552: invokevirtual #203                // Method java/lang/Throwable.printStackTrace:()V
+     555: return
+    Exception table:
+       from    to  target type
+          16    59    88   Class java/lang/Exception
+          61    69    88   Class java/lang/Exception
+          71    76    88   Class java/lang/Exception
+          82    84    88   Class java/lang/Exception
+          91   102    88   Class java/lang/Exception
+         282   297    88   Class java/lang/Exception
+         300   309    88   Class java/lang/Exception
+         310   324    88   Class java/lang/Exception
+         327   331    88   Class java/lang/Exception
+         337   342    88   Class java/lang/Exception
+         347   361    88   Class java/lang/Exception
+         366   380    88   Class java/lang/Exception
+         385   399    88   Class java/lang/Exception
+         404   418    88   Class java/lang/Exception
+         423   437    88   Class java/lang/Exception
+         442   456    88   Class java/lang/Exception
+         461   475    88   Class java/lang/Exception
+         480   487    88   Class java/lang/Exception
+         488   503    88   Class java/lang/Exception
+         507   516    88   Class java/lang/Exception
+         517   526    88   Class java/lang/Exception
+         527   533    88   Class java/lang/Exception
+         534   539    88   Class java/lang/Exception
+         540   552    88   Class java/lang/Exception
+
+  private long resetUtc(long, int);
+    Code:
+       0: iload_3
+       1: bipush        48
+       3: if_icmplt     18
+       6: lload_1
+       7: iload_3
+       8: bipush        48
+      10: isub
+      11: sipush        900
+      14: imul
+      15: i2l
+      16: ladd
+      17: lreturn
+      18: lload_1
+      19: bipush        48
+      21: iload_3
+      22: isub
+      23: sipush        900
+      26: imul
+      27: i2l
+      28: lsub
+      29: lreturn
+
+  public com.lifesense.plugin.ble.data.bgm.BloodGlucose(boolean, byte[]);
+    Code:
+       0: aload_2
+       1: aload_0
+       2: invokespecial #40                 // Method com/lifesense/plugin/ble/data/IDeviceData."<init>":()V
+       5: ifnull        328
+       8: aload_2
+       9: arraylength
+      10: ifne          16
+      13: goto          328
+      16: aload_0
+      17: aload_2
+      18: invokestatic  #58                 // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+      21: getstatic     #207                // Field java/nio/ByteOrder.LITTLE_ENDIAN:Ljava/nio/ByteOrder;
+      24: invokevirtual #68                 // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      27: dup
+      28: astore_1
+      29: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+      32: invokevirtual #165                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(B)I
+      35: dup
+      36: istore_2
+      37: iconst_1
+      38: iand
+      39: ifeq          47
+      42: iconst_1
+      43: istore_3
+      44: goto          49
+      47: iconst_0
+      48: istore_3
+      49: iload_2
+      50: iconst_2
+      51: iand
+      52: ifeq          61
+      55: iconst_1
+      56: istore        4
+      58: goto          64
+      61: iconst_0
+      62: istore        4
+      64: iload_2
+      65: iconst_4
+      66: iand
+      67: ifeq          76
+      70: iconst_1
+      71: istore        5
+      73: goto          79
+      76: iconst_0
+      77: istore        5
+      79: iload_2
+      80: bipush        8
+      82: iand
+      83: ifeq          91
+      86: iconst_1
+      87: istore_2
+      88: goto          93
+      91: iconst_0
+      92: istore_2
+      93: iload_3
+      94: aload_0
+      95: dup
+      96: dup
+      97: aload_1
+      98: aload_0
+      99: aload_1
+     100: invokevirtual #147                // Method java/nio/ByteBuffer.getShort:()S
+     103: invokevirtual #151                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(S)I
+     106: pop
+     107: bipush        7
+     109: newarray       byte
+     111: dup
+     112: astore_3
+     113: iconst_0
+     114: bipush        7
+     116: invokevirtual #210                // Method java/nio/ByteBuffer.get:([BII)Ljava/nio/ByteBuffer;
+     119: pop
+     120: new           #102                // class com/lifesense/plugin/ble/data/other/CurrentTime
+     123: dup
+     124: aload_3
+     125: invokespecial #212                // Method com/lifesense/plugin/ble/data/other/CurrentTime."<init>":([B)V
+     128: invokevirtual #215                // Method com/lifesense/plugin/ble/data/other/CurrentTime.getUtc:()J
+     131: dup2
+     132: lstore        6
+     134: putfield      #78                 // Field utc:J
+     137: lload         6
+     139: invokevirtual #181                // Method com/lifesense/plugin/ble/data/IDeviceData.formatUtcTime:(J)Ljava/lang/String;
+     142: putfield      #113                // Field com/lifesense/plugin/ble/data/IDeviceData.measureTime:Ljava/lang/String;
+     145: ifeq          194
+     148: aload_0
+     149: aload_1
+     150: invokevirtual #147                // Method java/nio/ByteBuffer.getShort:()S
+     153: invokevirtual #151                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(S)I
+     156: istore_3
+     157: getstatic     #120                // Field java/lang/System.err:Ljava/io/PrintStream;
+     160: new           #122                // class java/lang/StringBuilder
+     163: dup
+     164: invokespecial #123                // Method java/lang/StringBuilder."<init>":()V
+     167: ldc           #217                // String offset >>
+     169: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     172: iload_3
+     173: invokevirtual #220                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     176: ldc           #222                // String ; utc >>
+     178: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     181: aload_0
+     182: getfield      #78                 // Field utc:J
+     185: invokevirtual #225                // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+     188: invokevirtual #137                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     191: invokevirtual #143                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     194: iload         4
+     196: ifeq          289
+     199: iload         5
+     201: aload_0
+     202: dup
+     203: aload_1
+     204: aload_0
+     205: aload_1
+     206: getstatic     #120                // Field java/lang/System.err:Ljava/io/PrintStream;
+     209: new           #122                // class java/lang/StringBuilder
+     212: dup
+     213: invokespecial #123                // Method java/lang/StringBuilder."<init>":()V
+     216: ldc           #227                // String post start >>
+     218: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     221: aload_1
+     222: invokevirtual #232                // Method java/nio/Buffer.position:()I
+     225: invokevirtual #220                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     228: invokevirtual #137                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     231: invokevirtual #143                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     234: iconst_2
+     235: newarray       byte
+     237: dup
+     238: astore_3
+     239: iconst_0
+     240: iconst_2
+     241: invokevirtual #210                // Method java/nio/ByteBuffer.get:([BII)Ljava/nio/ByteBuffer;
+     244: pop
+     245: aload_3
+     246: invokestatic  #238                // Method o/f.l:([B)F
+     249: putfield      #94                 // Field value:F
+     252: invokevirtual #86                 // Method java/nio/ByteBuffer.get:()B
+     255: invokevirtual #165                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(B)I
+     258: istore_3
+     259: ldc           #240                // String kg/l
+     261: putfield      #50                 // Field unit:Ljava/lang/String;
+     264: ifeq          284
+     267: aload_0
+     268: dup
+     269: dup
+     270: ldc           #11                 // String mmol/L
+     272: putfield      #50                 // Field unit:Ljava/lang/String;
+     275: getfield      #94                 // Field value:F
+     278: ldc           #241                // float 1000.0f
+     280: fmul
+     281: putfield      #94                 // Field value:F
+     284: aload_0
+     285: iload_3
+     286: putfield      #100                // Field dataType:I
+     289: iload_2
+     290: ifeq          328
+     293: aload_0
+     294: aload_1
+     295: invokevirtual #147                // Method java/nio/ByteBuffer.getShort:()S
+     298: invokevirtual #151                // Method com/lifesense/plugin/ble/data/IDeviceData.toUnsignedInt:(S)I
+     301: istore_0
+     302: getstatic     #120                // Field java/lang/System.err:Ljava/io/PrintStream;
+     305: new           #122                // class java/lang/StringBuilder
+     308: dup
+     309: invokespecial #123                // Method java/lang/StringBuilder."<init>":()V
+     312: ldc           #243                // String status >>
+     314: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     317: iload_0
+     318: invokevirtual #220                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     321: invokevirtual #137                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     324: invokevirtual #143                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     327: return
+     328: return
+
+  public int getTimeZone();
+    Code:
+       0: aload_0
+       1: getfield      #183                // Field timeZone:I
+       4: ireturn
+
+  public void setTimeZone(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #183                // Field timeZone:I
+       5: return
+
+  public boolean isHistoricalData();
+    Code:
+       0: aload_0
+       1: getfield      #52                 // Field historicalData:Z
+       4: ireturn
+
+  public void setHistoricalData(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #52                 // Field historicalData:Z
+       5: return
+
+  public int getStatus();
+    Code:
+       0: aload_0
+       1: getfield      #98                 // Field status:I
+       4: ireturn
+
+  public void setStatus(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #98                 // Field status:I
+       5: return
+
+  public int getDataType();
+    Code:
+       0: aload_0
+       1: getfield      #100                // Field dataType:I
+       4: ireturn
+
+  public void setDataType(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #100                // Field dataType:I
+       5: return
+
+  public float getValue();
+    Code:
+       0: aload_0
+       1: getfield      #94                 // Field value:F
+       4: freturn
+
+  public void setValue(float);
+    Code:
+       0: aload_0
+       1: fload_1
+       2: putfield      #94                 // Field value:F
+       5: return
+
+  public java.lang.String getUnit();
+    Code:
+       0: aload_0
+       1: getfield      #50                 // Field unit:Ljava/lang/String;
+       4: areturn
+
+  public void setUnit(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #50                 // Field unit:Ljava/lang/String;
+       5: return
+
+  public long getUtc();
+    Code:
+       0: aload_0
+       1: getfield      #78                 // Field utc:J
+       4: lreturn
+
+  public void setUtc(long);
+    Code:
+       0: aload_0
+       1: lload_1
+       2: putfield      #78                 // Field utc:J
+       5: return
+
+  public int getFlag();
+    Code:
+       0: aload_0
+       1: getfield      #153                // Field flag:I
+       4: ireturn
+
+  public void setFlag(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #153                // Field flag:I
+       5: return
+
+  public int getRemainingRecords();
+    Code:
+       0: aload_0
+       1: getfield      #157                // Field remainingRecords:I
+       4: ireturn
+
+  public void setRemainingRecords(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #157                // Field remainingRecords:I
+       5: return
+
+  public int getBloodKetones();
+    Code:
+       0: aload_0
+       1: getfield      #159                // Field bloodKetones:I
+       4: ireturn
+
+  public void setBloodKetones(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #159                // Field bloodKetones:I
+       5: return
+
+  public int getUricAcid();
+    Code:
+       0: aload_0
+       1: getfield      #161                // Field uricAcid:I
+       4: ireturn
+
+  public void setUricAcid(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #161                // Field uricAcid:I
+       5: return
+
+  public int getBloodLipids();
+    Code:
+       0: aload_0
+       1: getfield      #163                // Field bloodLipids:I
+       4: ireturn
+
+  public void setBloodLipids(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #163                // Field bloodLipids:I
+       5: return
+
+  public int getUserIndex();
+    Code:
+       0: aload_0
+       1: getfield      #167                // Field userIndex:I
+       4: ireturn
+
+  public void setUserIndex(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #167                // Field userIndex:I
+       5: return
+
+  public int getEnzymes();
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field enzymes:I
+       4: ireturn
+
+  public void setEnzymes(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #169                // Field enzymes:I
+       5: return
+
+  public int getSampleCategory();
+    Code:
+       0: aload_0
+       1: getfield      #171                // Field sampleCategory:I
+       4: ireturn
+
+  public void setSampleCategory(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #171                // Field sampleCategory:I
+       5: return
+
+  public int getMealTag();
+    Code:
+       0: aload_0
+       1: getfield      #115                // Field mealTag:I
+       4: ireturn
+
+  public void setMealTag(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #115                // Field mealTag:I
+       5: return
+
+  public java.lang.String toString();
+    Code:
+       0: new           #122                // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #123                // Method java/lang/StringBuilder."<init>":()V
+       7: ldc_w         #281                // String BloodGlucose{, value=
+      10: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      13: aload_0
+      14: getfield      #94                 // Field value:F
+      17: invokevirtual #284                // Method java/lang/StringBuilder.append:(F)Ljava/lang/StringBuilder;
+      20: ldc_w         #286                // String , unit=\'
+      23: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      26: aload_0
+      27: getfield      #50                 // Field unit:Ljava/lang/String;
+      30: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      33: bipush        39
+      35: invokevirtual #289                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+      38: ldc_w         #291                // String , utc=
+      41: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      44: aload_0
+      45: getfield      #78                 // Field utc:J
+      48: invokevirtual #225                // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+      51: ldc_w         #293                // String , status=
+      54: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      57: aload_0
+      58: getfield      #98                 // Field status:I
+      61: invokevirtual #220                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      64: ldc_w         #295                // String , dataType=
+      67: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      70: aload_0
+      71: getfield      #100                // Field dataType:I
+      74: invokevirtual #220                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      77: ldc_w         #297                // String , historicalData=
+      80: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      83: aload_0
+      84: getfield      #52                 // Field historicalData:Z
+      87: invokevirtual #300                // Method java/lang/StringBuilder.append:(Z)Ljava/lang/StringBuilder;
+      90: ldc_w         #302                // String , flag=
+      93: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      96: aload_0
+      97: getfield      #153                // Field flag:I
+     100: invokevirtual #220                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     103: ldc_w         #304                // String , remainingRecords=
+     106: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     109: aload_0
+     110: getfield      #157                // Field remainingRecords:I
+     113: invokevirtual #220                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     116: ldc_w         #306                // String , bloodKetones=
+     119: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     122: aload_0
+     123: getfield      #159                // Field bloodKetones:I
+     126: invokevirtual #220                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     129: ldc_w         #308                // String , uricAcid=
+     132: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     135: aload_0
+     136: getfield      #161                // Field uricAcid:I
+     139: invokevirtual #220                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     142: ldc_w         #310                // String , bloodLipids=
+     145: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     148: aload_0
+     149: getfield      #163                // Field bloodLipids:I
+     152: invokevirtual #220                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     155: ldc_w         #312                // String , userIndex=
+     158: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     161: aload_0
+     162: getfield      #167                // Field userIndex:I
+     165: invokevirtual #220                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     168: ldc_w         #314                // String , enzymes=
+     171: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     174: aload_0
+     175: getfield      #169                // Field enzymes:I
+     178: invokevirtual #220                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     181: ldc_w         #316                // String , sampleCategory=
+     184: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     187: aload_0
+     188: getfield      #171                // Field sampleCategory:I
+     191: invokevirtual #220                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     194: ldc_w         #318                // String , mealTag=
+     197: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     200: aload_0
+     201: getfield      #115                // Field mealTag:I
+     204: invokevirtual #220                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     207: ldc_w         #320                // String , measureTime=
+     210: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     213: aload_0
+     214: getfield      #113                // Field com/lifesense/plugin/ble/data/IDeviceData.measureTime:Ljava/lang/String;
+     217: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     220: ldc_w         #322                // String , timeZone=
+     223: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     226: aload_0
+     227: getfield      #183                // Field timeZone:I
+     230: invokevirtual #220                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     233: bipush        125
+     235: invokevirtual #289                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+     238: invokevirtual #137                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     241: areturn
+}

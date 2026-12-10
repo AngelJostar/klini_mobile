@@ -1,0 +1,884 @@
+{
+  "archive": "JCVital V8 Smart Bracelet_Native Android SDK_version2.0_20260604.zip",
+  "archiveBytes": 67813954,
+  "archiveSha256": "bcbe4aad0d50b2f0cb6eac1274520724075aa2738f1bfe3f4b54201ec9539c0a",
+  "extractedFiles": 174,
+  "files": [
+    {
+      "path": "about_ble.doc",
+      "length": 261120,
+      "sha256": "31c91fd0efc080061e816b5359d3db83926255a7f2278845ebb3b8b7e9ba1559"
+    },
+    {
+      "path": "sleep.txt",
+      "length": 2137,
+      "sha256": "62fd27a6414b617023cd7349376ff196df57a59d7c9ab322f06822e2041b21d5"
+    },
+    {
+      "path": "v8_kotlion/app/libs/v8sdk2.0.jar",
+      "length": 68035,
+      "sha256": "10b47975e72cb1d7294cd1552054d83e49f76b83c1e36c74f086d264327c44d2"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/AndroidManifest.xml",
+      "length": 5290,
+      "sha256": "3007cbdeb35fc379cfc251df2cc737532b8f310c982494b736e9ddb42786b578"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/MainActivity.kt",
+      "length": 10207,
+      "sha256": "933c6ed467664120d8cd4a1cffdd780560bf9346f9f7a043f9a585f885c10a20"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/adapter/ActivityModeAdapter.java",
+      "length": 1929,
+      "sha256": "9f0bb1f560e6f1e76d9665b52aeea1f02d81a6ec23c53c3f7ddc61b64690bb9f"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/adapter/ActivityModeDataAdapter.java",
+      "length": 2843,
+      "sha256": "27c3a0570e89297de0d93d2b7260bacf579cc536164c6d2ba7eecae3470f7ba0"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/adapter/ClockAdapter.java",
+      "length": 4264,
+      "sha256": "d9b5f90120a67516ff362ea0b113ad6ee080f280b937a19632e8c9de3284b97b"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/adapter/ClockWeekAdapter.java",
+      "length": 1967,
+      "sha256": "502f960f76d4fad77c90899b43c08fb9e4babfe3827e479d8eb93257841154ec"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/adapter/DetailDataAdapter.java",
+      "length": 5453,
+      "sha256": "366d4bb7124fc1ef20b1d55c5074d3a89c3726ec76a15da464bde64d968557b5"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/adapter/GpsDataAdapter.java",
+      "length": 1716,
+      "sha256": "73e0e2d98209c05d92a27b4bd3c401bbd27d259e78c9f6cdd81f526e2b17e4b6"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/adapter/HeartRateDataAdapter.java",
+      "length": 5014,
+      "sha256": "d7e1677ce05ef09beaa91ddfb854065b05e3c96a6b5c1b178ce8bef601627548"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/adapter/HrvDataAdapter.java",
+      "length": 2974,
+      "sha256": "2374744818fd3a51770f454fd2dafe15bf03181247c4ea28919fd45a76410153"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/adapter/MainAdapter.java",
+      "length": 2182,
+      "sha256": "e95ec6669e385dc0848b8cd3ac9e143b2db65ef99a226ed0a5be378fe965573e"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/adapter/NotifyAdapter.java",
+      "length": 1952,
+      "sha256": "b6d86d7f196b14c12c0c073f6e542e76d981ef70a493bbefb3f4616df7fbc6ed"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/adapter/OxyAdapter.java",
+      "length": 1698,
+      "sha256": "1d330c363f48f194d9526c20090487d11635708b3707b520fd56e12424440c68"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/adapter/TempAdapter.java",
+      "length": 1695,
+      "sha256": "01284bd5e2e74af1254acf8e8bd6ce01153869feef9cd8dbafc9fe8864e12292"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/adapter/TotalDataAdapter.java",
+      "length": 2707,
+      "sha256": "10384a0eec7d4ec3bc4e2d904811ce2109782041f24aadc9f4c2727d01bbc1c6"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/base/BaseActivity.kt",
+      "length": 5143,
+      "sha256": "65dc35edb4c3460eba0fc6e1bf21c788b092d79935c4e002a47944d368fccc84"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/base/Myapp.kt",
+      "length": 362,
+      "sha256": "270a6f994bddd098a7462129f76a06faa7f2d9f026dda0c69648e136021ce826"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ble/BleConnectAndroid15.kt",
+      "length": 7906,
+      "sha256": "4db5793189524061bb1dcdc8860de816c3c7ba1260d9a452ca4f7be10c676e6b"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ble/BleData.kt",
+      "length": 165,
+      "sha256": "339982f4942f3c5296ce2d0a44c3a51f218d2143ee9aa310dcbd655549b52315"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ble/BleManager.kt",
+      "length": 4988,
+      "sha256": "89d12058c4987e15784dbb66422c779ca1b72ef5085a40bdf508fa8179530918"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ble/BleService.kt",
+      "length": 29083,
+      "sha256": "a9394ae82757eca090feb3ffe800199c0480eaef2d93e4bff6bdc903b53debdf"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ble/DevicesStatus.kt",
+      "length": 105,
+      "sha256": "c4072a3d830916f559d5aab2ab5161bf25c134adaa58f8ab7a70d0057debf4a5"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ble/ResolveData.kt",
+      "length": 9063,
+      "sha256": "daa98a56da783e936ec177888e6fd9274c3a0a826e08c2ef17bb5ddfc7168814"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ble/RxBus.kt",
+      "length": 920,
+      "sha256": "b377b952a0e14ecfa171533decb170048ae46c3ae75fe4738b1b0eb99a5f5bde"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/rxpermissions/Permission.java",
+      "length": 3479,
+      "sha256": "c81687e65121f490dd72a962abd3372b0ca5468594f7187d328fcf02fd1431ff"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/rxpermissions/PermissionsUtil.java",
+      "length": 11456,
+      "sha256": "76818e1af50df20b25b451d21a85fd5039a29b6c801c5728ed15da9907d490f3"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/rxpermissions/RxPermissions.java",
+      "length": 10327,
+      "sha256": "605b53c31fd37d06b5453420dc195905bff104c8c525b7b8d598a269ef5ec296"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/rxpermissions/RxPermissionsFragment.java",
+      "length": 4013,
+      "sha256": "1f71c34082fd3a15550b11c1080ec3863c665c8cdcf6b73dd13e77a33b12cd01"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/ActivityAlarmSetActivity.kt",
+      "length": 6305,
+      "sha256": "144cfa53e47339236610494b96bb6319e9fe4a1799956224a6dc22142a877ebf"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/ActivityDevicesNameActivity.kt",
+      "length": 1673,
+      "sha256": "b043b1b4d57189626c9ff19d1c5806af04ba080d26afc9398fbe41a3982fc8d1"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/ActivityModeActivity.kt",
+      "length": 5047,
+      "sha256": "2159748447bb483f8d58140fc480143e15b20a441b2745059a5796a501207f77"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/AddressActivity.kt",
+      "length": 1289,
+      "sha256": "fa9f4ba5a70b4787f03a1ce07d7f2d9c6fcd96b0ff58fa6acb9a60f76e387dae"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/AlarmListActivity.kt",
+      "length": 7274,
+      "sha256": "a2ad8513b6adcdffe8b07d98278895c7e0ca809af98a3c07df01cee885b647bc"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/AlarmSetActivity.kt",
+      "length": 5857,
+      "sha256": "4d91de155c79d6bebebea3e6ac3fd3d92ae8b0d765daff8fa5e8e326f202055d"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/AutoModeSetActivity.kt",
+      "length": 6882,
+      "sha256": "bbaedb36dd3434cc2ba5fda75af68d6a08c9149a25fc57b17cccffb06e0e2eaf"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/AutoTemperatureHistoryActivity.kt",
+      "length": 4010,
+      "sha256": "5e96b35b1e42cd658337436492f51543826b7e12bc9dc2d78fd7e5021120d663"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/Automatically_test_spo2_dataActivity.kt",
+      "length": 3295,
+      "sha256": "bd771d57d4ad69ddeb87e32fe86dd0e926e076cbc26c8cf04363695619eec084"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/BasicActivity.kt",
+      "length": 3747,
+      "sha256": "f219a6add52b3004973d590bc6bd67b215941401c7f33d0344c5211415310d96"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/Basic_parameters_of_equipmentActivity.kt",
+      "length": 2548,
+      "sha256": "38657f354ee71bee454312130f0f17ef55b3173f3734b26c16c9891d5adb961e"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/BatteryActivity.kt",
+      "length": 1266,
+      "sha256": "b481766b349248460c3a8e53cf409b7654adb4e0c5c3bf2df5bae5b0225a6452"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/BloodGlucoseActivity.kt",
+      "length": 5078,
+      "sha256": "7f615141b1885a8c52945606dfb645ef6c0ba55888f2cee941fa74eade67b2bd"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/DetailDataActivity.kt",
+      "length": 4168,
+      "sha256": "4ab760c562905d9437c582cd7fcc4b31c05ffb1a52add26d5cd210cc6b0b07a5"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/DetailSleepActivity.kt",
+      "length": 4174,
+      "sha256": "7c07e4d2eb355026d242d1c058ae2af383f648ac1ca11f85d256c14645c79924"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/DeviceScanActivity.java",
+      "length": 17946,
+      "sha256": "8921cf84197a3ab2b388f98526b99e6c898a2be098cab56e8518d21fd43e0333"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/ECGActivity.kt",
+      "length": 1716,
+      "sha256": "2b8499fc248a27fdd3a93b2e7ab908c0167b6ef58a26436e450866d5889843ca"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/ExerciseHistoryDataActivity.kt",
+      "length": 3894,
+      "sha256": "dd3692665daf246d58ffb1fcbe8adb1dde16e45df9bc6ba8bcd7843cdbc868fe"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/ExfactoryActivity.kt",
+      "length": 1879,
+      "sha256": "0765679be2dae2ea0d80d849714f413b903d550b9e7934381b3dbbbaa0904ab0"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/HeartRateInfoActivity.kt",
+      "length": 3929,
+      "sha256": "a30e41836d249643c1af3c41bf6c36523e4b8ecb2f2566d6928a96f6e8c2e470"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/HeartRateStaticInfoActivity.kt",
+      "length": 4103,
+      "sha256": "05ffaae6e647bb40b43ca1231b938de979750838e2f328b2c6e1c51b218c4059"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/HrvDataReadActivity.kt",
+      "length": 3594,
+      "sha256": "b3457c53b0045a10ee56251b74dc8ce7cfd539cdea65ecb49f22753ddc9e07f6"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/MCUActivity.kt",
+      "length": 1113,
+      "sha256": "2a32c1674198c78512fb4aa7dbdb7df784670bb266053b0ecfc8ad11d9f759c5"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/ObtainDetailedSleepdataActivity.kt",
+      "length": 3743,
+      "sha256": "2cfe3002bf122f3c4ebeaeadac319f4b721bf2f4e5f3cf246b40c2f5866107c0"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/OtaActivity.kt",
+      "length": 12867,
+      "sha256": "cfde7a203a4bba5048e925ad64b5afe37c3536a4e6eb2b18c30885c9596d2fa6"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/OtaInfoActivity.kt",
+      "length": 3913,
+      "sha256": "ea63b500c99242f5a3601685ce3652409814844c5a7b134b524abab32a4f5376"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/PPIDataActivity.kt",
+      "length": 3487,
+      "sha256": "904bb749d1755e9995a3ca451cfa3190d809bc9d399c70e5f5755633d3499d87"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/RealTimeStepCountingActivity.kt",
+      "length": 3993,
+      "sha256": "7e6bea8002de21971e030b626f3625d5f6703cb69896cd987a8d516ed1235999"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/RealTimeTemperatureActivity.kt",
+      "length": 1274,
+      "sha256": "35e5dae61a078fa405ea3249578acceb7d18fa860c04002a1529a641e4223b63"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/TimeActivity.kt",
+      "length": 2513,
+      "sha256": "fc61f2217f37be35e5a7e2d3cd542fb8bde678e7067cf10d96c5f867c82d09bc"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/TotalDataActivity.kt",
+      "length": 3640,
+      "sha256": "2d9eea4292a9e5a405afa6aa46f1753aeebc7ad9910d70badd56fbc7cc9accf9"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/ui/VersionActivity.kt",
+      "length": 1299,
+      "sha256": "bd7f3e8ae95432a38863bd2e70b2753cb1fc14bdff851a47c7d0dfc887fe50fc"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/utils/CsvUtils.java",
+      "length": 6810,
+      "sha256": "5b02052f9c6920ffd26d1a5aff3b530c09679e6e46c01556c48a6e9c7fb11496"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/utils/CustomCountDownTimer.java",
+      "length": 4385,
+      "sha256": "03db7d560ec734d31ab3dd8d53aff8eacc5e07aecbdfc9d114e0b8d230c2d16d"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/utils/SharedPreferenceUtils.java",
+      "length": 4076,
+      "sha256": "fec751af5f9e9aa723e7e31113b464c39809b943d08bb2d2326ea490c2af1b7f"
+    },
+    {
+      "path": "v8_kotlion/app/src/main/java/com/jstyle/testv8/utils/ZipUtils.java",
+      "length": 34299,
+      "sha256": "c1402d340c2a3c984fb3e8d7993bf31d003a97292ac0a677f4da5bc5ebbca26a"
+    },
+    {
+      "path": "v8test/app/build.gradle",
+      "length": 5236,
+      "sha256": "ffe3040b587d915ad2e93680e39a08e3c836d35d73629db2f15a9b6a9b46b7f2"
+    },
+    {
+      "path": "v8test/app/src/main/AndroidManifest.xml",
+      "length": 6775,
+      "sha256": "c216758e9cb8502c5c5bdd1cab04be83b921a395d0cd41a5c2deab6bf35674b5"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/Myapp.java",
+      "length": 588,
+      "sha256": "48a3a2969613874fc69d26404ac7982bc765bccc4e21cd8b24b9ba5995dedb67"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/Util/BleData.java",
+      "length": 606,
+      "sha256": "dbfbe94a7918f9fba824436156c097bcf1e8623d10ac1cd2b6a513e03a4e5bad"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/Util/ChartDataUtil.java",
+      "length": 12527,
+      "sha256": "1d63dbe2c4469af39d7c829e48b1b6ab884023cc1407c061ee8ee36e03ee37f3"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/Util/CsvUtils.java",
+      "length": 11943,
+      "sha256": "96ad8cec6a958118700a43701ebdc06e8068275138df61edb72e35a1afb457ec"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/Util/CustomCountDownTimer.java",
+      "length": 4386,
+      "sha256": "6a7d9e17a2cdf4cc12c3747b06769005e9fc4aa582d64ca27bc69e945c899c39"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/Util/DateUtil.java",
+      "length": 17427,
+      "sha256": "2dd2e4653046959f5bc19808ac5d5eefb9166289ad1c2f360d84b4a8032ce1cc"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/Util/EcgGraphicView.java",
+      "length": 6826,
+      "sha256": "ccff1e9759a70d4d5e422bda096de124182726d3bc9cbbbe62451797b8553d70"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/Util/PermissionsUtil.java",
+      "length": 9971,
+      "sha256": "1ee340398f2ffbf36b8a4040f2f94739bc87717e6c88253a0d7f5f3d8de49b65"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/Util/ResolveData.java",
+      "length": 9199,
+      "sha256": "4844991fba98939668fa5f30ef4edd9ba7545925b3a943a97432dd54ea88e39f"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/Util/RxBus.java",
+      "length": 1019,
+      "sha256": "d8bf414422697d59c96fff68de492aab54e6c5e3656d5317cbdd2ca6ba883da9"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/Util/SDUtil.java",
+      "length": 3339,
+      "sha256": "80b47128c20da8536e360d9d6bf176cda479edef5a84c7f94b5be9fcbc1b3efa"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/Util/SchedulersTransformer.java",
+      "length": 900,
+      "sha256": "dca25a7342681142517f2f858c1cedcb77f3f6384810392e58d4e0c7a399f7a4"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/Util/ScreenUtils.java",
+      "length": 3258,
+      "sha256": "fe5ac03eaa5d2bd901d9b7d3b1ab8545f8e0f6ffb6f5148c3ef0a5cff3b55353"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/Util/SharedPreferenceUtils.java",
+      "length": 4077,
+      "sha256": "b82de7fd2f1144a5bf50daeb86da1773027eab65cdc8ea7b06803ba46a55ee64"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/ActivityAlarmSetActivity.java",
+      "length": 7538,
+      "sha256": "60eed8c2bad79f59ef383c3d5e5fc793447965d6b5a37e727d38800f12771dec"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/ActivityDevicesNameActivity.java",
+      "length": 1998,
+      "sha256": "f21a13df3666991f4b391cebb03f9f6d3b43d7d104eaadb5b9483015e2844e03"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/ActivityModeActivity.java",
+      "length": 6045,
+      "sha256": "93616b011ce2d9d26a847c7acc312db780ced94ded8d97653fff67b8f6335fdf"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/AlarmListActivity.java",
+      "length": 7767,
+      "sha256": "c82454c5a5f24ea4a60c18bd554ca12bea55ee03b7df0af3aa4c8e2de2610545"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/AlarmSetActivity.java",
+      "length": 6322,
+      "sha256": "068a107fc762074b1f167e6a5a4283710f9b7fada6077a56bb9f51934055c26e"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/AutoModeSetActivity.java",
+      "length": 9412,
+      "sha256": "1e7ff50d93d1cff30f350f5558dbeee3f9405f929fa068a467f0d7f032d514d6"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/AutoTemperatureHistoryActivity.java",
+      "length": 4584,
+      "sha256": "c37c055bb612129bc4fa6408d1badd4267d96728c31db5fb617dc0e07ef02ef0"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/Automatically_test_blood_oxygen_dataActivity.java",
+      "length": 3556,
+      "sha256": "0f887ec992f83e3c03dbfb5f9ff24ea785e0a354b538167e0ee4abe1a33a6af5"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/BaseActivity.java",
+      "length": 5107,
+      "sha256": "72134afdee169d1e7932f8a4824b40b97f67c7dbf98c9bae32cb24e0fdd18303"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/BasicActivity.java",
+      "length": 4902,
+      "sha256": "e162352d0ea03a1c201c11b7890411e9ba373e059325be142b39aa6ed06ac7fe"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/Basic_parameters_of_equipmentActivity.java",
+      "length": 2958,
+      "sha256": "2b1406ec1f92fa0eca7720dd2f2a9046503bc142d4655b473e31e561f1b018d3"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/BatteryActivity.java",
+      "length": 1393,
+      "sha256": "8d5b54f4abf94e1726a9a132d8107e301830edc36288cdd49acc5c1b321d44fd"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/BloodGlucoseActivity.java",
+      "length": 5491,
+      "sha256": "a1e7ef9306eaea31344453598c7cf2c277bca5e086041c6aed1e0b46c1cb1638"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/DetailDataActivity.java",
+      "length": 4397,
+      "sha256": "6d38c3ad12143fe5d2cc35e5fa3d148a10fa3a8e4f2a0c79e77f5afa07c937f1"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/DetailSleepActivity.java",
+      "length": 4504,
+      "sha256": "8e76f4ad3015f9dee5790a9cd74ed3b3ae7490108571ed81e713a2b14aa978ed"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/DeviceScanActivity.java",
+      "length": 19096,
+      "sha256": "3cd89e29b12e45c918306b346146888e2955941e44ad90dbd508f8dc90f9802a"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/ECGActivity.java",
+      "length": 2431,
+      "sha256": "f2d1c11f69171ce11da0f3a8ac6d32ef616b9fcfd395f4dda2612f0e40079314"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/ExerciseHistoryDataActivity.java",
+      "length": 4276,
+      "sha256": "bab07f1370f2cf3c5ad67b13e2f92d95c7440a42527888f0de6fbc4f52cb7864"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/ExfactoryActivity.java",
+      "length": 2201,
+      "sha256": "c86e06156921a48272f34e67eca308728ae3287e9aa21b5b83e1b19cfe9e925a"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/HeartRateInfoActivity.java",
+      "length": 4428,
+      "sha256": "3d6e1b5f3819b6f69254fce54f2e5f91ce9318c08275d49f9d54dc59c57abcc2"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/HeartRateStaticInfoActivity.java",
+      "length": 4427,
+      "sha256": "86b51f754f9ae6ee299240f407162c4d53a41c6a4f8a1c2b2a209ab0b4fc8fd0"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/HrvDataReadActivity.java",
+      "length": 4104,
+      "sha256": "a69adf63ba73a6cee4bb4a6e5c9babe65296ed0313c9ce7e2b0c71bd2c9eb0d5"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/MCUActivity.java",
+      "length": 1284,
+      "sha256": "447e7d72ece142c918fc0ead42bd8216e859573212cc177fcb33446eaa0898f2"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/MacActivity.java",
+      "length": 1414,
+      "sha256": "efe87e94300b0333fdc7e657046e6f9b7a38134b3109d997c11725bcfb793542"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/MainActivity.java",
+      "length": 14421,
+      "sha256": "bfecc6334e7b8229089de6c5f1a71a79a7af0f88a9746b62846ea2720b6fea65"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/MeasurementActivity.java",
+      "length": 1815,
+      "sha256": "d6a76e7c9ee84778615d0e87ce53f5ad837da8eba5d81adfb5311f437abb04df"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/ObtainDetailedSleepdataActivity.java",
+      "length": 3964,
+      "sha256": "fceee24419dfa7ff5618c828570029577bdc3b83e9479b15ead8e8c69bdc85ec"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/PPIDataActivity.java",
+      "length": 3951,
+      "sha256": "528ad128d1f8912aed9c53e02ca66cfd3781d0e1222b126250822809fb3cc4a3"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/RealTimeStepCountingActivity.java",
+      "length": 5778,
+      "sha256": "202b12c04afc9175bee96136fbce986ad34d6b93b12ab95550598f644529de59"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/RealTimeTemperatureActivity.java",
+      "length": 1376,
+      "sha256": "6aeaf1842a344910a9be27bb9de712fb4a871bc0ed65fdc3752a77d62ca333ac"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/TimeActivity.java",
+      "length": 2731,
+      "sha256": "3be5dd2d47378f9305f119fafe81439aa9386cc29d34cbde21aa059d9f76a69f"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/TotalDataActivity.java",
+      "length": 4225,
+      "sha256": "12196e6fd5e0f0949774857e63f67ee658abc8509141f8fa999f8324295adf15"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/activity/VersionActivity.java",
+      "length": 1464,
+      "sha256": "e3c70ddc24d4cca5d8d5f01f7d7e43844a2544731fdb3054045dd2b264e85ba8"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/AbstractWheelAdapter.java",
+      "length": 1962,
+      "sha256": "b9d1ed72dbd8d63d876c4b8b5a57e088d48ad25996afa6976c4c11ee3aea81d0"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/AbstractWheelTextAdapter.java",
+      "length": 8719,
+      "sha256": "1d5d42a9ed7cfda4f599d3a18caeae31fac5f4ff0a89336feecf44b65cc7b017"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/ActivityModeAdapter.java",
+      "length": 2069,
+      "sha256": "475153ce56bc6c153fb2e105160918e2bf08c157305f3af94d0d2a2923464b75"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/ActivityModeDataAdapter.java",
+      "length": 2885,
+      "sha256": "10b4988de5f5cf13acd5ff59c90d69bad96cdc5ff2390e8c7e4fb6db6afd4802"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/BaseViewHolder.java",
+      "length": 431,
+      "sha256": "4e182ec9f0d8a84e4ad5faed308b6ac60e461d6016a013732ff8cb3b2c579607"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/ClockAdapter.java",
+      "length": 4280,
+      "sha256": "8e86b9bfad91fb672f4dc66de245bb3f3ba1a7650c65a332708ce0ffea723ad9"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/ClockWeekAdapter.java",
+      "length": 2057,
+      "sha256": "4b730b954e7367662f791661301305ea0053e35426ff1437677ea1826ec6808a"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/DetailDataAdapter.java",
+      "length": 5434,
+      "sha256": "4eac8c66c9dbba5c4b66fc85d88a798f99c3bfb85c6cd308461ab61586af78ca"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/GpsDataAdapter.java",
+      "length": 1790,
+      "sha256": "e1216c909900460f8a686b29c0bd349690b72449acb3979a3c45df6e22305e60"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/HeartRateDataAdapter.java",
+      "length": 5055,
+      "sha256": "cb008f7752b605dfffd993de8021c0071c43ffa1f5ce981df60cc07a4d3d22ff"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/HrvDataAdapter.java",
+      "length": 3079,
+      "sha256": "3437f927f6240bf026641560a6b8fdc3fe895752d7bf8d746d50bfd34f07cea0"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/MainAdapter.java",
+      "length": 2126,
+      "sha256": "bd703ce826cc766958a3ee52e7f5172c19a47b25adb1ace2826cf2b6b5cb3ab4"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/MyWheelAdapter.java",
+      "length": 1186,
+      "sha256": "9d18f51e4403b3bfa4dbedc521b722e497ac5965d20deb73b605268d3b502737"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/NotifyAdapter.java",
+      "length": 1953,
+      "sha256": "115d5b6be260815fbe7559fa7bc68fdbbe3c8ea852e45fa7dfcd1bc44a3a30e0"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/OxyAdapter.java",
+      "length": 1771,
+      "sha256": "11d56562799d499ec10908b2293e82e0b0dfd144551cb56881487f0344e092cb"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/RecyclerViewBaseAdapter.java",
+      "length": 2262,
+      "sha256": "dde265e2f82422a84213c7efd302daa163154d0b25e51fb5df424207ef59910e"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/SportModeAdapter.java",
+      "length": 2425,
+      "sha256": "27535c00f24695f18af9d3f3676f6d9a347f687c2c6a87de4b086c1acd6270f1"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/TempAdapter.java",
+      "length": 1773,
+      "sha256": "9e3639103bacabe576e30688925e5b984306b7bd61baae2e50a34c595890b1a7"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/TotalDataAdapter.java",
+      "length": 2640,
+      "sha256": "290db3079c7e71000109943d363abd253e4796c8e0eee025214b8e5b15049e45"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/WheelViewAdapter.java",
+      "length": 2262,
+      "sha256": "516cef9a68b9e75c863faf17a9da21fdd4279ba61e276532923956d9569562e6"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/adapter/WorkOutTypeAdapter.java",
+      "length": 2902,
+      "sha256": "19ac0b2989e573ddec82199a7cc097e5c774c5f2da7e6881d9fd944ed5671c0f"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/ble/BleConnectAndroid15.java",
+      "length": 8394,
+      "sha256": "a072e985a0afdffe08c12ca753e42fa5b00cc2d8b3a1b413731e1cbc1da2bfb5"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/ble/BleManager.java",
+      "length": 9300,
+      "sha256": "f57281a73cdfc974d19e1382a062b2ce5b1dd4d2b0b0c332f0e19c7b2aba2be7"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/ble/BleService.java",
+      "length": 43386,
+      "sha256": "474486554e7947d7901363d4550c305d1ff0d3db862066c305f868eca8c45bf0"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/ble/DevicesStatus.java",
+      "length": 139,
+      "sha256": "5321e364201cf9f64120243a2ded0bdc69eae3b3a4e8778668b33d6fb854ea9c"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/dao/DaoMaster.java",
+      "length": 3846,
+      "sha256": "78d636779e74c14e70e501f7f870cc6247ccbf58b42944840eccf7f9882178cb"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/dao/DaoSession.java",
+      "length": 3657,
+      "sha256": "e26c855f734e0a1140ec64be4f6fa44ecbf690bcbc52e0d898997cb2bd95d43e"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/dao/EcgHistoryDataDao.java",
+      "length": 8883,
+      "sha256": "fde5df17e892c90d7bd4c0c5d3e7c59bb37e4bcb14e487a5c076aa98f0f175fa"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/dao/HeartDataDao.java",
+      "length": 4222,
+      "sha256": "dc1325255ea1a5141f005bae4431c06214da99772d0c589a46ce048fe5b3908f"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/dao/SleepDataDao.java",
+      "length": 4519,
+      "sha256": "c78bf846dd0db02e318a2cf639caf3e1428e6904bcad82a46bfd2306716d2412"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/dao/StepDataDao.java",
+      "length": 7345,
+      "sha256": "5b1ff8c8f758fcfbc469fabcb6a0d61fbe2e9a4fa9b4c9d6427eb12da66b1ffa"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/dao/StepDetailDataDao.java",
+      "length": 6325,
+      "sha256": "bf62d12326006c4cfc2bf7425c91cdfc2ef681f73d4dcf513f858ed51c725030"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/daomananger/DbManager.java",
+      "length": 2074,
+      "sha256": "5b922dcba9426479ef3feb459a3d488834a3898d5ad69f3a77bdb6123010aa6e"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/daomananger/EcgDataDaoManager.java",
+      "length": 1654,
+      "sha256": "82ef0a175fe786088dba8e68fd9d9bd21c28ccc638c0ed9eeffa9baea8bc2381"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/daomananger/HeartDataDaoManager.java",
+      "length": 5917,
+      "sha256": "728d419284507a45dfcac0efc85d7055765fbb39cc62438ebd7f6b5f721038f0"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/daomananger/MigrationHelper.java",
+      "length": 7932,
+      "sha256": "649e89d2ac6f417ad2517b43e45392889e7e04d35992c97bd39e3e5c84de7eb7"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/daomananger/MySqlLiteOpenHelper.java",
+      "length": 1275,
+      "sha256": "88eae479d4fcffc02959bc0b8b52c430b012ea15ce3a24a4be5e518fbe94ae2d"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/daomananger/SleepDataDaoManager.java",
+      "length": 2460,
+      "sha256": "89d9115ae1ca61b5099f9a1f4dd0fa82213c36060fdeef2d30d566bd8b8a71c6"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/daomananger/StepDataDaoManager.java",
+      "length": 2685,
+      "sha256": "3d4492fceec5fc221bdf1be330921fd6e6b36b5b9ed8eb2d60346d2d2a90b0e0"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/daomananger/StepDetailDataDaoManager.java",
+      "length": 3536,
+      "sha256": "92ea5ba52232ece58a699f3493ad67599d530f999c4534d491c32cdbc0de53ce"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/model/CsvModel.java",
+      "length": 1543,
+      "sha256": "5691f17de1dfe7a63fcb19d6e7da1c4cb39af89f36a0e8a610347d60927365c7"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/model/EcgHistoryData.java",
+      "length": 4448,
+      "sha256": "2860a4530bf617f71f5cb53b0ae941131eaa0f8a4c93ddbd6a311085af177a6b"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/model/HeartData.java",
+      "length": 1289,
+      "sha256": "4e7c82c3bddd0be23ed86e923dfb37ebb0aaf28b39d71013ef239b0d7cf1a40d"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/model/SleepData.java",
+      "length": 1363,
+      "sha256": "5dd66abd8ea41a1b3a3618f2b75b8ba7dbdfd12a7b795e8e7a7027e512c695f5"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/model/StepData.java",
+      "length": 3005,
+      "sha256": "2f41b26475af35b95c35362dee9a103e40b43bef1e0017a19eb0fd98c94ad456"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/model/StepDetailData.java",
+      "length": 2168,
+      "sha256": "32311f3cbc5a05e379a197494cd0fa560e411cb638fc7b78acc6a9280a437ad2"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/views/ItemsRange.java",
+      "length": 1904,
+      "sha256": "16874fc61a080957facae2b4c25b6433d7373e1d2e7987ddb6635e9b095afadd"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/views/OnWheelChangedListener.java",
+      "length": 1256,
+      "sha256": "ccda12333d36c24f5afcb918e7aadea615700a79f243d5ca1bdf1cac3c87b328"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/views/OnWheelClickedListener.java",
+      "length": 1145,
+      "sha256": "6a0492049bcc3fc8662d3d02698e19d6bdab9f2547a1bb86e58a0beadb188c71"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/views/OnWheelScrollListener.java",
+      "length": 1143,
+      "sha256": "17eb5cabfd87bd498344cc77fde7a4d431ad507897e56e1e104df920cb437e5f"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/views/PPGChartsView.java",
+      "length": 9196,
+      "sha256": "953ce2cd6a1ef6ed3e952a17a1b428b080d465ea1671544ba800b21cb7859949"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/views/WheelAdapter.java",
+      "length": 1296,
+      "sha256": "cf0d1285ac1a51a5007b79c00c9c6abe0a5ab2cc0a0bb60ced5b1ae8a8d0946a"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/views/WheelRecycle.java",
+      "length": 3871,
+      "sha256": "0f14e6989f30be157c1855fc791be728d3a3d671794e1ad53401ba0ffc56db60"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/views/WheelScroller.java",
+      "length": 6524,
+      "sha256": "37b8ad0126c7b01328fd8f4e64913f5702788bbfc9d50411ccb84cffdfeac27b"
+    },
+    {
+      "path": "v8test/app/src/main/java/com/jstyle/test2025/views/WheelView.java",
+      "length": 30482,
+      "sha256": "4acac072d794e345d4b0f4430e757a20e1f5d0f04fdc034316c230de569149f0"
+    },
+    {
+      "path": "v8test/blesdk_2301/build.gradle",
+      "length": 2521,
+      "sha256": "d9beae8f0c3d0f87ff36e9681531e11227eac5f5de262705f600a309bef6d456"
+    },
+    {
+      "path": "v8test/build.gradle",
+      "length": 1489,
+      "sha256": "bdd003a9c12843b393a918e94254bdcd91f4480dd0fe891e47702e44f255e8ce"
+    },
+    {
+      "path": "v8test/hellochartslibrary/build.gradle",
+      "length": 533,
+      "sha256": "089159fa7e22f19b8485277649321696eef85ea4f8f5c5d7886b14ab6f34ac67"
+    }
+  ],
+  "excludedSensitiveFiles": [
+    {
+      "path": "v8test/app/src/main/assets/license.txt",
+      "reason": "Vendor ECG license key text; excluded from staging and integration, no value retained."
+    }
+  ]
+}

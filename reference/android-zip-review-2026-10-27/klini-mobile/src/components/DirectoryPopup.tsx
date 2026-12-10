@@ -24,7 +24,13 @@ type Props = PropsWithChildren<{
   onClose: () => void;
   onBack?: () => void;
   footer?: ReactNode;
+  titleAction?: ReactNode;
+  fixedHeader?: ReactNode;
+  fillContent?: boolean;
   step?: number;
+  eyebrow?: string;
+  closeLabel?: string;
+  scrollKey?: string;
 }>;
 
 export default function DirectoryPopup(props: Props) {
@@ -37,7 +43,15 @@ function DirectoryPopupContent({
   onBack,
   children,
   footer,
+  titleAction,
+  fixedHeader,
+  fillContent = false,
+  step,
+  eyebrow = 'DIRECTORIO MÉDICO',
+  closeLabel = 'Cerrar directorio',
+  scrollKey,
 }: Props) {
+  const compactResults = step === 2;
   const picker = useDirectoryOptions();
   const alreadyOpen = usePopupAlreadyOpen();
   const [progress] = useState(() => new Animated.Value(alreadyOpen ? 1 : 0));
@@ -96,7 +110,7 @@ function DirectoryPopupContent({
         testID="directory-backdrop"
         style={StyleSheet.absoluteFill}
         onPress={close}
-        accessibilityLabel="Cerrar directorio"
+        accessibilityLabel={closeLabel}
       />
       <KeyboardAvoidingView
         style={[s.position, anchorTop !== null && { justifyContent: 'flex-start', paddingTop: anchorTop }]}
@@ -123,7 +137,7 @@ function DirectoryPopupContent({
             },
           ]}
         >
-          <View style={s.handle} />
+          <View style={[s.handle, compactResults && s.compactHandle]} />
           <View style={s.controls}>
             {onBack && (
               <Pressable
@@ -133,35 +147,41 @@ function DirectoryPopupContent({
                 onPress={onBack}
                 style={s.back}
               >
-                <Icon name="back" size={24} />
-                <Text style={{color: colors.muted, fontSize: 12}}>Atrás</Text>
+                <Icon name="back" size={compactResults ? 20 : 24} />
+                <Text style={{color: colors.muted, fontSize: compactResults ? 10 : 12}}>Atrás</Text>
               </Pressable>
             )}
             <View style={{ flex: 1 }} />
             <Pressable
               testID="directory-close"
               accessibilityRole="button"
-              accessibilityLabel="Cerrar directorio"
+              accessibilityLabel={closeLabel}
               onPress={close}
-              style={s.close}
+              hitSlop={compactResults ? 4 : undefined}
+              style={[s.close, compactResults && s.compactClose]}
             >
-              <Icon name="close" size={25} />
+              <Icon name="close" size={compactResults ? 21 : 25} />
             </Pressable>
           </View>
-          <ScrollView
-            key={title}
+          {!!fixedHeader && <View style={s.fixedHeader}>
+            <Text style={[s.eyebrow, compactResults && s.compactEyebrow]}>{eyebrow}</Text>
+            <View style={s.titleRow}><Text accessibilityRole="header" style={[s.title, s.actionTitle, compactResults && s.compactTitle]}>{title}<Text style={{ color: colors.teal }}>.</Text></Text>{titleAction}</View>
+            {fixedHeader}
+          </View>}
+          {fillContent ? <View style={s.fillContent}>{children}</View> : <ScrollView
+            key={scrollKey ?? title}
             style={s.scroll}
             keyboardShouldPersistTaps="handled"
-            contentContainerStyle={s.content}
+            contentContainerStyle={[s.content, compactResults && s.resultsContent]}
           >
-            <Text style={s.eyebrow}>DIRECTORIO MÉDICO</Text>
+            {!fixedHeader && <><Text style={s.eyebrow}>{eyebrow}</Text>
             <Text accessibilityRole="header" style={s.title}>
               {title}
               <Text style={{ color: colors.teal }}>.</Text>
-            </Text>
+            </Text></>}
             {children}
             <Text style={s.note}>Datos de ejemplo</Text>
-          </ScrollView>
+          </ScrollView>}
           {footer && <View style={s.footer}>{footer}</View>}
         </Animated.View>
       </KeyboardAvoidingView>
@@ -188,6 +208,8 @@ const s = StyleSheet.create({
     marginTop: 10,
   },
   controls: { flexDirection: 'row', paddingHorizontal: 20, marginTop: 3 },
+  compactHandle: { width: 38, height: 3, marginTop: 8 },
+  compactClose: { width: 36, height: 36, borderRadius: 18, marginTop: 4, marginRight: 4 },
   back: {flexDirection:'row', alignItems:'center', minHeight:44, gap:2},
   close: {
     width: 44,
@@ -199,7 +221,14 @@ const s = StyleSheet.create({
   },
   scroll: { flex: 1 },
   content: { paddingHorizontal: 24, paddingBottom: 14, justifyContent: 'flex-start' },
+  resultsContent: { paddingHorizontal: 20 },
+  fixedHeader: { paddingHorizontal: 20, paddingBottom: 3, flexShrink: 0 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 1 },
+  actionTitle: { flex: 1, minWidth: 0, marginBottom: 0 },
+  fillContent: { flex: 1, minHeight: 0, overflow: 'hidden' },
   eyebrow: { color: '#527AA1', fontSize: 11, letterSpacing: 2, marginBottom: 6 },
+  compactEyebrow: { fontSize: 9, lineHeight: 12, letterSpacing: 1.7, marginBottom: 3 },
+  compactTitle: { fontSize: 25, lineHeight: 30, letterSpacing: -0.6 },
   title: {
     color: colors.navy,
     fontSize: 28,

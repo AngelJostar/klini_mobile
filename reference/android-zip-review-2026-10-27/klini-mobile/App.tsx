@@ -19,10 +19,13 @@ import { useAppStore } from './src/state/store';
 import { colors, Icon } from './src/components/ui';
 import HomeToolbar, { TOOLBAR_HEIGHT } from './src/components/HomeToolbar';
 import MedicationFolderIcon from './src/components/MedicationFolderIcon';
+import DoctorShortcutIcon from './src/components/DoctorShortcutIcon';
+import { DOCTOR_TODAY_SHORTCUTS, DOCTOR_ARCHIVE_SHORTCUTS, isDoctorHomeProfile } from './src/domain/doctorHome';
 import { dateLabel, localDateTime } from './src/domain/dates';
 
 export default function KliniApp() {
-  const { state, ready, storageError } = useAppStore();
+  const { state, ready, storageError, professionalProfile } = useAppStore();
+  const doctorHome = isDoctorHomeProfile(professionalProfile);
   const [overlayOpen, setOverlayOpen] = useState(false);
   const [attachmentHeight, setAttachmentHeight] = useState(0);
   const [now, setNow] = useState(() => Date.now());
@@ -51,7 +54,7 @@ export default function KliniApp() {
   }, []);
   const setRoute = (destination: { name: string }) =>
     router.push({ pathname: '/[section]', params: { section: destination.name } });
-  const { width, height } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
   const compact = height < 740;
   const contentWidth = Math.min(width, 540);
   const topLogoWidth = Math.min(78, Math.max(0, (contentWidth - 180) / 2 - 24 - 4));
@@ -74,7 +77,7 @@ export default function KliniApp() {
         <Text style={s.caption}>Preparando tu espacio</Text>
       </View>
     );
-  const modules = [
+  const patientModules = [
     {
       label: 'Agenda',
       name: 'calendar',
@@ -100,6 +103,14 @@ export default function KliniApp() {
       action: () => setRoute({ name: 'insurance' }),
     },
   ];
+  const modules = doctorHome ? DOCTOR_TODAY_SHORTCUTS.map((shortcut, index) => ({ label: shortcut.label, name: shortcut.iconKey, surface: patientModules[index].surface, action: () => setRoute({ name: shortcut.section }) })) : patientModules;
+  const patientArchiveModules = [
+    { label: 'Historial', icon: 'folder', colors: ['#FFFFFF', '#E4F5F5'] as const, ink: colors.teal, action: () => archive({ archiveTab: 'history' }) },
+    { label: 'Medicamentos', icon: 'folder', colors: ['#193F62', '#082441'] as const, ink: 'white', action: () => archive({ archiveTab: 'medications' }) },
+    { label: 'Alertas', icon: 'notifications', colors: ['#12C4C8', '#00989E'] as const, ink: 'white', action: () => setRoute({ name: 'alerts' }) },
+    { label: 'Parámetros\ncorporales', icon: 'watch-outline', colors: ['#EAFFFC', '#CFF1EE'] as const, ink: colors.navy, action: () => setRoute({ name: 'body-parameters' }) },
+  ];
+  const archiveModules = doctorHome ? DOCTOR_ARCHIVE_SHORTCUTS.map((shortcut, index) => ({ label: shortcut.label, icon: shortcut.iconKey, colors: patientArchiveModules[index].colors, ink: patientArchiveModules[index].ink, action: () => setRoute({ name: shortcut.section }) })) : patientArchiveModules;
   return (
     <View style={s.app}>
       <StatusBar style="dark" />
@@ -133,15 +144,15 @@ export default function KliniApp() {
             >
               {[0, 1].map(index => (
                 <ScrollView key={index} ref={index === 0 ? today : undefined} style={{ width: contentWidth }} contentContainerStyle={s.pageContent} showsVerticalScrollIndicator={false} nestedScrollEnabled accessibilityElementsHidden={page !== index} importantForAccessibility={page !== index ? 'no-hide-descendants' : 'auto'} testID={index === 0 ? 'home-today-page' : 'home-archive-page'}>
-                  <Text accessibilityRole="header" style={[s.hero, { marginTop: compact ? 12 : 20, fontSize: Math.min(compact ? 62 : 86, (contentWidth - 50) * .225), lineHeight: Math.min(compact ? 65 : 90, (contentWidth - 50) * .235) }]}>
-                    Tu{`\n`}{index === 0 ? 'atención' : 'archivo'}<Text style={{ color: colors.teal }}>.</Text>
+                  <Text testID={index === 0 ? 'home-today-title' : 'home-archive-title'} accessibilityRole="header" style={[s.hero, { marginTop: compact ? 12 : 20, fontSize: Math.min(compact ? 62 : 86, (contentWidth - 50) * .225), lineHeight: Math.min(compact ? 65 : 90, (contentWidth - 50) * .235) }]}>
+                    Tu{`\n`}{index === 0 ? 'atención' : doctorHome ? 'Orden' : 'archivo'}<Text style={{ color: colors.teal }}>.</Text>
                   </Text>
                   <View style={[s.modules, { marginTop: compact ? 24 : 36 }]}>
                     {index === 0 ? modules.map((m, i) => (
-                      <Pressable key={m.label} accessibilityRole="button" accessibilityLabel={m.label.replace('\n', ' ')} testID={['menu-agenda', 'menu-directory', 'menu-teleconsult', 'menu-insurance'][i]} onPress={m.action} style={({ pressed }) => [s.module, { opacity: pressed ? .65 : 1 }]}>
+                      <Pressable key={m.label} accessibilityRole="button" accessibilityLabel={m.label.replace('\n', ' ')} testID={doctorHome ? `menu-${DOCTOR_TODAY_SHORTCUTS[i].id}` : ['menu-agenda', 'menu-directory', 'menu-teleconsult', 'menu-insurance'][i]} onPress={m.action} style={({ pressed }) => [s.module, { opacity: pressed ? .65 : 1 }]}>
                         <View style={{ height: iconSize + 16, justifyContent: 'center' }} accessible={false} importantForAccessibility="no-hide-descendants">
-                          <View testID={`home-${m.name}-icon`} style={[s.attentionIcon, { width: iconSize, height: iconSize, backgroundColor: m.surface }]}>
-                            {i === 0 ? <View style={s.iconLayers}>
+                          <View testID={`home-today-tile-${i}`} style={[s.attentionIcon, { width: iconSize, height: iconSize, backgroundColor: m.surface }]}>
+                            {doctorHome ? <DoctorShortcutIcon name={DOCTOR_TODAY_SHORTCUTS[i].iconKey} size={iconSize} /> : i === 0 ? <View testID={`home-${m.name}-icon`} style={s.iconLayers}>
                               <Icon name="calendar-clear-outline" size={iconSize * .61} color={colors.teal} />
                               <Text style={[s.calendarDay, { top: iconSize * .235, fontSize: iconSize * .25, lineHeight: iconSize * .3 }]}>28</Text>
                             </View> : i === 1 ? <FontAwesome name="stethoscope" size={iconSize * .53} color="white" />
@@ -152,16 +163,11 @@ export default function KliniApp() {
                                 </View>}
                           </View>
                         </View>
-                        <Text style={[s.moduleLabel, { fontSize: contentWidth < 360 ? 9 : 11 }]}>{m.label}</Text>
+                        <Text style={[s.moduleLabel, { fontSize: contentWidth < 360 ? 9 : 11 }, doctorHome && { minHeight: 34 * fontScale }]}>{m.label}</Text>
                       </Pressable>
-                    )) : [
-                      { label: 'Historial', icon: 'folder', colors: ['#FFFFFF', '#E4F5F5'] as const, ink: colors.teal, action: () => archive({ archiveTab: 'history' }) },
-                      { label: 'Medicamentos', icon: 'folder', colors: ['#193F62', '#082441'] as const, ink: 'white', action: () => archive({ archiveTab: 'medications' }) },
-                      { label: 'Alertas', icon: 'notifications', colors: ['#12C4C8', '#00989E'] as const, ink: 'white', action: () => setRoute({ name: 'alerts' }) },
-                      { label: 'Parámetros\ncorporales', icon: 'watch-outline', colors: ['#EAFFFC', '#CFF1EE'] as const, ink: colors.navy, action: () => setRoute({ name: 'body-parameters' }) },
-                    ].map((m, i) => <Pressable key={m.label} testID={['menu-history', 'menu-medications', 'menu-alerts', 'menu-records'][i]} accessibilityRole="button" accessibilityLabel={m.label.replace('\n', ' ')} onPress={m.action} style={({ pressed }) => [s.module, { opacity: pressed ? .65 : 1 }]}>
-                      <View style={{ height: iconSize + 16, justifyContent: 'center' }}>{i === 3 ? <Image source={require('./assets/home-body-parameters.png')} style={{ width: iconSize + 6, height: iconSize + 6 }} resizeMode="contain" accessible={false} /> : <LinearGradient colors={m.colors} style={[s.appIcon, { width: iconSize, height: iconSize, borderRadius: 14 }]}>{i === 1 ? <MedicationFolderIcon size={iconSize * .62} color={m.ink} /> : <Icon name={m.icon} size={iconSize * .58} color={m.ink} />}</LinearGradient>}</View>
-                      <Text style={[s.moduleLabel, { fontSize: contentWidth < 360 ? 9 : 11 }]}>{m.label}</Text>
+                    )) : archiveModules.map((m, i) => <Pressable key={m.label} testID={doctorHome ? `menu-${DOCTOR_ARCHIVE_SHORTCUTS[i].id}` : ['menu-history', 'menu-medications', 'menu-alerts', 'menu-records'][i]} accessibilityRole="button" accessibilityLabel={m.label.replace('\n', ' ')} onPress={m.action} style={({ pressed }) => [s.module, { opacity: pressed ? .65 : 1 }]}>
+                      <View style={{ height: iconSize + 16, justifyContent: 'center' }} accessible={false} importantForAccessibility="no-hide-descendants">{!doctorHome && i === 3 ? <Image testID={`home-archive-tile-${i}`} source={require('./assets/home-body-parameters.png')} style={{ width: iconSize + 6, height: iconSize + 6 }} resizeMode="contain" accessible={false} /> : <LinearGradient testID={`home-archive-tile-${i}`} colors={m.colors} style={[s.appIcon, { width: iconSize, height: iconSize, borderRadius: 14 }]}>{doctorHome ? <DoctorShortcutIcon name={DOCTOR_ARCHIVE_SHORTCUTS[i].iconKey} size={iconSize} /> : i === 1 ? <MedicationFolderIcon size={iconSize * .62} color={m.ink} /> : <Icon name={m.icon} size={iconSize * .58} color={m.ink} />}</LinearGradient>}</View>
+                      <Text style={[s.moduleLabel, { fontSize: contentWidth < 360 ? 9 : 11 }, doctorHome && { minHeight: 34 * fontScale }]}>{m.label}</Text>
                     </Pressable>)}
                   </View>
                   <View style={[s.pageHintRow, index === 1 && { alignItems: 'flex-start' }]}>
@@ -170,7 +176,7 @@ export default function KliniApp() {
                         testID={index === 0 ? 'home-next-page' : 'home-previous-page'}
                         accessibilityRole="button"
                         accessibilityLabel={index === 0 ? 'Ir a Archivo' : 'Volver a Tu atención'}
-                        accessibilityHint={index === 0 ? 'También puedes deslizar hacia la izquierda para ver tu archivo' : 'También puedes deslizar hacia la derecha para volver a tu atención'}
+                        accessibilityHint={index === 0 ? doctorHome ? 'También puedes deslizar hacia la izquierda para ver Tu Orden' : 'También puedes deslizar hacia la izquierda para ver tu archivo' : 'También puedes deslizar hacia la derecha para volver a tu atención'}
                         onPress={() => changePage(index === 0 ? 1 : 0)}
                         style={s.pageHintTarget}
                       >
@@ -183,11 +189,11 @@ export default function KliniApp() {
                 </ScrollView>
               ))}
             </ScrollView>
-            {page === 0 && <View style={s.fixedBottom} testID="home-fixed-bottom">
+            {page === 0 && next && <View style={s.fixedBottom} testID="home-fixed-bottom">
               <Pressable testID="home-context" accessibilityRole="button" accessibilityLabel="Ver próxima cita en agenda" onPress={() => setRoute({ name: 'agenda' })} style={s.nextAppointment}>
                 <Text style={s.eyebrow}>PRÓXIMA CITA</Text>
-                <Text style={s.nextDate}>{next ? `${dateLabel(next.date)} · ${next.time} h` : 'Tu tiempo, a tu ritmo'}</Text>
-                <Text numberOfLines={2} style={s.nextDoctor}>{next ? `${doctor?.name || 'Tu especialista'} · ${next.mode}` : 'Encuentra un especialista y reserva tu cita.'}</Text>
+                <Text style={s.nextDate}>{`${dateLabel(next.date)} · ${next.time} h`}</Text>
+                <Text numberOfLines={2} style={s.nextDoctor}>{`${doctor?.name || 'Tu especialista'} · ${next.mode}`}</Text>
               </Pressable>
             </View>}
           </View>

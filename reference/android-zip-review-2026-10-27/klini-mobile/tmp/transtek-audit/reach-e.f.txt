@@ -1,0 +1,131 @@
+Compiled from "SourceFile"
+public class e.f extends e.h {
+  private int d;
+
+  private java.lang.String e;
+
+  private int f;
+
+  public e.f(java.lang.String, int);
+    Code:
+       0: aload_0
+       1: dup
+       2: dup2
+       3: aconst_null
+       4: invokespecial #17                 // Method e/h."<init>":([B)V
+       7: aload_1
+       8: putfield      #19                 // Field e:Ljava/lang/String;
+      11: iload_2
+      12: putfield      #21                 // Field f:I
+      15: iconst_1
+      16: putfield      #24                 // Field e/h.a:I
+      19: return
+
+  public e.f(byte[]);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #17                 // Method e/h."<init>":([B)V
+       5: return
+
+  public int c();
+    Code:
+       0: aload_0
+       1: getfield      #28                 // Field d:I
+       4: ireturn
+
+  public java.lang.String b();
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field e:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String toString();
+    Code:
+       0: new           #33                 // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #36                 // Method java/lang/StringBuilder."<init>":()V
+       7: ldc           #38                 // String A6RegisterMsg{cmd=
+       9: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      12: aload_0
+      13: getfield      #24                 // Field e/h.a:I
+      16: invokevirtual #45                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      19: ldc           #47                 // String , results=
+      21: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      24: aload_0
+      25: getfield      #28                 // Field d:I
+      28: invokevirtual #45                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      31: ldc           #49                 // String , deviceId=\'
+      33: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      36: aload_0
+      37: getfield      #19                 // Field e:Ljava/lang/String;
+      40: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      43: bipush        39
+      45: invokevirtual #52                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+      48: ldc           #54                 // String , status=
+      50: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      53: aload_0
+      54: getfield      #21                 // Field f:I
+      57: invokevirtual #45                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      60: bipush        125
+      62: invokevirtual #52                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+      65: invokevirtual #56                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      68: areturn
+
+  public byte[] b(byte[]);
+    Code:
+       0: bipush        20
+       2: invokestatic  #63                 // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+       5: getstatic     #69                 // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+       8: invokevirtual #73                 // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      11: dup
+      12: dup
+      13: astore_2
+      14: aload_0
+      15: aload_2
+      16: aload_0
+      17: aload_2
+      18: aload_0
+      19: getfield      #24                 // Field e/h.a:I
+      22: i2s
+      23: invokevirtual #77                 // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+      26: pop
+      27: getfield      #19                 // Field e:Ljava/lang/String;
+      30: invokestatic  #82                 // Method com/lifesense/plugin/ble/utils/a.b:(Ljava/lang/String;)[B
+      33: invokevirtual #86                 // Method java/nio/ByteBuffer.put:([B)Ljava/nio/ByteBuffer;
+      36: pop
+      37: getfield      #21                 // Field f:I
+      40: i2b
+      41: invokevirtual #89                 // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      44: pop
+      45: invokevirtual #93                 // Method java/nio/ByteBuffer.array:()[B
+      48: aload_2
+      49: invokevirtual #98                 // Method java/nio/Buffer.position:()I
+      52: invokestatic  #104                // Method java/util/Arrays.copyOf:([BI)[B
+      55: astore_0
+      56: new           #106                // class e/i
+      59: dup
+      60: astore_2
+      61: aload_1
+      62: aload_2
+      63: dup
+      64: aload_0
+      65: aload_2
+      66: iconst_0
+      67: invokespecial #109                // Method e/i."<init>":(Z)V
+      70: invokevirtual #111                // Method e/i.d:([B)V
+      73: iconst_1
+      74: invokevirtual #114                // Method e/i.b:(I)V
+      77: invokevirtual #116                // Method e/i.a:([B)[B
+      80: areturn
+
+  public void a(byte[]);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iconst_0
+       3: baload
+       4: invokestatic  #119                // Method e/h.a:(B)I
+       7: putfield      #28                 // Field d:I
+      10: return
+}

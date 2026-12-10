@@ -72,13 +72,6 @@ export const menuItems: MenuItem[] = [
     destination: { section: 'directory' },
   },
   {
-    id: 'devices',
-    title: 'Dispositivos médicos',
-    icon: 'devices',
-    pending: true,
-    destination: { section: 'devices' },
-  },
-  {
     id: 'pharmacy',
     title: 'Farmacia digital',
     icon: 'bag-add-outline',
@@ -150,7 +143,7 @@ export const professionalMenuItems: MenuItem[] = [
     id: 'professional-services',
     title: 'Servicios integrales',
     icon: 'apps-outline',
-    pending: true,
+    pending: false,
     destination: { section: 'professional-services' },
   },
 ];

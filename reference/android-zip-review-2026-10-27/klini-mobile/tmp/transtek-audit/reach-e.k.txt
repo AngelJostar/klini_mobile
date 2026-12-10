@@ -1,0 +1,433 @@
+Compiled from "SourceFile"
+public class e.k extends e.h {
+  private int d;
+
+  private boolean e;
+
+  private com.lifesense.plugin.ble.data.scale.LSScaleWeight f;
+
+  private com.lifesense.plugin.ble.data.bpm.LSBloodPressure g;
+
+  private com.lifesense.plugin.ble.data.scale.LSScaleHeartbeat h;
+
+  private com.lifesense.plugin.ble.data.spo2.LSBloodOxygen i;
+
+  private com.lifesense.plugin.ble.data.spo2.LSPulseWave j;
+
+  private com.lifesense.plugin.ble.data.LSTemperature k;
+
+  private com.lifesense.plugin.ble.data.bgm.BloodGlucose l;
+
+  private com.lifesense.plugin.ble.data.scale.LSScaleUnit m;
+
+  private com.lifesense.plugin.ble.data.bpm.BPMProcessData n;
+
+  private com.lifesense.plugin.ble.data.bpm.BPMErrorRecord o;
+
+  private com.lifesense.plugin.ble.data.scale.LSEcgConfig p;
+
+  private com.lifesense.plugin.ble.data.scale.LSEcgPacket q;
+
+  public e.k(int, int, boolean);
+    Code:
+       0: aload_0
+       1: dup
+       2: dup2
+       3: aconst_null
+       4: invokespecial #40                 // Method e/h."<init>":([B)V
+       7: iload_2
+       8: putfield      #42                 // Field d:I
+      11: iload_3
+      12: putfield      #44                 // Field e:Z
+      15: iload_1
+      16: putfield      #47                 // Field e/h.a:I
+      19: return
+
+  public e.k(byte[]);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #40                 // Method e/h."<init>":([B)V
+       5: return
+
+  public com.lifesense.plugin.ble.data.scale.LSEcgConfig g();
+    Code:
+       0: aload_0
+       1: getfield      #50                 // Field p:Lcom/lifesense/plugin/ble/data/scale/LSEcgConfig;
+       4: areturn
+
+  public com.lifesense.plugin.ble.data.scale.LSEcgPacket h();
+    Code:
+       0: aload_0
+       1: getfield      #53                 // Field q:Lcom/lifesense/plugin/ble/data/scale/LSEcgPacket;
+       4: areturn
+
+  public com.lifesense.plugin.ble.data.bpm.BPMProcessData e();
+    Code:
+       0: aload_0
+       1: getfield      #56                 // Field n:Lcom/lifesense/plugin/ble/data/bpm/BPMProcessData;
+       4: areturn
+
+  public com.lifesense.plugin.ble.data.bpm.BPMErrorRecord i();
+    Code:
+       0: aload_0
+       1: getfield      #59                 // Field o:Lcom/lifesense/plugin/ble/data/bpm/BPMErrorRecord;
+       4: areturn
+
+  public com.lifesense.plugin.ble.data.scale.LSScaleUnit f();
+    Code:
+       0: aload_0
+       1: getfield      #62                 // Field m:Lcom/lifesense/plugin/ble/data/scale/LSScaleUnit;
+       4: areturn
+
+  public com.lifesense.plugin.ble.data.bgm.BloodGlucose b();
+    Code:
+       0: aload_0
+       1: getfield      #66                 // Field l:Lcom/lifesense/plugin/ble/data/bgm/BloodGlucose;
+       4: areturn
+
+  public com.lifesense.plugin.ble.data.LSTemperature l();
+    Code:
+       0: aload_0
+       1: getfield      #69                 // Field k:Lcom/lifesense/plugin/ble/data/LSTemperature;
+       4: areturn
+
+  public com.lifesense.plugin.ble.data.spo2.LSPulseWave k();
+    Code:
+       0: aload_0
+       1: getfield      #72                 // Field j:Lcom/lifesense/plugin/ble/data/spo2/LSPulseWave;
+       4: areturn
+
+  public com.lifesense.plugin.ble.data.spo2.LSBloodOxygen c();
+    Code:
+       0: aload_0
+       1: getfield      #76                 // Field i:Lcom/lifesense/plugin/ble/data/spo2/LSBloodOxygen;
+       4: areturn
+
+  public com.lifesense.plugin.ble.data.scale.LSScaleHeartbeat j();
+    Code:
+       0: aload_0
+       1: getfield      #79                 // Field h:Lcom/lifesense/plugin/ble/data/scale/LSScaleHeartbeat;
+       4: areturn
+
+  public com.lifesense.plugin.ble.data.scale.LSScaleWeight m();
+    Code:
+       0: aload_0
+       1: getfield      #82                 // Field f:Lcom/lifesense/plugin/ble/data/scale/LSScaleWeight;
+       4: areturn
+
+  public com.lifesense.plugin.ble.data.bpm.LSBloodPressure d();
+    Code:
+       0: aload_0
+       1: getfield      #85                 // Field g:Lcom/lifesense/plugin/ble/data/bpm/LSBloodPressure;
+       4: areturn
+
+  public java.lang.String toString();
+    Code:
+       0: new           #89                 // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #92                 // Method java/lang/StringBuilder."<init>":()V
+       7: ldc           #94                 // String A6SyncMsg{userNumber=
+       9: invokevirtual #98                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      12: aload_0
+      13: getfield      #42                 // Field d:I
+      16: invokevirtual #101                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      19: ldc           #103                // String , enable=
+      21: invokevirtual #98                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      24: aload_0
+      25: getfield      #44                 // Field e:Z
+      28: invokevirtual #106                // Method java/lang/StringBuilder.append:(Z)Ljava/lang/StringBuilder;
+      31: ldc           #108                // String , weight=
+      33: invokevirtual #98                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      36: aload_0
+      37: getfield      #82                 // Field f:Lcom/lifesense/plugin/ble/data/scale/LSScaleWeight;
+      40: invokevirtual #111                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      43: ldc           #113                // String , bloodPressure=
+      45: invokevirtual #98                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      48: aload_0
+      49: getfield      #85                 // Field g:Lcom/lifesense/plugin/ble/data/bpm/LSBloodPressure;
+      52: invokevirtual #111                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      55: ldc           #115                // String , heartbeat=
+      57: invokevirtual #98                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      60: aload_0
+      61: getfield      #79                 // Field h:Lcom/lifesense/plugin/ble/data/scale/LSScaleHeartbeat;
+      64: invokevirtual #111                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      67: ldc           #117                // String , bloodOxygen=
+      69: invokevirtual #98                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      72: aload_0
+      73: getfield      #76                 // Field i:Lcom/lifesense/plugin/ble/data/spo2/LSBloodOxygen;
+      76: invokevirtual #111                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      79: ldc           #119                // String , pulseWave=
+      81: invokevirtual #98                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      84: aload_0
+      85: getfield      #72                 // Field j:Lcom/lifesense/plugin/ble/data/spo2/LSPulseWave;
+      88: invokevirtual #111                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      91: ldc           #121                // String , temperature=
+      93: invokevirtual #98                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      96: aload_0
+      97: getfield      #69                 // Field k:Lcom/lifesense/plugin/ble/data/LSTemperature;
+     100: invokevirtual #111                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     103: ldc           #123                // String , bloodGlucose=
+     105: invokevirtual #98                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     108: aload_0
+     109: getfield      #66                 // Field l:Lcom/lifesense/plugin/ble/data/bgm/BloodGlucose;
+     112: invokevirtual #111                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     115: ldc           #125                // String , bpmRowData=
+     117: invokevirtual #98                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     120: aload_0
+     121: getfield      #56                 // Field n:Lcom/lifesense/plugin/ble/data/bpm/BPMProcessData;
+     124: invokevirtual #111                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     127: ldc           #127                // String , errorRecord=
+     129: invokevirtual #98                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     132: aload_0
+     133: getfield      #59                 // Field o:Lcom/lifesense/plugin/ble/data/bpm/BPMErrorRecord;
+     136: invokevirtual #111                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     139: bipush        125
+     141: invokevirtual #130                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+     144: invokevirtual #132                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     147: areturn
+
+  public byte[] b(byte[]);
+    Code:
+       0: bipush        20
+       2: invokestatic  #139                // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+       5: getstatic     #145                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+       8: invokevirtual #149                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      11: dup
+      12: dup
+      13: astore_2
+      14: aload_0
+      15: aload_2
+      16: aload_0
+      17: aload_2
+      18: aload_0
+      19: getfield      #47                 // Field e/h.a:I
+      22: i2s
+      23: invokevirtual #153                // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+      26: pop
+      27: getfield      #42                 // Field d:I
+      30: i2b
+      31: invokevirtual #157                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      34: pop
+      35: getfield      #44                 // Field e:Z
+      38: i2b
+      39: invokevirtual #157                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      42: pop
+      43: invokevirtual #161                // Method java/nio/ByteBuffer.array:()[B
+      46: aload_2
+      47: invokevirtual #167                // Method java/nio/Buffer.position:()I
+      50: invokestatic  #173                // Method java/util/Arrays.copyOf:([BI)[B
+      53: astore_0
+      54: new           #175                // class e/i
+      57: dup
+      58: astore_2
+      59: aload_1
+      60: aload_2
+      61: dup
+      62: aload_0
+      63: aload_2
+      64: iconst_0
+      65: invokespecial #178                // Method e/i."<init>":(Z)V
+      68: invokevirtual #180                // Method e/i.d:([B)V
+      71: iconst_1
+      72: invokevirtual #183                // Method e/i.b:(I)V
+      75: invokevirtual #185                // Method e/i.a:([B)[B
+      78: areturn
+
+  public void a(byte[]);
+    Code:
+       0: aload_1
+       1: ifnonnull     10
+       4: aload_1
+       5: arraylength
+       6: ifne          10
+       9: return
+      10: getstatic     #191                // Field com/lifesense/plugin/ble/data/scale/LSScaleCmd.MeasureDataBpm:Lcom/lifesense/plugin/ble/data/scale/LSScaleCmd;
+      13: invokevirtual #194                // Method com/lifesense/plugin/ble/data/scale/LSScaleCmd.getValue:()I
+      16: aload_0
+      17: getfield      #47                 // Field e/h.a:I
+      20: if_icmpne     38
+      23: new           #196                // class com/lifesense/plugin/ble/data/bpm/LSBloodPressure
+      26: dup
+      27: astore_2
+      28: aload_1
+      29: invokespecial #197                // Method com/lifesense/plugin/ble/data/bpm/LSBloodPressure."<init>":([B)V
+      32: aload_0
+      33: aload_2
+      34: putfield      #85                 // Field g:Lcom/lifesense/plugin/ble/data/bpm/LSBloodPressure;
+      37: return
+      38: getstatic     #200                // Field com/lifesense/plugin/ble/data/scale/LSScaleCmd.StartMeasuringResp:Lcom/lifesense/plugin/ble/data/scale/LSScaleCmd;
+      41: invokevirtual #194                // Method com/lifesense/plugin/ble/data/scale/LSScaleCmd.getValue:()I
+      44: aload_0
+      45: getfield      #47                 // Field e/h.a:I
+      48: if_icmpne     81
+      51: new           #196                // class com/lifesense/plugin/ble/data/bpm/LSBloodPressure
+      54: dup
+      55: dup2
+      56: astore_2
+      57: aload_1
+      58: invokespecial #197                // Method com/lifesense/plugin/ble/data/bpm/LSBloodPressure."<init>":([B)V
+      61: aload_0
+      62: aload_2
+      63: putfield      #85                 // Field g:Lcom/lifesense/plugin/ble/data/bpm/LSBloodPressure;
+      66: invokevirtual #203                // Method com/lifesense/plugin/ble/data/bpm/LSBloodPressure.getRemainCount:()I
+      69: invokevirtual #206                // Method com/lifesense/plugin/ble/data/bpm/LSBloodPressure.setRespCode:(I)V
+      72: aload_0
+      73: getfield      #85                 // Field g:Lcom/lifesense/plugin/ble/data/bpm/LSBloodPressure;
+      76: iconst_0
+      77: invokevirtual #209                // Method com/lifesense/plugin/ble/data/bpm/LSBloodPressure.setRemainCount:(I)V
+      80: return
+      81: getstatic     #212                // Field com/lifesense/plugin/ble/data/scale/LSScaleCmd.HeartbeatData:Lcom/lifesense/plugin/ble/data/scale/LSScaleCmd;
+      84: invokevirtual #194                // Method com/lifesense/plugin/ble/data/scale/LSScaleCmd.getValue:()I
+      87: aload_0
+      88: getfield      #47                 // Field e/h.a:I
+      91: if_icmpne     109
+      94: new           #214                // class com/lifesense/plugin/ble/data/scale/LSScaleHeartbeat
+      97: dup
+      98: astore_2
+      99: aload_1
+     100: invokespecial #215                // Method com/lifesense/plugin/ble/data/scale/LSScaleHeartbeat."<init>":([B)V
+     103: aload_0
+     104: aload_2
+     105: putfield      #79                 // Field h:Lcom/lifesense/plugin/ble/data/scale/LSScaleHeartbeat;
+     108: return
+     109: getstatic     #218                // Field com/lifesense/plugin/ble/data/scale/LSScaleCmd.BloodOxygenData:Lcom/lifesense/plugin/ble/data/scale/LSScaleCmd;
+     112: invokevirtual #194                // Method com/lifesense/plugin/ble/data/scale/LSScaleCmd.getValue:()I
+     115: aload_0
+     116: getfield      #47                 // Field e/h.a:I
+     119: if_icmpne     137
+     122: new           #220                // class com/lifesense/plugin/ble/data/spo2/LSBloodOxygen
+     125: dup
+     126: astore_2
+     127: aload_1
+     128: invokespecial #221                // Method com/lifesense/plugin/ble/data/spo2/LSBloodOxygen."<init>":([B)V
+     131: aload_0
+     132: aload_2
+     133: putfield      #76                 // Field i:Lcom/lifesense/plugin/ble/data/spo2/LSBloodOxygen;
+     136: return
+     137: getstatic     #224                // Field com/lifesense/plugin/ble/data/scale/LSScaleCmd.PlethysmogramData:Lcom/lifesense/plugin/ble/data/scale/LSScaleCmd;
+     140: invokevirtual #194                // Method com/lifesense/plugin/ble/data/scale/LSScaleCmd.getValue:()I
+     143: aload_0
+     144: getfield      #47                 // Field e/h.a:I
+     147: if_icmpne     165
+     150: new           #226                // class com/lifesense/plugin/ble/data/spo2/LSPulseWave
+     153: dup
+     154: astore_2
+     155: aload_1
+     156: invokespecial #227                // Method com/lifesense/plugin/ble/data/spo2/LSPulseWave."<init>":([B)V
+     159: aload_0
+     160: aload_2
+     161: putfield      #72                 // Field j:Lcom/lifesense/plugin/ble/data/spo2/LSPulseWave;
+     164: return
+     165: getstatic     #230                // Field com/lifesense/plugin/ble/data/scale/LSScaleCmd.TemperatureData:Lcom/lifesense/plugin/ble/data/scale/LSScaleCmd;
+     168: invokevirtual #194                // Method com/lifesense/plugin/ble/data/scale/LSScaleCmd.getValue:()I
+     171: aload_0
+     172: getfield      #47                 // Field e/h.a:I
+     175: if_icmpne     193
+     178: new           #232                // class com/lifesense/plugin/ble/data/LSTemperature
+     181: dup
+     182: astore_2
+     183: aload_1
+     184: invokespecial #233                // Method com/lifesense/plugin/ble/data/LSTemperature."<init>":([B)V
+     187: aload_0
+     188: aload_2
+     189: putfield      #69                 // Field k:Lcom/lifesense/plugin/ble/data/LSTemperature;
+     192: return
+     193: getstatic     #236                // Field com/lifesense/plugin/ble/data/scale/LSScaleCmd.BloodGlucoseData:Lcom/lifesense/plugin/ble/data/scale/LSScaleCmd;
+     196: invokevirtual #194                // Method com/lifesense/plugin/ble/data/scale/LSScaleCmd.getValue:()I
+     199: aload_0
+     200: getfield      #47                 // Field e/h.a:I
+     203: if_icmpne     221
+     206: new           #238                // class com/lifesense/plugin/ble/data/bgm/BloodGlucose
+     209: dup
+     210: astore_2
+     211: aload_1
+     212: invokespecial #239                // Method com/lifesense/plugin/ble/data/bgm/BloodGlucose."<init>":([B)V
+     215: aload_0
+     216: aload_2
+     217: putfield      #66                 // Field l:Lcom/lifesense/plugin/ble/data/bgm/BloodGlucose;
+     220: return
+     221: getstatic     #242                // Field com/lifesense/plugin/ble/data/scale/LSScaleCmd.UnitInfo:Lcom/lifesense/plugin/ble/data/scale/LSScaleCmd;
+     224: invokevirtual #194                // Method com/lifesense/plugin/ble/data/scale/LSScaleCmd.getValue:()I
+     227: aload_0
+     228: getfield      #47                 // Field e/h.a:I
+     231: if_icmpne     249
+     234: new           #244                // class com/lifesense/plugin/ble/data/scale/LSScaleUnit
+     237: dup
+     238: astore_2
+     239: aload_1
+     240: invokespecial #245                // Method com/lifesense/plugin/ble/data/scale/LSScaleUnit."<init>":([B)V
+     243: aload_0
+     244: aload_2
+     245: putfield      #62                 // Field m:Lcom/lifesense/plugin/ble/data/scale/LSScaleUnit;
+     248: return
+     249: getstatic     #248                // Field com/lifesense/plugin/ble/data/scale/LSScaleCmd.BpmRowData:Lcom/lifesense/plugin/ble/data/scale/LSScaleCmd;
+     252: invokevirtual #194                // Method com/lifesense/plugin/ble/data/scale/LSScaleCmd.getValue:()I
+     255: aload_0
+     256: getfield      #47                 // Field e/h.a:I
+     259: if_icmpne     277
+     262: new           #250                // class com/lifesense/plugin/ble/data/bpm/BPMProcessData
+     265: dup
+     266: astore_2
+     267: aload_1
+     268: invokespecial #251                // Method com/lifesense/plugin/ble/data/bpm/BPMProcessData."<init>":([B)V
+     271: aload_0
+     272: aload_2
+     273: putfield      #56                 // Field n:Lcom/lifesense/plugin/ble/data/bpm/BPMProcessData;
+     276: return
+     277: getstatic     #254                // Field com/lifesense/plugin/ble/data/scale/LSScaleCmd.ErrorCodeData:Lcom/lifesense/plugin/ble/data/scale/LSScaleCmd;
+     280: invokevirtual #194                // Method com/lifesense/plugin/ble/data/scale/LSScaleCmd.getValue:()I
+     283: aload_0
+     284: getfield      #47                 // Field e/h.a:I
+     287: if_icmpne     313
+     290: new           #256                // class com/lifesense/plugin/ble/data/bpm/BPMErrorRecord
+     293: dup
+     294: dup
+     295: astore_2
+     296: aload_1
+     297: invokespecial #257                // Method com/lifesense/plugin/ble/data/bpm/BPMErrorRecord."<init>":([B)V
+     300: aload_0
+     301: aload_2
+     302: putfield      #59                 // Field o:Lcom/lifesense/plugin/ble/data/bpm/BPMErrorRecord;
+     305: aload_0
+     306: getfield      #47                 // Field e/h.a:I
+     309: invokevirtual #262                // Method com/lifesense/plugin/ble/data/IDeviceData.setCmd:(I)V
+     312: return
+     313: getstatic     #265                // Field com/lifesense/plugin/ble/data/scale/LSScaleCmd.EcgConfigResp:Lcom/lifesense/plugin/ble/data/scale/LSScaleCmd;
+     316: invokevirtual #194                // Method com/lifesense/plugin/ble/data/scale/LSScaleCmd.getValue:()I
+     319: aload_0
+     320: getfield      #47                 // Field e/h.a:I
+     323: if_icmpne     341
+     326: new           #267                // class com/lifesense/plugin/ble/data/scale/LSEcgConfig
+     329: dup
+     330: astore_2
+     331: aload_1
+     332: invokespecial #268                // Method com/lifesense/plugin/ble/data/scale/LSEcgConfig."<init>":([B)V
+     335: aload_0
+     336: aload_2
+     337: putfield      #50                 // Field p:Lcom/lifesense/plugin/ble/data/scale/LSEcgConfig;
+     340: return
+     341: getstatic     #271                // Field com/lifesense/plugin/ble/data/scale/LSScaleCmd.EcgDataResp:Lcom/lifesense/plugin/ble/data/scale/LSScaleCmd;
+     344: invokevirtual #194                // Method com/lifesense/plugin/ble/data/scale/LSScaleCmd.getValue:()I
+     347: aload_0
+     348: getfield      #47                 // Field e/h.a:I
+     351: if_icmpne     369
+     354: new           #273                // class com/lifesense/plugin/ble/data/scale/LSEcgPacket
+     357: dup
+     358: astore_2
+     359: aload_1
+     360: invokespecial #274                // Method com/lifesense/plugin/ble/data/scale/LSEcgPacket."<init>":([B)V
+     363: aload_0
+     364: aload_2
+     365: putfield      #53                 // Field q:Lcom/lifesense/plugin/ble/data/scale/LSEcgPacket;
+     368: return
+     369: new           #276                // class com/lifesense/plugin/ble/data/scale/LSScaleWeight
+     372: dup
+     373: astore_2
+     374: aload_1
+     375: invokespecial #277                // Method com/lifesense/plugin/ble/data/scale/LSScaleWeight."<init>":([B)V
+     378: aload_0
+     379: aload_2
+     380: putfield      #82                 // Field f:Lcom/lifesense/plugin/ble/data/scale/LSScaleWeight;
+     383: return
+}

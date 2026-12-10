@@ -69,6 +69,18 @@ test('selection survives storage hydration and legacy accounts remain valid', ()
   assert.ok(hydrateState(JSON.stringify({ ...next, settings: { ...next.settings, appleHealth: { ...prefs, value: 63 } } })).error);
 });
 
+test('saving inactive preferences preserves categories without claiming authorization', () => {
+  const initial = createDemoState();
+  const prefs = { ownerId: initial.profile.id, enabled: false, selected: ['HKQuantityTypeIdentifierHeartRate' as const, 'HKQuantityTypeIdentifierStepCount' as const], requested: ['HKQuantityTypeIdentifierHeartRate' as const] };
+  assert.equal(isAppleHealthPreferences(prefs), true);
+  const next = appReducer(initial, { type: 'UPDATE_SETTINGS', patch: { appleHealth: prefs } });
+  const restored = hydrateState(JSON.stringify(next));
+  assert.equal(restored.error, null);
+  assert.deepEqual(restored.state.settings.appleHealth, prefs);
+  assert.equal(isAppleHealthPreferences({ ...prefs, enabled: true }), false);
+  assert.equal(isAppleHealthPreferences({ ...prefs, selected: ['unknown'] }), false);
+});
+
 test('foreground restart reads again and failures publish an empty error state', async () => {
   let attempts = 0;
   const values: boolean[] = [];

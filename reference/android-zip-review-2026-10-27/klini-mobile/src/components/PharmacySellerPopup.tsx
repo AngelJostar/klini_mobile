@@ -111,7 +111,7 @@ const s = StyleSheet.create({
   disabled: { opacity: 0.45 },
   empty: { color: colors.muted, fontSize: 12, lineHeight: 18, padding: 12 },
   error: { color: '#A22F41', backgroundColor: '#FFF0F2', borderRadius: 10, padding: 10, fontSize: 12, lineHeight: 18 },
-  footer: { paddingHorizontal: 14, paddingTop: 8, paddingBottom: 14, flexShrink: 0 },
-  add: { minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 24, backgroundColor: colors.tealDark, paddingHorizontal: 18, paddingVertical: 11 },
-  addText: { color: 'white', fontSize: 14, fontWeight: '600' },
+  footer: { paddingHorizontal: 14, paddingTop: 8, paddingBottom: 14, flexShrink: 0, alignItems: 'center' },
+  add: { minWidth: 176, maxWidth: '100%', minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 999, backgroundColor: colors.mint, paddingHorizontal: 28, paddingVertical: 11 },
+  addText: { color: colors.tealDark, fontSize: 14, lineHeight: 20, fontWeight: '600', textAlign: 'center' },
 });

@@ -1,0 +1,30 @@
+{
+  "createdAt": "2026-12-05T16:36:29.601Z",
+  "name": "Klini",
+  "sdkVersion": "58.0.0",
+  "expoURL": "exp://192.168.100.250:8103",
+  "manifestURL": "http://192.168.100.250:8103",
+  "iosBundleURL": "http://192.168.100.250:8103/node_modules/expo-router/entry.bundle?platform=ios&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.bytecode=1&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable",
+  "manifestStatus": 200,
+  "iosBundleStatus": 200,
+  "iosBundleBytes": 10008907,
+  "iosBundleSHA256": "6171798d9a47225618ae50d51fbe072426d88fa56c0505d9aa48f79027e00f90",
+  "fingerprints": {
+    "directory-results-toolbar": true,
+    "directory-map-city-toggle": true,
+    "directory-map-city-menu": true,
+    "directory-map-city-dismiss": true,
+    "directory-view-toggle": true
+  },
+  "sourceHashes": {
+    "src/screens/DirectoryFlow.tsx": "7cb6417cd2e5aa810b5a5e0d82bd3880070840090d6e5f48e47208d0e39d915f",
+    "src/components/DirectoryPopup.tsx": "807c547b5a0e0c074015291eddccbf0dca915466be1a524a33bfd732c0c037ec",
+    "src/components/DirectoryDoctorMap.tsx": "60ab266e8d66634a4c2b77c3a96ad5c85cdf46157461e3768f034cd9f3cdbb07",
+    "src/domain/directoryMapHtml.ts": "eb8039bf332ad7f7cb03852b87622c381836f383d11edb2eaa749898dba37e44"
+  },
+  "qrPath": "C:\\laragon\\www\\klini_mobile\\reference\\android-zip-review-2026-10-27\\klini-mobile\\artifacts\\iphone-expo-go-directory-20261205\\klini-expo-go-iphone.png",
+  "qrPixels": 330,
+  "nativeBuild": false,
+  "physicalIPhoneVerified": false,
+  "localNetworkOnly": true
+}

@@ -1,0 +1,61 @@
+Compiled from "SourceFile"
+public final class com.lifesense.plugin.ble.LSBluetoothManager extends com.lifesense.plugin.ble.link.log.c implements com.lifesense.plugin.ble.IBluetoothManager {
+  public static int currentBluetoothState;
+  public static synchronized com.lifesense.plugin.ble.LSBluetoothManager getInstance();
+  public java.lang.String getVersion();
+  public boolean initManager(android.content.Context);
+  public boolean isSupportBLE();
+  public boolean isBluetoothAvailable();
+  public com.lifesense.plugin.ble.data.LSManagerStatus getManagerStatus();
+  public boolean setDevices(java.util.List<com.lifesense.plugin.ble.data.LSDeviceInfo>);
+  public boolean addDevice(com.lifesense.plugin.ble.data.LSDeviceInfo);
+  public boolean deleteDevice(java.lang.String);
+  public boolean searchDevice(java.util.List<com.lifesense.plugin.ble.data.LSDeviceType>, com.lifesense.plugin.ble.OnSearchingListener);
+  public boolean stopSearch();
+  public boolean startDeviceSync(com.lifesense.plugin.ble.OnSyncingListener);
+  public boolean stopDeviceSync();
+  public void resetSyncingListener(com.lifesense.plugin.ble.OnSyncingListener);
+  public com.lifesense.plugin.ble.data.LSConnectState checkConnectState(java.lang.String);
+  public boolean pairDevice(com.lifesense.plugin.ble.data.LSDeviceInfo, com.lifesense.plugin.ble.OnPairingListener);
+  public boolean cancelDevicePairing(com.lifesense.plugin.ble.data.LSDeviceInfo);
+  public int pushPairSetting(java.lang.String, com.lifesense.plugin.ble.data.LSDevicePairSetting);
+  public void upgradeDevice(java.lang.String, java.io.File, com.lifesense.plugin.ble.OnUpgradingListener);
+  public void cancelDeviceUpgrading(java.lang.String);
+  public void registerBluetoothReceiver(android.content.Context);
+  public void unregisterBluetoothReceiver();
+  public void readDeviceBattery(java.lang.String, com.lifesense.plugin.ble.OnReadingListener);
+  public void openDebugMode(java.lang.String);
+  public void enableFileLogging(boolean, java.lang.String, java.lang.String);
+  public void appendDebugMessage(java.lang.String);
+  public void queryDeviceData(java.lang.String, com.lifesense.plugin.ble.data.LSDataQueryRequest, com.lifesense.plugin.ble.OnSettingListener);
+  public void pushSyncSetting(java.lang.String, com.lifesense.plugin.ble.data.LSDeviceSyncSetting, com.lifesense.plugin.ble.OnSettingListener);
+  public void pushDeviceMessage(java.lang.String, com.lifesense.plugin.ble.data.LSDeviceMessage);
+  public void pushDeviceMessage(java.lang.String, com.lifesense.plugin.ble.data.LSDeviceMessage, com.lifesense.plugin.ble.OnSettingListener);
+  public void setManagerConfig(com.lifesense.plugin.ble.data.IBManagerConfig);
+  public java.lang.String getConnectionConfig();
+  public void getTestData(com.lifesense.plugin.ble.data.tracker.config.ATDataType, com.lifesense.plugin.ble.OnSyncingListener);
+  public byte[] computeCRC32(byte[]);
+  public java.util.List<com.lifesense.plugin.ble.data.LSDeviceInfo> getDevices();
+  public void cancelFileUpdating(java.lang.String, com.lifesense.plugin.ble.data.LSDeviceSyncSetting, com.lifesense.plugin.ble.OnSettingListener);
+  public boolean isFirmwareUpdating(java.lang.String);
+  public java.io.File createWatchFace(java.lang.String, java.io.File);
+  public void registerMessageService();
+  public void unregisterMessageService();
+  public void clearScanCache();
+  public boolean startDiscovery(com.lifesense.plugin.ble.OnSearchingListener);
+  public void stopDiscovery();
+  public java.util.List<com.lifesense.plugin.ble.data.tracker.ATSleepReportData> mergeSleepReport(java.util.List<com.lifesense.plugin.ble.data.tracker.ATSleepReportItem>, int);
+  public boolean isDeviceBusy(java.lang.String);
+  public java.io.File exportLogFile(java.lang.String);
+  public void createBond(android.bluetooth.BluetoothDevice);
+  public android.bluetooth.BluetoothDevice checkBond(java.lang.String);
+  public boolean removeBond(java.lang.String);
+  public java.lang.String toDeviceSN(java.lang.String);
+  public java.lang.String toDeviceID(java.lang.String);
+  public void appendDebugMessage(java.lang.String, java.lang.String);
+  public void setDebugListener(com.lifesense.plugin.ble.f);
+  public void setZipConfig(boolean);
+  public void createTestData(java.lang.String, int, int, int, com.lifesense.plugin.ble.OnSyncingListener);
+}
+Error: class not found: com.lifesense.ble.bean.LSDeviceInfo
+Error: class not found: com.lifesense.ble.bean.LSScaleWeight

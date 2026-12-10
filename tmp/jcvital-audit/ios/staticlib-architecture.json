@@ -1,0 +1,28 @@
+[
+  {
+    "name": "__.SYMDEF SORTED",
+    "size": 716
+  },
+  {
+    "name": "BleSDK_V8.o",
+    "size": 166860,
+    "cpu": "0x100000c",
+    "subtype": "0x0",
+    "filetype": 1,
+    "commands": 9,
+    "versionCommand": "0x25",
+    "minOS": "11.0.0",
+    "SDK": "26.2.0"
+  },
+  {
+    "name": "DeviceData_V8.o",
+    "size": 12124,
+    "cpu": "0x100000c",
+    "subtype": "0x0",
+    "filetype": 1,
+    "commands": 8,
+    "versionCommand": "0x25",
+    "minOS": "11.0.0",
+    "SDK": "26.2.0"
+  }
+]

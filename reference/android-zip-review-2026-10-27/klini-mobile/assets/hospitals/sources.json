@@ -1,0 +1,64 @@
+{
+  "retrieved_at_utc": "2026-12-02T11:31:45.548805+00:00",
+  "purpose": "Official logos and locations for a local Klini demo. Inclusion does not assert affiliation, insurer acceptance or coverage.",
+  "assets": [
+    {
+      "key": "angeles",
+      "name": "Hospital Ángeles Pedregal",
+      "source_page": "https://hospitalangeles.com/hospital/pedregal",
+      "asset_url": "https://hospitalangeles.com/apple-touch-icon.png",
+      "local_file": "assets/hospitals/angeles.png",
+      "width": 180,
+      "height": 180,
+      "bytes": 2112,
+      "sha256": "62299a3b2f8a3528b36eb6bfc08efbe52020b086592872fce0b94cf5d17037ae",
+      "method": "Official apple-touch icon, unchanged.",
+      "visually_verified": true,
+      "attribution": "Logotipo oficial. Marca y diseño pertenecen a sus respectivos titulares."
+    },
+    {
+      "key": "medica-sur",
+      "name": "Médica Sur",
+      "source_page": "https://www.medicasur.com.mx/contacto/",
+      "asset_url": "https://www.medicasur.com.mx/apple-touch-icon.png",
+      "local_file": "assets/hospitals/medica-sur.png",
+      "width": 180,
+      "height": 180,
+      "bytes": 4927,
+      "sha256": "9ce680b4809edb6c26648721b3a6052dad947d4ccbab2b57c96dbf4ffaa76a52",
+      "method": "Official apple-touch icon, unchanged.",
+      "visually_verified": true,
+      "attribution": "Logotipo oficial. Marca y diseño pertenecen a sus respectivos titulares."
+    },
+    {
+      "key": "abc",
+      "name": "Centro Médico ABC · Observatorio",
+      "source_page": "https://centromedicoabc.com/nuestras-ubicaciones/observatorio/",
+      "asset_url": "https://centromedicoabc.com/wp-content/themes/new-home/img/centro-abc-logo_blue.svg",
+      "local_file": "assets/hospitals/abc.png",
+      "width": 256,
+      "height": 219,
+      "bytes": 11559,
+      "sha256": "1e8e0a56edf241e44f3b6fa5f58b3801ca720f00c67618e24c2fd1b1e90fc153",
+      "method": "Official header SVG rasterized unchanged in isolated headless Chrome canvas to PNG. Aspect ratio and transparency preserved; max dimension 256px.",
+      "visually_verified": true,
+      "attribution": "Logotipo oficial. Marca y diseño pertenecen a sus respectivos titulares.",
+      "source_file": "assets/hospitals/abc.svg",
+      "source_sha256": "5553d100fc28d145bbf93f3ce9163fb08e58c3799d6f6459d0108cd66cc32670"
+    },
+    {
+      "key": "espanol",
+      "name": "Hospital Español",
+      "source_page": "https://www.hespanol.com/",
+      "asset_url": "https://www.hespanol.com/favicon.png",
+      "local_file": "assets/hospitals/espanol.png",
+      "width": 300,
+      "height": 300,
+      "bytes": 139520,
+      "sha256": "f252f9af8adee0683f6de63054269d4652f404448fa4ad195729fc54ef4e41ce",
+      "method": "Official website icon, unchanged.",
+      "visually_verified": true,
+      "attribution": "Logotipo oficial. Marca y diseño pertenecen a sus respectivos titulares."
+    }
+  ]
+}

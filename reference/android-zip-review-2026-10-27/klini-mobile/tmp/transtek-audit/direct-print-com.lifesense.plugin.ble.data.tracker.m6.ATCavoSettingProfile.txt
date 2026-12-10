@@ -1,0 +1,1908 @@
+Compiled from "SourceFile"
+public class com.lifesense.plugin.ble.data.tracker.m6.ATCavoSettingProfile {
+  public com.lifesense.plugin.ble.data.tracker.m6.ATCavoSettingProfile();
+    Code:
+       0: aload_0
+       1: invokespecial #11                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static java.util.List<byte[]> initConfigQuery(com.lifesense.plugin.ble.data.tracker.setting.ATConfigQueryCmd);
+    Code:
+       0: aload_0
+       1: new           #16                 // class java/util/ArrayList
+       4: dup
+       5: astore_1
+       6: invokespecial #17                 // Method java/util/ArrayList."<init>":()V
+       9: getstatic     #23                 // Field com/lifesense/plugin/ble/data/tracker/setting/ATConfigQueryCmd.Settings:Lcom/lifesense/plugin/ble/data/tracker/setting/ATConfigQueryCmd;
+      12: if_acmpne     111
+      15: aload_1
+      16: dup
+      17: dup
+      18: dup2
+      19: dup2
+      20: getstatic     #29                 // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.GetQuietMode:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+      23: invokestatic  #33                 // Method createSetting:(Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;)Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting;
+      26: invokevirtual #39                 // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting.encodeCmdBytes:()[B
+      29: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      34: pop
+      35: getstatic     #48                 // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.GetMessageSwitch:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+      38: invokestatic  #33                 // Method createSetting:(Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;)Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting;
+      41: invokevirtual #39                 // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting.encodeCmdBytes:()[B
+      44: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      49: pop
+      50: getstatic     #51                 // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.GetSedentaryReminder:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+      53: invokestatic  #33                 // Method createSetting:(Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;)Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting;
+      56: invokevirtual #39                 // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting.encodeCmdBytes:()[B
+      59: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      64: pop
+      65: getstatic     #54                 // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.GetHeartRateWarnging:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+      68: invokestatic  #33                 // Method createSetting:(Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;)Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting;
+      71: invokevirtual #39                 // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting.encodeCmdBytes:()[B
+      74: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      79: pop
+      80: getstatic     #57                 // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.GetHeartRrateSwitch:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+      83: invokestatic  #33                 // Method createSetting:(Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;)Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting;
+      86: invokevirtual #39                 // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting.encodeCmdBytes:()[B
+      89: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      94: pop
+      95: getstatic     #60                 // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.GetContinuousSpo2:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+      98: invokestatic  #33                 // Method createSetting:(Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;)Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting;
+     101: invokevirtual #39                 // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting.encodeCmdBytes:()[B
+     104: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     109: pop
+     110: areturn
+     111: aload_0
+     112: getstatic     #63                 // Field com/lifesense/plugin/ble/data/tracker/setting/ATConfigQueryCmd.AlarmClock:Lcom/lifesense/plugin/ble/data/tracker/setting/ATConfigQueryCmd;
+     115: if_acmpeq     187
+     118: aload_0
+     119: getstatic     #66                 // Field com/lifesense/plugin/ble/data/tracker/setting/ATConfigQueryCmd.EventClock:Lcom/lifesense/plugin/ble/data/tracker/setting/ATConfigQueryCmd;
+     122: if_acmpne     128
+     125: goto          187
+     128: aload_0
+     129: getstatic     #69                 // Field com/lifesense/plugin/ble/data/tracker/setting/ATConfigQueryCmd.SedentaryRemind:Lcom/lifesense/plugin/ble/data/tracker/setting/ATConfigQueryCmd;
+     132: if_acmpne     169
+     135: aload_1
+     136: dup
+     137: dup
+     138: getstatic     #29                 // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.GetQuietMode:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+     141: invokestatic  #33                 // Method createSetting:(Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;)Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting;
+     144: invokevirtual #39                 // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting.encodeCmdBytes:()[B
+     147: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     152: pop
+     153: getstatic     #51                 // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.GetSedentaryReminder:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+     156: invokestatic  #33                 // Method createSetting:(Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;)Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting;
+     159: invokevirtual #39                 // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting.encodeCmdBytes:()[B
+     162: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     167: pop
+     168: areturn
+     169: aload_1
+     170: dup
+     171: getstatic     #48                 // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.GetMessageSwitch:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+     174: invokestatic  #33                 // Method createSetting:(Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;)Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting;
+     177: invokevirtual #39                 // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting.encodeCmdBytes:()[B
+     180: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     185: pop
+     186: areturn
+     187: aload_1
+     188: dup
+     189: getstatic     #72                 // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.GetAlarmClocks:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+     192: invokestatic  #33                 // Method createSetting:(Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;)Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting;
+     195: invokevirtual #39                 // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting.encodeCmdBytes:()[B
+     198: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     203: pop
+     204: areturn
+
+  public static com.lifesense.plugin.ble.data.tracker.m6.ATCavoSetting toSetting(java.util.List<com.lifesense.plugin.ble.data.tracker.config.ATConfigItem>);
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: invokeinterface #79,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       7: checkcast     #81                 // class com/lifesense/plugin/ble/data/tracker/config/ATConfigItem
+      10: astore_0
+      11: getstatic     #87                 // Field com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.BloodOxygen:Lcom/lifesense/plugin/ble/data/tracker/setting/ATSettingTag;
+      14: invokevirtual #91                 // Method com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.getValue:()I
+      17: aload_0
+      18: invokevirtual #94                 // Method com/lifesense/plugin/ble/data/tracker/config/ATConfigItem.getType:()I
+      21: if_icmpne     97
+      24: aload_0
+      25: checkcast     #96                 // class com/lifesense/plugin/ble/data/tracker/config/ATBloodOxygenMonitor
+      28: astore_0
+      29: bipush        20
+      31: invokestatic  #102                // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+      34: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+      37: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      40: dup
+      41: dup2
+      42: astore_1
+      43: aload_0
+      44: aload_1
+      45: dup
+      46: bipush        51
+      48: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      51: pop
+      52: iconst_2
+      53: invokevirtual #120                // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+      56: pop
+      57: invokevirtual #124                // Method com/lifesense/plugin/ble/data/tracker/config/ATBloodOxygenMonitor.isEnable:()Z
+      60: i2b
+      61: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      64: pop
+      65: bipush        10
+      67: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      70: pop
+      71: invokevirtual #127                // Method java/nio/ByteBuffer.array:()[B
+      74: aload_1
+      75: invokevirtual #132                // Method java/nio/Buffer.position:()I
+      78: invokestatic  #138                // Method java/util/Arrays.copyOf:([BI)[B
+      81: astore_0
+      82: new           #35                 // class com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting
+      85: dup
+      86: getstatic     #144                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.Exercise:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd;
+      89: invokevirtual #145                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.getValue:()I
+      92: aload_0
+      93: invokespecial #148                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting."<init>":(I[B)V
+      96: areturn
+      97: getstatic     #151                // Field com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.HeartRateEnable:Lcom/lifesense/plugin/ble/data/tracker/setting/ATSettingTag;
+     100: invokevirtual #91                 // Method com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.getValue:()I
+     103: aload_0
+     104: invokevirtual #94                 // Method com/lifesense/plugin/ble/data/tracker/config/ATConfigItem.getType:()I
+     107: if_icmpeq     603
+     110: getstatic     #154                // Field com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.HeartRateWarning:Lcom/lifesense/plugin/ble/data/tracker/setting/ATSettingTag;
+     113: invokevirtual #91                 // Method com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.getValue:()I
+     116: aload_0
+     117: invokevirtual #94                 // Method com/lifesense/plugin/ble/data/tracker/config/ATConfigItem.getType:()I
+     120: if_icmpne     126
+     123: goto          603
+     126: getstatic     #157                // Field com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.SportHrWarning:Lcom/lifesense/plugin/ble/data/tracker/setting/ATSettingTag;
+     129: invokevirtual #91                 // Method com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.getValue:()I
+     132: aload_0
+     133: invokevirtual #94                 // Method com/lifesense/plugin/ble/data/tracker/config/ATConfigItem.getType:()I
+     136: if_icmpne     216
+     139: aload_0
+     140: checkcast     #159                // class com/lifesense/plugin/ble/data/tracker/config/ATHeartRateAlert
+     143: astore_0
+     144: bipush        20
+     146: invokestatic  #102                // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+     149: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+     152: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+     155: dup
+     156: dup
+     157: astore_1
+     158: aload_0
+     159: aload_1
+     160: aload_0
+     161: aload_1
+     162: dup
+     163: bipush        117
+     165: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     168: pop
+     169: iconst_2
+     170: invokevirtual #120                // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+     173: pop
+     174: invokevirtual #162                // Method com/lifesense/plugin/ble/data/tracker/config/ATHeartRateAlert.isEnableMaxAlert:()Z
+     177: i2b
+     178: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     181: pop
+     182: invokevirtual #165                // Method com/lifesense/plugin/ble/data/tracker/config/ATHeartRateAlert.getMaxHeartRate:()I
+     185: i2b
+     186: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     189: pop
+     190: invokevirtual #127                // Method java/nio/ByteBuffer.array:()[B
+     193: aload_1
+     194: invokevirtual #132                // Method java/nio/Buffer.position:()I
+     197: invokestatic  #138                // Method java/util/Arrays.copyOf:([BI)[B
+     200: astore_0
+     201: new           #35                 // class com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting
+     204: dup
+     205: getstatic     #168                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.Setting:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd;
+     208: invokevirtual #145                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.getValue:()I
+     211: aload_0
+     212: invokespecial #148                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting."<init>":(I[B)V
+     215: areturn
+     216: getstatic     #171                // Field com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.NoDisturb:Lcom/lifesense/plugin/ble/data/tracker/setting/ATSettingTag;
+     219: invokevirtual #91                 // Method com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.getValue:()I
+     222: aload_0
+     223: invokevirtual #94                 // Method com/lifesense/plugin/ble/data/tracker/config/ATConfigItem.getType:()I
+     226: if_icmpne     263
+     229: aload_0
+     230: checkcast     #173                // class com/lifesense/plugin/ble/data/tracker/config/ATDisturbMode
+     233: astore_0
+     234: new           #175                // class com/lifesense/plugin/ble/data/tracker/setting/ATDisturbItem
+     237: dup
+     238: aload_0
+     239: dup
+     240: dup
+     241: invokevirtual #178                // Method com/lifesense/plugin/ble/data/tracker/config/ATDisturbMode.isStatus:()Z
+     244: istore_0
+     245: invokevirtual #182                // Method com/lifesense/plugin/ble/data/tracker/config/ATDisturbMode.getStartTime:()Ljava/lang/String;
+     248: astore_1
+     249: invokevirtual #185                // Method com/lifesense/plugin/ble/data/tracker/config/ATDisturbMode.getEndTime:()Ljava/lang/String;
+     252: astore_2
+     253: iload_0
+     254: aload_1
+     255: aload_2
+     256: invokespecial #188                // Method com/lifesense/plugin/ble/data/tracker/setting/ATDisturbItem."<init>":(ZLjava/lang/String;Ljava/lang/String;)V
+     259: invokevirtual #192                // Method com/lifesense/plugin/ble/data/tracker/setting/ATDisturbItem.formatNoDisturbSetting:()Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting;
+     262: areturn
+     263: getstatic     #195                // Field com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.Brightness:Lcom/lifesense/plugin/ble/data/tracker/setting/ATSettingTag;
+     266: invokevirtual #91                 // Method com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.getValue:()I
+     269: aload_0
+     270: invokevirtual #94                 // Method com/lifesense/plugin/ble/data/tracker/config/ATConfigItem.getType:()I
+     273: if_icmpne     348
+     276: aload_0
+     277: checkcast     #197                // class com/lifesense/plugin/ble/data/tracker/config/ATBrightness
+     280: astore_0
+     281: bipush        20
+     283: invokestatic  #102                // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+     286: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+     289: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+     292: dup
+     293: dup
+     294: astore_1
+     295: aload_0
+     296: aload_1
+     297: dup
+     298: getstatic     #200                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.SetBrightness:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+     301: invokevirtual #201                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.getValue:()I
+     304: i2b
+     305: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     308: pop
+     309: iconst_1
+     310: invokevirtual #120                // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+     313: pop
+     314: invokevirtual #202                // Method com/lifesense/plugin/ble/data/tracker/config/ATBrightness.getValue:()I
+     317: i2b
+     318: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     321: pop
+     322: invokevirtual #127                // Method java/nio/ByteBuffer.array:()[B
+     325: aload_1
+     326: invokevirtual #132                // Method java/nio/Buffer.position:()I
+     329: invokestatic  #138                // Method java/util/Arrays.copyOf:([BI)[B
+     332: astore_0
+     333: new           #35                 // class com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting
+     336: dup
+     337: getstatic     #168                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.Setting:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd;
+     340: invokevirtual #145                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.getValue:()I
+     343: aload_0
+     344: invokespecial #148                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting."<init>":(I[B)V
+     347: areturn
+     348: getstatic     #205                // Field com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.BrightnessTime:Lcom/lifesense/plugin/ble/data/tracker/setting/ATSettingTag;
+     351: invokevirtual #91                 // Method com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.getValue:()I
+     354: aload_0
+     355: invokevirtual #94                 // Method com/lifesense/plugin/ble/data/tracker/config/ATConfigItem.getType:()I
+     358: if_icmpne     433
+     361: aload_0
+     362: checkcast     #207                // class com/lifesense/plugin/ble/data/tracker/config/ATBrightnessTime
+     365: astore_0
+     366: bipush        20
+     368: invokestatic  #102                // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+     371: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+     374: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+     377: dup
+     378: dup
+     379: astore_1
+     380: aload_0
+     381: aload_1
+     382: dup
+     383: getstatic     #210                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.SetBrightnessTime:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+     386: invokevirtual #201                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.getValue:()I
+     389: i2b
+     390: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     393: pop
+     394: iconst_1
+     395: invokevirtual #120                // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+     398: pop
+     399: invokevirtual #213                // Method com/lifesense/plugin/ble/data/tracker/config/ATBrightnessTime.getTime:()I
+     402: i2b
+     403: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     406: pop
+     407: invokevirtual #127                // Method java/nio/ByteBuffer.array:()[B
+     410: aload_1
+     411: invokevirtual #132                // Method java/nio/Buffer.position:()I
+     414: invokestatic  #138                // Method java/util/Arrays.copyOf:([BI)[B
+     417: astore_0
+     418: new           #35                 // class com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting
+     421: dup
+     422: getstatic     #168                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.Setting:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd;
+     425: invokevirtual #145                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.getValue:()I
+     428: aload_0
+     429: invokespecial #148                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting."<init>":(I[B)V
+     432: areturn
+     433: getstatic     #216                // Field com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.Temperature:Lcom/lifesense/plugin/ble/data/tracker/setting/ATSettingTag;
+     436: invokevirtual #91                 // Method com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.getValue:()I
+     439: aload_0
+     440: invokevirtual #94                 // Method com/lifesense/plugin/ble/data/tracker/config/ATConfigItem.getType:()I
+     443: if_icmpne     521
+     446: aload_0
+     447: checkcast     #218                // class com/lifesense/plugin/ble/data/tracker/config/ATTemperatureUnit
+     450: astore_0
+     451: bipush        20
+     453: invokestatic  #102                // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+     456: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+     459: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+     462: dup
+     463: dup
+     464: astore_1
+     465: aload_0
+     466: aload_1
+     467: dup
+     468: getstatic     #221                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.SetTemperatureUnit:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+     471: invokevirtual #201                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.getValue:()I
+     474: i2b
+     475: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     478: pop
+     479: iconst_4
+     480: invokevirtual #120                // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+     483: pop
+     484: invokevirtual #224                // Method com/lifesense/plugin/ble/data/tracker/config/ATTemperatureUnit.getUnit:()I
+     487: iconst_2
+     488: ishl
+     489: iconst_3
+     490: ior
+     491: invokevirtual #227                // Method java/nio/ByteBuffer.putInt:(I)Ljava/nio/ByteBuffer;
+     494: pop
+     495: invokevirtual #127                // Method java/nio/ByteBuffer.array:()[B
+     498: aload_1
+     499: invokevirtual #132                // Method java/nio/Buffer.position:()I
+     502: invokestatic  #138                // Method java/util/Arrays.copyOf:([BI)[B
+     505: astore_0
+     506: new           #35                 // class com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting
+     509: dup
+     510: getstatic     #144                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.Exercise:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd;
+     513: invokevirtual #145                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.getValue:()I
+     516: aload_0
+     517: invokespecial #148                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting."<init>":(I[B)V
+     520: areturn
+     521: getstatic     #230                // Field com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.ManuallyTurnOnBloodOxygen:Lcom/lifesense/plugin/ble/data/tracker/setting/ATSettingTag;
+     524: invokevirtual #91                 // Method com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.getValue:()I
+     527: aload_0
+     528: invokevirtual #94                 // Method com/lifesense/plugin/ble/data/tracker/config/ATConfigItem.getType:()I
+     531: if_icmpne     601
+     534: aload_0
+     535: checkcast     #232                // class com/lifesense/plugin/ble/data/tracker/config/ATManuallyConfig
+     538: astore_0
+     539: bipush        20
+     541: invokestatic  #102                // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+     544: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+     547: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+     550: dup
+     551: dup
+     552: astore_1
+     553: aload_0
+     554: aload_1
+     555: dup
+     556: bipush        45
+     558: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     561: pop
+     562: iconst_1
+     563: invokevirtual #120                // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+     566: pop
+     567: invokevirtual #233                // Method com/lifesense/plugin/ble/data/tracker/config/ATManuallyConfig.isEnable:()Z
+     570: i2b
+     571: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     574: pop
+     575: invokevirtual #127                // Method java/nio/ByteBuffer.array:()[B
+     578: aload_1
+     579: invokevirtual #132                // Method java/nio/Buffer.position:()I
+     582: invokestatic  #138                // Method java/util/Arrays.copyOf:([BI)[B
+     585: astore_0
+     586: new           #35                 // class com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting
+     589: dup
+     590: getstatic     #144                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.Exercise:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd;
+     593: invokevirtual #145                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.getValue:()I
+     596: aload_0
+     597: invokespecial #148                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting."<init>":(I[B)V
+     600: areturn
+     601: aconst_null
+     602: areturn
+     603: aload_0
+     604: checkcast     #159                // class com/lifesense/plugin/ble/data/tracker/config/ATHeartRateAlert
+     607: astore_0
+     608: bipush        20
+     610: invokestatic  #102                // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+     613: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+     616: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+     619: dup
+     620: dup2
+     621: astore_1
+     622: aload_0
+     623: aload_1
+     624: dup
+     625: bipush        14
+     627: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     630: pop
+     631: iconst_2
+     632: invokevirtual #120                // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+     635: pop
+     636: invokevirtual #236                // Method com/lifesense/plugin/ble/data/tracker/config/ATHeartRateAlert.isEnableAll:()Z
+     639: i2b
+     640: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     643: pop
+     644: iconst_1
+     645: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     648: pop
+     649: invokevirtual #127                // Method java/nio/ByteBuffer.array:()[B
+     652: aload_1
+     653: invokevirtual #132                // Method java/nio/Buffer.position:()I
+     656: invokestatic  #138                // Method java/util/Arrays.copyOf:([BI)[B
+     659: astore_0
+     660: new           #35                 // class com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting
+     663: dup
+     664: getstatic     #144                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.Exercise:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd;
+     667: invokevirtual #145                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.getValue:()I
+     670: aload_0
+     671: invokespecial #148                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting."<init>":(I[B)V
+     674: areturn
+
+  public static com.lifesense.plugin.ble.data.tracker.m6.ATCavoSetting toReminderSetting(com.lifesense.plugin.ble.data.tracker.setting.ATEventReminderType, boolean, java.util.List<com.lifesense.plugin.ble.data.tracker.setting.ATReminderItem>);
+    Code:
+       0: getstatic     #245                // Field com/lifesense/plugin/ble/data/tracker/setting/ATEventReminderType.Sedentary:Lcom/lifesense/plugin/ble/data/tracker/setting/ATEventReminderType;
+       3: aload_0
+       4: if_acmpne     148
+       7: aload_2
+       8: iconst_0
+       9: invokeinterface #79,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      14: checkcast     #247                // class com/lifesense/plugin/ble/data/tracker/setting/ATReminderItem
+      17: dup
+      18: astore_0
+      19: invokevirtual #250                // Method com/lifesense/plugin/ble/data/tracker/setting/ATReminderItem.getRemindCycle:()I
+      22: istore_1
+      23: bipush        20
+      25: invokestatic  #102                // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+      28: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+      31: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      34: dup
+      35: dup
+      36: astore_2
+      37: aload_0
+      38: aload_2
+      39: aload_0
+      40: aload_2
+      41: aload_0
+      42: aload_2
+      43: aload_0
+      44: aload_2
+      45: iload_1
+      46: aload_2
+      47: aload_0
+      48: aload_2
+      49: dup
+      50: dup
+      51: bipush        33
+      53: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      56: pop
+      57: bipush        8
+      59: invokevirtual #120                // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+      62: pop
+      63: iconst_0
+      64: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      67: pop
+      68: invokevirtual #251                // Method com/lifesense/plugin/ble/data/tracker/setting/ATReminderItem.isEnable:()Z
+      71: i2b
+      72: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      75: pop
+      76: i2s
+      77: invokevirtual #120                // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+      80: pop
+      81: invokevirtual #250                // Method com/lifesense/plugin/ble/data/tracker/setting/ATReminderItem.getRemindCycle:()I
+      84: i2b
+      85: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      88: pop
+      89: invokevirtual #252                // Method com/lifesense/plugin/ble/data/tracker/setting/ATReminderItem.getStartTime:()Ljava/lang/String;
+      92: invokestatic  #256                // Method captureHour:(Ljava/lang/String;)I
+      95: i2b
+      96: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      99: pop
+     100: invokevirtual #257                // Method com/lifesense/plugin/ble/data/tracker/setting/ATReminderItem.getEndTime:()Ljava/lang/String;
+     103: invokestatic  #256                // Method captureHour:(Ljava/lang/String;)I
+     106: i2b
+     107: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     110: pop
+     111: invokevirtual #261                // Method com/lifesense/plugin/ble/data/tracker/setting/ATReminderItem.getRepeatDay:()Ljava/util/List;
+     114: invokestatic  #267                // Method b/f.a:(Ljava/util/List;)B
+     117: i2b
+     118: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     121: pop
+     122: invokevirtual #127                // Method java/nio/ByteBuffer.array:()[B
+     125: aload_2
+     126: invokevirtual #132                // Method java/nio/Buffer.position:()I
+     129: invokestatic  #138                // Method java/util/Arrays.copyOf:([BI)[B
+     132: astore_0
+     133: new           #35                 // class com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting
+     136: dup
+     137: getstatic     #168                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.Setting:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd;
+     140: invokevirtual #145                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.getValue:()I
+     143: aload_0
+     144: invokespecial #148                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting."<init>":(I[B)V
+     147: areturn
+     148: getstatic     #269                // Field com/lifesense/plugin/ble/data/tracker/setting/ATEventReminderType.NoDisturb:Lcom/lifesense/plugin/ble/data/tracker/setting/ATEventReminderType;
+     151: aload_0
+     152: if_acmpne     346
+     155: aload_2
+     156: iconst_0
+     157: invokeinterface #79,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     162: checkcast     #247                // class com/lifesense/plugin/ble/data/tracker/setting/ATReminderItem
+     165: dup
+     166: astore_0
+     167: invokevirtual #273                // Method com/lifesense/plugin/ble/data/tracker/setting/ATReminderItem.getDisturb:()Lcom/lifesense/plugin/ble/data/tracker/setting/ATDisturbItem;
+     170: invokevirtual #274                // Method com/lifesense/plugin/ble/data/tracker/setting/ATDisturbItem.isEnable:()Z
+     173: aload_0
+     174: dup
+     175: dup2
+     176: invokevirtual #273                // Method com/lifesense/plugin/ble/data/tracker/setting/ATReminderItem.getDisturb:()Lcom/lifesense/plugin/ble/data/tracker/setting/ATDisturbItem;
+     179: invokevirtual #275                // Method com/lifesense/plugin/ble/data/tracker/setting/ATDisturbItem.getStartTime:()Ljava/lang/String;
+     182: invokestatic  #256                // Method captureHour:(Ljava/lang/String;)I
+     185: istore_0
+     186: invokevirtual #273                // Method com/lifesense/plugin/ble/data/tracker/setting/ATReminderItem.getDisturb:()Lcom/lifesense/plugin/ble/data/tracker/setting/ATDisturbItem;
+     189: invokevirtual #275                // Method com/lifesense/plugin/ble/data/tracker/setting/ATDisturbItem.getStartTime:()Ljava/lang/String;
+     192: invokestatic  #278                // Method captureMinute:(Ljava/lang/String;)I
+     195: istore_1
+     196: invokevirtual #273                // Method com/lifesense/plugin/ble/data/tracker/setting/ATReminderItem.getDisturb:()Lcom/lifesense/plugin/ble/data/tracker/setting/ATDisturbItem;
+     199: invokevirtual #279                // Method com/lifesense/plugin/ble/data/tracker/setting/ATDisturbItem.getEndTime:()Ljava/lang/String;
+     202: invokestatic  #256                // Method captureHour:(Ljava/lang/String;)I
+     205: istore_2
+     206: invokevirtual #273                // Method com/lifesense/plugin/ble/data/tracker/setting/ATReminderItem.getDisturb:()Lcom/lifesense/plugin/ble/data/tracker/setting/ATDisturbItem;
+     209: invokevirtual #279                // Method com/lifesense/plugin/ble/data/tracker/setting/ATDisturbItem.getEndTime:()Ljava/lang/String;
+     212: invokestatic  #278                // Method captureMinute:(Ljava/lang/String;)I
+     215: istore_3
+     216: ifeq          226
+     219: bipush        64
+     221: istore        4
+     223: goto          229
+     226: iconst_0
+     227: istore        4
+     229: iload_2
+     230: iload_1
+     231: iload         4
+     233: iload_0
+     234: bipush        31
+     236: iand
+     237: iconst_1
+     238: ishl
+     239: ior
+     240: istore_0
+     241: bipush        63
+     243: iand
+     244: dup
+     245: iload_0
+     246: swap
+     247: iconst_5
+     248: ishr
+     249: ior
+     250: istore_0
+     251: iconst_3
+     252: ishl
+     253: istore_1
+     254: bipush        31
+     256: iand
+     257: dup
+     258: iload_1
+     259: swap
+     260: iconst_2
+     261: ishr
+     262: ior
+     263: istore_1
+     264: bipush        6
+     266: ishl
+     267: iload_3
+     268: bipush        63
+     270: iand
+     271: ior
+     272: istore_2
+     273: bipush        20
+     275: invokestatic  #102                // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+     278: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+     281: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+     284: dup
+     285: dup
+     286: astore_3
+     287: iload_2
+     288: aload_3
+     289: iload_1
+     290: aload_3
+     291: iload_0
+     292: aload_3
+     293: dup
+     294: bipush        71
+     296: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     299: pop
+     300: iconst_3
+     301: invokevirtual #120                // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+     304: pop
+     305: i2b
+     306: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     309: pop
+     310: i2b
+     311: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     314: pop
+     315: i2b
+     316: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     319: pop
+     320: invokevirtual #127                // Method java/nio/ByteBuffer.array:()[B
+     323: aload_3
+     324: invokevirtual #132                // Method java/nio/Buffer.position:()I
+     327: invokestatic  #138                // Method java/util/Arrays.copyOf:([BI)[B
+     330: astore_0
+     331: new           #35                 // class com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting
+     334: dup
+     335: getstatic     #168                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.Setting:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd;
+     338: invokevirtual #145                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.getValue:()I
+     341: aload_0
+     342: invokespecial #148                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting."<init>":(I[B)V
+     345: areturn
+     346: aconst_null
+     347: areturn
+
+  public static int captureHour(java.lang.String);
+    Code:
+       0: aload_0
+       1: ifnull        32
+       4: aload_0
+       5: ldc_w         #281                // String :
+       8: invokevirtual #286                // Method java/lang/String.lastIndexOf:(Ljava/lang/String;)I
+      11: iconst_m1
+      12: if_icmpeq     32
+      15: aload_0
+      16: dup
+      17: ldc_w         #281                // String :
+      20: invokevirtual #286                // Method java/lang/String.lastIndexOf:(Ljava/lang/String;)I
+      23: iconst_0
+      24: swap
+      25: invokevirtual #290                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      28: invokestatic  #295                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      31: ireturn
+      32: iconst_0
+      33: ireturn
+
+  public static int captureMinute(java.lang.String);
+    Code:
+       0: aload_0
+       1: ifnull        39
+       4: aload_0
+       5: ldc_w         #281                // String :
+       8: invokevirtual #286                // Method java/lang/String.lastIndexOf:(Ljava/lang/String;)I
+      11: iconst_m1
+      12: if_icmpeq     39
+      15: aload_0
+      16: dup
+      17: dup
+      18: ldc_w         #281                // String :
+      21: invokevirtual #286                // Method java/lang/String.lastIndexOf:(Ljava/lang/String;)I
+      24: iconst_1
+      25: iadd
+      26: istore_0
+      27: invokevirtual #298                // Method java/lang/String.length:()I
+      30: iload_0
+      31: swap
+      32: invokevirtual #290                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      35: invokestatic  #295                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      38: ireturn
+      39: iconst_0
+      40: ireturn
+
+  public static com.lifesense.plugin.ble.data.tracker.m6.ATCavoSetting createSetting(com.lifesense.plugin.ble.data.tracker.m6.ATCavoConfigCmd);
+    Code:
+       0: iconst_3
+       1: invokestatic  #102                // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+       4: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+       7: dup
+       8: astore_1
+       9: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      12: dup
+      13: dup
+      14: aload_0
+      15: invokevirtual #201                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.getValue:()I
+      18: i2b
+      19: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      22: pop
+      23: iconst_0
+      24: invokevirtual #120                // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+      27: pop
+      28: invokevirtual #127                // Method java/nio/ByteBuffer.array:()[B
+      31: astore_2
+      32: getstatic     #57                 // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.GetHeartRrateSwitch:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+      35: aload_0
+      36: if_acmpeq     119
+      39: getstatic     #60                 // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.GetContinuousSpo2:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+      42: aload_0
+      43: if_acmpne     49
+      46: goto          119
+      49: getstatic     #303                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.GetExerciseHeartRrateSwitch:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+      52: aload_0
+      53: if_acmpne     104
+      56: iconst_4
+      57: invokestatic  #102                // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+      60: aload_1
+      61: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      64: dup
+      65: dup2
+      66: aload_0
+      67: invokevirtual #201                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.getValue:()I
+      70: i2b
+      71: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      74: pop
+      75: iconst_1
+      76: invokevirtual #120                // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+      79: pop
+      80: iconst_1
+      81: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+      84: pop
+      85: invokevirtual #127                // Method java/nio/ByteBuffer.array:()[B
+      88: astore_0
+      89: new           #35                 // class com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting
+      92: dup
+      93: getstatic     #144                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.Exercise:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd;
+      96: invokevirtual #145                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.getValue:()I
+      99: aload_0
+     100: invokespecial #148                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting."<init>":(I[B)V
+     103: areturn
+     104: new           #35                 // class com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting
+     107: dup
+     108: getstatic     #168                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.Setting:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd;
+     111: invokevirtual #145                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.getValue:()I
+     114: aload_2
+     115: invokespecial #148                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting."<init>":(I[B)V
+     118: areturn
+     119: new           #35                 // class com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting
+     122: dup
+     123: getstatic     #144                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.Exercise:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd;
+     126: invokevirtual #145                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoControlCmd.getValue:()I
+     129: aload_2
+     130: invokespecial #148                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSetting."<init>":(I[B)V
+     133: areturn
+
+  public static com.lifesense.plugin.ble.data.tracker.setting.ATSedentaryItem parseSedentary(byte[]);
+    Code:
+       0: aload_0
+       1: invokestatic  #309                // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+       4: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+       7: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      10: dup
+      11: dup
+      12: astore_0
+      13: invokevirtual #312                // Method java/nio/ByteBuffer.get:()B
+      16: pop
+      17: new           #314                // class com/lifesense/plugin/ble/data/tracker/setting/ATSedentaryItem
+      20: dup
+      21: astore_1
+      22: invokespecial #315                // Method com/lifesense/plugin/ble/data/tracker/setting/ATSedentaryItem."<init>":()V
+      25: invokevirtual #312                // Method java/nio/ByteBuffer.get:()B
+      28: invokestatic  #320                // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      31: iconst_1
+      32: if_icmpne     40
+      35: iconst_1
+      36: istore_2
+      37: goto          42
+      40: iconst_0
+      41: istore_2
+      42: aload_1
+      43: aload_0
+      44: dup
+      45: dup
+      46: dup2
+      47: aload_1
+      48: iload_2
+      49: invokevirtual #324                // Method com/lifesense/plugin/ble/data/tracker/setting/ATSedentaryItem.setEnable:(Z)V
+      52: invokevirtual #328                // Method java/nio/ByteBuffer.getShort:()S
+      55: invokestatic  #332                // Method com/lifesense/plugin/ble/utils/a.c:(S)I
+      58: pop
+      59: invokevirtual #312                // Method java/nio/ByteBuffer.get:()B
+      62: invokestatic  #320                // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      65: pop
+      66: invokevirtual #312                // Method java/nio/ByteBuffer.get:()B
+      69: invokestatic  #320                // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      72: istore_0
+      73: invokevirtual #312                // Method java/nio/ByteBuffer.get:()B
+      76: invokestatic  #320                // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      79: istore_2
+      80: invokevirtual #312                // Method java/nio/ByteBuffer.get:()B
+      83: invokestatic  #320                // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      86: istore_3
+      87: invokevirtual #333                // Method com/lifesense/plugin/ble/data/tracker/setting/ATSedentaryItem.isEnable:()Z
+      90: ifne          107
+      93: iload_0
+      94: ifne          107
+      97: iload_2
+      98: ifne          107
+     101: bipush        8
+     103: istore_0
+     104: bipush        20
+     106: istore_2
+     107: aload_1
+     108: dup
+     109: iload_3
+     110: aload_1
+     111: iload_2
+     112: aload_1
+     113: iload_0
+     114: aload_1
+     115: dup
+     116: iconst_1
+     117: invokevirtual #337                // Method com/lifesense/plugin/ble/data/tracker/setting/ATSedentaryItem.setIndex:(I)V
+     120: bipush        60
+     122: invokevirtual #340                // Method com/lifesense/plugin/ble/data/tracker/setting/ATSedentaryItem.setSedentaryTime:(I)V
+     125: iconst_0
+     126: invokestatic  #343                // Method formatTime:(II)Ljava/lang/String;
+     129: invokevirtual #347                // Method com/lifesense/plugin/ble/data/tracker/setting/ATSedentaryItem.setStartTime:(Ljava/lang/String;)V
+     132: iconst_0
+     133: invokestatic  #343                // Method formatTime:(II)Ljava/lang/String;
+     136: invokevirtual #350                // Method com/lifesense/plugin/ble/data/tracker/setting/ATSedentaryItem.setEndTime:(Ljava/lang/String;)V
+     139: invokestatic  #356                // Method com/lifesense/plugin/ble/data/tracker/setting/ATWeekDay.toWeekDay:(I)Ljava/util/List;
+     142: invokevirtual #360                // Method com/lifesense/plugin/ble/data/tracker/setting/ATSedentaryItem.setRepeatDay:(Ljava/util/List;)V
+     145: areturn
+
+  public static com.lifesense.plugin.ble.data.tracker.config.ATConfigItem parseNoDistrubSetting(byte[]);
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: baload
+       3: dup
+       4: istore_1
+       5: bipush        6
+       7: ishr
+       8: iconst_1
+       9: iand
+      10: iconst_1
+      11: if_icmpne     19
+      14: iconst_1
+      15: istore_2
+      16: goto          21
+      19: iconst_0
+      20: istore_2
+      21: iload_2
+      22: aload_0
+      23: dup
+      24: iload_1
+      25: dup
+      26: iconst_1
+      27: ishr
+      28: bipush        31
+      30: iand
+      31: istore_0
+      32: iconst_1
+      33: iand
+      34: iconst_5
+      35: ishl
+      36: istore_1
+      37: iconst_1
+      38: baload
+      39: dup
+      40: iload_1
+      41: swap
+      42: iconst_3
+      43: ishr
+      44: bipush        31
+      46: iand
+      47: ior
+      48: istore_1
+      49: bipush        7
+      51: iand
+      52: iconst_2
+      53: ishl
+      54: istore_3
+      55: iconst_2
+      56: baload
+      57: dup
+      58: iload_3
+      59: swap
+      60: bipush        6
+      62: ishr
+      63: iconst_3
+      64: iand
+      65: ior
+      66: istore_3
+      67: bipush        63
+      69: iand
+      70: istore        4
+      72: ifne          103
+      75: iload_0
+      76: ifne          103
+      79: iload_1
+      80: ifne          103
+      83: iload_3
+      84: ifne          103
+      87: iload         4
+      89: ifne          103
+      92: bipush        12
+      94: istore_0
+      95: iconst_0
+      96: istore_1
+      97: bipush        14
+      99: istore_3
+     100: iconst_0
+     101: istore        4
+     103: new           #173                // class com/lifesense/plugin/ble/data/tracker/config/ATDisturbMode
+     106: dup
+     107: dup
+     108: astore        5
+     110: iload_3
+     111: iload         4
+     113: aload         5
+     115: iload_0
+     116: iload_1
+     117: aload         5
+     119: iload_2
+     120: aload         5
+     122: invokespecial #363                // Method com/lifesense/plugin/ble/data/tracker/config/ATDisturbMode."<init>":()V
+     125: invokevirtual #366                // Method com/lifesense/plugin/ble/data/tracker/config/ATDisturbMode.setStatus:(Z)V
+     128: invokestatic  #343                // Method formatTime:(II)Ljava/lang/String;
+     131: invokevirtual #367                // Method com/lifesense/plugin/ble/data/tracker/config/ATDisturbMode.setStartTime:(Ljava/lang/String;)V
+     134: invokestatic  #343                // Method formatTime:(II)Ljava/lang/String;
+     137: invokevirtual #368                // Method com/lifesense/plugin/ble/data/tracker/config/ATDisturbMode.setEndTime:(Ljava/lang/String;)V
+     140: areturn
+
+  public static com.lifesense.plugin.ble.data.tracker.config.ATMessageSwitches parseMessageSwitch(byte[]);
+    Code:
+       0: aload_0
+       1: new           #16                 // class java/util/ArrayList
+       4: dup
+       5: astore_1
+       6: invokespecial #17                 // Method java/util/ArrayList."<init>":()V
+       9: invokestatic  #309                // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+      12: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+      15: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      18: invokevirtual #373                // Method java/nio/ByteBuffer.getInt:()I
+      21: dup
+      22: istore_2
+      23: ldc_w         #374                // int -2143289345
+      26: if_icmpne     53
+      29: aload_1
+      30: new           #376                // class com/lifesense/plugin/ble/data/tracker/config/ATMessageItem
+      33: dup
+      34: astore_0
+      35: getstatic     #382                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.All:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+      38: iconst_1
+      39: swap
+      40: invokespecial #385                // Method com/lifesense/plugin/ble/data/tracker/config/ATMessageItem."<init>":(ZLcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)V
+      43: aload_0
+      44: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      49: pop
+      50: goto          107
+      53: iload_2
+      54: ifne          81
+      57: aload_1
+      58: new           #376                // class com/lifesense/plugin/ble/data/tracker/config/ATMessageItem
+      61: dup
+      62: astore_0
+      63: getstatic     #382                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.All:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+      66: iconst_0
+      67: swap
+      68: invokespecial #385                // Method com/lifesense/plugin/ble/data/tracker/config/ATMessageItem."<init>":(ZLcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)V
+      71: aload_0
+      72: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      77: pop
+      78: goto          107
+      81: aload_0
+      82: invokestatic  #389                // Method parseMessageStateSummary:([B)Ljava/util/List;
+      85: dup
+      86: astore_1
+      87: new           #376                // class com/lifesense/plugin/ble/data/tracker/config/ATMessageItem
+      90: dup
+      91: astore_0
+      92: getstatic     #382                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.All:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+      95: iconst_1
+      96: swap
+      97: invokespecial #385                // Method com/lifesense/plugin/ble/data/tracker/config/ATMessageItem."<init>":(ZLcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)V
+     100: aload_0
+     101: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     106: pop
+     107: new           #391                // class com/lifesense/plugin/ble/data/tracker/config/ATMessageSwitches
+     110: dup
+     111: dup
+     112: aconst_null
+     113: invokespecial #394                // Method com/lifesense/plugin/ble/data/tracker/config/ATMessageSwitches."<init>":([B)V
+     116: aload_1
+     117: invokevirtual #397                // Method com/lifesense/plugin/ble/data/tracker/config/ATMessageSwitches.setItems:(Ljava/util/List;)V
+     120: areturn
+
+  public static com.lifesense.plugin.ble.data.tracker.ATDialStyleData parseWatchFace(byte[]);
+    Code:
+       0: aload_0
+       1: new           #401                // class com/lifesense/plugin/ble/data/tracker/ATDialStyleData
+       4: dup
+       5: astore_0
+       6: aconst_null
+       7: invokespecial #402                // Method com/lifesense/plugin/ble/data/tracker/ATDialStyleData."<init>":([B)V
+      10: invokestatic  #309                // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+      13: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+      16: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      19: dup
+      20: invokevirtual #312                // Method java/nio/ByteBuffer.get:()B
+      23: invokestatic  #320                // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      26: istore_1
+      27: invokevirtual #312                // Method java/nio/ByteBuffer.get:()B
+      30: invokestatic  #320                // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      33: istore_2
+      34: new           #16                 // class java/util/ArrayList
+      37: dup
+      38: astore_3
+      39: invokespecial #17                 // Method java/util/ArrayList."<init>":()V
+      42: iconst_0
+      43: istore        4
+      45: iload         4
+      47: iload_2
+      48: if_icmpge     71
+      51: aload_3
+      52: iload         4
+      54: iconst_1
+      55: iadd
+      56: dup
+      57: istore        4
+      59: invokestatic  #406                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      62: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      67: pop
+      68: goto          45
+      71: aload_0
+      72: dup
+      73: dup2
+      74: iload_1
+      75: iconst_1
+      76: iadd
+      77: istore_0
+      78: iload_2
+      79: invokevirtual #409                // Method com/lifesense/plugin/ble/data/tracker/ATDialStyleData.setLen:(I)V
+      82: aload_3
+      83: invokevirtual #412                // Method com/lifesense/plugin/ble/data/tracker/ATDialStyleData.setDialStyles:(Ljava/util/List;)V
+      86: iload_0
+      87: invokevirtual #413                // Method com/lifesense/plugin/ble/data/tracker/ATDialStyleData.setIndex:(I)V
+      90: areturn
+
+  public static com.lifesense.plugin.ble.data.tracker.config.ATConfigItem parseHeartRateWarning(byte[]);
+    Code:
+       0: aload_0
+       1: invokestatic  #309                // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+       4: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+       7: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      10: dup
+      11: astore_0
+      12: invokevirtual #312                // Method java/nio/ByteBuffer.get:()B
+      15: invokestatic  #320                // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      18: iconst_1
+      19: if_icmpne     27
+      22: iconst_1
+      23: istore_1
+      24: goto          29
+      27: iconst_0
+      28: istore_1
+      29: aload_0
+      30: invokevirtual #312                // Method java/nio/ByteBuffer.get:()B
+      33: invokestatic  #320                // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      36: istore_0
+      37: new           #159                // class com/lifesense/plugin/ble/data/tracker/config/ATHeartRateAlert
+      40: dup
+      41: dup
+      42: astore_2
+      43: iload_1
+      44: aload_2
+      45: iload_0
+      46: aload_2
+      47: iload_1
+      48: aload_2
+      49: getstatic     #154                // Field com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.HeartRateWarning:Lcom/lifesense/plugin/ble/data/tracker/setting/ATSettingTag;
+      52: invokevirtual #91                 // Method com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.getValue:()I
+      55: aconst_null
+      56: invokespecial #415                // Method com/lifesense/plugin/ble/data/tracker/config/ATHeartRateAlert."<init>":(I[B)V
+      59: invokevirtual #418                // Method com/lifesense/plugin/ble/data/tracker/config/ATHeartRateAlert.setEnableAll:(Z)V
+      62: invokevirtual #421                // Method com/lifesense/plugin/ble/data/tracker/config/ATHeartRateAlert.setMaxHeartRate:(I)V
+      65: invokevirtual #424                // Method com/lifesense/plugin/ble/data/tracker/config/ATHeartRateAlert.setEnableMaxAlert:(Z)V
+      68: areturn
+
+  public static com.lifesense.plugin.ble.data.tracker.config.ATConfigItem parseExerciseHeartRateSwitch(byte[]);
+    Code:
+       0: aload_0
+       1: invokestatic  #309                // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+       4: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+       7: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      10: invokevirtual #312                // Method java/nio/ByteBuffer.get:()B
+      13: invokestatic  #320                // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      16: istore_0
+      17: new           #427                // class com/lifesense/plugin/ble/data/tracker/config/ATHeartRateDetection
+      20: dup
+      21: dup
+      22: dup2
+      23: dup2
+      24: iload_0
+      25: invokespecial #429                // Method com/lifesense/plugin/ble/data/tracker/config/ATHeartRateDetection."<init>":(I)V
+      28: bipush        96
+      30: invokevirtual #432                // Method com/lifesense/plugin/ble/data/tracker/config/ATHeartRateDetection.setLevel0:(I)V
+      33: bipush        115
+      35: invokevirtual #435                // Method com/lifesense/plugin/ble/data/tracker/config/ATHeartRateDetection.setLevel1:(I)V
+      38: sipush        134
+      41: invokevirtual #438                // Method com/lifesense/plugin/ble/data/tracker/config/ATHeartRateDetection.setLevel2:(I)V
+      44: sipush        153
+      47: invokevirtual #441                // Method com/lifesense/plugin/ble/data/tracker/config/ATHeartRateDetection.setLevel3:(I)V
+      50: sipush        174
+      53: invokevirtual #444                // Method com/lifesense/plugin/ble/data/tracker/config/ATHeartRateDetection.setLevel4:(I)V
+      56: areturn
+
+  public static com.lifesense.plugin.ble.data.tracker.config.ATConfigItem parseHeartRateSwitch(byte[]);
+    Code:
+       0: aload_0
+       1: invokestatic  #309                // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+       4: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+       7: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      10: dup
+      11: astore_0
+      12: invokevirtual #312                // Method java/nio/ByteBuffer.get:()B
+      15: invokestatic  #320                // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      18: iconst_1
+      19: if_icmpne     27
+      22: iconst_1
+      23: istore_1
+      24: goto          29
+      27: iconst_0
+      28: istore_1
+      29: aload_0
+      30: invokevirtual #312                // Method java/nio/ByteBuffer.get:()B
+      33: invokestatic  #320                // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      36: pop
+      37: new           #447                // class com/lifesense/plugin/ble/data/tracker/config/ATReminderSwitch
+      40: dup
+      41: getstatic     #151                // Field com/lifesense/plugin/ble/data/tracker/setting/ATSettingTag.HeartRateEnable:Lcom/lifesense/plugin/ble/data/tracker/setting/ATSettingTag;
+      44: iload_1
+      45: invokespecial #450                // Method com/lifesense/plugin/ble/data/tracker/config/ATReminderSwitch."<init>":(Lcom/lifesense/plugin/ble/data/tracker/setting/ATSettingTag;Z)V
+      48: areturn
+
+  public static com.lifesense.plugin.ble.data.tracker.config.ATConfigItem parseSpo2State(byte[]);
+    Code:
+       0: aload_0
+       1: new           #96                 // class com/lifesense/plugin/ble/data/tracker/config/ATBloodOxygenMonitor
+       4: dup
+       5: astore_0
+       6: aconst_null
+       7: invokespecial #452                // Method com/lifesense/plugin/ble/data/tracker/config/ATBloodOxygenMonitor."<init>":([B)V
+      10: invokestatic  #309                // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+      13: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+      16: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      19: dup
+      20: astore_1
+      21: invokevirtual #312                // Method java/nio/ByteBuffer.get:()B
+      24: invokestatic  #320                // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      27: iconst_1
+      28: if_icmpne     36
+      31: iconst_1
+      32: istore_2
+      33: goto          38
+      36: iconst_0
+      37: istore_2
+      38: aload_0
+      39: dup
+      40: dup
+      41: iload_2
+      42: aload_1
+      43: invokevirtual #312                // Method java/nio/ByteBuffer.get:()B
+      46: invokestatic  #320                // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+      49: istore_0
+      50: invokevirtual #453                // Method com/lifesense/plugin/ble/data/tracker/config/ATBloodOxygenMonitor.setEnable:(Z)V
+      53: iload_0
+      54: invokevirtual #456                // Method com/lifesense/plugin/ble/data/tracker/config/ATBloodOxygenMonitor.setMode:(I)V
+      57: areturn
+
+  public static com.lifesense.plugin.ble.data.tracker.ATControlData createControl(com.lifesense.plugin.ble.data.tracker.ATControlCmd);
+    Code:
+       0: new           #460                // class com/lifesense/plugin/ble/data/tracker/ATControlData
+       3: dup
+       4: dup
+       5: aconst_null
+       6: invokespecial #461                // Method com/lifesense/plugin/ble/data/tracker/ATControlData."<init>":([B)V
+       9: aload_0
+      10: invokevirtual #465                // Method com/lifesense/plugin/ble/data/tracker/ATControlData.setControlCmd:(Lcom/lifesense/plugin/ble/data/tracker/ATControlCmd;)V
+      13: areturn
+
+  public static com.lifesense.plugin.ble.data.tracker.m6.ATCavoSwitchSummary parseSwitchSummary(byte[]);
+    Code:
+       0: new           #469                // class com/lifesense/plugin/ble/data/tracker/m6/ATCavoSwitchSummary
+       3: dup
+       4: aload_0
+       5: invokespecial #470                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoSwitchSummary."<init>":([B)V
+       8: areturn
+
+  private static java.lang.String formatTime(int, int);
+    Code:
+       0: iload_1
+       1: iload_0
+       2: invokestatic  #406                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       5: astore_0
+       6: invokestatic  #406                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       9: astore_1
+      10: iconst_2
+      11: anewarray     #7                  // class java/lang/Object
+      14: dup
+      15: dup
+      16: astore_2
+      17: iconst_0
+      18: aload_0
+      19: aastore
+      20: iconst_1
+      21: aload_1
+      22: aastore
+      23: ldc_w         #472                // String %02d:%02d
+      26: aload_2
+      27: invokestatic  #476                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      30: areturn
+
+  private static com.lifesense.plugin.ble.data.tracker.config.ATMessageItem formatMessageRemind(int, com.lifesense.plugin.ble.data.tracker.setting.ATMessageRemindType);
+    Code:
+       0: iload_0
+       1: new           #376                // class com/lifesense/plugin/ble/data/tracker/config/ATMessageItem
+       4: astore_0
+       5: iconst_1
+       6: if_icmpne     14
+       9: iconst_1
+      10: istore_2
+      11: goto          16
+      14: iconst_0
+      15: istore_2
+      16: aload_0
+      17: dup
+      18: iload_2
+      19: aload_1
+      20: invokespecial #385                // Method com/lifesense/plugin/ble/data/tracker/config/ATMessageItem."<init>":(ZLcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)V
+      23: areturn
+
+  private static java.util.List<com.lifesense.plugin.ble.data.tracker.config.ATMessageItem> parseMessageStateSummary(byte[]);
+    Code:
+       0: aload_0
+       1: dup
+       2: dup2
+       3: dup2
+       4: dup2
+       5: dup2
+       6: dup2
+       7: dup2
+       8: dup2
+       9: dup2
+      10: dup2
+      11: new           #16                 // class java/util/ArrayList
+      14: dup
+      15: astore_0
+      16: invokespecial #17                 // Method java/util/ArrayList."<init>":()V
+      19: iconst_3
+      20: baload
+      21: iconst_1
+      22: iand
+      23: getstatic     #482                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.IncomingCall:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+      26: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+      29: aload_0
+      30: swap
+      31: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      36: pop
+      37: iconst_3
+      38: baload
+      39: iconst_1
+      40: ishr
+      41: iconst_1
+      42: iand
+      43: getstatic     #487                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.QQ:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+      46: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+      49: aload_0
+      50: swap
+      51: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      56: pop
+      57: iconst_3
+      58: baload
+      59: iconst_2
+      60: ishr
+      61: iconst_1
+      62: iand
+      63: getstatic     #490                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.Wechat:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+      66: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+      69: aload_0
+      70: swap
+      71: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      76: pop
+      77: iconst_3
+      78: baload
+      79: iconst_3
+      80: ishr
+      81: iconst_1
+      82: iand
+      83: getstatic     #493                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.Sms:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+      86: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+      89: aload_0
+      90: swap
+      91: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      96: pop
+      97: iconst_3
+      98: baload
+      99: iconst_4
+     100: ishr
+     101: iconst_1
+     102: iand
+     103: getstatic     #496                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.Line:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     106: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     109: aload_0
+     110: swap
+     111: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     116: pop
+     117: iconst_3
+     118: baload
+     119: iconst_5
+     120: ishr
+     121: iconst_1
+     122: iand
+     123: getstatic     #499                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.Twitter:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     126: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     129: aload_0
+     130: swap
+     131: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     136: pop
+     137: iconst_3
+     138: baload
+     139: bipush        6
+     141: ishr
+     142: iconst_1
+     143: iand
+     144: getstatic     #502                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.FaceBook:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     147: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     150: aload_0
+     151: swap
+     152: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     157: pop
+     158: iconst_3
+     159: baload
+     160: bipush        7
+     162: ishr
+     163: iconst_1
+     164: iand
+     165: getstatic     #505                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.Messenger:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     168: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     171: aload_0
+     172: swap
+     173: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     178: pop
+     179: iconst_2
+     180: baload
+     181: iconst_1
+     182: iand
+     183: getstatic     #508                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.WhatsApp:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     186: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     189: aload_0
+     190: swap
+     191: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     196: pop
+     197: iconst_2
+     198: baload
+     199: iconst_1
+     200: ishr
+     201: iconst_1
+     202: iand
+     203: getstatic     #511                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.LinkedIn:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     206: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     209: aload_0
+     210: swap
+     211: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     216: pop
+     217: iconst_2
+     218: baload
+     219: iconst_2
+     220: ishr
+     221: iconst_1
+     222: iand
+     223: getstatic     #514                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.Instagram:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     226: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     229: aload_0
+     230: swap
+     231: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     236: pop
+     237: iconst_2
+     238: baload
+     239: iconst_3
+     240: ishr
+     241: iconst_1
+     242: iand
+     243: getstatic     #517                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.Skype:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     246: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     249: aload_0
+     250: swap
+     251: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     256: pop
+     257: iconst_2
+     258: baload
+     259: iconst_4
+     260: ishr
+     261: iconst_1
+     262: iand
+     263: getstatic     #520                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.Viber:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     266: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     269: aload_0
+     270: swap
+     271: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     276: pop
+     277: iconst_2
+     278: baload
+     279: iconst_5
+     280: ishr
+     281: iconst_1
+     282: iand
+     283: getstatic     #523                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.Kakao:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     286: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     289: aload_0
+     290: swap
+     291: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     296: pop
+     297: iconst_2
+     298: baload
+     299: bipush        6
+     301: ishr
+     302: iconst_1
+     303: iand
+     304: getstatic     #526                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.VK:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     307: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     310: aload_0
+     311: swap
+     312: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     317: pop
+     318: iconst_1
+     319: baload
+     320: iconst_2
+     321: ishr
+     322: iconst_1
+     323: iand
+     324: getstatic     #529                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.Tiktok:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     327: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     330: aload_0
+     331: swap
+     332: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     337: pop
+     338: iconst_1
+     339: baload
+     340: iconst_3
+     341: ishr
+     342: iconst_1
+     343: iand
+     344: getstatic     #532                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.Gmail:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     347: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     350: aload_0
+     351: swap
+     352: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     357: pop
+     358: iconst_1
+     359: baload
+     360: iconst_4
+     361: ishr
+     362: iconst_1
+     363: iand
+     364: getstatic     #535                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.Dingding:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     367: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     370: aload_0
+     371: swap
+     372: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     377: pop
+     378: iconst_1
+     379: baload
+     380: iconst_5
+     381: ishr
+     382: iconst_1
+     383: iand
+     384: getstatic     #538                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.WorkWechat:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     387: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     390: aload_0
+     391: swap
+     392: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     397: pop
+     398: iconst_0
+     399: baload
+     400: bipush        7
+     402: ishr
+     403: iconst_1
+     404: iand
+     405: getstatic     #541                // Field com/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType.Other:Lcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;
+     408: invokestatic  #484                // Method formatMessageRemind:(ILcom/lifesense/plugin/ble/data/tracker/setting/ATMessageRemindType;)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageItem;
+     411: aload_0
+     412: swap
+     413: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     418: pop
+     419: aload_0
+     420: areturn
+
+  public static byte[] toAlarmSetting(java.util.List<com.lifesense.plugin.ble.data.tracker.setting.ATEventClockItem>);
+    Code:
+       0: aload_0
+       1: ifnull        151
+       4: aload_0
+       5: invokeinterface #547,  1          // InterfaceMethod java/util/List.size:()I
+      10: ifne          16
+      13: goto          151
+      16: aload_0
+      17: invokeinterface #547,  1          // InterfaceMethod java/util/List.size:()I
+      22: bipush        8
+      24: if_icmple     32
+      27: bipush        8
+      29: goto          38
+      32: aload_0
+      33: invokeinterface #547,  1          // InterfaceMethod java/util/List.size:()I
+      38: iconst_5
+      39: imul
+      40: aload_0
+      41: swap
+      42: invokestatic  #102                // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+      45: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+      48: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      51: astore_0
+      52: invokeinterface #551,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      57: astore_1
+      58: aload_1
+      59: invokeinterface #556,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      64: ifeq          87
+      67: aload_0
+      68: aload_1
+      69: invokeinterface #560,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      74: checkcast     #562                // class com/lifesense/plugin/ble/data/tracker/setting/ATEventClockItem
+      77: invokevirtual #565                // Method com/lifesense/plugin/ble/data/tracker/setting/ATEventClockItem.toCavoProtoBytes:()[B
+      80: invokevirtual #567                // Method java/nio/ByteBuffer.put:([B)Ljava/nio/ByteBuffer;
+      83: pop
+      84: goto          58
+      87: aload_0
+      88: invokevirtual #127                // Method java/nio/ByteBuffer.array:()[B
+      91: aload_0
+      92: invokevirtual #132                // Method java/nio/Buffer.position:()I
+      95: invokestatic  #138                // Method java/util/Arrays.copyOf:([BI)[B
+      98: dup
+      99: astore_0
+     100: arraylength
+     101: iconst_3
+     102: iadd
+     103: invokestatic  #102                // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+     106: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+     109: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+     112: dup
+     113: dup
+     114: astore_1
+     115: aload_0
+     116: aload_1
+     117: aload_0
+     118: aload_1
+     119: getstatic     #570                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.SetAlarmClock:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+     122: invokevirtual #201                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.getValue:()I
+     125: i2b
+     126: invokevirtual #116                // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     129: pop
+     130: arraylength
+     131: i2s
+     132: invokevirtual #120                // Method java/nio/ByteBuffer.putShort:(S)Ljava/nio/ByteBuffer;
+     135: pop
+     136: invokevirtual #567                // Method java/nio/ByteBuffer.put:([B)Ljava/nio/ByteBuffer;
+     139: pop
+     140: invokevirtual #127                // Method java/nio/ByteBuffer.array:()[B
+     143: aload_1
+     144: invokevirtual #132                // Method java/nio/Buffer.position:()I
+     147: invokestatic  #138                // Method java/util/Arrays.copyOf:([BI)[B
+     150: areturn
+     151: aconst_null
+     152: areturn
+
+  public static com.lifesense.plugin.ble.data.tracker.ATConfigItemData parseAlarmClock(byte[]);
+    Code:
+       0: aload_0
+       1: ifnull        92
+       4: aload_0
+       5: arraylength
+       6: ifne          12
+       9: goto          92
+      12: aload_0
+      13: invokestatic  #309                // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+      16: getstatic     #108                // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+      19: invokevirtual #112                // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      22: astore_1
+      23: new           #16                 // class java/util/ArrayList
+      26: dup
+      27: astore_2
+      28: invokespecial #17                 // Method java/util/ArrayList."<init>":()V
+      31: aload_1
+      32: aload_2
+      33: aload_1
+      34: iconst_5
+      35: newarray       byte
+      37: dup
+      38: astore_3
+      39: iconst_0
+      40: iconst_5
+      41: invokevirtual #575                // Method java/nio/ByteBuffer.get:([BII)Ljava/nio/ByteBuffer;
+      44: pop
+      45: aload_3
+      46: invokestatic  #579                // Method parseClockItem:([B)Lcom/lifesense/plugin/ble/data/tracker/setting/ATEventClockItem;
+      49: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      54: pop
+      55: invokevirtual #132                // Method java/nio/Buffer.position:()I
+      58: iconst_5
+      59: iadd
+      60: aload_0
+      61: arraylength
+      62: if_icmple     31
+      65: new           #581                // class com/lifesense/plugin/ble/data/tracker/setting/ATEventClockSetting
+      68: dup
+      69: dup
+      70: astore_0
+      71: invokespecial #582                // Method com/lifesense/plugin/ble/data/tracker/setting/ATEventClockSetting."<init>":()V
+      74: aload_2
+      75: invokevirtual #585                // Method com/lifesense/plugin/ble/data/tracker/setting/ATEventClockSetting.setClocks:(Ljava/util/List;)V
+      78: new           #587                // class com/lifesense/plugin/ble/data/tracker/ATConfigItemData
+      81: dup
+      82: dup
+      83: aconst_null
+      84: invokespecial #588                // Method com/lifesense/plugin/ble/data/tracker/ATConfigItemData."<init>":([B)V
+      87: aload_0
+      88: invokevirtual #592                // Method com/lifesense/plugin/ble/data/tracker/ATConfigItemData.setSetting:(Lcom/lifesense/plugin/ble/data/LSDeviceSyncSetting;)V
+      91: areturn
+      92: aconst_null
+      93: areturn
+
+  public static com.lifesense.plugin.ble.data.tracker.setting.ATEventClockItem parseClockItem(byte[]);
+    Code:
+       0: aload_0
+       1: dup
+       2: dup
+       3: dup2
+       4: iconst_0
+       5: baload
+       6: dup
+       7: iconst_2
+       8: ishr
+       9: bipush        63
+      11: iand
+      12: sipush        2000
+      15: iadd
+      16: istore_0
+      17: iconst_2
+      18: ishl
+      19: bipush        15
+      21: iand
+      22: istore_1
+      23: iconst_1
+      24: baload
+      25: dup
+      26: dup
+      27: iload_1
+      28: swap
+      29: bipush        6
+      31: ishr
+      32: iconst_3
+      33: iand
+      34: ior
+      35: istore_1
+      36: iconst_1
+      37: ishr
+      38: bipush        31
+      40: iand
+      41: istore_2
+      42: iconst_4
+      43: ishl
+      44: bipush        16
+      46: iand
+      47: istore_3
+      48: iconst_2
+      49: baload
+      50: dup
+      51: iload_3
+      52: swap
+      53: iconst_4
+      54: ishr
+      55: bipush        15
+      57: iand
+      58: ior
+      59: istore_3
+      60: iconst_2
+      61: ishl
+      62: bipush        63
+      64: iand
+      65: istore        4
+      67: iconst_3
+      68: baload
+      69: dup
+      70: iload         4
+      72: swap
+      73: bipush        6
+      75: ishr
+      76: iconst_3
+      77: iand
+      78: ior
+      79: istore        4
+      81: iconst_3
+      82: ishr
+      83: bipush        7
+      85: iand
+      86: istore        5
+      88: iconst_4
+      89: baload
+      90: bipush        127
+      92: iand
+      93: i2b
+      94: dup
+      95: istore        6
+      97: new           #562                // class com/lifesense/plugin/ble/data/tracker/setting/ATEventClockItem
+     100: dup
+     101: dup
+     102: astore        7
+     104: iload         6
+     106: aload         7
+     108: iload         5
+     110: aload         7
+     112: dup
+     113: invokespecial #593                // Method com/lifesense/plugin/ble/data/tracker/setting/ATEventClockItem."<init>":()V
+     116: ldc_w         #595                // String %04d-%02d-%02d %02d:%02d:%02d
+     119: iload         4
+     121: iload_3
+     122: iload_2
+     123: iload_1
+     124: iload_0
+     125: invokestatic  #406                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     128: astore_0
+     129: invokestatic  #406                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     132: astore_1
+     133: invokestatic  #406                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     136: astore_2
+     137: invokestatic  #406                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     140: astore_3
+     141: invokestatic  #406                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     144: astore        4
+     146: iconst_0
+     147: invokestatic  #406                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     150: astore        5
+     152: bipush        6
+     154: anewarray     #7                  // class java/lang/Object
+     157: dup
+     158: dup
+     159: dup2
+     160: dup2
+     161: iconst_0
+     162: aload_0
+     163: aastore
+     164: iconst_1
+     165: aload_1
+     166: aastore
+     167: iconst_2
+     168: aload_2
+     169: aastore
+     170: iconst_3
+     171: aload_3
+     172: aastore
+     173: iconst_4
+     174: aload         4
+     176: aastore
+     177: iconst_5
+     178: aload         5
+     180: aastore
+     181: invokestatic  #476                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     184: astore_0
+     185: getstatic     #601                // Field com/lifesense/plugin/ble/data/tracker/ATDataProfile.timeDateFormat:Ljava/text/SimpleDateFormat;
+     188: aload_0
+     189: invokevirtual #607                // Method java/text/DateFormat.parse:(Ljava/lang/String;)Ljava/util/Date;
+     192: invokevirtual #612                // Method java/util/Date.getTime:()J
+     195: ldc2_w        #613                // long 1000l
+     198: ldiv
+     199: dup2
+     200: lstore_1
+     201: getstatic     #620                // Field java/lang/System.err:Ljava/io/PrintStream;
+     204: new           #622                // class java/lang/StringBuilder
+     207: dup
+     208: invokespecial #623                // Method java/lang/StringBuilder."<init>":()V
+     211: ldc_w         #625                // String toClock >>
+     214: invokevirtual #629                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     217: aload_0
+     218: invokevirtual #629                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     221: ldc_w         #631                // String ; utc=
+     224: invokevirtual #629                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     227: lload_1
+     228: invokevirtual #634                // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+     231: invokevirtual #637                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     234: invokevirtual #642                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     237: invokevirtual #646                // Method com/lifesense/plugin/ble/data/tracker/setting/ATEventClockItem.setClockTime:(J)V
+     240: invokevirtual #647                // Method com/lifesense/plugin/ble/data/tracker/setting/ATEventClockItem.setIndex:(I)V
+     243: invokestatic  #356                // Method com/lifesense/plugin/ble/data/tracker/setting/ATWeekDay.toWeekDay:(I)Ljava/util/List;
+     246: invokevirtual #648                // Method com/lifesense/plugin/ble/data/tracker/setting/ATEventClockItem.setRepeatDay:(Ljava/util/List;)V
+     249: getstatic     #654                // Field com/lifesense/plugin/ble/data/tracker/setting/ATEventClockState.Enable:Lcom/lifesense/plugin/ble/data/tracker/setting/ATEventClockState;
+     252: invokevirtual #658                // Method com/lifesense/plugin/ble/data/tracker/setting/ATEventClockItem.setState:(Lcom/lifesense/plugin/ble/data/tracker/setting/ATEventClockState;)V
+     255: invokestatic  #661                // Method java/lang/System.currentTimeMillis:()J
+     258: ldc2_w        #613                // long 1000l
+     261: ldiv
+     262: lstore_3
+     263: ifne          286
+     266: lload_3
+     267: lload_1
+     268: lcmp
+     269: ifle          286
+     272: aload         7
+     274: dup
+     275: getstatic     #664                // Field com/lifesense/plugin/ble/data/tracker/setting/ATEventClockState.Disable:Lcom/lifesense/plugin/ble/data/tracker/setting/ATEventClockState;
+     278: invokevirtual #658                // Method com/lifesense/plugin/ble/data/tracker/setting/ATEventClockItem.setState:(Lcom/lifesense/plugin/ble/data/tracker/setting/ATEventClockState;)V
+     281: areturn
+     282: astore_0
+     283: goto          289
+     286: aload         7
+     288: areturn
+     289: aload_0
+     290: invokevirtual #671                // Method java/lang/Throwable.printStackTrace:()V
+     293: aconst_null
+     294: areturn
+    Exception table:
+       from    to  target type
+           0     6   282   Class java/lang/Exception
+          23    25   282   Class java/lang/Exception
+          48    50   282   Class java/lang/Exception
+          67    69   282   Class java/lang/Exception
+          88    90   282   Class java/lang/Exception
+          97   100   282   Class java/lang/Exception
+         104   128   282   Class java/lang/Exception
+         129   132   282   Class java/lang/Exception
+         133   136   282   Class java/lang/Exception
+         137   140   282   Class java/lang/Exception
+         141   144   282   Class java/lang/Exception
+         146   150   282   Class java/lang/Exception
+         152   184   282   Class java/lang/Exception
+         185   199   282   Class java/lang/Exception
+         201   262   282   Class java/lang/Exception
+         272   282   282   Class java/lang/Exception
+
+  public static com.lifesense.plugin.ble.data.tracker.config.ATConfigItem parseConfig(int, byte[]);
+    Code:
+       0: iload_0
+       1: getstatic     #676                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.RespSedentaryReminder:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+       4: invokevirtual #201                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.getValue:()I
+       7: if_icmpne     15
+      10: aload_1
+      11: invokestatic  #678                // Method parseSedentary:([B)Lcom/lifesense/plugin/ble/data/tracker/setting/ATSedentaryItem;
+      14: areturn
+      15: iload_0
+      16: getstatic     #681                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.RespHeartRateWarnging:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+      19: invokevirtual #201                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.getValue:()I
+      22: if_icmpne     30
+      25: aload_1
+      26: invokestatic  #683                // Method parseHeartRateWarning:([B)Lcom/lifesense/plugin/ble/data/tracker/config/ATConfigItem;
+      29: areturn
+      30: iload_0
+      31: getstatic     #689                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoDataCmd.RespExerciseHeartRate:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoDataCmd;
+      34: invokevirtual #690                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoDataCmd.getValue:()I
+      37: if_icmpne     45
+      40: aload_1
+      41: invokestatic  #692                // Method parseExerciseHeartRateSwitch:([B)Lcom/lifesense/plugin/ble/data/tracker/config/ATConfigItem;
+      44: areturn
+      45: iload_0
+      46: getstatic     #695                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoDataCmd.RespHeartRateSwitch:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoDataCmd;
+      49: invokevirtual #690                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoDataCmd.getValue:()I
+      52: if_icmpne     60
+      55: aload_1
+      56: invokestatic  #697                // Method parseHeartRateSwitch:([B)Lcom/lifesense/plugin/ble/data/tracker/config/ATConfigItem;
+      59: areturn
+      60: iload_0
+      61: getstatic     #700                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoDataCmd.RespContinuousSpo2:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoDataCmd;
+      64: invokevirtual #690                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoDataCmd.getValue:()I
+      67: if_icmpne     75
+      70: aload_1
+      71: invokestatic  #702                // Method parseSpo2State:([B)Lcom/lifesense/plugin/ble/data/tracker/config/ATConfigItem;
+      74: areturn
+      75: iload_0
+      76: getstatic     #705                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.RespQuietMode:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+      79: invokevirtual #201                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.getValue:()I
+      82: if_icmpne     90
+      85: aload_1
+      86: invokestatic  #707                // Method parseNoDistrubSetting:([B)Lcom/lifesense/plugin/ble/data/tracker/config/ATConfigItem;
+      89: areturn
+      90: iload_0
+      91: getstatic     #710                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.RespBrightness:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+      94: invokevirtual #201                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.getValue:()I
+      97: if_icmpne     109
+     100: new           #197                // class com/lifesense/plugin/ble/data/tracker/config/ATBrightness
+     103: dup
+     104: aload_1
+     105: invokespecial #711                // Method com/lifesense/plugin/ble/data/tracker/config/ATBrightness."<init>":([B)V
+     108: areturn
+     109: iload_0
+     110: getstatic     #714                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.RespBrightnessTime:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+     113: invokevirtual #201                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.getValue:()I
+     116: if_icmpne     128
+     119: new           #207                // class com/lifesense/plugin/ble/data/tracker/config/ATBrightnessTime
+     122: dup
+     123: aload_1
+     124: invokespecial #715                // Method com/lifesense/plugin/ble/data/tracker/config/ATBrightnessTime."<init>":([B)V
+     127: areturn
+     128: iload_0
+     129: getstatic     #718                // Field com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.RespMessageSwitch:Lcom/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd;
+     132: invokevirtual #201                // Method com/lifesense/plugin/ble/data/tracker/m6/ATCavoConfigCmd.getValue:()I
+     135: if_icmpne     143
+     138: aload_1
+     139: invokestatic  #720                // Method parseMessageSwitch:([B)Lcom/lifesense/plugin/ble/data/tracker/config/ATMessageSwitches;
+     142: areturn
+     143: aconst_null
+     144: areturn
+}

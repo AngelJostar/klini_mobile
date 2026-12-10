@@ -20,6 +20,10 @@ import { applyMedicationCareAction, isMedicationCare, provisionSofiaDemoMedicati
 import { isPharmacyState, setProfilePharmacy, type PharmacyAction } from './pharmacy';
 import { editStoredProfile, isProfessionalProfileDescriptor } from './family';
 import { applySubscriptionUpgrade, isSubscriptionPlan, type SubscriptionPlanAction } from './subscriptionPlan';
+import { applyLinkedHealthDeviceAction, isLinkedHealthDevices, type LinkedHealthDeviceAction } from './linkedHealthDevices';
+import { applyHeartRateSourceAction, isHeartRateSourceSelection, type HeartRateSourceAction } from './heartRateSource';
+import { applyParameterSourceAction, isParameterSourceSelections, type ParameterSourceAction } from './parameterSources';
+import { applyIntegralServiceRequestAction, isIntegralServiceRequests, type IntegralServiceRequestAction } from './integralServices';
 
 export const STORAGE_KEY = "@klini/app-state:v1";
 export const APPOINTMENT_DURATION_MINUTES = 30;
@@ -248,6 +252,7 @@ const guardedArray = <T extends { id: string }>(
 export function validateAppState(
   v: unknown,
   now: number = Date.now(),
+  nestedProfileKind?: string,
 ): v is AppState {
   if (
     !isObject(v) ||
@@ -262,6 +267,10 @@ export function validateAppState(
     !guardedArray(v.messages, isMessage) ||
     !allStrings(v.favorites) ||
     !isSettings(v.settings) ||
+    (v.integralServiceRequests !== undefined && !isIntegralServiceRequests(v.integralServiceRequests)) ||
+    (v.linkedHealthDevices !== undefined && !isLinkedHealthDevices(v.linkedHealthDevices)) ||
+    (v.heartRateSource !== undefined && !isHeartRateSourceSelection(v.heartRateSource)) ||
+    (v.parameterSources !== undefined && !isParameterSourceSelections(v.parameterSources)) ||
     (v.pharmacy !== undefined && !isPharmacyState(v.pharmacy)) ||
     (v.wallet !== undefined && !isWallet(v.wallet)) ||
     (v.aiSubscription !== undefined && !isAiSubscription(v.aiSubscription)) ||
@@ -271,6 +280,7 @@ export function validateAppState(
   )
     return false;
   const doctors = new Set(v.doctors.map((x) => x.id));
+  let professionalRequestsAllowed = nestedProfileKind === 'Profesional de la salud';
   let accountId = v.profile.id;
   if (v.family !== undefined) {
     if (!isObject(v.family) || !nonempty(v.family.ownerId) || !isObject(v.family.profiles)) return false;
@@ -282,14 +292,16 @@ export function validateAppState(
     if (!text(ownerName)) return false;
     for (const [id, scope] of Object.entries(v.family.profiles)) {
       if (!isObject(scope) || !isObject(scope.profile) || scope.profile.id !== id || !text(scope.kind) || scope.subscriptionPlan !== undefined ||
-        !validateAppState({ ...v, ...scope, subscriptionPlan: undefined, medicationCare: scope.medicationCare, pharmacy: scope.pharmacy, family: undefined }, now)) return false;
+        !validateAppState({ ...v, ...scope, subscriptionPlan: undefined, medicationCare: scope.medicationCare, pharmacy: scope.pharmacy, linkedHealthDevices: scope.linkedHealthDevices, heartRateSource: scope.heartRateSource, parameterSources: scope.parameterSources, integralServiceRequests: scope.integralServiceRequests, family: undefined }, now, scope.kind)) return false;
       if (scope.kind === 'Profesional de la salud') {
         if (!isProfessionalProfileDescriptor(scope.professional) || scope.professional.id !== id ||
           scope.professional.name !== scope.profile.name || scope.professional.name !== ownerName.trim() ||
           (id === v.profile.id && v.profile.name !== ownerName.trim())) return false;
+        if (id === v.profile.id) professionalRequestsAllowed = true;
       } else if (scope.professional !== undefined) return false;
     }
   }
+  if (v.integralServiceRequests?.length && !professionalRequestsAllowed) return false;
   if (v.subscriptionPlan !== undefined && v.subscriptionPlan.receipt.accountId !== accountId) return false;
   const appointments = new Set(v.appointments.map((x) => x.id));
   const policies = new Set(v.policies.map((x) => x.id));
@@ -425,6 +437,10 @@ export function assertAppointmentCanBeSaved(
 }
 
 export type AppAction =
+  | IntegralServiceRequestAction
+  | ParameterSourceAction
+  | HeartRateSourceAction
+  | LinkedHealthDeviceAction
   | SubscriptionPlanAction
   | PharmacyAction
   | MedicationCareAction
@@ -480,6 +496,19 @@ export function appReducer(
 ): AppState {
   let next: AppState;
   switch (action.type) {
+    case 'ADD_INTEGRAL_SERVICE_REQUEST':
+      next = applyIntegralServiceRequestAction(state, action);
+      break;
+    case 'SET_PARAMETER_SOURCE':
+      next = applyParameterSourceAction(state, action);
+      break;
+    case 'SET_HEART_RATE_SOURCE':
+      next = applyHeartRateSourceAction(state, action);
+      break;
+    case 'LINK_HEALTH_DEVICE':
+    case 'UNLINK_HEALTH_DEVICE':
+      next = applyLinkedHealthDeviceAction(state, action);
+      break;
     case 'UPGRADE_SUBSCRIPTION_PLAN':
       next = applySubscriptionUpgrade(state, action.quote, action.now);
       break;

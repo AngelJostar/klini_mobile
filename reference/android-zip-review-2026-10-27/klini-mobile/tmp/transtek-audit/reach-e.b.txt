@@ -1,0 +1,55 @@
+Compiled from "SourceFile"
+public class e.b extends e.h {
+  private com.lifesense.plugin.ble.data.IDeviceData d;
+
+  public e.b(byte[]);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #13                 // Method e/h."<init>":([B)V
+       5: return
+
+  public com.lifesense.plugin.ble.data.IDeviceData b();
+    Code:
+       0: aload_0
+       1: getfield      #17                 // Field d:Lcom/lifesense/plugin/ble/data/IDeviceData;
+       4: areturn
+
+  public void a(byte[]);
+    Code:
+       0: aload_1
+       1: ifnonnull     12
+       4: aload_1
+       5: arraylength
+       6: ifne          12
+       9: goto          68
+      12: getstatic     #24                 // Field com/lifesense/plugin/ble/data/scale/LSScaleCmd.ErrorStatus:Lcom/lifesense/plugin/ble/data/scale/LSScaleCmd;
+      15: invokevirtual #28                 // Method com/lifesense/plugin/ble/data/scale/LSScaleCmd.getValue:()I
+      18: aload_0
+      19: getfield      #31                 // Field e/h.a:I
+      22: if_icmpne     40
+      25: aload_0
+      26: new           #33                 // class com/lifesense/plugin/ble/data/bpm/BPMErrorInfo
+      29: dup
+      30: astore_0
+      31: aload_1
+      32: invokespecial #34                 // Method com/lifesense/plugin/ble/data/bpm/BPMErrorInfo."<init>":([B)V
+      35: aload_0
+      36: putfield      #17                 // Field d:Lcom/lifesense/plugin/ble/data/IDeviceData;
+      39: return
+      40: getstatic     #37                 // Field com/lifesense/plugin/ble/data/scale/LSScaleCmd.MeasurementStatus:Lcom/lifesense/plugin/ble/data/scale/LSScaleCmd;
+      43: invokevirtual #28                 // Method com/lifesense/plugin/ble/data/scale/LSScaleCmd.getValue:()I
+      46: aload_0
+      47: getfield      #31                 // Field e/h.a:I
+      50: if_icmpne     68
+      53: aload_0
+      54: new           #39                 // class com/lifesense/plugin/ble/data/bpm/BPMStatusSummary
+      57: dup
+      58: astore_0
+      59: aload_1
+      60: invokespecial #40                 // Method com/lifesense/plugin/ble/data/bpm/BPMStatusSummary."<init>":([B)V
+      63: aload_0
+      64: putfield      #17                 // Field d:Lcom/lifesense/plugin/ble/data/IDeviceData;
+      67: return
+      68: return
+}

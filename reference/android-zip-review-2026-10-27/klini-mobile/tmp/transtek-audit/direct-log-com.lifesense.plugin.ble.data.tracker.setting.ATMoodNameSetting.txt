@@ -1,0 +1,113 @@
+Compiled from "SourceFile"
+public class com.lifesense.plugin.ble.data.tracker.setting.ATMoodNameSetting extends com.lifesense.plugin.ble.data.LSDeviceSyncSetting {
+  private final int FIXED_LENGTH;
+
+  private final int type;
+
+  private java.lang.String devName;
+
+  public com.lifesense.plugin.ble.data.tracker.setting.ATMoodNameSetting(java.lang.String);
+    Code:
+       0: aload_0
+       1: dup
+       2: dup2
+       3: invokespecial #17                 // Method com/lifesense/plugin/ble/data/LSDeviceSyncSetting."<init>":()V
+       6: bipush        7
+       8: putfield      #19                 // Field FIXED_LENGTH:I
+      11: iconst_2
+      12: putfield      #21                 // Field type:I
+      15: aload_1
+      16: putfield      #23                 // Field devName:Ljava/lang/String;
+      19: return
+
+  public java.lang.String getDevName();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field devName:Ljava/lang/String;
+       4: areturn
+
+  public void setDevName(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #23                 // Field devName:Ljava/lang/String;
+       5: return
+
+  public byte[] encodeCmdBytes();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field devName:Ljava/lang/String;
+       4: dup
+       5: astore_1
+       6: ifnull        123
+       9: aload_1
+      10: invokevirtual #34                 // Method java/lang/String.length:()I
+      13: ifne          19
+      16: goto          123
+      19: aload_0
+      20: getfield      #23                 // Field devName:Ljava/lang/String;
+      23: invokestatic  #40                 // Method com/lifesense/plugin/ble/utils/a.e:(Ljava/lang/String;)[B
+      26: dup
+      27: astore_1
+      28: arraylength
+      29: bipush        21
+      31: if_icmple     75
+      34: new           #42                 // class java/lang/StringBuilder
+      37: dup
+      38: invokespecial #43                 // Method java/lang/StringBuilder."<init>":()V
+      41: ldc           #45                 // String failed to set device name,the length is too long=
+      43: invokevirtual #49                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      46: aload_1
+      47: arraylength
+      48: invokevirtual #52                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      51: ldc           #54                 // String ; str=
+      53: invokevirtual #49                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      56: aload_0
+      57: getfield      #23                 // Field devName:Ljava/lang/String;
+      60: invokevirtual #49                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      63: invokevirtual #57                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      66: ldc           #59                 // String LS-BLE
+      68: swap
+      69: invokestatic  #64                 // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I
+      72: pop
+      73: aconst_null
+      74: areturn
+      75: aload_1
+      76: arraylength
+      77: iconst_2
+      78: iadd
+      79: invokestatic  #72                 // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+      82: getstatic     #78                 // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+      85: invokevirtual #82                 // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      88: dup
+      89: dup
+      90: astore_2
+      91: aload_1
+      92: aload_2
+      93: dup
+      94: aload_0
+      95: invokevirtual #85                 // Method getCmd:()I
+      98: i2b
+      99: invokevirtual #89                 // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     102: pop
+     103: iconst_2
+     104: invokevirtual #89                 // Method java/nio/ByteBuffer.put:(B)Ljava/nio/ByteBuffer;
+     107: pop
+     108: invokevirtual #92                 // Method java/nio/ByteBuffer.put:([B)Ljava/nio/ByteBuffer;
+     111: pop
+     112: invokevirtual #95                 // Method java/nio/ByteBuffer.array:()[B
+     115: aload_2
+     116: invokevirtual #100                // Method java/nio/Buffer.position:()I
+     119: invokestatic  #106                // Method java/util/Arrays.copyOf:([BI)[B
+     122: areturn
+     123: aconst_null
+     124: areturn
+
+  public int getCmd();
+    Code:
+       0: aload_0
+       1: sipush        178
+       4: putfield      #111                // Field com/lifesense/plugin/ble/data/IDeviceSetting.cmd:I
+       7: sipush        178
+      10: ireturn
+}

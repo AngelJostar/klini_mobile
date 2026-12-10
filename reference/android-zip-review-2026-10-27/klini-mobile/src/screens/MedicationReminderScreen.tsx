@@ -1,9 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BackHandler, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, Platform, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
-import { BlurView } from 'expo-blur';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { colors, Icon } from '../components/ui';
+import MedicationReminderView from '../components/MedicationReminderView';
 import { medicationReminderSessionKey, useMedicationReminder } from '../components/MedicationReminderProvider';
 import { useAppStore } from '../state/store';
 import { dateLabel, todayISO } from '../domain/dates';
@@ -54,40 +52,8 @@ function ReminderContent() {
     } finally { setResponding(key, false); working.current = false; if (alive.current) setBusy(false); }
   };
   if (!event || !alert || !name) return <View style={s.root} />;
-  return <View style={s.root}>
-    <BlurView intensity={Platform.OS === 'ios' ? 28 : 0} tint="light" style={StyleSheet.absoluteFill} />
-    <Pressable testID="medication-reminder-backdrop" accessibilityLabel="Cerrar recordatorio sin registrar toma" disabled={busy} onPress={close} style={StyleSheet.absoluteFill} />
-    <SafeAreaView style={s.safe} pointerEvents="box-none">
-      <View style={s.center} pointerEvents="box-none">
-        <View testID="medication-reminder-popup" accessibilityViewIsModal aria-modal accessibilityRole="alert" style={s.card}>
-          <ScrollView contentContainerStyle={s.cardContent} keyboardShouldPersistTaps="handled">
-          <Pressable testID="medication-reminder-close" accessibilityRole="button" accessibilityLabel="Cerrar recordatorio sin registrar toma" disabled={busy} onPress={close} style={s.close}><Icon name="close" size={18} color="#8CA1B7" /></Pressable>
-          <Icon name="notifications" size={29} color={colors.teal} />
-          <Text testID="medication-reminder-time" style={s.time}>{event.time}</Text>
-          {event.date !== todayISO() && <Text style={s.time}>{dateLabel(event.date)}</Text>}
-          <Text style={s.heading}>Hora de tu medicamento</Text>
-          <Text testID="medication-reminder-name" style={s.name}>{name}</Text>
-          <Text testID="medication-reminder-dose" style={s.dose}>{dose || 'Consulta la dosis en tu receta'}</Text>
-          <View style={s.actions}>
-            <Pressable testID="medication-reminder-skip" accessibilityRole="button" disabled={busy} onPress={() => void respond('skipped')} style={({ pressed }) => [s.button, s.skip, (pressed || busy) && s.dim]}><Text style={s.skipText}>Descartar</Text></Pressable>
-            <Pressable testID="medication-reminder-take" accessibilityRole="button" disabled={busy} onPress={() => void respond('taken')} style={({ pressed }) => [s.button, s.take, (pressed || busy) && s.dim]}><Text style={s.takeText}>{busy ? 'Guardando…' : 'Tomar'}</Text></Pressable>
-          </View>
-          {alert.id === 'demo-alert-atorvastatin-2000' && <Text style={s.example}>Ejemplo de registro</Text>}
-          {!!error && <Text testID="medication-reminder-error" accessibilityRole="alert" style={s.error}>{error}</Text>}
-          </ScrollView>
-        </View>
-      </View>
-    </SafeAreaView>
-  </View>;
+  return <MedicationReminderView time={event.time} dateLabel={event.date !== todayISO() ? dateLabel(event.date) : undefined} name={name} dose={dose || 'Consulta la dosis en tu receta'} demo={alert.id === 'demo-alert-atorvastatin-2000'} busy={busy} error={error} onTake={() => void respond('taken')} onSkip={() => void respond('skipped')} onClose={close} />;
 }
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: 'rgba(68,97,119,0.30)' }, safe: { flex: 1 },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 },
-  card: { width: '100%', maxWidth: 310, maxHeight: '100%', backgroundColor: 'white', borderRadius: 22, overflow: 'hidden', boxShadow: '0px 12px 38px rgba(8,36,65,0.15)' }, cardContent: { padding: 24, alignItems: 'center' },
-  close: { position: 'absolute', right: 4, top: 4, width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-  time: { color: '#8198B0', fontSize: 13, marginTop: 8 }, heading: { color: colors.navy, fontSize: 14, fontWeight: '600', textAlign: 'center', marginTop: 9 },
-  name: { color: colors.navy, fontSize: 22, lineHeight: 28, fontWeight: '700', textAlign: 'center', marginTop: 10 }, dose: { color: '#8198B0', fontSize: 16, lineHeight: 23, textAlign: 'center', marginTop: 4 },
-  actions: { flexDirection: 'row', gap: 10, marginTop: 23, width: '100%' }, button: { flex: 1, borderRadius: 24, minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
-  skip: { backgroundColor: '#DDF4F2' }, take: { backgroundColor: colors.teal }, skipText: { color: colors.tealDark, fontSize: 13, fontWeight: '600' }, takeText: { color: 'white', fontSize: 13, fontWeight: '600' },
-  dim: { opacity: 0.55 }, example: { fontSize: 10, color: '#94A7BA', marginTop: 10 }, error: { color: colors.danger, fontSize: 12, lineHeight: 18, marginTop: 14, textAlign: 'center' },
+  root: { flex: 1, backgroundColor: '#00172D' },
 });

@@ -22,6 +22,22 @@
         "buildConfiguration": "Release"
       }
     },
+    "payments-live": {
+      "developmentClient": false,
+      "distribution": "internal",
+      "environment": "production",
+      "autoIncrement": true,
+      "env": {
+        "EXPO_NO_DOTENV": "1",
+        "EXPO_PUBLIC_PAYMENTS_API_URL": "https://klini.us/api/mobile/v1",
+        "EXPO_PUBLIC_PAYMENTS_MODE": "live",
+        "EXPO_PUBLIC_APPLE_MERCHANT_ID": "merchant.mx.klini.review"
+      },
+      "ios": {
+        "simulator": false,
+        "buildConfiguration": "Release"
+      }
+    },
     "preview": {
       "distribution": "internal",
       "android": {

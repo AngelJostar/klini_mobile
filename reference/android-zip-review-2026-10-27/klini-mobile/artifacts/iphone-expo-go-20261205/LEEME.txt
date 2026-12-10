@@ -1,0 +1,9 @@
+Klini · Expo Go · 5 de diciembre de 2026
+
+Escanea klini-expo-go-iphone.png con el iPhone. El teléfono y esta computadora deben estar conectados a la misma red local.
+
+Dirección: exp://192.168.100.250:8103
+
+El servidor Expo del puerto 8103 debe permanecer activo. Es una vista con el código actual, sin instalación nativa nueva. Apple Salud, JC Vital, Transtek y Apple Pay requieren la compilación propia correspondiente.
+
+Manifiesto iOS y paquete iOS: HTTP 200. iPhone físico no verificado. El túnel público fue rechazado por revisión automática por exponer servidor y código a infraestructura externa; se utilizó la alternativa de red local.

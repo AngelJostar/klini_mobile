@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["KliniJCVitalModule"], "podspecPath": "KliniJCVital.podspec" },
+  "android": { "modules": ["expo.modules.klinijcvital.KliniJCVitalModule"] }
+}

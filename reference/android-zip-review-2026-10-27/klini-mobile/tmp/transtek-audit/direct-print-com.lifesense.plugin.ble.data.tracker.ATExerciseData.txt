@@ -1,0 +1,1987 @@
+Compiled from "SourceFile"
+public class com.lifesense.plugin.ble.data.tracker.ATExerciseData extends com.lifesense.plugin.ble.data.tracker.ATDeviceData {
+  private com.lifesense.plugin.ble.data.tracker.ATExerciseType category;
+
+  private int mode;
+
+  private int flag;
+
+  private int pausesCount;
+
+  private long startUtc;
+
+  private long stopUtc;
+
+  private int time;
+
+  private int step;
+
+  private float calories;
+
+  private int maxHeartRate;
+
+  private int avgHeartRate;
+
+  private float maxSpeed;
+
+  private float avgSpeed;
+
+  private int distance;
+
+  private int maxStepFrequency;
+
+  private int avgStepFrequency;
+
+  private int numOfSwimming;
+
+  private java.util.List<com.lifesense.plugin.ble.data.tracker.ATExerciseStatus> exerciseStatus;
+
+  private int avgStride;
+
+  private int swimDistance;
+
+  private int mainStroke;
+
+  private int avgSwolf;
+
+  private int strokeTimes;
+
+  private int maxStepHeartRate;
+
+  private java.util.List<com.lifesense.plugin.ble.data.tracker.config.ATTargetItem> targetItems;
+
+  private float[] heartRateZoneTimeRatio;
+
+  private float sprintSpeed;
+
+  private int avgPace;
+
+  private int heartRateZoneMode;
+
+  private double vo2Max;
+
+  private int bodyAge;
+
+  public com.lifesense.plugin.ble.data.tracker.ATExerciseData(byte[]);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #51                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData."<init>":([B)V
+       5: return
+
+  private void parseRunningData(byte[], int);
+    Code:
+       0: aload_1
+       1: dup
+       2: invokestatic  #59                 // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+       5: getstatic     #65                 // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+       8: invokevirtual #69                 // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      11: dup
+      12: dup2
+      13: astore_3
+      14: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+      17: aload_0
+      18: swap
+      19: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+      22: aload_0
+      23: swap
+      24: putfield      #79                 // Field pausesCount:I
+      27: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+      30: aload_0
+      31: swap
+      32: invokevirtual #87                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedLong:(I)J
+      35: lstore        4
+      37: aload_0
+      38: lload         4
+      40: putfield      #89                 // Field startUtc:J
+      43: invokevirtual #94                 // Method java/nio/Buffer.position:()I
+      46: dup
+      47: aload_1
+      48: arraylength
+      49: swap
+      50: isub
+      51: dup
+      52: istore        4
+      54: newarray       byte
+      56: iconst_0
+      57: iload         4
+      59: invokestatic  #100                // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      62: new           #102                // class java/util/ArrayList
+      65: dup
+      66: astore        4
+      68: invokespecial #105                // Method java/util/ArrayList."<init>":()V
+      71: aload_0
+      72: aload         4
+      74: putfield      #107                // Field exerciseStatus:Ljava/util/List;
+      77: aload_0
+      78: getfield      #79                 // Field pausesCount:I
+      81: istore        4
+      83: iload         4
+      85: iconst_1
+      86: if_icmple     165
+      89: aload_3
+      90: dup
+      91: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+      94: aload_0
+      95: swap
+      96: invokevirtual #87                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedLong:(I)J
+      99: lstore        5
+     101: new           #109                // class com/lifesense/plugin/ble/data/tracker/ATExerciseStatus
+     104: dup
+     105: astore        7
+     107: iconst_0
+     108: lload         5
+     110: invokespecial #112                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseStatus."<init>":(IJ)V
+     113: aload_0
+     114: getfield      #107                // Field exerciseStatus:Ljava/util/List;
+     117: aload         7
+     119: invokeinterface #118,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     124: pop
+     125: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     128: aload_0
+     129: swap
+     130: invokevirtual #87                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedLong:(I)J
+     133: lstore        5
+     135: new           #109                // class com/lifesense/plugin/ble/data/tracker/ATExerciseStatus
+     138: dup
+     139: astore        7
+     141: iconst_1
+     142: lload         5
+     144: invokespecial #112                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseStatus."<init>":(IJ)V
+     147: aload_0
+     148: getfield      #107                // Field exerciseStatus:Ljava/util/List;
+     151: aload         7
+     153: invokeinterface #118,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     158: pop
+     159: iinc          4, -1
+     162: goto          83
+     165: iload_2
+     166: aload_3
+     167: dup
+     168: dup2
+     169: dup2
+     170: dup2
+     171: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     174: aload_0
+     175: swap
+     176: invokevirtual #87                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedLong:(I)J
+     179: lstore        4
+     181: aload_0
+     182: lload         4
+     184: putfield      #120                // Field stopUtc:J
+     187: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+     190: aload_0
+     191: swap
+     192: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+     195: aload_0
+     196: swap
+     197: putfield      #129                // Field time:I
+     200: iconst_4
+     201: newarray       byte
+     203: dup
+     204: astore_2
+     205: iconst_1
+     206: iconst_3
+     207: invokevirtual #132                // Method java/nio/ByteBuffer.get:([BII)Ljava/nio/ByteBuffer;
+     210: pop
+     211: getstatic     #65                 // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+     214: astore        4
+     216: aload_0
+     217: aload_2
+     218: aload         4
+     220: invokevirtual #136                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.byte2Uint32:([BLjava/nio/ByteOrder;)I
+     223: aload_0
+     224: swap
+     225: putfield      #138                // Field step:I
+     228: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     231: dup
+     232: istore_2
+     233: invokestatic  #144                // Method com/lifesense/plugin/ble/utils/a.b:(I)F
+     236: aload_0
+     237: swap
+     238: putfield      #146                // Field calories:F
+     241: getstatic     #150                // Field java/lang/System.err:Ljava/io/PrintStream;
+     244: new           #152                // class java/lang/StringBuilder
+     247: dup
+     248: invokespecial #153                // Method java/lang/StringBuilder."<init>":()V
+     251: ldc           #155                // String calories >>>>
+     253: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     256: iload_2
+     257: invokestatic  #165                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     260: astore_2
+     261: iconst_1
+     262: anewarray     #167                // class java/lang/Object
+     265: dup
+     266: astore        4
+     268: iconst_0
+     269: aload_2
+     270: aastore
+     271: ldc           #169                // String %08X
+     273: aload         4
+     275: invokestatic  #175                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     278: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     281: invokevirtual #179                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     284: invokevirtual #185                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     287: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     290: aload_0
+     291: swap
+     292: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+     295: aload_0
+     296: swap
+     297: putfield      #187                // Field maxHeartRate:I
+     300: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     303: aload_0
+     304: swap
+     305: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+     308: aload_0
+     309: swap
+     310: putfield      #189                // Field avgHeartRate:I
+     313: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     316: aload_0
+     317: swap
+     318: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+     321: aload_0
+     322: swap
+     323: putfield      #191                // Field maxStepFrequency:I
+     326: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     329: aload_0
+     330: swap
+     331: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+     334: aload_0
+     335: swap
+     336: putfield      #193                // Field avgStepFrequency:I
+     339: aload_0
+     340: fconst_0
+     341: putfield      #195                // Field maxSpeed:F
+     344: aload_0
+     345: fconst_0
+     346: putfield      #197                // Field avgSpeed:F
+     349: iconst_1
+     350: if_icmpne     399
+     353: aload_3
+     354: invokevirtual #94                 // Method java/nio/Buffer.position:()I
+     357: iconst_5
+     358: iadd
+     359: aload_1
+     360: arraylength
+     361: if_icmpgt     399
+     364: aload_3
+     365: dup
+     366: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     369: aload_0
+     370: swap
+     371: invokevirtual #87                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedLong:(I)J
+     374: l2d
+     375: ldc2_w        #198                // double 0.001d
+     378: dmul
+     379: dstore_1
+     380: aload_0
+     381: dload_1
+     382: putfield      #201                // Field vo2Max:D
+     385: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     388: aload_0
+     389: swap
+     390: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+     393: aload_0
+     394: swap
+     395: putfield      #203                // Field bodyAge:I
+     398: return
+     399: return
+
+  private void parseNewExerciseData(byte[]);
+    Code:
+       0: aload_1
+       1: invokestatic  #59                 // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+       4: getstatic     #65                 // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+       7: invokevirtual #69                 // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      10: dup
+      11: astore_2
+      12: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+      15: aload_0
+      16: swap
+      17: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+      20: aload_0
+      21: swap
+      22: putfield      #207                // Field com/lifesense/plugin/ble/data/tracker/ATDeviceData.cmd:I
+      25: aload_2
+      26: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+      29: aload_0
+      30: swap
+      31: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+      34: invokestatic  #213                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getDataType:(I)Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+      37: aload_0
+      38: swap
+      39: putfield      #215                // Field category:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+      42: aload_2
+      43: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+      46: aload_0
+      47: swap
+      48: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+      51: aload_0
+      52: swap
+      53: putfield      #217                // Field mode:I
+      56: aload_0
+      57: getfield      #215                // Field category:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+      60: invokevirtual #220                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getValue:()I
+      63: iconst_1
+      64: if_icmpeq     98
+      67: aload_0
+      68: getfield      #215                // Field category:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+      71: invokevirtual #220                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getValue:()I
+      74: iconst_4
+      75: if_icmpne     81
+      78: goto          98
+      81: aload_2
+      82: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+      85: aload_0
+      86: swap
+      87: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+      90: aload_0
+      91: swap
+      92: putfield      #222                // Field flag:I
+      95: goto          107
+      98: aload_2
+      99: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     102: aload_0
+     103: swap
+     104: putfield      #222                // Field flag:I
+     107: aload_0
+     108: getfield      #215                // Field category:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+     111: invokevirtual #220                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getValue:()I
+     114: iconst_1
+     115: if_icmpne     148
+     118: aload_1
+     119: arraylength
+     120: bipush        7
+     122: isub
+     123: dup
+     124: istore_1
+     125: newarray       byte
+     127: astore_3
+     128: aload_2
+     129: aload_3
+     130: iconst_0
+     131: iload_1
+     132: invokevirtual #132                // Method java/nio/ByteBuffer.get:([BII)Ljava/nio/ByteBuffer;
+     135: pop
+     136: aload_0
+     137: getfield      #222                // Field flag:I
+     140: istore_1
+     141: aload_0
+     142: aload_3
+     143: iload_1
+     144: invokespecial #224                // Method parseRunningData:([BI)V
+     147: return
+     148: aload_0
+     149: getfield      #215                // Field category:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+     152: invokevirtual #220                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getValue:()I
+     155: iconst_4
+     156: if_icmpne     183
+     159: aload_1
+     160: arraylength
+     161: bipush        7
+     163: isub
+     164: dup
+     165: istore_1
+     166: newarray       byte
+     168: astore_3
+     169: aload_2
+     170: aload_3
+     171: iconst_0
+     172: iload_1
+     173: invokevirtual #132                // Method java/nio/ByteBuffer.get:([BII)Ljava/nio/ByteBuffer;
+     176: pop
+     177: aload_0
+     178: aload_3
+     179: invokespecial #227                // Method parseSwimmingData:([B)V
+     182: return
+     183: iconst_0
+     184: istore_3
+     185: iconst_0
+     186: istore        4
+     188: iconst_0
+     189: istore        5
+     191: aload_0
+     192: getfield      #222                // Field flag:I
+     195: dup
+     196: istore        6
+     198: iconst_1
+     199: iand
+     200: iconst_1
+     201: if_icmpne     206
+     204: iconst_1
+     205: istore_3
+     206: iload         6
+     208: iconst_2
+     209: iand
+     210: iconst_2
+     211: if_icmpne     217
+     214: iconst_1
+     215: istore        4
+     217: iload         6
+     219: bipush        32
+     221: iand
+     222: bipush        32
+     224: if_icmpne     230
+     227: iconst_1
+     228: istore        5
+     230: aload_1
+     231: aload_2
+     232: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     235: aload_0
+     236: swap
+     237: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+     240: aload_0
+     241: swap
+     242: putfield      #79                 // Field pausesCount:I
+     245: aload_2
+     246: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     249: aload_0
+     250: swap
+     251: invokevirtual #87                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedLong:(I)J
+     254: lstore        6
+     256: aload_0
+     257: lload         6
+     259: putfield      #89                 // Field startUtc:J
+     262: aload_2
+     263: invokevirtual #94                 // Method java/nio/Buffer.position:()I
+     266: dup
+     267: aload_1
+     268: arraylength
+     269: swap
+     270: isub
+     271: dup
+     272: istore        6
+     274: newarray       byte
+     276: iconst_0
+     277: iload         6
+     279: invokestatic  #100                // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+     282: new           #102                // class java/util/ArrayList
+     285: dup
+     286: astore        6
+     288: invokespecial #105                // Method java/util/ArrayList."<init>":()V
+     291: aload_0
+     292: aload         6
+     294: putfield      #107                // Field exerciseStatus:Ljava/util/List;
+     297: aload_0
+     298: getfield      #79                 // Field pausesCount:I
+     301: istore        6
+     303: iload         6
+     305: iconst_1
+     306: if_icmple     385
+     309: aload_2
+     310: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     313: aload_0
+     314: swap
+     315: invokevirtual #87                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedLong:(I)J
+     318: lstore        7
+     320: new           #109                // class com/lifesense/plugin/ble/data/tracker/ATExerciseStatus
+     323: dup
+     324: astore        9
+     326: iconst_0
+     327: lload         7
+     329: invokespecial #112                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseStatus."<init>":(IJ)V
+     332: aload_0
+     333: getfield      #107                // Field exerciseStatus:Ljava/util/List;
+     336: aload         9
+     338: invokeinterface #118,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     343: pop
+     344: aload_2
+     345: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     348: aload_0
+     349: swap
+     350: invokevirtual #87                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedLong:(I)J
+     353: lstore        7
+     355: new           #109                // class com/lifesense/plugin/ble/data/tracker/ATExerciseStatus
+     358: dup
+     359: astore        9
+     361: iconst_1
+     362: lload         7
+     364: invokespecial #112                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseStatus."<init>":(IJ)V
+     367: aload_0
+     368: getfield      #107                // Field exerciseStatus:Ljava/util/List;
+     371: aload         9
+     373: invokeinterface #118,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     378: pop
+     379: iinc          6, -1
+     382: goto          303
+     385: aload_2
+     386: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     389: aload_0
+     390: swap
+     391: invokevirtual #87                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedLong:(I)J
+     394: lstore        6
+     396: aload_0
+     397: lload         6
+     399: putfield      #120                // Field stopUtc:J
+     402: aload_2
+     403: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+     406: aload_0
+     407: swap
+     408: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+     411: aload_0
+     412: swap
+     413: putfield      #129                // Field time:I
+     416: aload_0
+     417: iconst_0
+     418: putfield      #138                // Field step:I
+     421: aload_0
+     422: getfield      #215                // Field category:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+     425: invokevirtual #220                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getValue:()I
+     428: getstatic     #232                // Field com/lifesense/plugin/ble/data/tracker/ATExerciseType.Cycling:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+     431: dup
+     432: astore        6
+     434: invokevirtual #220                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getValue:()I
+     437: if_icmpeq     496
+     440: aload_0
+     441: getfield      #215                // Field category:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+     444: invokevirtual #220                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getValue:()I
+     447: getstatic     #235                // Field com/lifesense/plugin/ble/data/tracker/ATExerciseType.IndoorCycling:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+     450: invokevirtual #220                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getValue:()I
+     453: if_icmpne     459
+     456: goto          496
+     459: iconst_4
+     460: newarray       byte
+     462: astore        7
+     464: aload_2
+     465: aload         7
+     467: iconst_1
+     468: iconst_3
+     469: invokevirtual #132                // Method java/nio/ByteBuffer.get:([BII)Ljava/nio/ByteBuffer;
+     472: pop
+     473: getstatic     #65                 // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+     476: astore        8
+     478: aload_0
+     479: aload         7
+     481: aload         8
+     483: invokevirtual #136                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.byte2Uint32:([BLjava/nio/ByteOrder;)I
+     486: aload_0
+     487: swap
+     488: invokespecial #239                // Method formatExerciseStep:(I)I
+     491: aload_0
+     492: swap
+     493: putfield      #138                // Field step:I
+     496: iload_3
+     497: aload_2
+     498: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     501: istore_3
+     502: aload_0
+     503: iload_3
+     504: invokespecial #242                // Method formatExerciseCalories:(I)F
+     507: aload_0
+     508: swap
+     509: putfield      #146                // Field calories:F
+     512: getstatic     #150                // Field java/lang/System.err:Ljava/io/PrintStream;
+     515: new           #152                // class java/lang/StringBuilder
+     518: dup
+     519: invokespecial #153                // Method java/lang/StringBuilder."<init>":()V
+     522: ldc           #244                // String  ??????calories value >>
+     524: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     527: iload_3
+     528: invokestatic  #165                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     531: astore_3
+     532: iconst_1
+     533: anewarray     #167                // class java/lang/Object
+     536: dup
+     537: astore        7
+     539: iconst_0
+     540: aload_3
+     541: aastore
+     542: ldc           #246                // String %X
+     544: aload         7
+     546: invokestatic  #175                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     549: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     552: ldc           #248                // String >> parse value
+     554: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     557: aload_0
+     558: getfield      #146                // Field calories:F
+     561: invokevirtual #251                // Method java/lang/StringBuilder.append:(F)Ljava/lang/StringBuilder;
+     564: invokevirtual #179                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     567: invokevirtual #185                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     570: aload_2
+     571: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     574: aload_0
+     575: swap
+     576: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+     579: aload_0
+     580: swap
+     581: putfield      #187                // Field maxHeartRate:I
+     584: aload_2
+     585: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     588: aload_0
+     589: swap
+     590: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+     593: aload_0
+     594: swap
+     595: putfield      #189                // Field avgHeartRate:I
+     598: aload_2
+     599: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+     602: aload_0
+     603: swap
+     604: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+     607: aload_0
+     608: swap
+     609: invokespecial #254                // Method formatExerciseSpeed:(I)F
+     612: aload_0
+     613: swap
+     614: putfield      #195                // Field maxSpeed:F
+     617: aload_2
+     618: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+     621: aload_0
+     622: swap
+     623: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+     626: aload_0
+     627: swap
+     628: invokespecial #254                // Method formatExerciseSpeed:(I)F
+     631: aload_0
+     632: swap
+     633: putfield      #197                // Field avgSpeed:F
+     636: aload_2
+     637: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     640: aload_0
+     641: swap
+     642: invokespecial #257                // Method formatExerciseDistance:(I)I
+     645: aload_0
+     646: swap
+     647: putfield      #259                // Field distance:I
+     650: ifeq          741
+     653: aload_0
+     654: getfield      #215                // Field category:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+     657: invokevirtual #220                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getValue:()I
+     660: aload         6
+     662: invokevirtual #220                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getValue:()I
+     665: if_icmpeq     728
+     668: aload_0
+     669: getfield      #215                // Field category:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+     672: invokevirtual #220                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getValue:()I
+     675: getstatic     #235                // Field com/lifesense/plugin/ble/data/tracker/ATExerciseType.IndoorCycling:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+     678: invokevirtual #220                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getValue:()I
+     681: if_icmpne     687
+     684: goto          728
+     687: aload_2
+     688: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     691: aload_0
+     692: swap
+     693: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+     696: aload_0
+     697: swap
+     698: invokespecial #262                // Method formatExerciseStepFrequency:(I)I
+     701: aload_0
+     702: swap
+     703: putfield      #191                // Field maxStepFrequency:I
+     706: aload_2
+     707: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     710: aload_0
+     711: swap
+     712: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+     715: aload_0
+     716: swap
+     717: invokespecial #262                // Method formatExerciseStepFrequency:(I)I
+     720: aload_0
+     721: swap
+     722: putfield      #193                // Field avgStepFrequency:I
+     725: goto          751
+     728: aload_0
+     729: iconst_0
+     730: putfield      #191                // Field maxStepFrequency:I
+     733: aload_0
+     734: iconst_0
+     735: putfield      #193                // Field avgStepFrequency:I
+     738: goto          751
+     741: aload_0
+     742: iconst_0
+     743: putfield      #191                // Field maxStepFrequency:I
+     746: aload_0
+     747: iconst_0
+     748: putfield      #193                // Field avgStepFrequency:I
+     751: aload_0
+     752: getfield      #215                // Field category:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+     755: invokevirtual #220                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getValue:()I
+     758: getstatic     #265                // Field com/lifesense/plugin/ble/data/tracker/ATExerciseType.Football:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+     761: invokevirtual #220                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getValue:()I
+     764: if_icmpne     897
+     767: aload_0
+     768: getfield      #222                // Field flag:I
+     771: iconst_2
+     772: iand
+     773: iconst_2
+     774: if_icmpne     791
+     777: aload_2
+     778: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     781: aload_0
+     782: swap
+     783: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+     786: aload_0
+     787: swap
+     788: putfield      #267                // Field maxStepHeartRate:I
+     791: aload_0
+     792: getfield      #222                // Field flag:I
+     795: iconst_4
+     796: iand
+     797: iconst_4
+     798: if_icmpne     853
+     801: new           #102                // class java/util/ArrayList
+     804: dup
+     805: astore_3
+     806: invokespecial #105                // Method java/util/ArrayList."<init>":()V
+     809: aload_0
+     810: aload_3
+     811: putfield      #269                // Field targetItems:Ljava/util/List;
+     814: aload_2
+     815: invokevirtual #94                 // Method java/nio/Buffer.position:()I
+     818: istore_3
+     819: aload_0
+     820: aload_1
+     821: iload_3
+     822: aload_2
+     823: invokespecial #273                // Method extractTargetBytes:([BILjava/nio/ByteBuffer;)[B
+     826: dup
+     827: astore_3
+     828: ifnull        853
+     831: new           #275                // class com/lifesense/plugin/ble/data/tracker/config/ATTargetItem
+     834: dup
+     835: astore        4
+     837: aload_3
+     838: invokespecial #276                // Method com/lifesense/plugin/ble/data/tracker/config/ATTargetItem."<init>":([B)V
+     841: aload_0
+     842: getfield      #269                // Field targetItems:Ljava/util/List;
+     845: aload         4
+     847: invokeinterface #118,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     852: pop
+     853: aload_0
+     854: getfield      #222                // Field flag:I
+     857: bipush        8
+     859: iand
+     860: bipush        8
+     862: if_icmpne     1046
+     865: aload_2
+     866: invokevirtual #94                 // Method java/nio/Buffer.position:()I
+     869: iconst_2
+     870: iadd
+     871: aload_1
+     872: arraylength
+     873: if_icmpgt     1046
+     876: aload_2
+     877: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+     880: aload_0
+     881: swap
+     882: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+     885: i2d
+     886: ldc2_w        #277                // double 0.01d
+     889: dmul
+     890: d2f
+     891: aload_0
+     892: swap
+     893: putfield      #280                // Field sprintSpeed:F
+     896: return
+     897: iload         4
+     899: ifeq          954
+     902: new           #102                // class java/util/ArrayList
+     905: dup
+     906: astore_3
+     907: invokespecial #105                // Method java/util/ArrayList."<init>":()V
+     910: aload_0
+     911: aload_3
+     912: putfield      #269                // Field targetItems:Ljava/util/List;
+     915: aload_2
+     916: invokevirtual #94                 // Method java/nio/Buffer.position:()I
+     919: istore_3
+     920: aload_0
+     921: aload_1
+     922: iload_3
+     923: aload_2
+     924: invokespecial #273                // Method extractTargetBytes:([BILjava/nio/ByteBuffer;)[B
+     927: dup
+     928: astore_3
+     929: ifnull        954
+     932: new           #275                // class com/lifesense/plugin/ble/data/tracker/config/ATTargetItem
+     935: dup
+     936: astore        4
+     938: aload_3
+     939: invokespecial #276                // Method com/lifesense/plugin/ble/data/tracker/config/ATTargetItem."<init>":([B)V
+     942: aload_0
+     943: getfield      #269                // Field targetItems:Ljava/util/List;
+     946: aload         4
+     948: invokeinterface #118,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     953: pop
+     954: iload         5
+     956: ifeq          1046
+     959: aload_2
+     960: invokevirtual #94                 // Method java/nio/Buffer.position:()I
+     963: iconst_5
+     964: iadd
+     965: aload_1
+     966: arraylength
+     967: if_icmpgt     1046
+     970: aload_2
+     971: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     974: invokestatic  #283                // Method com/lifesense/plugin/ble/utils/a.a:(B)I
+     977: dup
+     978: istore_1
+     979: sipush        128
+     982: iand
+     983: sipush        128
+     986: if_icmpne     994
+     989: iconst_1
+     990: istore_3
+     991: goto          996
+     994: iconst_0
+     995: istore_3
+     996: iload_3
+     997: aload_0
+     998: iload_3
+     999: putfield      #285                // Field heartRateZoneMode:I
+    1002: iconst_1
+    1003: if_icmpne     1009
+    1006: iinc          1, -128
+    1009: iload_1
+    1010: newarray       float
+    1012: aload_0
+    1013: swap
+    1014: putfield      #287                // Field heartRateZoneTimeRatio:[F
+    1017: iconst_0
+    1018: istore_3
+    1019: iload_3
+    1020: iload_1
+    1021: if_icmpge     1046
+    1024: aload_0
+    1025: getfield      #287                // Field heartRateZoneTimeRatio:[F
+    1028: iload_3
+    1029: aload_2
+    1030: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+    1033: aload_0
+    1034: swap
+    1035: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+    1038: i2f
+    1039: fastore
+    1040: iinc          3, 1
+    1043: goto          1019
+    1046: return
+
+  private void parseSwimmingData(byte[]);
+    Code:
+       0: aload_1
+       1: invokestatic  #59                 // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+       4: getstatic     #65                 // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+       7: invokevirtual #69                 // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      10: dup
+      11: dup2
+      12: dup2
+      13: astore_2
+      14: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+      17: aload_0
+      18: swap
+      19: invokevirtual #87                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedLong:(I)J
+      22: lstore_3
+      23: aload_0
+      24: lload_3
+      25: putfield      #89                 // Field startUtc:J
+      28: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+      31: aload_0
+      32: swap
+      33: invokevirtual #87                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedLong:(I)J
+      36: lstore_3
+      37: aload_0
+      38: lload_3
+      39: putfield      #120                // Field stopUtc:J
+      42: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+      45: aload_0
+      46: swap
+      47: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+      50: aload_0
+      51: swap
+      52: putfield      #129                // Field time:I
+      55: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+      58: aload_0
+      59: swap
+      60: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+      63: aload_0
+      64: swap
+      65: putfield      #289                // Field numOfSwimming:I
+      68: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+      71: i2d
+      72: ldc2_w        #290                // double 0.1d
+      75: dmul
+      76: d2f
+      77: aload_0
+      78: swap
+      79: putfield      #146                // Field calories:F
+      82: aload_0
+      83: getfield      #222                // Field flag:I
+      86: iconst_1
+      87: iand
+      88: iconst_1
+      89: if_icmpne     113
+      92: aload_2
+      93: invokevirtual #94                 // Method java/nio/Buffer.position:()I
+      96: iconst_4
+      97: iadd
+      98: aload_1
+      99: arraylength
+     100: if_icmpgt     113
+     103: aload_2
+     104: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     107: aload_0
+     108: swap
+     109: putfield      #293                // Field swimDistance:I
+     112: return
+     113: aload_0
+     114: getfield      #222                // Field flag:I
+     117: iconst_2
+     118: iand
+     119: iconst_2
+     120: if_icmpne     149
+     123: aload_2
+     124: invokevirtual #94                 // Method java/nio/Buffer.position:()I
+     127: iconst_1
+     128: iadd
+     129: aload_1
+     130: arraylength
+     131: if_icmpgt     149
+     134: aload_2
+     135: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     138: aload_0
+     139: swap
+     140: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+     143: aload_0
+     144: swap
+     145: putfield      #295                // Field mainStroke:I
+     148: return
+     149: aload_0
+     150: getfield      #222                // Field flag:I
+     153: iconst_4
+     154: iand
+     155: iconst_4
+     156: if_icmpne     180
+     159: aload_2
+     160: invokevirtual #94                 // Method java/nio/Buffer.position:()I
+     163: iconst_4
+     164: iadd
+     165: aload_1
+     166: arraylength
+     167: if_icmpgt     180
+     170: aload_2
+     171: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     174: aload_0
+     175: swap
+     176: putfield      #297                // Field avgSwolf:I
+     179: return
+     180: aload_0
+     181: getfield      #222                // Field flag:I
+     184: bipush        8
+     186: iand
+     187: bipush        8
+     189: if_icmpne     213
+     192: aload_2
+     193: invokevirtual #94                 // Method java/nio/Buffer.position:()I
+     196: iconst_4
+     197: iadd
+     198: aload_1
+     199: arraylength
+     200: if_icmpgt     213
+     203: aload_2
+     204: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     207: aload_0
+     208: swap
+     209: putfield      #299                // Field strokeTimes:I
+     212: return
+     213: aload_0
+     214: getfield      #222                // Field flag:I
+     217: bipush        16
+     219: iand
+     220: bipush        16
+     222: if_icmpne     288
+     225: aload_2
+     226: invokevirtual #94                 // Method java/nio/Buffer.position:()I
+     229: bipush        7
+     231: iadd
+     232: aload_1
+     233: arraylength
+     234: if_icmpgt     288
+     237: aload_2
+     238: new           #102                // class java/util/ArrayList
+     241: dup
+     242: astore_3
+     243: invokespecial #105                // Method java/util/ArrayList."<init>":()V
+     246: aload_0
+     247: aload_3
+     248: putfield      #269                // Field targetItems:Ljava/util/List;
+     251: invokevirtual #94                 // Method java/nio/Buffer.position:()I
+     254: istore_3
+     255: aload_0
+     256: aload_1
+     257: iload_3
+     258: aload_2
+     259: invokespecial #273                // Method extractTargetBytes:([BILjava/nio/ByteBuffer;)[B
+     262: dup
+     263: astore_1
+     264: ifnull        288
+     267: new           #275                // class com/lifesense/plugin/ble/data/tracker/config/ATTargetItem
+     270: dup
+     271: astore_2
+     272: aload_1
+     273: invokespecial #276                // Method com/lifesense/plugin/ble/data/tracker/config/ATTargetItem."<init>":([B)V
+     276: aload_0
+     277: getfield      #269                // Field targetItems:Ljava/util/List;
+     280: aload_2
+     281: invokeinterface #118,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     286: pop
+     287: return
+     288: return
+
+  private float formatExerciseCalories(int);
+    Code:
+       0: iload_1
+       1: iconst_m1
+       2: if_icmpne     7
+       5: fconst_0
+       6: freturn
+       7: iload_1
+       8: i2d
+       9: ldc2_w        #290                // double 0.1d
+      12: dmul
+      13: d2f
+      14: ldc_w         #300                // float 10.0f
+      17: fmul
+      18: invokestatic  #306                // Method java/lang/Math.round:(F)I
+      21: i2d
+      22: ldc2_w        #290                // double 0.1d
+      25: dmul
+      26: d2f
+      27: freturn
+
+  private float formatExerciseSpeed(int);
+    Code:
+       0: iload_1
+       1: ldc_w         #307                // int 65535
+       4: if_icmpne     9
+       7: fconst_0
+       8: freturn
+       9: iload_1
+      10: i2d
+      11: ldc2_w        #277                // double 0.01d
+      14: dmul
+      15: d2f
+      16: freturn
+
+  private int formatExerciseDistance(int);
+    Code:
+       0: iload_1
+       1: iconst_m1
+       2: if_icmpne     7
+       5: iconst_0
+       6: ireturn
+       7: iload_1
+       8: ireturn
+
+  private int formatExerciseStep(int);
+    Code:
+       0: iload_1
+       1: ldc_w         #308                // int 16777215
+       4: if_icmpne     9
+       7: iconst_0
+       8: ireturn
+       9: iload_1
+      10: ireturn
+
+  private int formatExerciseStepFrequency(int);
+    Code:
+       0: iload_1
+       1: sipush        255
+       4: if_icmpne     9
+       7: iconst_0
+       8: ireturn
+       9: iload_1
+      10: ireturn
+
+  private void parseWatchExerciseData(byte[]);
+    Code:
+       0: aload_1
+       1: invokestatic  #59                 // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+       4: getstatic     #65                 // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+       7: invokevirtual #69                 // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      10: dup
+      11: dup
+      12: dup2
+      13: dup2
+      14: dup2
+      15: dup2
+      16: dup2
+      17: dup2
+      18: astore_1
+      19: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+      22: aload_0
+      23: swap
+      24: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+      27: aload_0
+      28: swap
+      29: putfield      #207                // Field com/lifesense/plugin/ble/data/tracker/ATDeviceData.cmd:I
+      32: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+      35: aload_0
+      36: swap
+      37: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+      40: invokestatic  #213                // Method com/lifesense/plugin/ble/data/tracker/ATExerciseType.getDataType:(I)Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+      43: aload_0
+      44: swap
+      45: putfield      #215                // Field category:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+      48: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+      51: aload_0
+      52: swap
+      53: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+      56: aload_0
+      57: swap
+      58: putfield      #217                // Field mode:I
+      61: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+      64: aload_0
+      65: swap
+      66: invokevirtual #87                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedLong:(I)J
+      69: lstore_2
+      70: aload_0
+      71: lload_2
+      72: putfield      #89                 // Field startUtc:J
+      75: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+      78: aload_0
+      79: swap
+      80: invokevirtual #87                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedLong:(I)J
+      83: lstore_2
+      84: aload_0
+      85: lload_2
+      86: putfield      #120                // Field stopUtc:J
+      89: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+      92: aload_0
+      93: swap
+      94: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+      97: aload_0
+      98: swap
+      99: putfield      #129                // Field time:I
+     102: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     105: aload_0
+     106: swap
+     107: invokespecial #239                // Method formatExerciseStep:(I)I
+     110: aload_0
+     111: swap
+     112: putfield      #138                // Field step:I
+     115: invokevirtual #83                 // Method java/nio/ByteBuffer.getInt:()I
+     118: aload_0
+     119: swap
+     120: invokespecial #257                // Method formatExerciseDistance:(I)I
+     123: aload_0
+     124: swap
+     125: putfield      #259                // Field distance:I
+     128: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+     131: aload_0
+     132: swap
+     133: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+     136: aload_0
+     137: swap
+     138: invokespecial #242                // Method formatExerciseCalories:(I)F
+     141: aload_0
+     142: swap
+     143: putfield      #146                // Field calories:F
+     146: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     149: aload_0
+     150: swap
+     151: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+     154: aload_0
+     155: swap
+     156: putfield      #189                // Field avgHeartRate:I
+     159: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     162: aload_0
+     163: swap
+     164: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+     167: aload_0
+     168: swap
+     169: putfield      #187                // Field maxHeartRate:I
+     172: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+     175: aload_0
+     176: swap
+     177: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+     180: aload_0
+     181: swap
+     182: putfield      #193                // Field avgStepFrequency:I
+     185: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+     188: aload_0
+     189: swap
+     190: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+     193: aload_0
+     194: swap
+     195: putfield      #311                // Field avgStride:I
+     198: aload_0
+     199: getfield      #259                // Field distance:I
+     202: aload_0
+     203: getfield      #129                // Field time:I
+     206: istore_2
+     207: aload_0
+     208: swap
+     209: iload_2
+     210: invokespecial #315                // Method getAvgSpeed:(II)F
+     213: aload_0
+     214: swap
+     215: putfield      #197                // Field avgSpeed:F
+     218: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+     221: aload_0
+     222: swap
+     223: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+     226: aload_0
+     227: swap
+     228: putfield      #317                // Field avgPace:I
+     231: iconst_5
+     232: newarray       float
+     234: dup
+     235: astore_2
+     236: aload_1
+     237: aload_0
+     238: aload_2
+     239: putfield      #287                // Field heartRateZoneTimeRatio:[F
+     242: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+     245: aload_0
+     246: swap
+     247: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+     250: i2d
+     251: ldc2_w        #290                // double 0.1d
+     254: dmul
+     255: d2f
+     256: iconst_0
+     257: swap
+     258: fastore
+     259: aload_0
+     260: getfield      #287                // Field heartRateZoneTimeRatio:[F
+     263: aload_1
+     264: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+     267: aload_0
+     268: swap
+     269: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+     272: i2d
+     273: ldc2_w        #290                // double 0.1d
+     276: dmul
+     277: d2f
+     278: iconst_1
+     279: swap
+     280: fastore
+     281: aload_0
+     282: getfield      #287                // Field heartRateZoneTimeRatio:[F
+     285: aload_1
+     286: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+     289: aload_0
+     290: swap
+     291: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+     294: i2d
+     295: ldc2_w        #290                // double 0.1d
+     298: dmul
+     299: d2f
+     300: iconst_2
+     301: swap
+     302: fastore
+     303: aload_0
+     304: getfield      #287                // Field heartRateZoneTimeRatio:[F
+     307: aload_1
+     308: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+     311: aload_0
+     312: swap
+     313: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+     316: i2d
+     317: ldc2_w        #290                // double 0.1d
+     320: dmul
+     321: d2f
+     322: iconst_3
+     323: swap
+     324: fastore
+     325: aload_0
+     326: getfield      #287                // Field heartRateZoneTimeRatio:[F
+     329: aload_1
+     330: invokevirtual #124                // Method java/nio/ByteBuffer.getShort:()S
+     333: aload_0
+     334: swap
+     335: invokevirtual #127                // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(S)I
+     338: i2d
+     339: ldc2_w        #290                // double 0.1d
+     342: dmul
+     343: d2f
+     344: iconst_4
+     345: swap
+     346: fastore
+     347: return
+
+  private byte[] extractTargetBytes(byte[], int, java.nio.ByteBuffer);
+    Code:
+       0: iload_2
+       1: bipush        7
+       3: iadd
+       4: aload_1
+       5: arraylength
+       6: if_icmple     11
+       9: aconst_null
+      10: areturn
+      11: bipush        7
+      13: newarray       byte
+      15: dup
+      16: aload_3
+      17: swap
+      18: iconst_0
+      19: bipush        7
+      21: invokevirtual #132                // Method java/nio/ByteBuffer.get:([BII)Ljava/nio/ByteBuffer;
+      24: pop
+      25: areturn
+
+  private float getAvgSpeed(int, int);
+    Code:
+       0: iload_1
+       1: ifle          26
+       4: iload_2
+       5: ifgt          11
+       8: goto          26
+      11: iload_1
+      12: i2d
+      13: ldc2_w        #198                // double 0.001d
+      16: dmul
+      17: d2f
+      18: iload_2
+      19: sipush        3600
+      22: idiv
+      23: i2f
+      24: fdiv
+      25: freturn
+      26: fconst_0
+      27: freturn
+
+  public double getVo2Max();
+    Code:
+       0: aload_0
+       1: getfield      #201                // Field vo2Max:D
+       4: dreturn
+
+  public void setVo2Max(double);
+    Code:
+       0: aload_0
+       1: dload_1
+       2: putfield      #201                // Field vo2Max:D
+       5: return
+
+  public int getBodyAge();
+    Code:
+       0: aload_0
+       1: getfield      #203                // Field bodyAge:I
+       4: ireturn
+
+  public void setBodyAge(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #203                // Field bodyAge:I
+       5: return
+
+  public int getHeartRateZoneMode();
+    Code:
+       0: aload_0
+       1: getfield      #285                // Field heartRateZoneMode:I
+       4: ireturn
+
+  public void setHeartRateZoneMode(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #285                // Field heartRateZoneMode:I
+       5: return
+
+  public int getAvgPace();
+    Code:
+       0: aload_0
+       1: getfield      #317                // Field avgPace:I
+       4: ireturn
+
+  public void setAvgPace(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #317                // Field avgPace:I
+       5: return
+
+  public float getSprintSpeed();
+    Code:
+       0: aload_0
+       1: getfield      #280                // Field sprintSpeed:F
+       4: freturn
+
+  public void setSprintSpeed(float);
+    Code:
+       0: aload_0
+       1: fload_1
+       2: putfield      #280                // Field sprintSpeed:F
+       5: return
+
+  public com.lifesense.plugin.ble.data.tracker.ATExerciseType getCategory();
+    Code:
+       0: aload_0
+       1: getfield      #215                // Field category:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+       4: areturn
+
+  public void setCategory(com.lifesense.plugin.ble.data.tracker.ATExerciseType);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #215                // Field category:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+       5: return
+
+  public int getMode();
+    Code:
+       0: aload_0
+       1: getfield      #217                // Field mode:I
+       4: ireturn
+
+  public void setMode(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #217                // Field mode:I
+       5: return
+
+  public int getFlag();
+    Code:
+       0: aload_0
+       1: getfield      #222                // Field flag:I
+       4: ireturn
+
+  public void setFlag(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #222                // Field flag:I
+       5: return
+
+  public int getPausesCount();
+    Code:
+       0: aload_0
+       1: getfield      #79                 // Field pausesCount:I
+       4: ireturn
+
+  public void setPausesCount(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #79                 // Field pausesCount:I
+       5: return
+
+  public long getStartUtc();
+    Code:
+       0: aload_0
+       1: getfield      #89                 // Field startUtc:J
+       4: lreturn
+
+  public void setStartUtc(long);
+    Code:
+       0: aload_0
+       1: lload_1
+       2: putfield      #89                 // Field startUtc:J
+       5: return
+
+  public long getStopUtc();
+    Code:
+       0: aload_0
+       1: getfield      #120                // Field stopUtc:J
+       4: lreturn
+
+  public void setStopUtc(long);
+    Code:
+       0: aload_0
+       1: lload_1
+       2: putfield      #120                // Field stopUtc:J
+       5: return
+
+  public int getTime();
+    Code:
+       0: aload_0
+       1: getfield      #129                // Field time:I
+       4: ireturn
+
+  public void setTime(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #129                // Field time:I
+       5: return
+
+  public int getStep();
+    Code:
+       0: aload_0
+       1: getfield      #138                // Field step:I
+       4: ireturn
+
+  public void setStep(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #138                // Field step:I
+       5: return
+
+  public float getCalories();
+    Code:
+       0: aload_0
+       1: getfield      #146                // Field calories:F
+       4: freturn
+
+  public void setCalories(float);
+    Code:
+       0: aload_0
+       1: fload_1
+       2: putfield      #146                // Field calories:F
+       5: return
+
+  public int getMaxHeartRate();
+    Code:
+       0: aload_0
+       1: getfield      #187                // Field maxHeartRate:I
+       4: ireturn
+
+  public void setMaxHeartRate(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #187                // Field maxHeartRate:I
+       5: return
+
+  public int getAvgHeartRate();
+    Code:
+       0: aload_0
+       1: getfield      #189                // Field avgHeartRate:I
+       4: ireturn
+
+  public void setAvgHeartRate(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #189                // Field avgHeartRate:I
+       5: return
+
+  public float getMaxSpeed();
+    Code:
+       0: aload_0
+       1: getfield      #195                // Field maxSpeed:F
+       4: freturn
+
+  public void setMaxSpeed(float);
+    Code:
+       0: aload_0
+       1: fload_1
+       2: putfield      #195                // Field maxSpeed:F
+       5: return
+
+  public float getAvgSpeed();
+    Code:
+       0: aload_0
+       1: getfield      #197                // Field avgSpeed:F
+       4: freturn
+
+  public void setAvgSpeed(float);
+    Code:
+       0: aload_0
+       1: fload_1
+       2: putfield      #197                // Field avgSpeed:F
+       5: return
+
+  public int getDistance();
+    Code:
+       0: aload_0
+       1: getfield      #259                // Field distance:I
+       4: ireturn
+
+  public void setDistance(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #259                // Field distance:I
+       5: return
+
+  public int getMaxStepFrequency();
+    Code:
+       0: aload_0
+       1: getfield      #191                // Field maxStepFrequency:I
+       4: ireturn
+
+  public void setMaxStepFrequency(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #191                // Field maxStepFrequency:I
+       5: return
+
+  public int getAvgStepFrequency();
+    Code:
+       0: aload_0
+       1: getfield      #193                // Field avgStepFrequency:I
+       4: ireturn
+
+  public void setAvgStepFrequency(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #193                // Field avgStepFrequency:I
+       5: return
+
+  public int getNumOfSwimming();
+    Code:
+       0: aload_0
+       1: getfield      #289                // Field numOfSwimming:I
+       4: ireturn
+
+  public void setNumOfSwimming(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #289                // Field numOfSwimming:I
+       5: return
+
+  public java.util.List<com.lifesense.plugin.ble.data.tracker.ATExerciseStatus> getExerciseStatus();
+    Code:
+       0: aload_0
+       1: getfield      #107                // Field exerciseStatus:Ljava/util/List;
+       4: areturn
+
+  public void setExerciseStatus(java.util.List<com.lifesense.plugin.ble.data.tracker.ATExerciseStatus>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #107                // Field exerciseStatus:Ljava/util/List;
+       5: return
+
+  public int getAvgStride();
+    Code:
+       0: aload_0
+       1: getfield      #311                // Field avgStride:I
+       4: ireturn
+
+  public void setAvgStride(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #311                // Field avgStride:I
+       5: return
+
+  public float[] getHeartRateZoneTimeRatio();
+    Code:
+       0: aload_0
+       1: getfield      #287                // Field heartRateZoneTimeRatio:[F
+       4: areturn
+
+  public void setHeartRateZoneTimeRatio(float[]);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #287                // Field heartRateZoneTimeRatio:[F
+       5: return
+
+  public int getSwimDistance();
+    Code:
+       0: aload_0
+       1: getfield      #293                // Field swimDistance:I
+       4: ireturn
+
+  public void setSwimDistance(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #293                // Field swimDistance:I
+       5: return
+
+  public int getMainStroke();
+    Code:
+       0: aload_0
+       1: getfield      #295                // Field mainStroke:I
+       4: ireturn
+
+  public void setMainStroke(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #295                // Field mainStroke:I
+       5: return
+
+  public int getAvgSwolf();
+    Code:
+       0: aload_0
+       1: getfield      #297                // Field avgSwolf:I
+       4: ireturn
+
+  public void setAvgSwolf(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #297                // Field avgSwolf:I
+       5: return
+
+  public int getStrokeTimes();
+    Code:
+       0: aload_0
+       1: getfield      #299                // Field strokeTimes:I
+       4: ireturn
+
+  public void setStrokeTimes(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #299                // Field strokeTimes:I
+       5: return
+
+  public int getMaxStepHeartRate();
+    Code:
+       0: aload_0
+       1: getfield      #267                // Field maxStepHeartRate:I
+       4: ireturn
+
+  public void setMaxStepHeartRate(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #267                // Field maxStepHeartRate:I
+       5: return
+
+  public java.util.List<com.lifesense.plugin.ble.data.tracker.config.ATTargetItem> getTargetItems();
+    Code:
+       0: aload_0
+       1: getfield      #269                // Field targetItems:Ljava/util/List;
+       4: areturn
+
+  public void setTargetItems(java.util.List<com.lifesense.plugin.ble.data.tracker.config.ATTargetItem>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #269                // Field targetItems:Ljava/util/List;
+       5: return
+
+  public java.lang.String toString();
+    Code:
+       0: new           #152                // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #153                // Method java/lang/StringBuilder."<init>":()V
+       7: ldc_w         #397                // String ATExerciseData{, category=
+      10: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      13: aload_0
+      14: getfield      #215                // Field category:Lcom/lifesense/plugin/ble/data/tracker/ATExerciseType;
+      17: invokevirtual #400                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      20: ldc_w         #402                // String , mode=
+      23: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      26: aload_0
+      27: getfield      #217                // Field mode:I
+      30: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      33: ldc_w         #407                // String , flag=
+      36: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      39: aload_0
+      40: getfield      #222                // Field flag:I
+      43: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      46: ldc_w         #409                // String , pausesCount=
+      49: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      52: aload_0
+      53: getfield      #79                 // Field pausesCount:I
+      56: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      59: ldc_w         #411                // String , startUtc=
+      62: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      65: aload_0
+      66: getfield      #89                 // Field startUtc:J
+      69: invokevirtual #414                // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+      72: ldc_w         #416                // String , stopUtc=
+      75: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      78: aload_0
+      79: getfield      #120                // Field stopUtc:J
+      82: invokevirtual #414                // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+      85: ldc_w         #418                // String , time=
+      88: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      91: aload_0
+      92: getfield      #129                // Field time:I
+      95: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      98: ldc_w         #420                // String , step=
+     101: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     104: aload_0
+     105: getfield      #138                // Field step:I
+     108: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     111: ldc_w         #422                // String , calories=
+     114: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     117: aload_0
+     118: getfield      #146                // Field calories:F
+     121: invokevirtual #251                // Method java/lang/StringBuilder.append:(F)Ljava/lang/StringBuilder;
+     124: ldc_w         #424                // String , maxHeartRate=
+     127: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     130: aload_0
+     131: getfield      #187                // Field maxHeartRate:I
+     134: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     137: ldc_w         #426                // String , avgHeartRate=
+     140: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     143: aload_0
+     144: getfield      #189                // Field avgHeartRate:I
+     147: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     150: ldc_w         #428                // String , maxSpeed=
+     153: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     156: aload_0
+     157: getfield      #195                // Field maxSpeed:F
+     160: invokevirtual #251                // Method java/lang/StringBuilder.append:(F)Ljava/lang/StringBuilder;
+     163: ldc_w         #430                // String , avgSpeed=
+     166: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     169: aload_0
+     170: getfield      #197                // Field avgSpeed:F
+     173: invokevirtual #251                // Method java/lang/StringBuilder.append:(F)Ljava/lang/StringBuilder;
+     176: ldc_w         #432                // String , distance=
+     179: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     182: aload_0
+     183: getfield      #259                // Field distance:I
+     186: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     189: ldc_w         #434                // String , maxStepFrequency=
+     192: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     195: aload_0
+     196: getfield      #191                // Field maxStepFrequency:I
+     199: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     202: ldc_w         #436                // String , avgStepFrequency=
+     205: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     208: aload_0
+     209: getfield      #193                // Field avgStepFrequency:I
+     212: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     215: ldc_w         #438                // String , numOfSwimming=
+     218: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     221: aload_0
+     222: getfield      #289                // Field numOfSwimming:I
+     225: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     228: ldc_w         #440                // String , exerciseStatus=
+     231: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     234: aload_0
+     235: getfield      #107                // Field exerciseStatus:Ljava/util/List;
+     238: invokevirtual #400                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     241: ldc_w         #442                // String , avgStride=
+     244: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     247: aload_0
+     248: getfield      #311                // Field avgStride:I
+     251: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     254: ldc_w         #444                // String , swimDistance=
+     257: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     260: aload_0
+     261: getfield      #293                // Field swimDistance:I
+     264: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     267: ldc_w         #446                // String , mainStroke=
+     270: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     273: aload_0
+     274: getfield      #295                // Field mainStroke:I
+     277: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     280: ldc_w         #448                // String , avgSwolf=
+     283: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     286: aload_0
+     287: getfield      #297                // Field avgSwolf:I
+     290: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     293: ldc_w         #450                // String , strokeTimes=
+     296: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     299: aload_0
+     300: getfield      #299                // Field strokeTimes:I
+     303: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     306: ldc_w         #452                // String , maxStepHeartRate=
+     309: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     312: aload_0
+     313: getfield      #267                // Field maxStepHeartRate:I
+     316: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     319: ldc_w         #454                // String , heartRateZoneTimeRatio=
+     322: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     325: aload_0
+     326: getfield      #287                // Field heartRateZoneTimeRatio:[F
+     329: invokestatic  #459                // Method java/util/Arrays.toString:([F)Ljava/lang/String;
+     332: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     335: ldc_w         #461                // String , targetItems=
+     338: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     341: aload_0
+     342: getfield      #269                // Field targetItems:Ljava/util/List;
+     345: invokevirtual #400                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     348: ldc_w         #463                // String , sprintSpeed=
+     351: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     354: aload_0
+     355: getfield      #280                // Field sprintSpeed:F
+     358: invokevirtual #251                // Method java/lang/StringBuilder.append:(F)Ljava/lang/StringBuilder;
+     361: ldc_w         #465                // String , avgPace=
+     364: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     367: aload_0
+     368: getfield      #317                // Field avgPace:I
+     371: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     374: ldc_w         #467                // String , heartRateZoneMode=
+     377: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     380: aload_0
+     381: getfield      #285                // Field heartRateZoneMode:I
+     384: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     387: ldc_w         #469                // String , vo2Max=
+     390: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     393: aload_0
+     394: getfield      #201                // Field vo2Max:D
+     397: invokevirtual #472                // Method java/lang/StringBuilder.append:(D)Ljava/lang/StringBuilder;
+     400: ldc_w         #474                // String , bodyAge=
+     403: invokevirtual #159                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     406: aload_0
+     407: getfield      #203                // Field bodyAge:I
+     410: invokevirtual #405                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     413: bipush        125
+     415: invokevirtual #477                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+     418: invokevirtual #179                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     421: areturn
+
+  public void parse(byte[]);
+    Code:
+       0: aload_0
+       1: getfield      #481                // Field com/lifesense/plugin/ble/data/tracker/ATDeviceData.srcData:[B
+       4: dup
+       5: astore_2
+       6: ifnull        100
+       9: aload_2
+      10: arraylength
+      11: ifgt          17
+      14: goto          100
+      17: aload_0
+      18: aload_2
+      19: invokestatic  #59                 // Method java/nio/ByteBuffer.wrap:([B)Ljava/nio/ByteBuffer;
+      22: getstatic     #65                 // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+      25: invokevirtual #69                 // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      28: dup
+      29: astore_2
+      30: invokevirtual #73                 // Method java/nio/ByteBuffer.get:()B
+      33: invokevirtual #77                 // Method com/lifesense/plugin/ble/data/tracker/ATDeviceData.toUnsignedInt:(B)I
+      36: dup
+      37: istore_3
+      38: aload_0
+      39: iload_3
+      40: putfield      #207                // Field com/lifesense/plugin/ble/data/tracker/ATDeviceData.cmd:I
+      43: sipush        226
+      46: if_icmpne     58
+      49: aload_0
+      50: aload_1
+      51: invokespecial #483                // Method parseNewExerciseData:([B)V
+      54: return
+      55: goto          97
+      58: iload_3
+      59: bipush        20
+      61: if_icmpne     70
+      64: aload_0
+      65: aload_1
+      66: invokespecial #487                // Method parseWatchExerciseData:([B)V
+      69: return
+      70: aload_0
+      71: aload_2
+      72: aload_0
+      73: getfield      #481                // Field com/lifesense/plugin/ble/data/tracker/ATDeviceData.srcData:[B
+      76: arraylength
+      77: iconst_1
+      78: isub
+      79: dup
+      80: istore_0
+      81: newarray       byte
+      83: dup
+      84: astore_1
+      85: iconst_0
+      86: iload_0
+      87: invokevirtual #132                // Method java/nio/ByteBuffer.get:([BII)Ljava/nio/ByteBuffer;
+      90: pop
+      91: aload_1
+      92: iconst_0
+      93: invokespecial #224                // Method parseRunningData:([BI)V
+      96: return
+      97: invokevirtual #492                // Method java/lang/Throwable.printStackTrace:()V
+     100: return
+    Exception table:
+       from    to  target type
+          17    28    55   Class java/lang/Exception
+          30    36    55   Class java/lang/Exception
+          38    43    55   Class java/lang/Exception
+          49    55    55   Class java/lang/Exception
+          64    77    55   Class java/lang/Exception
+          81    83    55   Class java/lang/Exception
+          86    90    55   Class java/lang/Exception
+          91    97    55   Class java/lang/Exception
+}
