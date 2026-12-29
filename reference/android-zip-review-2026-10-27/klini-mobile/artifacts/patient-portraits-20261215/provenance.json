@@ -1,0 +1,66 @@
+{
+  "created": "2026-12-15",
+  "purpose": "Fictitious patient profile portraits for the Klini demonstration",
+  "portraits": [
+    {
+      "id": "demo-patient-elena",
+      "file": "assets/patient-elena.png",
+      "provider": "Runway",
+      "taskId": "2a9f7b94-2199-4856-87bb-e0c4d17d92b6",
+      "width": 256,
+      "height": 256,
+      "bytes": 126344,
+      "sha256": "d9342637a56841a23ecf438d3d9361d032ee8f08ff8377b5c67f6f756cc37d14"
+    },
+    {
+      "id": "demo-patient-mateo",
+      "file": "assets/patient-mateo.png",
+      "provider": "Runway",
+      "taskId": "d0246793-3556-4d3f-a37f-fa67f23db44e",
+      "width": 256,
+      "height": 256,
+      "bytes": 121084,
+      "sha256": "9f1b5129ceaa867100cab9587b72e3658530f955492a6819b3fc3e278d636eb5"
+    },
+    {
+      "id": "demo-patient-lucia",
+      "file": "assets/patient-lucia.png",
+      "provider": "Runway",
+      "taskId": "e0642877-dcb6-47ce-aa86-371aedb77a17",
+      "width": 256,
+      "height": 256,
+      "bytes": 130713,
+      "sha256": "ec6f50c699c46209bd75210a26b8ca75f86c5bc1b1d335b6f112565030fc4532"
+    },
+    {
+      "id": "demo-patient-diego",
+      "file": "assets/patient-diego.png",
+      "provider": "Runway",
+      "taskId": "7dfc9648-9742-42d6-b1d5-46e9d08ca2a0",
+      "width": 256,
+      "height": 256,
+      "bytes": 120070,
+      "sha256": "59ab4dd36c27e2098a52d37d78682e43cfcf51f7319dcf31265aab7b30a4ec5a"
+    },
+    {
+      "id": "demo-patient-valeria",
+      "file": "assets/patient-valeria.png",
+      "provider": "Runway",
+      "taskId": "fd50a80d-0ab6-4d91-8cda-4d458f775748",
+      "width": 256,
+      "height": 256,
+      "bytes": 136524,
+      "sha256": "fc300af4be5c8fdea70a80eb5ce55d2d792cb0709f4165fcd21059c36a27d890"
+    },
+    {
+      "id": "demo-patient-andres",
+      "file": "assets/patient-andres.png",
+      "provider": "Runway",
+      "taskId": "d54f7a19-6d53-4aff-b0f0-f9953a775282",
+      "width": 256,
+      "height": 256,
+      "bytes": 120300,
+      "sha256": "1fc4bf55cebb4ce34432770a9e13a93bcdaf8d8513662bcf131a07107ead44f1"
+    }
+  ]
+}

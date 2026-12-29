@@ -72,9 +72,15 @@ export interface Attachment {
   name: string;
   mimeType: string;
 }
+export const clinicalRecordTypes = [
+  "Consulta", "Receta", "Medicamento", "Laboratorio", "Parámetro corporal", "Documento",
+  "Estudio de imagen", "Vacuna", "Nota de evolución", "Procedimiento", "Hospitalización",
+  // Retained for stored records and existing entry points.
+  "Estudio", "Nota", "Alergia", "Antecedente",
+] as const;
 export interface ClinicalRecord {
   id: string;
-  type: "Consulta" | "Estudio" | "Receta" | "Vacuna" | "Nota" | "Procedimiento" | "Hospitalización" | "Alergia" | "Antecedente";
+  type: typeof clinicalRecordTypes[number];
   title: string;
   date: string;
   doctorName: string;
@@ -82,6 +88,11 @@ export interface ClinicalRecord {
   specialty?: string;
   institution?: string;
   reason?: string;
+  /** Primary manual association, also used by older records. */
+  condition?: string;
+  /** All manual associations, primary first. */
+  conditions?: string[];
+  pinned?: boolean;
   description: string;
   attachment?: Attachment;
 }
@@ -172,6 +183,7 @@ export interface StoreContext {
   deleteClaim: (id: string) => void;
   addRecord: (r: Omit<ClinicalRecord, "id">) => string;
   addRecordPersisted: (r: Omit<ClinicalRecord, "id">) => Promise<string>;
+  setRecordPinnedPersisted: (id: string, pinned: boolean) => Promise<void>;
   updateRecord: (id: string, p: Partial<ClinicalRecord>) => void;
   deleteRecord: (id: string) => void;
   addMedication: (m: Omit<Medication, "id">) => string;

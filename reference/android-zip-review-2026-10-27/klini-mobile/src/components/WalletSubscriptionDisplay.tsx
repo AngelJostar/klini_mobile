@@ -8,7 +8,7 @@ export default function WalletSubscriptionDisplay({ onManage, onBrowsePackages, 
   const { state } = useAppStore();
   const { currentPlan, nextPlan: upgrade } = getSubscriptionOverview(state);
   return <View testID="wallet-ai-card" style={s.section}>
-    <View style={s.row}><Text style={[s.heading, s.flex]}>Suscripción actual</Text><Pressable testID="wallet-packages-open" accessibilityRole="button" disabled={disabled} accessibilityState={{ disabled }} onPress={onBrowsePackages} style={({ pressed }) => [s.action, (pressed || disabled) && s.dim]}><Text style={s.actionText}>Ver paquetes</Text></Pressable></View>
+    <Text style={s.heading}>Suscripción actual</Text>
     <View style={s.row}>
       <View style={s.icon}><Icon name="sparkles-outline" size={23} color={colors.tealDark} /></View>
       <View style={s.flex}>
@@ -27,6 +27,11 @@ export default function WalletSubscriptionDisplay({ onManage, onBrowsePackages, 
       <Text style={s.hint}>{upgrade.benefits.slice(0, 2).join('. ')}.</Text>
       <Text style={s.hint}>Tu plan actual se conserva al consultar la propuesta.</Text>
     </Pressable>}
+    <Pressable testID="wallet-packages-open" accessibilityRole="button" accessibilityHint="Consulta los planes de Klini"
+      disabled={disabled} accessibilityState={{ disabled }} onPress={onBrowsePackages}
+      style={({ pressed }) => [s.action, s.more, (pressed || disabled) && s.dim]}>
+      <Text style={s.actionText}>Ver más</Text>
+    </Pressable>
   </View>;
 }
 
@@ -40,6 +45,7 @@ const s = StyleSheet.create({
   price: { color: '#627C90', fontSize: 11, lineHeight: 16 },
   status: { color: '#8297A9', fontSize: 10, lineHeight: 15, marginTop: 1 },
   action: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 3 },
+  more: { alignSelf: 'flex-start', paddingLeft: 0 },
   actionText: { color: colors.tealDark, fontSize: 12, lineHeight: 18, fontWeight: '500' },
   upgrade: { borderRadius: 11, borderWidth: 1, borderColor: '#00DEE0', backgroundColor: '#F5FCFC', paddingHorizontal: 12, paddingVertical: 10, gap: 4, boxShadow: '0 0 12px rgba(0, 210, 215, 0.22)' },
   upgradeHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },

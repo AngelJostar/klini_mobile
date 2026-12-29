@@ -2,7 +2,7 @@ export type DirectoryMapViewport = { latitude: number; longitude: number; zoom: 
 export type DirectoryMapMarker = {
   id: string;
   name: string;
-  kind?: 'doctor' | 'hospital';
+  kind?: 'doctor' | 'hospital' | 'clinic' | 'cluster';
   caption?: string;
   photoUri?: string;
   initials: string;

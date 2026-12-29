@@ -3,8 +3,12 @@ import { AccessibilityInfo, Animated, Easing, KeyboardAvoidingView, useWindowDim
 import * as DocumentPicker from 'expo-document-picker';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePopupAlreadyOpen } from '../components/PopupTransition';
+import MenuHeader from '../components/MenuHeader';
 import PharmacySellerPopup from '../components/PharmacySellerPopup';
 import IntegralServicePopup from '../components/IntegralServicePopup';
+import DeliveryList, { OrderTrackingPopup } from '../components/DeliveryList';
+import { PharmacyList, PharmacyListRow } from '../components/PharmacyList';
+import type { DemoDelivery } from '../domain/delivery';
 import { pharmacyDemoImageKey, pharmacyLowestPriceCents } from '../domain/pharmacyPresentation';
 import { Button, Chip, Empty, Icon, TextField, colors } from '../components/ui';
 import { useAppStore } from '../state/store';
@@ -88,6 +92,8 @@ function PharmacyContent({ onClose, initialTab = 'products' }: { onClose: () => 
   const [couponOpen, setCouponOpen] = useState(false);
   const [coupon, setCoupon] = useState('');
   const [selectedOrder, setSelectedOrder] = useState<PharmacyOrder | RemotePharmacyOrder | null>(null);
+  const [delivery, setDelivery] = useState<DemoDelivery | null>(null);
+  const tracking = initialTab === 'orders' && tab === 'orders' && page === 'catalog';
   const [programId, setProgramId] = useState(DEMO_PROGRAMS[0]?.id ?? '');
   const [programConsent, setProgramConsent] = useState(false);
   const [programTab, setProgramTab] = useState<'available' | 'requests'>('available');
@@ -122,6 +128,7 @@ function PharmacyContent({ onClose, initialTab = 'products' }: { onClose: () => 
     const token = sessionToken.current ?? session?.token;
     sessionToken.current = undefined;
     if (token) void logoutPharmacy(token).catch(() => undefined);
+    setDelivery(null);
     setSession(null); setPassword(''); setLogin(''); setRemoteOrders([]); setRemoteCart([]);
     setSelectedOrder(null); setAddress(blankAddress); setTerms(false);
     setPrescriptionId(''); setPrescriptionUploadId(undefined); setPrescriptionFile(null);
@@ -158,6 +165,7 @@ function PharmacyContent({ onClose, initialTab = 'products' }: { onClose: () => 
   const back = () => {
     if (busyRef.current) return true;
     if (cartAdded) { dismissCartAdded(); return true; }
+    if (delivery) { setDelivery(null); return true; }
     if (product) { setProduct(null); setError(''); return true; }
     if (draftFilters) { setDraftFilters(null); return true; }
     if (paymentOpen) { setPaymentOpen(false); return true; }
@@ -226,14 +234,17 @@ function PharmacyContent({ onClose, initialTab = 'products' }: { onClose: () => 
     </Pressable>
     <LowestPrice product={item} color={settings?.accentColor} /><View style={s.cardAddRow}><Text style={s.sellerCaption}>Elegir distribuidor</Text><Pressable testID={'pharmacy-add-' + item.id} accessibilityRole="button" accessibilityLabel={'Agregar ' + item.name} disabled={busy || !item.stock || !enabled} onPress={() => openSeller(item)} style={s.add}><Icon name="plus" size={18} color="white" /></Pressable></View>{!item.stock && <Text style={s.small}>{item.offers?.length === 0 ? 'Sin distribuidores' : 'Agotado'}</Text>}
   </View>)}</View>;
-  let title = settings?.title || 'Farmacia digital';
+  const openProgram = (id: string) => {
+    setProgramId(id);
+    setProgramConsent(false);
+    safeSetPage('program');
+  };
+  let title = tracking ? 'Mis pedidos' : settings?.title || 'Farmacia digital';
   let content: React.ReactNode;
   let footer: React.ReactNode;
 
   if (page === 'catalog') {
     content = <>
-
-      <View style={s.tabs}>{(['products', 'orders', 'programs'] as Tab[]).map(value => <Pressable accessibilityRole="tab" accessibilityState={{ selected: tab === value }} key={value} onPress={() => { setTab(value); setError(''); setMessage(''); if (value === 'orders' && connected && session) refreshOrders(); }} style={[s.tab, tab === value && s.tabActive]}><Text style={[s.tabText, tab === value && s.tabTextActive]}>{value === 'products' ? 'Productos' : value === 'orders' ? 'Mis compras' : 'Apego'}</Text></Pressable>)}</View>
       {tab === 'products' && <>
         <View style={s.searchRow}><View style={s.search}><Icon name="search" size={18} color={colors.tealDark} /><TextInput accessibilityLabel="Buscar productos" testID="pharmacy-search" value={query} onChangeText={setQuery} placeholder="Buscar productos" placeholderTextColor={colors.muted} style={s.searchInput} /></View><Pressable testID="pharmacy-filters" accessibilityRole="button" accessibilityLabel="Filtros" onPress={() => { setFilterField(null); setDraftFilters({ ...filters }); }} style={s.filter}><Icon name="filter" color={colors.tealDark} /></Pressable></View>
         {Object.values(filters).some(Boolean) && <Action title="Borrar filtros" icon="close" onPress={() => setFilters({})} />}
@@ -253,14 +264,28 @@ function PharmacyContent({ onClose, initialTab = 'products' }: { onClose: () => 
         </>}
 
       </>}
-      {tab === 'orders' && <><Text style={s.heading}>Tus pedidos</Text>{connected && !session ? <Empty title="Consulta tus solicitudes" description="Inicia sesión con tu cuenta de paciente para ver solo tus pedidos." action="Iniciar sesión" onAction={() => { setLoginNext('catalog'); safeSetPage('login'); }} /> : <>
+      {tab === 'orders' && <>{connected && !session ? <Empty title="Consulta tus solicitudes" description="Inicia sesión con tu cuenta de paciente para ver solo tus pedidos." action="Iniciar sesión" onAction={() => { setLoginNext('catalog'); safeSetPage('login'); }} /> : <>
         {connected && <Action title="Actualizar pedidos" icon="refresh" onPress={refreshOrders} disabled={busy} />}
-        {orders.length ? orders.map(order => <Pressable accessibilityRole="button" accessibilityLabel={'Ver pedido ' + order.id} key={order.id} style={s.orderRow} onPress={() => { setSelectedOrder(order); safeSetPage('order'); }}><View style={s.flex}><Text style={s.productName}>{order.id}</Text><Text style={s.small}>{'mode' in order ? order.status === 'cancelled' ? 'Cancelado · demo' : 'Preparando · demo' : 'Solicitud · ' + order.status}</Text></View><Text style={s.body}>{money(order.totalCents)}</Text><Icon name="chevron" size={17} /></Pressable>) : <Empty title="Aún no tienes pedidos" description={connected ? 'Las solicitudes que envíes aparecerán aquí.' : 'Puedes recorrer una compra de demostración.'} />}
+        <DeliveryList tracking={tracking} purchases={orders} demo={!connected} disabled={busy} onSelect={row => {
+          if ('sample' in row) setDelivery(row.sample);
+          else { setSelectedOrder(row.purchase); safeSetPage('order'); }
+        }} />
       </>}</>}
-      {tab === 'programs' && <><Text style={s.heading}>Programas de apego</Text>{connected ? <Empty title="Programas del distribuidor" description="La inscripción conectada aún no está habilitada. No se envían solicitudes ni se aplican beneficios automáticamente." /> : <>
-        <View style={s.chips}><Chip label="Disponibles" selected={programTab === 'available'} onPress={() => setProgramTab('available')} /><Chip label="Mis solicitudes" selected={programTab === 'requests'} onPress={() => setProgramTab('requests')} /></View>
-        {programTab === 'available' ? DEMO_PROGRAMS.map(item => <View key={item.id} style={s.programCard}><Text style={s.heading}>{item.name}</Text><Text style={s.small}>{item.laboratory}</Text><Text style={[s.heroPrice, { color: settings?.accentColor ?? colors.tealDark }]}>{item.discountPercent}%</Text><Text style={s.small}>En productos participantes · Demostración</Text><Action title="Ver programa" onPress={() => { setProgramId(item.id); setProgramConsent(false); safeSetPage('program'); }} /></View>) : pharmacy.programRequests.length ? pharmacy.programRequests.map(item => <View key={item.id} style={s.programCard}><Text style={s.heading}>{DEMO_PROGRAMS.find(p => p.id === item.programId)?.name}</Text><Text style={s.promotion}>En revisión · Demostración</Text><Text style={s.small}>Esta solicitud es local; no activa un beneficio real.</Text></View>) : <Empty title="Sin solicitudes" />}
-      </>}</>}
+      {tab === 'programs' && <PharmacyList testID="programs" labels={['Disponibles', 'Mis solicitudes']}
+        secondSelected={programTab === 'requests'} onChange={second => setProgramTab(second ? 'requests' : 'available')}>
+        {connected ? <Text style={s.listNote}>La inscripción con el distribuidor aún no está disponible.</Text>
+          : programTab === 'available' ? DEMO_PROGRAMS.map(item =>
+            <PharmacyListRow key={item.id} title={item.name} testID={'program-' + item.id}
+              summary={`${item.laboratory} · ${item.discountPercent}%`} dot="#92CE76" label="Ver programa"
+              disabled={busy} onPress={() => openProgram(item.id)} />)
+          : pharmacy.programRequests.length ? pharmacy.programRequests.map(request => {
+            const item = DEMO_PROGRAMS.find(p => p.id === request.programId);
+            return <PharmacyListRow key={request.id} title={item?.name ?? 'Programa de apego'}
+              testID={'program-request-' + request.programId} summary="En revisión · Demostración" dot="#F6C55D"
+              label={item ? 'Ver programa' : 'No disponible'} disabled={busy || !item}
+              onPress={() => openProgram(request.programId)} />;
+          }) : <Text style={s.listNote}>Sin solicitudes</Text>}
+      </PharmacyList>}
       {connected && session && <Action title={'Cerrar sesión de ' + session.name} icon="logout" disabled={busy} onPress={() => { clearAccount(); setPage('catalog'); setMessage('Sesión cerrada. Los datos de esta cuenta se retiraron de la pantalla.'); }} />}
     </>;
     if (tab === 'products') footer = <Pressable testID="pharmacy-buy-again" accessibilityRole="button" accessibilityLabel="Comprar de nuevo" onPress={() => setTab('orders')} style={s.buyAgain}><Icon name="clock" size={18} color={colors.tealDark} /><Text style={s.actionText}>Comprar de nuevo</Text><Icon name="chevron" size={16} color={colors.tealDark} /></Pressable>;
@@ -336,12 +361,40 @@ function PharmacyContent({ onClose, initialTab = 'products' }: { onClose: () => 
     footer = <Button title={page === 'success' ? 'Ver pedido' : 'Volver a mis compras'} onPress={() => { if (page === 'success') { if (Date.now() - lastSubmittedAt.current < 600) return; safeSetPage('order'); } else { setTab('orders'); safeSetPage('catalog'); } }} />;
   } else if (page === 'program' && program) {
     title = 'Programa';
-    content = <><Text style={s.title}>{program.name}</Text><Text style={s.small}>{program.laboratory}</Text><Text style={s.promotion}>{program.discountPercent}% en productos participantes</Text>{cards(DEMO_PRODUCTS.filter(item => program.productIds.includes(item.id)))}<Text style={s.heading}>Condiciones</Text><Text style={s.body}>{program.description}</Text><Text style={s.small}>{program.conditions}</Text><Text style={s.small}>Vigencia de ejemplo: {program.expiresAt}. Sujeto a validación; no acumulable.</Text><Check text="Acepto las condiciones del programa de demostración" checked={programConsent} onPress={() => setProgramConsent(value => !value)} /><Text style={s.small}>Sin cobros automáticos. No se envía información a un laboratorio.</Text></>;
-    footer = <Button title="Solicitar inscripción de ejemplo" disabled={busy || !programConsent || pharmacy.programRequests.some(item => item.programId === program.id)} onPress={() => void run(async () => { await store.requestPharmacyProgramPersisted(program.id); setProgramTab('requests'); setTab('programs'); setPage('catalog'); })} />;
+    const requested = pharmacy.programRequests.some(item => item.programId === program.id);
+    content = <><Text style={s.title}>{program.name}</Text><Text style={s.small}>{program.laboratory}</Text>
+      <Text style={s.promotion}>{program.discountPercent}% en productos participantes</Text>
+      {cards(DEMO_PRODUCTS.filter(item => program.productIds.includes(item.id)))}
+      <Text style={s.heading}>Condiciones</Text><Text style={s.body}>{program.description}</Text>
+      <Text style={s.small}>{program.conditions}</Text><Text style={s.small}>Vigencia de ejemplo: {program.expiresAt}. Sujeto a validación. No acumulable.</Text>
+      {requested ? <Text style={s.promotion}>En revisión · Demostración</Text>
+        : <Check text="Acepto las condiciones del programa de demostración" checked={programConsent} onPress={() => setProgramConsent(value => !value)} />}
+      <Text style={s.small}>Sin cobros automáticos. No se envía información a un laboratorio.</Text>
+    </>;
+    if (!requested) footer = <Button title="Solicitar inscripción de ejemplo" disabled={busy || !programConsent} onPress={() => void run(async () => {
+      await store.requestPharmacyProgramPersisted(program.id);
+      setProgramTab('requests'); setTab('programs'); setPage('catalog');
+    })} />;
   } else content = <Empty title="Selecciona un producto" action="Volver al catálogo" onAction={() => safeSetPage('catalog')} />;
   const close = () => { if (!busyRef.current) { if (cartAdded) { dismissCartAdded(); return; } if (product) { setProduct(null); setError(''); return; } request.current?.abort(); clearAccount(); onClose(); } };
   const cartAction = <Pressable ref={cartButton} testID="pharmacy-cart" accessibilityRole="button" accessibilityLabel={'Carrito, ' + cart.reduce((sum, line) => sum + line.quantity, 0) + ' productos'} disabled={busy} onPress={() => safeSetPage('cart')} style={s.bag}><Icon name="bag-outline" color={colors.tealDark} size={21} /><Text style={s.badge}>{cart.reduce((sum, line) => sum + line.quantity, 0)}</Text></Pressable>;
-  const overlay = cartAdded ? <IntegralServicePopup
+  const pharmacyTabs = !tracking && page === 'catalog' && <View style={s.tabs}>
+    {(['products', 'orders', 'programs'] as Tab[]).map(value => (
+      <Pressable accessibilityRole="tab" accessibilityState={{ selected: tab === value }} aria-selected={tab === value}
+        key={value} onPress={() => {
+          setTab(value);
+          setError('');
+          setMessage('');
+          if (value === 'orders' && connected && session) refreshOrders();
+        }} style={[s.tab, tab === value && s.tabActive]}>
+        <Text style={[s.tabText, tab === value && s.tabTextActive]}>
+          {value === 'products' ? 'Productos' : value === 'orders' ? 'Mis compras' : 'Apego'}
+        </Text>
+      </Pressable>
+    ))}
+    {cartAction}
+  </View>;
+  const overlay = delivery ? <OrderTrackingPopup order={delivery} onClose={() => setDelivery(null)} /> : cartAdded ? <IntegralServicePopup
     title="Producto agregado al carrito."
     testID="pharmacy-cart-added-popup"
     onClose={dismissCartAdded}
@@ -369,7 +422,7 @@ function PharmacyContent({ onClose, initialTab = 'products' }: { onClose: () => 
       {paymentOpen && <>{connected ? <Text style={s.body}>Los pagos todavía no están habilitados. Puedes enviar una solicitud sin cobro; no captures datos bancarios.</Text> : <><Check text="Apple Pay · ejemplo" checked={method === 'apple-pay'} onPress={() => setMethod('apple-pay')} /><Check text="Tarjeta · ejemplo" checked={method === 'card'} onPress={() => setMethod('card')} /><Text style={s.small}>Esta selección no abre Apple Pay ni captura una tarjeta.</Text></>}<Button title="Continuar" onPress={() => setPaymentOpen(false)} /></>}
       {termsOpen && <>{settings?.purchaseTermsUrl && <Action title="Leer términos de compra" icon="external" onPress={() => void run(async () => { await Linking.openURL(settings.purchaseTermsUrl!); })} />}<Text style={s.body}>{connected ? settings?.termsText || 'La solicitud requiere confirmación de disponibilidad, revisión de receta cuando corresponda y acuerdo de entrega. No se realiza un cobro ni reserva de stock.' : 'Este recorrido conserva datos ficticios en el dispositivo. No celebra una compra ni procesa pagos, envío de productos o revisión médica. No introduzcas datos personales o recetas reales.'}</Text><Button title="Cerrar condiciones" onPress={() => setTermsOpen(false)} /></>}
     </ScrollView>}</View></View> : undefined;
-  return <PharmacyPopup title={title} contentKey={page + '-' + tab} onClose={close} onBack={back} canDismiss={() => !busyRef.current} footer={footer} headerAction={page === 'catalog' ? cartAction : undefined} overlay={overlay} notice={connected ? 'Conectado a Klini · Sin cobros automáticos' : 'Demostración · Sin compras ni cargos reales'}>
+  return <PharmacyPopup tracking={tracking} title={title} contentKey={page + '-' + tab} onClose={close} onBack={back} canDismiss={() => !busyRef.current} footer={footer} toolbar={pharmacyTabs} overlay={overlay} notice={tracking && !connected ? 'Datos de ejemplo' : connected ? 'Conectado a Klini · Sin cobros automáticos' : 'Demostración · Sin compras ni cargos reales'}>
       {!!totalsError && <Text accessibilityRole="alert" style={s.error}>{totalsError}</Text>}
       {!!error && <Text accessibilityRole="alert" testID="pharmacy-error" style={s.error}>{error}</Text>}
       {!!message && <Text accessibilityRole="alert" style={s.message}>{message}</Text>}
@@ -382,6 +435,7 @@ const s = StyleSheet.create({
   capsuleButton: { alignSelf: 'center', minWidth: 140, maxWidth: '100%', minHeight: 44, paddingHorizontal: 28, paddingVertical: 11, borderRadius: 24, backgroundColor: colors.mint, alignItems: 'center', justifyContent: 'center' },
   capsuleButtonText: { color: colors.tealDark, fontSize: 14, lineHeight: 20, fontWeight: '600', textAlign: 'center' },
   addressHint: { marginBottom: 8 },
+  listNote: { marginTop: 18, textAlign: 'center', color: colors.muted, fontSize: 13, lineHeight: 20 },
   addressInput: { minHeight: 44, paddingVertical: 10, fontSize: 14 },
   addressLocalityRow: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   addressNeighborhood: { flex: 1, minWidth: 0 },
@@ -395,10 +449,10 @@ const s = StyleSheet.create({
   cardAddRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 6, marginTop: 6 },
 
   flex: { flex: 1 }, body: { fontSize: 14, lineHeight: 21, color: colors.navy }, small: { fontSize: 11, lineHeight: 17, color: colors.muted, flexShrink: 1 }, title: { fontSize: 23, fontWeight: '700', lineHeight: 29, color: colors.navy }, heading: { fontSize: 16, fontWeight: '700', color: colors.navy }, label: { fontSize: 12, fontWeight: '600', color: colors.navy, marginBottom: 8 }, productName: { fontSize: 13, fontWeight: '600', lineHeight: 18, color: colors.navy }, price: { fontSize: 20, fontWeight: '700', color: colors.tealDark, marginTop: 5 }, heroPrice: { fontSize: 28, fontWeight: '700', color: colors.tealDark, marginTop: 8 }, oldPrice: { color: colors.muted, fontSize: 12, textDecorationLine: 'line-through' },
-  between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 }, tabs: { flexDirection: 'row', marginTop: 0, marginBottom: 2 }, tab: { flex: 1, paddingVertical: 11, alignItems: 'center', borderBottomWidth: 2, borderColor: 'transparent' }, tabActive: { borderColor: colors.teal }, tabText: { fontSize: 12, color: colors.muted }, tabTextActive: { color: colors.navy, fontWeight: '600' },
+  between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 }, tabs: { flexDirection: 'row', paddingHorizontal: 15, marginBottom: 10 }, tab: { flex: 1, justifyContent: 'center', minHeight: 44, alignItems: 'center', borderBottomWidth: 2, borderColor: 'transparent' }, tabActive: { borderColor: colors.teal }, tabText: { fontSize: 12, color: colors.muted }, tabTextActive: { color: colors.navy, fontWeight: '600' },
   bag: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3, minWidth: 44, minHeight: 44 }, badge: { color: colors.tealDark, fontSize: 11, fontWeight: '700' }, searchRow: { flexDirection: 'row', gap: 8 }, search: { flex: 1, flexDirection: 'row', gap: 8, alignItems: 'center', backgroundColor: '#EDF8F6', borderRadius: 22, paddingHorizontal: 12 }, searchInput: { flex: 1, minHeight: 40, color: colors.navy, fontSize: 13 }, filter: { backgroundColor: '#EDF8F6', padding: 9, borderRadius: 12 },
   delivery: { flexDirection: 'row', alignItems: 'center', gap: 5 }, buyAgain: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44, paddingHorizontal: 12, borderRadius: 12, backgroundColor: '#EFF8F6' }, hero: { backgroundColor: '#F3FAF8', borderRadius: 17, padding: 14, marginVertical: 2 }, heroLink: { flexDirection: 'row', alignItems: 'center', gap: 6 }, heroImage: { width: '42%', height: 150 }, heroAdd: { position: 'absolute', right: 14, bottom: 13 }, promotion: { alignSelf: 'flex-start', fontSize: 10, color: colors.tealDark, backgroundColor: '#E1F4EF', borderRadius: 12, paddingHorizontal: 8, paddingVertical: 4 }, grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 14 }, productCard: { width: '47%', marginBottom: 10 }, picture: { justifyContent: 'center', alignItems: 'center', width: '100%', overflow: 'hidden' }, pictureLarge: { marginVertical: 8 }, image: { width: '100%', height: '100%' }, picturePlaceholder: { alignItems: 'center', gap: 4 }, picturePlaceholderText: { fontSize: 10, lineHeight: 14, color: colors.muted },
-  add: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.tealDark }, cartRow: { flexDirection: 'row', gap: 10, alignItems: 'center', paddingVertical: 12, borderBottomWidth: 1, borderColor: '#EDF1F3' }, thumbnail: { width: 55, height: 75, overflow: 'hidden', justifyContent: 'center' }, cartControls: { alignItems: 'flex-end', gap: 15 }, quantity: { borderRadius: 20, backgroundColor: '#EBF7F4', flexDirection: 'row', alignItems: 'center' }, quantityButton: { padding: 8 }, action: { minHeight: 47, flexDirection: 'row', alignItems: 'center', gap: 10, borderBottomWidth: 1, borderColor: '#EFF3F5', paddingVertical: 10 }, actionText: { flex: 1, fontSize: 12, color: colors.navy }, summary: { gap: 13, paddingTop: 15 }, total: { borderTopWidth: 1, borderColor: colors.line, paddingTop: 14 }, footerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 }, checkRow: { flexDirection: 'row', alignItems: 'center', gap: 9, paddingVertical: 8 }, chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }, programCard: { padding: 18, borderWidth: 1, borderColor: colors.line, borderRadius: 16, gap: 9 }, orderRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 17, borderBottomWidth: 1, borderColor: colors.line }, confirmation: { alignItems: 'center', gap: 15, paddingVertical: 20 }, tracking: { flexDirection: 'row', paddingVertical: 18, backgroundColor: '#F8FBFB', borderRadius: 15 }, trackingStep: { flex: 1, alignItems: 'center', gap: 9 },
+  add: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.tealDark }, cartRow: { flexDirection: 'row', gap: 10, alignItems: 'center', paddingVertical: 12, borderBottomWidth: 1, borderColor: '#EDF1F3' }, thumbnail: { width: 55, height: 75, overflow: 'hidden', justifyContent: 'center' }, cartControls: { alignItems: 'flex-end', gap: 15 }, quantity: { borderRadius: 20, backgroundColor: '#EBF7F4', flexDirection: 'row', alignItems: 'center' }, quantityButton: { padding: 8 }, action: { minHeight: 47, flexDirection: 'row', alignItems: 'center', gap: 10, borderBottomWidth: 1, borderColor: '#EFF3F5', paddingVertical: 10 }, actionText: { flex: 1, fontSize: 12, color: colors.navy }, summary: { gap: 13, paddingTop: 15 }, total: { borderTopWidth: 1, borderColor: colors.line, paddingTop: 14 }, footerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 }, checkRow: { flexDirection: 'row', alignItems: 'center', gap: 9, paddingVertical: 8 }, chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }, confirmation: { alignItems: 'center', gap: 15, paddingVertical: 20 }, tracking: { flexDirection: 'row', paddingVertical: 18, backgroundColor: '#F8FBFB', borderRadius: 15 }, trackingStep: { flex: 1, alignItems: 'center', gap: 9 },
   overlay: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundColor: 'rgba(8,36,65,0.35)', alignItems: 'center', justifyContent: 'center', padding: 20 }, popup: { width: '100%', maxWidth: 420, padding: 22, gap: 17, backgroundColor: 'white', borderRadius: 20, maxHeight: '90%' }, error: { color: '#A22F41', backgroundColor: '#FFF0F2', padding: 12, borderRadius: 10, fontSize: 12 }, message: { color: colors.tealDark, backgroundColor: '#E7F8F2', padding: 12, borderRadius: 10, fontSize: 12 }, link: { color: colors.tealDark, fontSize: 12 }, disabled: { opacity: 0.4 },
   filtersPopup: { maxWidth: 342, padding: 0, gap: 0, maxHeight: '94%', overflow: 'hidden' }, filtersScroll: { flexShrink: 1 }, filtersContent: { padding: 20, paddingBottom: 24 },
   filtersHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 24, marginBottom: 16 }, filtersTitle: { fontSize: 14, lineHeight: 20, fontWeight: '600', color: colors.navy }, filtersClose: { width: 24, height: 24, alignItems: 'center', justifyContent: 'center' },
@@ -408,14 +462,15 @@ const s = StyleSheet.create({
 });
 
 /** A single transparent route above Home. Never redraw or replace its header. */
-function PharmacyPopup({ title, contentKey, onClose, onBack, canDismiss, footer, headerAction, overlay, notice, children }: PropsWithChildren<{
+function PharmacyPopup({ tracking, title, contentKey, onClose, onBack, canDismiss, footer, toolbar, overlay, notice, children }: PropsWithChildren<{
+  tracking: boolean;
   title: string;
   contentKey: string;
   onClose: () => void;
   onBack: () => void;
   canDismiss: () => boolean;
   footer?: ReactNode;
-  headerAction?: ReactNode;
+  toolbar?: ReactNode;
   overlay?: ReactNode;
   notice: string;
 }>) {
@@ -443,12 +498,13 @@ function PharmacyPopup({ title, contentKey, onClose, onBack, canDismiss, footer,
     <Pressable testID="pharmacy-backdrop" accessibilityRole="button" accessibilityLabel="Cerrar farmacia" onPress={() => overlay ? onBack() : close()} style={StyleSheet.absoluteFill} />
     <KeyboardAvoidingView pointerEvents="box-none" style={[popupStyles.position, { paddingTop: insets.top + 68 }]} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <Animated.View testID="pharmacy-popup" accessibilityViewIsModal style={[popupStyles.panel, { paddingBottom: Math.max(insets.bottom, 10), transform: [{ translateY: progress.interpolate({ inputRange: [0, 1], outputRange: [height, 0] }) }] }]}>
-        <View style={popupStyles.handle} />
-        <View style={popupStyles.controls} pointerEvents={overlay ? 'none' : 'auto'} aria-hidden={!!overlay} accessibilityElementsHidden={!!overlay} importantForAccessibility={overlay ? 'no-hide-descendants' : 'auto'}>
-          <Pressable testID="pharmacy-back" accessibilityRole="button" accessibilityLabel="Volver" onPress={onBack} style={popupStyles.iconButton}><Icon name="back" size={23} /></Pressable>
-          <Text accessibilityRole="header" style={popupStyles.title}>{title}</Text>
-          {headerAction}
-          <Pressable testID="pharmacy-close" accessibilityRole="button" accessibilityLabel="Cerrar" onPress={close} style={popupStyles.iconButton}><Icon name="close" size={23} /></Pressable>
+        <View pointerEvents={overlay ? 'none' : 'auto'} aria-hidden={!!overlay} accessibilityElementsHidden={!!overlay}
+          importantForAccessibility={overlay ? 'no-hide-descendants' : 'auto'}>
+          <MenuHeader title={title} onBack={onBack} onClose={close}
+            backTestID={tracking ? 'orders-back' : 'pharmacy-back'}
+            closeTestID={tracking ? 'orders-close' : 'pharmacy-close'}
+            closeLabel={tracking ? 'Cerrar mis pedidos' : 'Cerrar farmacia'} />
+          {toolbar}
         </View>
         <ScrollView key={contentKey} testID="pharmacy-content" style={popupStyles.scroll} contentContainerStyle={popupStyles.content} keyboardShouldPersistTaps="handled" pointerEvents={overlay ? 'none' : 'auto'} aria-hidden={!!overlay} accessibilityElementsHidden={!!overlay} importantForAccessibility={overlay ? 'no-hide-descendants' : 'auto'}>{children}</ScrollView>
         <View style={popupStyles.footer} pointerEvents={overlay ? 'none' : 'auto'} aria-hidden={!!overlay} accessibilityElementsHidden={!!overlay} importantForAccessibility={overlay ? 'no-hide-descendants' : 'auto'}>
@@ -464,10 +520,6 @@ const popupStyles = StyleSheet.create({
   root: { flex: 1, backgroundColor: 'transparent' },
   position: { flex: 1 },
   panel: { flex: 1, minHeight: 0, width: '100%', maxWidth: 540, alignSelf: 'center', backgroundColor: '#FFFFFF', borderTopLeftRadius: 28, borderTopRightRadius: 28, overflow: 'hidden', borderWidth: 1, borderBottomWidth: 0, borderColor: '#E2EAEF' },
-  handle: { width: 38, height: 4, borderRadius: 3, backgroundColor: '#CAD5DA', alignSelf: 'center', marginTop: 9, marginBottom: 2 },
-  controls: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 9, minHeight: 44 },
-  iconButton: { minWidth: 40, minHeight: 44, justifyContent: 'center', alignItems: 'center' },
-  title: { flex: 1, fontSize: 17, fontWeight: '700', color: colors.navy },
   scroll: { flex: 1, minHeight: 0 },
   content: { paddingHorizontal: 20, paddingBottom: 16 },
   footer: { paddingHorizontal: 20, paddingTop: 5 },

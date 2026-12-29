@@ -1,13 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, BackHandler, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { AccessibilityInfo, BackHandler, Keyboard, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import DirectoryPopup from './DirectoryPopup';
 import DirectoryMapCanvas from './DirectoryMapCanvas';
+import MapContactPopup, { useMapCallout, useMapSize } from './MapContactPopup';
 import type { DirectoryMapMarker, DirectoryMapViewport } from './DirectoryMapCanvas.types';
 import { useDirectoryOptions } from './DirectoryOptionsProvider';
 import DoctorPortrait from './DoctorPortrait';
 import HospitalPortrait from './HospitalPortrait';
 import { colors, Icon } from './ui';
-import { DIRECTORY_MAP_CITIES, getDirectoryDoctorLocation } from '../domain/directoryMap';
+import { DIRECTORY_MAP_CITIES, getDirectoryDoctorLocation, getDoctorMapContact } from '../domain/directoryMap';
+import { getInsuranceHospitalContact } from '../domain/insuranceHospitalContacts';
 import { filterInsuranceDoctors, filterInsuranceHospitals, getInsuranceHospitalLocation, insuranceDoctorSpecialties, insuranceNetworkInitialViewport, INSURANCE_HOSPITAL_SERVICES, INSURANCE_NETWORK_DEMO_NOTE, INSURANCE_NETWORK_HOSPITALS, type InsuranceHospitalService, type InsuranceNetworkHospital, type InsuranceNetworkTab } from '../domain/insuranceNetwork';
 import { money } from '../domain/dates';
 import type { Doctor } from '../domain/types';
@@ -19,15 +21,14 @@ type Entry = { kind: 'doctors'; value: Doctor } | { kind: 'hospitals'; value: In
 type Camera = { scope: string; viewport: DirectoryMapViewport };
 const captions: Record<string, string> = { 'hospital-angeles-pedregal': 'Ángeles Pedregal', 'hospital-medica-sur': 'Médica Sur', 'hospital-abc-observatorio': 'ABC · Observatorio', 'hospital-espanol': 'Hospital Español' };
 
-function NetworkHeader({ tab, onTab, query, onQuery, filter, onFilter, specialties, count, view, onView }: {
+function NetworkHeader({ tab, onTab, query, onQuery, filter, onFilter, specialties, view, onView }: {
   tab: InsuranceNetworkTab; onTab: (tab: InsuranceNetworkTab) => void; query: string; onQuery: (value: string) => void;
-  filter: string; onFilter: (value: string) => void; specialties: string[]; count: number; view: 'list' | 'map'; onView: () => void;
+  filter: string; onFilter: (value: string) => void; specialties: string[]; view: 'list' | 'map'; onView: () => void;
 }) {
   const picker = useDirectoryOptions();
   const control = useRef<React.ComponentRef<typeof View>>(null);
   const label = tab === 'doctors' ? 'Especialidad' : 'Servicio';
   return <>
-    <Text testID="insurance-network-count" style={s.count}>{count} {tab === 'doctors' ? count === 1 ? 'médico disponible' : 'médicos disponibles' : count === 1 ? 'hospital disponible' : 'hospitales disponibles'}</Text>
     <View style={s.tabs} accessibilityRole="tablist">
       {(['doctors', 'hospitals'] as const).map(value => <Pressable key={value} testID={`insurance-network-${value}`} accessibilityRole="tab" accessibilityState={{ selected: tab === value }} aria-selected={tab === value} hitSlop={{ top: 7, bottom: 7 }} onPress={() => onTab(value)} style={[s.tab, tab === value && s.activeTab]}><Text style={[s.tabText, tab === value && s.activeTabText]}>{value === 'doctors' ? 'Médicos' : 'Hospitales'}</Text></Pressable>)}
     </View>
@@ -47,6 +48,8 @@ export default function InsuranceNetworkPopup({ doctors, onClose }: { doctors: D
   const [service, setService] = useState<InsuranceHospitalService | ''>('');
   const [view, setView] = useState<'list' | 'map'>('map');
   const [detail, setDetail] = useState<Entry | null>(null);
+  const [previewId, setPreviewId] = useState<string | null>(null);
+  const { size, onLayout } = useMapSize();
   const [photos, setPhotos] = useState<Record<string, string>>({});
   const [hospitalPhotos, setHospitalPhotos] = useState<Record<string, string>>({});
   const [cameras, setCameras] = useState<Record<InsuranceNetworkTab, Camera>>(() => ({ doctors: { scope: '', viewport: insuranceNetworkInitialViewport('doctors', doctors) }, hospitals: { scope: '', viewport: insuranceNetworkInitialViewport('hospitals') } }));
@@ -61,8 +64,14 @@ export default function InsuranceNetworkPopup({ doctors, onClose }: { doctors: D
   const initial = insuranceNetworkInitialViewport(tab, visibleDoctors, hospitals);
   const viewport = cameras[tab].scope === scope ? cameras[tab].viewport : initial;
   const updateViewport = (value: DirectoryMapViewport) => setCameras(previous => ({ ...previous, [tab]: { scope, viewport: value } }));
-  const openEntry = (entry: Entry) => { setCityMenu(false); setDetail(entry); };
-  const back = useCallback(() => { if (cityMenu) setCityMenu(false); else if (detail) setDetail(null); else onClose(); }, [cityMenu, detail, onClose]);
+  const preview = entries.find(entry => entry.value.id === previewId);
+  const openEntry = (entry: Entry) => { setCityMenu(false); setPreviewId(null); setDetail(entry); };
+  const back = useCallback(() => {
+    if (cityMenu) setCityMenu(false);
+    else if (preview) setPreviewId(null);
+    else if (detail) setDetail(null);
+    else onClose();
+  }, [cityMenu, preview, detail, onClose]);
 
   useEffect(() => {
     let active = true;
@@ -76,7 +85,7 @@ export default function InsuranceNetworkPopup({ doctors, onClose }: { doctors: D
   }, [retry]);
   useEffect(() => {
     if (Platform.OS !== 'web') return;
-    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { event.preventDefault(); back(); } };
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && !event.defaultPrevented) { event.preventDefault(); back(); } };
     window.addEventListener('keydown', escape);
     return () => window.removeEventListener('keydown', escape);
   }, [back]);
@@ -92,15 +101,28 @@ export default function InsuranceNetworkPopup({ doctors, onClose }: { doctors: D
     return [{ id: entry.value.id, name: entry.value.name, kind: entry.kind === 'doctors' ? 'doctor' : 'hospital', latitude: point.latitude, longitude: point.longitude,
       initials: entry.kind === 'doctors' ? entry.value.initials : '', avatarColor: entry.kind === 'doctors' ? entry.value.avatarColor : '#E3F6F1',
       photoUri: entry.kind === 'doctors' ? photos[entry.value.id] : hospitalPhotos[entry.value.id], caption: entry.kind === 'hospitals' ? captions[entry.value.id] : undefined,
+      selected: previewId === entry.value.id,
       favorite: entry.kind === 'doctors' && state.favorites.includes(entry.value.id) }];
   });
   const cities = DIRECTORY_MAP_CITIES.filter(city => entries.some(entry => (entry.kind === 'doctors' ? getDirectoryDoctorLocation(entry.value) : getInsuranceHospitalLocation(entry.value))?.cityId === city.id));
   const nearest = [...cities].sort((a, b) => Math.hypot(a.latitude - viewport.latitude, a.longitude - viewport.longitude) - Math.hypot(b.latitude - viewport.latitude, b.longitude - viewport.longitude))[0];
-  const changeTab = (next: InsuranceNetworkTab) => { setCityMenu(false); setMapError(''); setTab(next); };
+  const changeTab = (next: InsuranceNetworkTab) => { setCityMenu(false); setPreviewId(null); setMapError(''); setTab(next); };
+  const point = markers.find(marker => marker.id === previewId);
+  const callout = useMapCallout(viewport, size, point);
+  const contact = preview && (preview.kind === 'doctors'
+    ? getDoctorMapContact(preview.value)
+    : getInsuranceHospitalContact(preview.value));
 
   return <View testID="insurance-network-popup" style={StyleSheet.absoluteFill}>
     <DirectoryPopup title="Red médica" eyebrow="MI SEGURO" closeLabel="Cerrar red médica" onClose={onClose} onBack={back} step={2} scrollKey={detail ? `detail-${detail.kind}-${detail.value.id}` : tab}
-      fixedHeader={detail ? <View /> : <NetworkHeader tab={tab} onTab={changeTab} query={queries[tab]} onQuery={value => setQueries(previous => ({ ...previous, [tab]: value }))} filter={tab === 'doctors' ? specialty : service} onFilter={value => { if (tab === 'doctors') setSpecialty(value); else if (!value || INSURANCE_HOSPITAL_SERVICES.includes(value as InsuranceHospitalService)) setService(value as InsuranceHospitalService | ''); }} specialties={specialties} count={entries.length} view={view} onView={() => { setCityMenu(false); setView(previous => previous === 'list' ? 'map' : 'list'); }} />}
+      fixedHeader={detail ? <View /> : <NetworkHeader tab={tab} onTab={changeTab} query={queries[tab]}
+        onQuery={value => { setPreviewId(null); setQueries(previous => ({ ...previous, [tab]: value })); }}
+        filter={tab === 'doctors' ? specialty : service} onFilter={value => {
+          setPreviewId(null);
+          if (tab === 'doctors') setSpecialty(value);
+          else if (!value || INSURANCE_HOSPITAL_SERVICES.includes(value as InsuranceHospitalService)) setService(value as InsuranceHospitalService | '');
+        }} specialties={specialties} view={view}
+        onView={() => { setCityMenu(false); setPreviewId(null); setView(previous => previous === 'list' ? 'map' : 'list'); }} />}
       fillContent={!detail && view === 'map' && entries.length > 0}>
       {detail ? <View testID="insurance-network-detail" style={s.detail}>
         <View style={s.detailHeading}>
@@ -114,11 +136,14 @@ export default function InsuranceNetworkPopup({ doctors, onClose }: { doctors: D
           <Pressable testID="insurance-network-detail-favorite" accessibilityRole="button" accessibilityLabel={`${state.favorites.includes(detail.value.id) ? 'Quitar de' : 'Agregar a'} favoritos a ${detail.value.name}`} onPress={() => toggleFavorite(detail.value.id)} style={s.detailFavorite}><Icon name={state.favorites.includes(detail.value.id) ? 'heartFilled' : 'heart'} size={20} color={colors.tealDark} /><Text style={s.filterText}>{state.favorites.includes(detail.value.id) ? 'Guardado en favoritos' : 'Guardar en favoritos'}</Text></Pressable>
         </> : <View style={s.detailField}><Text style={s.fieldLabel}>Servicios de ejemplo</Text><Text style={s.fieldValue}>{detail.value.services.join(' · ')}</Text></View>}
         <Text style={s.demoDetail}>{detail.kind === 'doctors' ? 'Perfil ficticio de demostración. Confirma la participación del profesional y la cobertura con tu aseguradora.' : INSURANCE_NETWORK_DEMO_NOTE}</Text>
-      </View> : view === 'map' && entries.length > 0 ? <View testID="insurance-network-map" style={s.map}>
-        {!!markers.length && <DirectoryMapCanvas key={`${tab}-${retry}`} markers={markers} viewport={viewport} onMarkerPress={id => { const entry = entries.find(item => item.value.id === id); if (entry) openEntry(entry); }} onViewportChange={updateViewport} onReady={() => setMapError('')} onError={setMapError} onEscape={back} />}
+      </View> : view === 'map' && entries.length > 0 ? <View testID="insurance-network-map" style={s.map} onLayout={onLayout}>
+        {!!markers.length && <DirectoryMapCanvas key={retry} markers={markers} viewport={callout.viewport}
+          onMarkerPress={id => { Keyboard.dismiss(); setCityMenu(false); setPreviewId(id); }}
+          onViewportChange={value => { if (!preview) updateViewport(value); }}
+          onReady={() => setMapError('')} onError={setMapError} onEscape={back} />}
         {!markers.length && <View style={s.mapEmpty}><Icon name="map-outline" size={30} color={colors.tealDark} /><Text style={s.empty}>No hay ubicaciones de ejemplo para estos resultados.</Text></View>}
         {cityMenu && <Pressable accessibilityRole="button" accessibilityLabel="Cerrar selector de ciudad" onPress={() => setCityMenu(false)} style={[StyleSheet.absoluteFill, s.cityDismiss]} />}
-        {!!markers.length && <>
+        {!!markers.length && !preview && <>
           <View style={[s.cityControls, cityMenu && s.cityExpanded]}>
             <Pressable testID="insurance-network-map-city-toggle" accessibilityRole="button" accessibilityLabel={`${nearest?.label ?? 'Ciudad'}, cambiar ciudad`} accessibilityState={{ expanded: cityMenu }} aria-expanded={cityMenu} disabled={cities.length < 2} onPress={() => setCityMenu(previous => !previous)} style={s.cityTouch}><View style={s.cityPill}><Icon name="location-outline" size={10} color={colors.tealDark} /><Text style={s.cityText}>{nearest?.label ?? 'Ciudad'}</Text>{cities.length > 1 && <Icon name="chevronDown" size={10} color={colors.muted} />}</View></Pressable>
             {cityMenu && <View style={s.cityMenu}>{cities.map(city => <Pressable key={city.id} testID={`insurance-network-map-city-${city.id}`} accessibilityRole="button" onPress={() => { setCityMenu(false); updateViewport(tab === 'hospitals' ? initial : { latitude: city.latitude, longitude: city.longitude, zoom: city.zoom }); }} style={s.cityOption}><Text style={s.filterText}>{city.label}</Text>{nearest?.id === city.id && <Icon name="checkmark" size={14} color={colors.tealDark} />}</Pressable>)}</View>}
@@ -128,6 +153,14 @@ export default function InsuranceNetworkPopup({ doctors, onClose }: { doctors: D
         </>}
         {!!mapError && <View style={s.error}><Text accessibilityRole="alert" style={s.errorText}>{mapError}</Text><Pressable testID="insurance-network-map-retry" accessibilityRole="button" onPress={() => { setMapError(''); setRetry(value => value + 1); }} style={s.retry}><Text style={s.filterText}>Reintentar</Text></Pressable></View>}
         <Text style={s.mapNote}>Ubicaciones de ejemplo</Text>
+        {preview && contact && point && <MapContactPopup key={preview.value.id} prefix="insurance-network"
+          layout={callout} name={preview.value.name} contact={contact}
+          destination={preview.kind === 'hospitals' ? contact.address : point}
+          doctor={preview.kind === 'doctors' ? {
+            specialty: preview.value.specialty, price: preview.value.price,
+            favorite: state.favorites.includes(preview.value.id), onFavorite: () => toggleFavorite(preview.value.id),
+          } : undefined}
+          onClose={back} onProfile={() => openEntry(preview)} />}
       </View> : <View>
         {entries.map(entry => <View key={entry.value.id} style={s.row}>
           <Pressable testID={`insurance-network-item-${entry.value.id}`} accessibilityRole="button" accessibilityLabel={`Ver ${entry.value.name}`} onPress={() => openEntry(entry)} style={s.rowButton}>
@@ -144,7 +177,7 @@ export default function InsuranceNetworkPopup({ doctors, onClose }: { doctors: D
 }
 
 const s = StyleSheet.create({
-  flex: { flex: 1, minWidth: 0 }, count: { color: '#819BB6', fontSize: 12, lineHeight: 16 }, tabs: { flexDirection: 'row', alignSelf: 'center', width: 234, maxWidth: '100%', padding: 3, borderRadius: 18, backgroundColor: '#EDF1F7', marginTop: 8, marginBottom: 4 }, tab: { flex: 1, minHeight: 24, alignItems: 'center', justifyContent: 'center', borderRadius: 15 }, activeTab: { backgroundColor: 'white' }, tabText: { fontSize: 11, color: colors.muted }, activeTabText: { color: colors.tealDark, fontWeight: '600' },
+  flex: { flex: 1, minWidth: 0 }, tabs: { flexDirection: 'row', alignSelf: 'center', width: 234, maxWidth: '100%', padding: 3, borderRadius: 18, backgroundColor: '#EDF1F7', marginTop: 8, marginBottom: 4 }, tab: { flex: 1, minHeight: 24, alignItems: 'center', justifyContent: 'center', borderRadius: 15 }, activeTab: { backgroundColor: 'white' }, tabText: { fontSize: 11, color: colors.muted }, activeTabText: { color: colors.tealDark, fontWeight: '600' },
   toolbar: { flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 44 }, search: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, height: 30, borderRadius: 18, backgroundColor: '#EFEEF4' }, input: { flex: 1, minWidth: 0, height: 30, paddingVertical: 0, fontSize: 11, color: colors.navy }, filterTouch: { minHeight: 44, justifyContent: 'center' }, filterPill: { minHeight: 30, paddingHorizontal: 10, flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 20, backgroundColor: '#EFFAFA' }, filterActive: { backgroundColor: '#DDF3EC' }, filterText: { color: colors.tealDark, fontSize: 11 }, toggle: { width: 44, height: 44, marginRight: -7, alignItems: 'center', justifyContent: 'center' }, toggleCircle: { width: 30, height: 30, borderRadius: 15, backgroundColor: '#E3F6F1', alignItems: 'center', justifyContent: 'center' },
   row: { borderBottomWidth: 1, borderBottomColor: '#E2EBF0', position: 'relative' }, rowButton: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 76, paddingVertical: 8, paddingRight: 33 }, rowTitle: { color: colors.navy, fontSize: 13, lineHeight: 16, fontWeight: '700' }, rowSubtitle: { color: colors.muted, fontSize: 11, lineHeight: 13 }, rowLocation: { color: colors.muted, fontSize: 10, lineHeight: 13 }, rowModes: { color: colors.tealDark, fontSize: 10.5, lineHeight: 13 }, favorite: { position: 'absolute', right: -8, top: 0, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   detail: { paddingTop: 18, gap: 16 }, detailHeading: { flexDirection: 'row', alignItems: 'center', gap: 14 }, detailTitle: { color: colors.navy, fontSize: 21, fontWeight: '700', lineHeight: 27 }, detailSubtitle: { color: colors.muted, fontSize: 13, lineHeight: 19, marginTop: 3 }, detailField: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#E2EBF0', paddingBottom: 14, gap: 6 }, fieldLabel: { color: colors.muted, fontSize: 11, lineHeight: 16 }, fieldValue: { color: colors.navy, fontSize: 13, lineHeight: 20 }, detailPrice: { color: colors.tealDark, fontSize: 24, lineHeight: 30, fontWeight: '700' }, detailFavorite: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8 }, demoDetail: { color: colors.muted, fontSize: 11, lineHeight: 17 },

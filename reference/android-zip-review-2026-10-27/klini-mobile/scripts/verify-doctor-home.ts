@@ -17,14 +17,14 @@ const fixtures: ManagedProfile[] = [
 ];
 const doctorToday = [
   { section: 'professional-agenda', label: 'Agenda' },
-  { section: 'professional-patients', label: 'Pacientes' },
+  { section: 'professional-patients', label: 'Pacientes y recetas' },
   { section: 'professional-teleconsult', label: 'Teleconsulta' },
   { section: 'professional-follow-up', label: 'Seguimiento' },
 ];
 const doctorArchive = [
   { section: 'professional-office', label: 'Mi consultorio' },
+  { section: 'professional-hospitals', label: 'Hospitales' },
   { section: 'professional-insurers', label: 'Aseguradoras' },
-  { section: 'professional-prescriptions', label: 'Recetas' },
   { section: 'professional-fees', label: 'Honorarios médicos' },
 ];
 const patientToday = [
@@ -34,7 +34,7 @@ const patientToday = [
   { id: 'menu-insurance', label: 'Seguro médico', path: '/insurance' },
 ];
 const patientArchive = [
-  { id: 'menu-history', label: 'Historial', path: '/archive', tab: 'history' },
+  { id: 'menu-history', label: 'Expediente Clínico', path: '/archive', tab: 'history' },
   { id: 'menu-medications', label: 'Medicamentos', path: '/archive', tab: 'medications' },
   { id: 'menu-alerts', label: 'Alertas', path: '/alerts' },
   { id: 'menu-records', label: 'Parámetros corporales', path: '/body-parameters' },
@@ -155,14 +155,27 @@ async function verifyDoctorRoutes(page: Page, entries: typeof doctorToday, tab: 
     await expect(page).toHaveURL(url => url.pathname === `/${item.section}`);
     await expect(page.getByTestId(`doctor-module-${item.section}`)).toBeVisible();
     if (item.section === 'professional-agenda') {
-      await expect(page.getByRole('heading', { name: 'Tu agenda.', exact: true })).toBeVisible();
+      await expect(page.getByTestId('agenda-title')).toHaveText('Agenda');
+      await expect(page.getByTestId('doctor-agenda-list-toggle')).toHaveAttribute('aria-selected', 'true');
+      await page.getByTestId('doctor-agenda-calendar-toggle').click();
+      await expect(page.getByTestId('doctor-agenda-calendar')).toBeVisible();
+      await page.getByTestId('doctor-agenda-list-toggle').click();
+      await expect(page.getByTestId('doctor-agenda-calendar')).toHaveCount(0);
       await expect(page.getByTestId('doctor-agenda-appointments')).toBeVisible();
     } else if (item.section === 'professional-patients') {
-      await expect(page.getByRole('heading', { name: 'Tus pacientes.', exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Tus pacientes', exact: true })).toBeVisible();
       await expect(page.getByTestId('doctor-patients-list')).toBeVisible();
     } else if (item.section === 'professional-teleconsult') {
       await expect(page.getByTestId('doctor-module-title')).toHaveText(item.label);
       await expect(page.getByTestId('doctor-teleconsult-list')).toBeVisible();
+    } else if (item.section === 'professional-office') {
+      await expect(page.getByTestId('doctor-module-title')).toHaveText('Mi consultorio');
+      await expect(page.getByTestId('doctor-offices-list')).toBeVisible();
+      await expect(page.locator('[data-testid^="doctor-offices-row-"]')).toHaveCount(3);
+    } else if (item.section === 'professional-hospitals') {
+      await expect(page.getByTestId('doctor-module-title')).toHaveText('Mis hospitales');
+      await expect(page.getByTestId('doctor-hospitals-list')).toBeVisible();
+      await expect(page.locator('[data-testid^="doctor-hospitals-row-"]')).toHaveCount(4);
     } else {
       await expect(page.getByTestId('doctor-module-title')).toHaveText(item.label);
       await expect(page.getByTestId('doctor-demo-list')).toBeVisible();
@@ -171,7 +184,8 @@ async function verifyDoctorRoutes(page: Page, entries: typeof doctorToday, tab: 
     await expect(page.getByTestId('doctor-module-select-profile')).toHaveCount(0);
     const closeId = item.section === 'professional-agenda' ? 'agenda-close'
       : item.section === 'professional-patients' ? 'directory-close'
-        : item.section === 'professional-teleconsult' ? 'teleconsult-close' : 'doctor-module-back-home';
+        : item.section === 'professional-teleconsult' ? 'teleconsult-close'
+          : item.section === 'professional-office' ? 'archive-close' : 'doctor-module-back-home';
     await page.getByTestId(closeId).click();
     await expect(page).toHaveURL(url => url.pathname === '/');
     await activePage(page, tab);
@@ -288,7 +302,8 @@ async function main() {
         await labels(page, doctorArchive.map(item => ({ id: `menu-${item.section}`, label: item.label })));
         await page.getByTestId('menu-professional-fees').click();
         await expect(page.getByTestId('doctor-module-professional-fees')).toBeVisible();
-        await expect(page.getByTestId('doctor-module-preparing')).toBeVisible();
+        await expect(page.getByTestId('doctor-demo-list')).toBeVisible();
+        await expect(page.getByTestId('doctor-demo-disclaimer')).toHaveText('Datos de ejemplo');
         await ensureNoClinicalMutations(page, seed);
         expect(errors).toEqual([]);
         expect(forbidden).toEqual([]);

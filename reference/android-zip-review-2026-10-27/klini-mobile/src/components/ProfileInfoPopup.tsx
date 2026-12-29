@@ -2,10 +2,11 @@ import React from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors, Icon } from './ui';
 import { parseDate, todayISO } from '../domain/dates';
+import AccountProfilePortrait from './AccountProfilePortrait';
 
-type Info = { name: string; kind: string; birthDate?: string; sex?: string; email?: string; phone?: string };
+type Info = { id?: string; name: string; kind: string; birthDate?: string; sex?: string; email?: string; phone?: string };
 
-export default function ProfileInfoPopup({ profile, onClose }: { profile: Info; onClose: () => void }) {
+export default function ProfileInfoPopup({ profile, ownerId, onClose }: { profile: Info; ownerId?: string; onClose: () => void }) {
   const birth = profile.birthDate ? parseDate(profile.birthDate) : null;
   const validBirth = birth && !Number.isNaN(birth.getTime()) && profile.birthDate! <= todayISO();
   const today = parseDate(todayISO());
@@ -13,6 +14,7 @@ export default function ProfileInfoPopup({ profile, onClose }: { profile: Info; 
     (today.getMonth() < birth.getMonth() || (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate()) ? 1 : 0) : null;
   const initials = profile.name.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase();
   const rows = [
+    ['No. de Usuario Klini', 'Sin asignar'],
     ['Fecha de nacimiento', validBirth ? birth.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Sin dato'],
     ['Edad', age === null ? 'Sin dato' : `${age} años`],
     ['Sexo', profile.sex || 'Sin dato'],
@@ -30,7 +32,8 @@ export default function ProfileInfoPopup({ profile, onClose }: { profile: Info; 
           </View>
           <ScrollView contentContainerStyle={s.content}>
             <View style={s.person}>
-              <View style={s.avatar}><Text style={s.initials}>{initials}</Text></View>
+              <AccountProfilePortrait profileId={profile.id} ownerId={ownerId} professional={profile.kind === 'Profesional de la salud'}
+                initials={initials} size={42} testID="profile-info-portrait" />
               <View style={{ flex: 1 }}><Text style={s.name}>{profile.name}</Text><Text style={s.kind}>{profile.kind}</Text></View>
             </View>
             {rows.map(([label, value]) => <View style={s.row} key={label}><Text style={s.label}>{label}</Text><Text selectable style={s.value}>{value}</Text></View>)}
@@ -49,8 +52,6 @@ const s = StyleSheet.create({
   close: { width: 36, height: 44, alignItems: 'flex-end', justifyContent: 'center' },
   content: { paddingTop: 4 },
   person: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingBottom: 18 },
-  avatar: { width: 42, height: 42, borderRadius: 21, backgroundColor: '#DFF6F3', alignItems: 'center', justifyContent: 'center' },
-  initials: { fontSize: 14, color: colors.tealDark, fontWeight: '600' },
   name: { color: colors.navy, fontSize: 13, fontWeight: '700' },
   kind: { color: colors.muted, fontSize: 11, marginTop: 3 },
   row: { flexDirection: 'row', gap: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#DFE8EF', paddingVertical: 11 },

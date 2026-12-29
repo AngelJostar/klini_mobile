@@ -1,5 +1,7 @@
 import TeleconsultAppointment from './TeleconsultAppointment';
 import Sheet from '../components/TeleconsultPopup';
+import { MenuToolbar } from '../components/MenuHeader';
+import SegmentedTabs from '../components/SegmentedTabs';
 import DoctorPortrait from '../components/DoctorPortrait';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -588,6 +590,10 @@ export default function TeleconsultScreen({
         title="Teleconsulta"
         onClose={onClose}
         compact
+        toolbar={<MenuToolbar>
+          <SegmentedTabs labels={['Próximas', 'Anteriores']} testIDs={['teleconsult-tab-scheduled', 'teleconsult-tab-history']}
+            secondSelected={filter === 'history'} onChange={history => setFilter(history ? 'history' : 'scheduled')} />
+        </MenuToolbar>}
         footer={
           <Pressable
             testID="teleconsult-book"
@@ -600,33 +606,6 @@ export default function TeleconsultScreen({
           </Pressable>
         }
       >
-        <View style={local.segment}>
-          {(
-            [
-              { value: 'scheduled', label: 'Próximas' },
-              { value: 'history', label: 'Anteriores' },
-            ] as const
-          ).map((tab) => (
-            <Pressable
-              key={tab.value}
-              testID={'teleconsult-tab-' + tab.value}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: filter === tab.value }}
-              aria-selected={filter === tab.value}
-              onPress={() => setFilter(tab.value)}
-              style={[local.segmentTab, filter === tab.value && local.segmentActive]}
-            >
-              <Text
-                style={[
-                  local.segmentText,
-                  filter === tab.value && { color: colors.navy, fontWeight: '600' },
-                ]}
-              >
-                {tab.label}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
         {visibleAppointments.length === 0 ? (
           <Empty
             title={
@@ -1132,24 +1111,6 @@ export default function TeleconsultScreen({
 }
 
 const local = StyleSheet.create({
-  segment: {
-    flexDirection: 'row',
-    alignSelf: 'center',
-    backgroundColor: '#EAF0F5',
-    borderRadius: 22,
-    padding: 3,
-    marginTop: 6,
-    marginBottom: 24,
-  },
-  segmentTab: {
-    minHeight: 32,
-    minWidth: 98,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 19,
-  },
-  segmentActive: { backgroundColor: 'white', boxShadow: '0 1px 3px rgba(8,36,65,.12)' },
-  segmentText: { fontSize: 12, color: '#52749A' },
   bookAnother: {
     flexDirection: 'row',
     gap: 6,

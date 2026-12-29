@@ -378,7 +378,15 @@ export default function AgendaScreen({ initialAppointmentId, onClose, onBook, on
     <View style={s.root}>
     <View style={s.root} pointerEvents={showOptions ? 'none' : 'auto'} accessibilityElementsHidden={showOptions} importantForAccessibility={showOptions ? 'no-hide-descendants' : 'auto'}>
     <Sheet
-      title="Tu agenda"
+      title="Agenda"
+      toolbar={{
+        testIDPrefix: 'agenda',
+        calendarOpen,
+        onCalendarChange: setCalendarOpen,
+        filtersOpen: showOptions,
+        onOpenFilters: () => setShowOptions(true),
+        onClearFilters: hasFilters ? clearFilters : undefined,
+      }}
       scrollViewRef={scrollViewRef}
       onContentSizeChange={scrollToNewAppointment}
       onClose={onClose}
@@ -391,36 +399,6 @@ export default function AgendaScreen({ initialAppointmentId, onClose, onBook, on
         />
       }
     >
-      <View style={[s.calendarToolbar, calendarOpen && s.calendarToolbarExpanded]}>
-      <Pressable
-        testID="agenda-calendar-toggle"
-        accessibilityRole="button"
-        accessibilityLabel={calendarOpen ? 'Ocultar calendario' : 'Mostrar calendario'}
-        accessibilityState={{ expanded: calendarOpen }}
-        hitSlop={5}
-        onPress={() => setCalendarOpen(open => !open)}
-        style={({ pressed }) => [s.calendarToggle, { opacity: pressed ? .75 : 1 }]}
-      >
-        <Icon name="calendar" size={15} color={colors.tealDark} />
-        <Text style={s.calendarToggleText}>{calendarOpen ? 'Ocultar calendario' : 'Mostrar calendario'}</Text>
-        <Icon name={calendarOpen ? 'chevronUp' : 'chevronDown'} size={14} color={colors.tealDark} />
-      </Pressable>
-        <View style={s.filterControls}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={hasFilters ? 'Filtros de agenda activos' : 'Filtros de agenda'}
-          accessibilityState={{ expanded: showOptions }}
-          testID="agenda-options"
-          onPress={() => setShowOptions(true)}
-          style={s.arrowButton}
-        >
-          <Icon name="filter" size={19} color={colors.tealDark} />
-        </Pressable>
-        {hasFilters && <Pressable testID="agenda-clear-filters" accessibilityRole="button" accessibilityLabel="Borrar filtros de agenda" onPress={clearFilters} style={s.clearFilters}>
-          <Text style={s.clearFiltersText}>Borrar filtros</Text>
-        </Pressable>}
-        </View>
-      </View>
       {calendarOpen && <View testID="agenda-calendar">
       <View style={s.monthHeader}>
         <Pressable
@@ -574,14 +552,6 @@ function DetailRow({
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  calendarToggle: { minHeight: 30, marginTop: 7, borderRadius: 18, paddingHorizontal: 12, paddingVertical: 6, backgroundColor: '#DDF5F2', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
-  calendarToggleText: { color: colors.tealDark, fontSize: 11, fontWeight: '500' },
-  // Reserve the clear action inside the existing gap without moving the calendar or list.
-  calendarToolbar: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: -8 },
-  calendarToolbarExpanded: { marginBottom: 12 },
-  filterControls: { width: 70, minHeight: 64, marginRight: -13, alignItems: 'center' },
-  clearFilters: { minHeight: 20, width: '100%', alignItems: 'center', justifyContent: 'center' },
-  clearFiltersText: { color: colors.tealDark, fontSize: 9, lineHeight: 13 },
   appointmentGroup: { marginTop: 20 },
   dayHeading: { marginBottom: 4, color: colors.navy },
   dayTitle: { color: colors.navy, fontWeight: '700', fontSize: 21 },

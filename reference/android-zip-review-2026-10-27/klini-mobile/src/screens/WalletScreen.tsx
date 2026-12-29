@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, BackHandler, Easing, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import MenuHeader from '../components/MenuHeader';
 import AiSubscriptionPanel from '../components/AiSubscriptionPanel';
 import WalletSubscriptionDisplay from '../components/WalletSubscriptionDisplay';
 import SubscriptionPackagesPanel from '../components/SubscriptionPackagesPanel';
 import WalletRechargePanel, { type RechargeMethod, type RechargeStep } from '../components/WalletRechargePanel';
 import WalletApplePayTestPanel from '../components/WalletApplePayTestPanel';
+import { walletSheetLayout, walletSheetStyles } from '../components/walletSheetPresentation';
 import { colors, Icon } from '../components/ui';
 import { initialWallet, money, walletTotals, type WalletMovement } from '../domain/wallet';
 import { loadWalletTokens, type TokenWallet } from '../services/wallet';
@@ -32,14 +34,15 @@ function DemoWalletScreen({ onClose }: { onClose: () => void }) {
   const wallet = state.wallet ?? initialWallet;
   const totals = walletTotals(wallet);
   const insets = useSafeAreaInsets();
-  const { height } = useWindowDimensions();
-  const maxSheetHeight = Math.max(0, height - insets.top - 26);
+  const { height, fontScale } = useWindowDimensions();
+  const { maxHeight: maxSheetHeight, height: overviewSheetHeight } = walletSheetLayout(height, insets.top, fontScale);
   const [progress] = useState(() => new Animated.Value(0));
   const reduceMotion = useRef(false);
   const closing = useRef(false);
   const [isClosing, setIsClosing] = useState(false);
   const mounted = useRef(true);
   const [page, setPage] = useState<Page>('overview');
+  const [focusNextPlan, setFocusNextPlan] = useState(false);
   const [amount, setAmount] = useState('200');
   const overviewHeight = useRef(0);
   const [rechargeHeight, setRechargeHeight] = useState(0);
@@ -165,10 +168,11 @@ function DemoWalletScreen({ onClose }: { onClose: () => void }) {
       if (mounted.current) setBusy(false);
     }
   };
-  const openPage = (next: Page) => {
+  const openPage = (next: Page, focusUpgrade = false) => {
     if (closing.current || busyRef.current || subscriptionBusyRef.current) return;
     Keyboard.dismiss();
     if (next === 'recharge') { setMessage(''); setFailed(false); setRechargeStep('amount'); setRechargeReview(null); }
+    if (next === 'packages') setFocusNextPlan(focusUpgrade);
     if (next === 'recharge' || next === 'apple-pay-test' || next === 'packages') setRechargeHeight(overviewHeight.current || maxSheetHeight);
     setPage(next);
   };
@@ -183,14 +187,19 @@ function DemoWalletScreen({ onClose }: { onClose: () => void }) {
     <Animated.View style={[StyleSheet.absoluteFill, { opacity: progress, backgroundColor: 'rgba(8,36,65,.30)' }]} />
     <Pressable style={StyleSheet.absoluteFill} accessibilityLabel="Cerrar billetera" onPress={close} testID="wallet-backdrop" disabled={controlsDisabled} />
     <KeyboardAvoidingView pointerEvents="box-none" style={s.position} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-      <Animated.View testID="wallet-sheet" pointerEvents={isClosing ? 'none' : 'auto'} accessibilityViewIsModal onLayout={event => { if (page === 'overview' && event.nativeEvent.layout.height > 0) overviewHeight.current = event.nativeEvent.layout.height; }} style={[s.sheet, { maxHeight: maxSheetHeight, height: page === 'packages' ? Math.min(rechargeHeight || maxSheetHeight, maxSheetHeight) : page === 'recharge' || page === 'apple-pay-test' ? Math.min(rechargeHeight, maxSheetHeight) : undefined, paddingBottom: Math.max(insets.bottom, 12), transform: [{ translateY: progress.interpolate({ inputRange: [0, 1], outputRange: [height, 0] }) }] }]}>
-        <View style={s.handle} />
-        {page !== 'packages' && <View style={s.header}>
-          {page !== 'overview' && <Pressable testID={page === 'subscription' ? 'wallet-ai-back' : 'wallet-backsubpages'} accessibilityRole="button" accessibilityLabel={page === 'recharge' && rechargeStep === 'review' ? 'Editar monto' : 'Volver a mi billetera'} accessibilityState={{ disabled: controlsDisabled }} disabled={controlsDisabled} onPress={back} style={s.back}><Icon name="back" size={22} /></Pressable>}
-          <Text accessibilityRole="header" style={s.title}>{title}</Text>
-          <Pressable testID="wallet-close" accessibilityRole="button" accessibilityLabel="Cerrar billetera" accessibilityState={{ disabled: controlsDisabled }} disabled={controlsDisabled} onPress={close} style={s.close}><Icon name="close" size={22} /></Pressable>
-        </View>}
-        {page === 'packages' ? <SubscriptionPackagesPanel key={state.profile.id} onBack={leaveSubscription} onClose={close} onBusyChange={onSubscriptionBusy} onManageAi={openSubscription} demoUpgradeEnabled /> : page === 'subscription' ? <AiSubscriptionPanel key={state.profile.id} onBack={leaveSubscription} onClose={close} onBusyChange={onSubscriptionBusy} /> : page === 'apple-pay-test' ? <WalletApplePayTestPanel onBusyChange={onSubscriptionBusy} onBrowsePackages={() => openPage('packages')} /> : page === 'recharge' ? <WalletRechargePanel step={rechargeStep} amount={amount} method={paymentMethod} reviewedAmount={rechargeReview?.amount ?? 0} balance={rechargeStep === 'review' && rechargeReview ? rechargeReview.balance : wallet.balance} disabled={controlsDisabled} busy={busy} error={failed ? message : storageError || undefined} onAmountChange={value => { if (closing.current || busyRef.current) return; setAmount(value); setMessage(''); setFailed(false); }} onMethodChange={method => { if (!closing.current && !busyRef.current && rechargeStep === 'amount') setPaymentMethod(method); }} onContinue={continueRecharge} onConfirm={() => void recharge()} onReturn={back} /> : <ScrollView key={page} style={s.scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
+      <Animated.View testID="wallet-sheet" pointerEvents={isClosing ? 'none' : 'auto'} accessibilityViewIsModal onLayout={event => { if (page === 'overview' && event.nativeEvent.layout.height > 0) overviewHeight.current = event.nativeEvent.layout.height; }} style={[s.sheet, { maxHeight: maxSheetHeight, height: page === 'packages' ? Math.min(rechargeHeight || maxSheetHeight, maxSheetHeight) : page === 'recharge' || page === 'apple-pay-test' ? Math.min(rechargeHeight, maxSheetHeight) : page === 'overview' ? overviewSheetHeight : undefined, paddingBottom: Math.max(insets.bottom, 12), transform: [{ translateY: progress.interpolate({ inputRange: [0, 1], outputRange: [height, 0] }) }] }]}>
+        {page !== 'packages' && <MenuHeader
+          title={title}
+          titleTestID="wallet-title"
+          backTestID={page === 'overview' ? 'wallet-back' : page === 'subscription' ? 'wallet-ai-back' : 'wallet-backsubpages'}
+          backLabel={page === 'overview' ? 'Atrás' : page === 'recharge' && rechargeStep === 'review' ? 'Editar monto' : 'Volver a mi billetera'}
+          closeTestID="wallet-close"
+          closeLabel="Cerrar billetera"
+          onBack={back}
+          onClose={close}
+          disabled={controlsDisabled}
+        />}
+        {page === 'packages' ? <SubscriptionPackagesPanel key={state.profile.id} focusNextPlan={focusNextPlan} onBack={leaveSubscription} onClose={close} onManageAi={openSubscription} /> : page === 'subscription' ? <AiSubscriptionPanel key={state.profile.id} onBack={leaveSubscription} onClose={close} onBusyChange={onSubscriptionBusy} /> : page === 'apple-pay-test' ? <WalletApplePayTestPanel onBusyChange={onSubscriptionBusy} onBrowsePackages={() => openPage('packages')} /> : page === 'recharge' ? <WalletRechargePanel step={rechargeStep} amount={amount} method={paymentMethod} reviewedAmount={rechargeReview?.amount ?? 0} balance={rechargeStep === 'review' && rechargeReview ? rechargeReview.balance : wallet.balance} disabled={controlsDisabled} busy={busy} error={failed ? message : storageError || undefined} onAmountChange={value => { if (closing.current || busyRef.current) return; setAmount(value); setMessage(''); setFailed(false); }} onMethodChange={method => { if (!closing.current && !busyRef.current && rechargeStep === 'amount') setPaymentMethod(method); }} onContinue={continueRecharge} onConfirm={() => void recharge()} onReturn={back} /> : <ScrollView key={page} style={s.scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
           {page === 'overview' && <>
             <View style={s.balanceSection}>
               <Text style={s.caption}>Saldo disponible</Text>
@@ -198,7 +207,7 @@ function DemoWalletScreen({ onClose }: { onClose: () => void }) {
               <Pressable testID="wallet-recharge-open" accessibilityRole="button" disabled={controlsDisabled} accessibilityState={{ disabled: controlsDisabled }} onPress={() => openPage('recharge')} style={({ pressed }) => [s.rechargeOpen, pressed && s.dim]}><Icon name="plus" color={colors.tealDark} size={18} /><Text style={s.rechargeOpenText}>Recargar</Text></Pressable>
             </View>
             {messageView}
-            <View style={s.section}><WalletSubscriptionDisplay onManage={() => openPage('packages')} onBrowsePackages={() => openPage('packages')} disabled={controlsDisabled} /></View>
+            <View style={s.section}><WalletSubscriptionDisplay onManage={() => openPage('packages', true)} onBrowsePackages={() => openPage('packages')} disabled={controlsDisabled} /></View>
             <View style={[s.section, s.tokensRow]}>
               <Pressable testID="wallet-tokens-open" accessibilityRole="button" accessibilityLabel="Ver Tokens de tu cuenta" disabled={controlsDisabled} accessibilityState={{ disabled: controlsDisabled }} onPress={() => openPage('tokens')} style={s.tokensMain}><View style={s.tokenIcon}><Icon name="wallet" color={colors.tealDark} size={21} /></View><View style={s.flex}><Text style={s.rowTitle}>Tokens</Text><Text testID="wallet-tokens-status" accessibilityLiveRegion="polite" style={s.caption}>{tokenStatus}</Text></View></Pressable>
               {tokenError ? retry : <Pressable accessibilityRole="button" accessibilityLabel="Ver movimientos de Tokens" disabled={controlsDisabled} accessibilityState={{ disabled: controlsDisabled }} onPress={() => openPage('tokens')} style={s.textButton}><Icon name="chevronRight" size={17} color="#8BA0B1" /></Pressable>}
@@ -227,13 +236,7 @@ function DemoWalletScreen({ onClose }: { onClose: () => void }) {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1 }, position: { flex: 1, justifyContent: 'flex-end' },
-  sheet: { width: '100%', maxWidth: 560, alignSelf: 'center', backgroundColor: 'white', borderTopLeftRadius: 28, borderTopRightRadius: 28, overflow: 'hidden', flexShrink: 1 },
-  handle: { width: 36, height: 4, borderRadius: 2, backgroundColor: '#B5C1CD', alignSelf: 'center', marginTop: 10 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 22, paddingTop: 6, paddingBottom: 10 },
-  title: { flex: 1, color: colors.navy, fontSize: 19, lineHeight: 27, fontWeight: '600' },
-  back: { width: 28, minHeight: 44, justifyContent: 'center' },
-  close: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#F0F4F7', alignItems: 'center', justifyContent: 'center' },
+  ...walletSheetStyles,
   scroll: { flexShrink: 1, minHeight: 0 }, content: { paddingHorizontal: 24, paddingBottom: 12 }, flex: { flex: 1, minWidth: 0 },
   balanceSection: { alignItems: 'center', paddingTop: 8, paddingBottom: 16, gap: 3 },
   balanceRow: { alignItems: 'center', justifyContent: 'center', gap: 0, marginTop: 2 },

@@ -1,0 +1,33 @@
+{
+  "retrieved": "2026-12-27",
+  "sourcePage": "https://imssbienestar.gob.mx/",
+  "sourceUrl": "https://imssbienestar.gob.mx/assets/img/imb_b.svg",
+  "purpose": "Official institutional mark used in the Klini public-coverage demonstration card; not an issued credential or verification of affiliation",
+  "conversion": "Original white SVG preserved; transparent PNG rasterized locally using Chromium. Symbol and wordmark separated by viewBox crop without redrawing geometry; green color applied at runtime with React Native Image tintColor.",
+  "derivedViewBoxes": {
+    "wordmark": "62 13 220 26",
+    "symbol": "0 0 58 52"
+  },
+  "assets": [
+    {
+      "file": "assets/public-insurance/imss-bienestar-official.svg",
+      "bytes": 14302,
+      "sha256": "4302cbd48b697f2604167fba7c9c45725f7d94cc58444bc684420f553ad38ef0"
+    },
+    {
+      "file": "assets/public-insurance/imss-bienestar-official.png",
+      "bytes": 42635,
+      "sha256": "57db5e44cb25594ca9eb8efa55d1393b7991b74f4af4c5a0616820eb23b37d66"
+    },
+    {
+      "file": "assets/public-insurance/imss-bienestar-symbol.png",
+      "bytes": 10319,
+      "sha256": "c2f40f101d0a6a932a9b59aed6c479fe69cec44753e0be8952e930734618333a"
+    },
+    {
+      "file": "assets/public-insurance/imss-bienestar-wordmark.png",
+      "bytes": 14437,
+      "sha256": "d07da55ea19cb39837678d5e96f8bbdacd46cc1811ab41ce903f1ee362698894"
+    }
+  ]
+}

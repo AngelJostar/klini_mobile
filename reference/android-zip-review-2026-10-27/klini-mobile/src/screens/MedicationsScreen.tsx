@@ -3,6 +3,8 @@ import { Keyboard, Pressable, StyleSheet, Switch, Text, TextInput, View } from '
 import { router } from 'expo-router';
 import MedicationCapsuleIcon from '../components/MedicationCapsuleIcon';
 import ArchivePopup from '../components/ArchivePopup';
+import { MenuToolbar } from '../components/MenuHeader';
+import SegmentedTabs from '../components/SegmentedTabs';
 import MedicationRegistrationForm from '../components/MedicationRegistrationForm';
 import MedicationTreatmentForm from '../components/MedicationTreatmentForm';
 import type { MedicationEntryDraft } from '../components/MedicationEntryFields';
@@ -186,9 +188,13 @@ function MedicationContent({ onClose, initialTab = 'takes', lastSavedAt = 0 }: M
   }
 
   const takes = care.takes.filter(take => take.date === day).sort((a, b) => b.time.localeCompare(a.time));
-  return <ArchivePopup title="Medicamentos" titleAlign="center" onClose={close} onBack={close} overlay={calendarOpen ? <MedicationCalendar value={day} onChange={value => { setDay(value); setCalendarOpen(false); }} onClose={() => setCalendarOpen(false)} /> : undefined} footer={<Action testID={tab === 'takes' ? 'medication-register-take' : 'medication-new-treatment'} title={tab === 'takes' ? 'Registrar toma' : 'Nuevo tratamiento'} icon="plus" solid={tab === 'treatments'} onPress={() => tab === 'takes' ? startTake() : startTreatment()} />}>
+  return <ArchivePopup title="Medicamentos"
+    toolbar={<MenuToolbar>
+      <SegmentedTabs labels={['Tomas', 'Tratamientos']} testIDs={['medication-tab-takes', 'medication-tab-treatments']}
+        secondSelected={tab === 'treatments'} onChange={treatments => { setError(''); setTab(treatments ? 'treatments' : 'takes'); }} />
+    </MenuToolbar>}
+    onClose={close} onBack={close} overlay={calendarOpen ? <MedicationCalendar value={day} onChange={value => { setDay(value); setCalendarOpen(false); }} onClose={() => setCalendarOpen(false)} /> : undefined} footer={<Action testID={tab === 'takes' ? 'medication-register-take' : 'medication-new-treatment'} title={tab === 'takes' ? 'Registrar toma' : 'Nuevo tratamiento'} icon="plus" solid={tab === 'treatments'} onPress={() => tab === 'takes' ? startTake() : startTreatment()} />}>
     <View testID="medications-screen">
-      <View style={s.tabs} accessibilityRole="tablist">{([['takes', 'Toma'], ['treatments', 'Tratamiento']] as const).map(([value, label]) => <Pressable key={value} testID={`medication-tab-${value}`} accessibilityRole="tab" accessibilityState={{ selected: tab === value }} aria-selected={tab === value} onPress={() => { setError(''); setTab(value); }} style={[s.tab, tab === value && s.tabSelected]}><Text style={[s.tabText, tab === value && s.tabTextSelected]}>{label}</Text></Pressable>)}</View>
       {tab === 'takes' ? <View testID="medication-takes-list">
         <View style={s.dayRow}><Text style={s.dayTitle}>{day === todayISO() ? 'Hoy' : dateLabel(day)}</Text><Pressable testID="medication-calendar-open" accessibilityRole="button" accessibilityLabel="Seleccionar fecha de las tomas" style={s.calendar} onPress={() => setCalendarOpen(true)}><Icon name="calendar" size={23} color={colors.teal} /></Pressable></View>
         <Text style={s.section}>Registradas</Text>
@@ -216,8 +222,6 @@ function Action({ title, testID, onPress, disabled, icon, solid }: { title: stri
 }
 
 const s = StyleSheet.create({
-  tabs: { flexDirection: 'row', alignSelf: 'center', backgroundColor: '#EDF3F8', borderRadius: 22, marginTop: 10, marginBottom: 10, padding: 2, width: 190, maxWidth: '100%' },
-  tab: { flex: 1, minHeight: 30, alignItems: 'center', justifyContent: 'center', borderRadius: 20 }, tabSelected: { backgroundColor: 'white', borderWidth: 1, borderColor: '#D9EFEE' }, tabText: { color: '#8B9EB6', fontSize: 10, lineHeight: 15 }, tabTextSelected: { color: colors.tealDark, fontWeight: '600' },
   dayRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 6 }, dayTitle: { color: colors.navy, fontSize: 20, lineHeight: 28, fontWeight: '700', textTransform: 'capitalize' }, calendar: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   section: { color: '#8298B2', fontSize: 12, fontWeight: '600', lineHeight: 18, marginBottom: 4 }, row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 75, paddingVertical: 13, borderBottomWidth: 1, borderBottomColor: '#EDF2F6' }, takeRow: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 66, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#EDF2F6' }, time: { fontSize: 12, color: '#8A9EB5', width: 36 },
   grow: { flex: 1, minWidth: 0 }, rowTitle: { color: colors.navy, fontSize: 13, lineHeight: 18, fontWeight: '600' }, small: { color: '#8C9EB5', fontSize: 10, lineHeight: 16 }, takeStatus: { flexDirection: 'row', alignItems: 'center', gap: 3, maxWidth: '29%' }, medicationIcon: { width: 42, height: 42, borderRadius: 10, backgroundColor: '#E4F6F5', alignItems: 'center', justifyContent: 'center' }, alertLine: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 4 }, alertLabel: { fontSize: 9, lineHeight: 15, color: '#8C9EB5' }, muted: { color: '#91A3B8' }, empty: { color: '#8C9EB5', fontSize: 12, lineHeight: 20, paddingVertical: 28 },

@@ -5,7 +5,6 @@ async function main() {
  try {
  await page.goto('http://127.0.0.1:8096');
  await page.getByTestId('menu-directory').click();
- await page.getByTestId('booking-search-submit').click();
  await page.getByTestId('booking-doctor-doctor-elena').click();
  await page.getByTestId('booking-profile-next').click();
  await expect(page.getByTestId('booking-calendar-toggle')).toContainText('Ver Calendario');

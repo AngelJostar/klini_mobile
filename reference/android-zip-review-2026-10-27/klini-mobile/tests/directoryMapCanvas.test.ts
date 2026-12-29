@@ -193,6 +193,18 @@ test('hospital renderer rejects remote and SVG image sources and ignores stale i
   assert.equal(portrait.textContent, 'MP', 'doctor initials fallback is preserved');
 });
 
+test('public clinic captions and group sizes refresh on the same map marker', () => {
+  const runtime = markerRenderer();
+  runtime.update({ ...marker, kind: 'clinic', initials: '+', caption: 'Prohogar' });
+  const button = runtime.button();
+  assert.equal(button.children[0].textContent, '+');
+  assert.equal(button.children[1].textContent, 'Prohogar');
+  runtime.update({ ...marker, kind: 'cluster', initials: '4' });
+  runtime.update({ ...marker, kind: 'cluster', initials: '3' });
+  assert.equal(button.children[0].textContent, '3');
+  assert.equal(button.children[1].textContent, '');
+});
+
 test('generated local map document rejects nonce injection and preserves executable script syntax', () => {
   assert.throws(() => directoryMapHtml('bad\"><script>alert(1)</script>', viewport), /inválido/);
   const html = directoryMapHtml(nonce, viewport);

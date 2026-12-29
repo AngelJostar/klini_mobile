@@ -1,18 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Linking, StyleSheet, Text, UIManager, View } from 'react-native';
+import { Linking, StyleSheet, Text, View } from 'react-native';
 import type { WebView as WebViewType } from 'react-native-webview';
 import { directoryMapHtml } from '../domain/directoryMapHtml';
 import { DIRECTORY_MAP_ATTRIBUTION_URL, directoryMapNonce, directoryMapPayload, dispatchDirectoryMapEvent, type DirectoryMapCanvasProps } from './DirectoryMapCanvas.types';
 import { colors, Icon } from './ui';
-
-function availableWebView(): typeof WebViewType | null {
-  try {
-    if (!UIManager.getViewManagerConfig('RNCWebView')) return null;
-    // Older installed native binaries do not contain this optional view manager.
-    // eslint-disable-next-line @typescript-eslint/no-require-imports -- Resolve only after the installed native view manager is available.
-    return (require('react-native-webview') as typeof import('react-native-webview')).WebView;
-  } catch { return null; }
-}
+import { availableWebView } from './availableWebView';
 
 export default function DirectoryMapCanvas(props: DirectoryMapCanvasProps) {
   const [WebView] = useState(availableWebView);

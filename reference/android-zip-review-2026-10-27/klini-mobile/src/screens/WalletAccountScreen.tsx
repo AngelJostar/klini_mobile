@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Animated, BackHandler, Easing, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import MenuHeader from '../components/MenuHeader';
 import { colors, Icon } from '../components/ui';
 import SubscriptionPackagesPanel from '../components/SubscriptionPackagesPanel';
 import WalletConsultationsPanel from '../components/WalletConsultationsPanel';
@@ -35,9 +36,6 @@ export default function WalletAccountScreen({ onClose, connection }: { onClose: 
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
-  const [subscriptionBusy, setSubscriptionBusy] = useState(false);
-  const subscriptionBusyRef = useRef(false);
-  const onSubscriptionBusy = useCallback((value: boolean) => { subscriptionBusyRef.current = value; setSubscriptionBusy(value); }, []);
   const mounted = useRef(true);
   const closing = useRef(false);
   const [isClosing, setIsClosing] = useState(false);
@@ -56,7 +54,7 @@ export default function WalletAccountScreen({ onClose, connection }: { onClose: 
   const [overviewHeight, setOverviewHeight] = useState(0);
   const wallet = session && resource?.token === session.token ? resource.wallet : null;
   const currentLoadError = session && loadError?.token === session.token ? loadError.message : '';
-  const disabled = busy || subscriptionBusy || isClosing;
+  const disabled = busy || isClosing;
 
   useEffect(() => {
     mounted.current = true;
@@ -86,19 +84,19 @@ export default function WalletAccountScreen({ onClose, connection }: { onClose: 
   }, [session, client, revision, signOut]);
 
   const close = useCallback(() => {
-    if (closing.current || busyRef.current || subscriptionBusyRef.current) return;
+    if (closing.current || busyRef.current) return;
     Keyboard.dismiss(); closing.current = true; setIsClosing(true);
     Animated.timing(progress, { toValue: 0, duration: reducedMotion.current ? 0 : 220, easing: Easing.in(Easing.cubic), useNativeDriver: Platform.OS !== 'web' }).start(({ finished }) => {
       if (!mounted.current) return;
-      if (finished && !busyRef.current && !subscriptionBusyRef.current) onClose(); else { closing.current = false; setIsClosing(false); progress.setValue(1); }
+      if (finished && !busyRef.current) onClose(); else { closing.current = false; setIsClosing(false); progress.setValue(1); }
     });
   }, [onClose, progress]);
   const leavePackages = useCallback(() => {
-    if (closing.current || busyRef.current || subscriptionBusyRef.current) return;
+    if (closing.current || busyRef.current) return;
     Keyboard.dismiss(); setError(''); setMessage(''); setPage('overview');
   }, []);
   const back = useCallback(() => {
-    if (closing.current || busyRef.current || subscriptionBusyRef.current || page === 'packages') return;
+    if (closing.current || busyRef.current || page === 'packages') return;
     Keyboard.dismiss(); setPassword(''); setError(''); setMessage('');
     if (page === 'overview') close(); else { setPage('overview'); if (page === 'recharge') setRevision(v => v + 1); }
   }, [page, close]);
@@ -191,12 +189,18 @@ export default function WalletAccountScreen({ onClose, connection }: { onClose: 
     <Pressable testID="wallet-backdrop" accessibilityLabel="Cerrar billetera" onPress={close} disabled={disabled} style={StyleSheet.absoluteFill} />
     <KeyboardAvoidingView pointerEvents="box-none" style={s.position} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <Animated.View testID="wallet-sheet" accessibilityViewIsModal pointerEvents={isClosing ? 'none' : 'auto'} onLayout={event => { if (page === 'overview' && event.nativeEvent.layout.height > 0 && overviewHeight !== event.nativeEvent.layout.height) setOverviewHeight(event.nativeEvent.layout.height); }} style={[s.sheet, { minHeight: Math.min(420, maxHeight), maxHeight, height: page === 'packages' ? Math.min(overviewHeight || maxHeight, maxHeight) : page === 'recharge' && overviewHeight ? Math.min(overviewHeight, maxHeight) : undefined, paddingBottom: Math.max(insets.bottom, 12), transform: [{ translateY: progress.interpolate({ inputRange: [0, 1], outputRange: [height, 0] }) }] }]}>
-        <View style={s.handle} />
-        {page === 'packages' ? <SubscriptionPackagesPanel onBack={leavePackages} onClose={close} onBusyChange={onSubscriptionBusy} demoUpgradeEnabled={false} /> : <>
-        <View style={s.header}>
-          {page !== 'overview' && <Pressable testID="wallet-backsubpages" accessibilityRole="button" accessibilityLabel="Volver a mi billetera" disabled={disabled} onPress={back} style={s.back}><Icon name="back" size={22} /></Pressable>}
-          <Text accessibilityRole="header" style={s.title}>{title}</Text><Pressable testID="wallet-close" accessibilityRole="button" accessibilityLabel="Cerrar billetera" disabled={disabled} onPress={close} style={s.close}><Icon name="close" size={22} /></Pressable>
-        </View>
+        {page === 'packages' ? <SubscriptionPackagesPanel onBack={leavePackages} onClose={close} previewOnly /> : <>
+        <MenuHeader
+          title={title}
+          titleTestID="wallet-title"
+          backTestID={page === 'overview' ? 'wallet-back' : 'wallet-backsubpages'}
+          backLabel={page === 'overview' ? 'Atrás' : 'Volver a mi billetera'}
+          closeTestID="wallet-close"
+          closeLabel="Cerrar billetera"
+          onBack={back}
+          onClose={close}
+          disabled={disabled}
+        />
         <ScrollView key={page + (terminal ? ':' + status : '')} style={s.scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
           {wallet?.mode === 'test' && <Text testID="wallet-account-test-badge" style={s.testBadge}>Entorno de prueba · sin cargos reales</Text>}
           {!!configurationError && <Text accessibilityRole="alert" style={s.error}>{configurationError}</Text>}
@@ -259,7 +263,6 @@ function WalletEntry({ entry }: { entry: AccountWallet['movements'][number] }) {
 
 const s = StyleSheet.create({
   root: { flex: 1 }, position: { flex: 1, justifyContent: 'flex-end' }, sheet: { width: '100%', maxWidth: 560, minHeight: 420, alignSelf: 'center', backgroundColor: 'white', borderTopLeftRadius: 28, borderTopRightRadius: 28, overflow: 'hidden', flexShrink: 1 },
-  handle: { width: 36, height: 4, borderRadius: 2, backgroundColor: '#B5C1CD', alignSelf: 'center', marginTop: 10 }, header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 22, paddingTop: 6, paddingBottom: 10 }, title: { flex: 1, color: colors.navy, fontSize: 19, lineHeight: 27, fontWeight: '600' }, back: { width: 28, minHeight: 44, justifyContent: 'center' }, close: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#F0F4F7', alignItems: 'center', justifyContent: 'center' },
   scroll: { flexShrink: 1, minHeight: 0 }, content: { paddingHorizontal: 24, paddingTop: 8, paddingBottom: 18 }, balanceSection: { alignItems: 'center', gap: 3, paddingTop: 8, paddingBottom: 18 }, balance: { color: colors.navy, fontSize: 40, lineHeight: 52, fontWeight: '600', letterSpacing: -1 }, caption: { color: '#8295A6', fontSize: 11, lineHeight: 18 }, accountName: { color: colors.navy, fontSize: 12, lineHeight: 20, marginTop: 6 }, loader: { marginVertical: 18 },
   rechargeOpen: { minHeight: 40, paddingVertical: 9, paddingHorizontal: 17, borderRadius: 20, backgroundColor: '#EAF7F5', flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 9, marginBottom: 5 }, link: { color: colors.tealDark, fontSize: 12, lineHeight: 19, fontWeight: '500' }, textButton: { minHeight: 44, justifyContent: 'center', alignItems: 'center' }, section: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#E2E9EE', paddingVertical: 12 }, sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }, sectionTitle: { color: colors.navy, fontSize: 14, lineHeight: 21, fontWeight: '600' }, empty: { color: '#8295A6', fontSize: 12, lineHeight: 20, paddingVertical: 12 },
   signIn: { paddingTop: 12, paddingBottom: 24, gap: 14 }, heading: { color: colors.navy, fontSize: 21, lineHeight: 29, fontWeight: '600' }, body: { color: colors.muted, fontSize: 13, lineHeight: 21 }, roundIcon: { width: 58, height: 58, borderRadius: 29, backgroundColor: '#EAF7F5', justifyContent: 'center', alignItems: 'center', marginBottom: 6 }, form: { gap: 14, paddingTop: 8, paddingBottom: 16 }, label: { color: colors.navy, fontSize: 12, lineHeight: 19 }, input: { borderBottomWidth: 1, borderBottomColor: colors.line, paddingVertical: 12, color: colors.navy, fontSize: 16, minHeight: 48 },

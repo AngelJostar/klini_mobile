@@ -5,9 +5,11 @@ import DirectoryPopup from '../components/DirectoryPopup';
 import DirectoryMapCanvas from '../components/DirectoryMapCanvas';
 import type { DirectoryMapMarker, DirectoryMapViewport } from '../components/DirectoryMapCanvas.types';
 import DoctorDemoDetails from '../components/DoctorDemoDetails';
+import PatientPortrait from '../components/PatientPortrait';
 import BookingFooterButton from '../components/BookingFooterButton';
 import { colors, Icon } from '../components/ui';
 import { createDoctorDemoModules, type DoctorDemoItem } from '../domain/doctorDemo';
+import { loadPatientMapPhotos } from '../services/patientMapPhotos';
 
 const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es-MX');
 const initialViewport: DirectoryMapViewport = { latitude: 19.402, longitude: -99.164, zoom: 13 };
@@ -31,6 +33,7 @@ export default function DoctorPatientsScreen({ onClose }: { onClose: () => void 
   const [viewport, setViewport] = useState<DirectoryMapViewport>(initialViewport);
   const [mapError, setMapError] = useState('');
   const [mapAttempt, setMapAttempt] = useState(0);
+  const [mapPhotos, setMapPhotos] = useState<Record<string, string>>({});
   const selected = data.items.find(item => item.id === selectedId);
   const search = normalize(query.trim());
   const results = data.items.filter(item => (!onlyFavorites || favorites.includes(item.id))
@@ -52,20 +55,25 @@ export default function DoctorPatientsScreen({ onClose }: { onClose: () => void 
     window.addEventListener('keydown', escape);
     return () => window.removeEventListener('keydown', escape);
   }, [back, filterOpen]);
+  useEffect(() => {
+    if (view !== 'map') return;
+    let active = true;
+    void loadPatientMapPhotos(data.items).then(photos => { if (active) setMapPhotos(photos); });
+    return () => { active = false; };
+  }, [data.items, mapAttempt, view]);
   const toggleFavorite = (id: string) => setFavorites(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id]);
   const openPatient = (id: string) => { Keyboard.dismiss(); setSelectedId(id); };
   const reset = () => { setQuery(''); setCategory('Todos'); setOnlyFavorites(false); };
   const markers: DirectoryMapMarker[] = results.map(item => ({
-    id: item.id, name: item.title, initials: item.initials ?? '', avatarColor: '#DDF3EF',
+    id: item.id, name: item.title, initials: item.initials ?? '', avatarColor: '#DDF3EF', photoUri: mapPhotos[item.id],
     ...demoPoints[data.items.findIndex(value => value.id === item.id)], favorite: favorites.includes(item.id),
   }));
   return <View testID="doctor-module-professional-patients" style={s.root}>
     <View style={s.root} pointerEvents={filterOpen ? 'none' : 'auto'} accessibilityElementsHidden={filterOpen} importantForAccessibility={filterOpen ? 'no-hide-descendants' : 'auto'} aria-hidden={filterOpen}>
-      <DirectoryPopup title={selected ? 'Ficha del paciente' : 'Tus pacientes'} eyebrow="DIRECTORIO DE PACIENTES"
+      <DirectoryPopup title={selected ? 'Ficha del paciente' : 'Tus pacientes'} eyebrow=""
         closeLabel="Cerrar pacientes" step={selected ? undefined : 2} onClose={onClose} onBack={back}
         scrollKey={selected?.id ?? 'doctor-patients-list'} fillContent={!selected && view === 'map' && results.length > 0}
         fixedHeader={!selected ? <>
-          <Text testID="doctor-patients-count" accessibilityLiveRegion="polite" style={s.subtitle}>{results.length} {results.length === 1 ? 'paciente disponible' : 'pacientes disponibles'}</Text>
           <View style={s.tabs}>{[false, true].map(favoriteTab => <Pressable key={String(favoriteTab)}
             testID={favoriteTab ? 'doctor-patients-tab-favorites' : 'doctor-patients-tab-all'} accessibilityRole="tab"
             accessibilityState={{ selected: onlyFavorites === favoriteTab }} aria-selected={onlyFavorites === favoriteTab}
@@ -86,7 +94,7 @@ export default function DoctorPatientsScreen({ onClose }: { onClose: () => void 
           </View>
         </> : undefined}
       >
-        {selected ? <View testID="doctor-patients-detail"><DoctorDemoDetails item={selected} /></View>
+        {selected ? <View testID="doctor-patients-detail"><DoctorDemoDetails item={selected} avatar={<PatientPortrait patient={selected} size={52} />} /></View>
           : view === 'map' && results.length > 0 ? <View testID="doctor-patients-map" accessibilityLabel="Mapa de pacientes de ejemplo" style={s.map}>
             <DirectoryMapCanvas key={mapAttempt} accessibilityLabel="Mapa de pacientes de ejemplo" markers={markers} viewport={viewport} onViewportChange={setViewport} onMarkerPress={openPatient}
               onReady={() => setMapError('')} onError={setMapError} onEscape={() => setView('list')} />
@@ -109,7 +117,7 @@ export default function DoctorPatientsScreen({ onClose }: { onClose: () => void 
 function PatientRow({ item, favorite, onOpen, onFavorite }: { item: DoctorDemoItem; favorite: boolean; onOpen: () => void; onFavorite: () => void }) {
   return <View style={s.row}>
     <Pressable testID={`doctor-patients-row-${item.id}`} accessibilityRole="button" accessibilityLabel={`Ver ficha de ${item.title}`} onPress={onOpen} style={({ pressed }) => [s.patient, pressed && s.pressed]}>
-      <View accessibilityElementsHidden style={s.avatar}><Text style={s.initials}>{item.initials}</Text></View>
+      <PatientPortrait patient={item} />
       <View style={s.flex}><Text numberOfLines={1} style={s.name}>{item.title}</Text><Text numberOfLines={1} style={s.meta}>{item.subtitle}</Text><Text numberOfLines={1} style={s.location}>{item.meta}</Text><Text numberOfLines={1} style={s.status}>{item.status}</Text></View>
     </Pressable>
     <Pressable testID={`doctor-patients-favorite-${item.id}`} accessibilityRole="button" accessibilityState={{ selected: favorite }} aria-pressed={favorite}
@@ -157,7 +165,6 @@ function PatientFilters({ value, categories, onClose, onApply }: { value: string
 
 const s = StyleSheet.create({
   root: { flex: 1 }, flex: { flex: 1, minWidth: 0 }, pressed: { opacity: .65 },
-  subtitle: { color: '#819BB6', fontSize: 12, lineHeight: 16 },
   tabs: { flexDirection: 'row', alignSelf: 'center', width: 234, maxWidth: '100%', backgroundColor: '#EDF1F7', borderRadius: 18, padding: 3, marginTop: 8, marginBottom: 4 },
   tab: { flex: 1, minHeight: 24, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, borderRadius: 15 },
   tabActive: { backgroundColor: 'white' }, tabText: { fontSize: 11, color: colors.muted }, tabSelected: { color: colors.tealDark, fontWeight: '600' },
@@ -169,8 +176,7 @@ const s = StyleSheet.create({
   viewToggle: { width: 44, height: 44, marginRight: -7, alignItems: 'center', justifyContent: 'center' }, viewCircle: { width: 30, height: 30, borderRadius: 15, backgroundColor: '#E3F6F1', alignItems: 'center', justifyContent: 'center' },
   row: { borderBottomWidth: 1, borderBottomColor: '#E2EBF0', position: 'relative' },
   patient: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, minHeight: 76, paddingRight: 33 },
-  avatar: { width: 46, height: 46, borderRadius: 23, backgroundColor: '#DDF3EF', alignItems: 'center', justifyContent: 'center' },
-  initials: { color: colors.tealDark, fontSize: 13, fontWeight: '600' }, name: { fontSize: 13, lineHeight: 16, fontWeight: '700', color: colors.navy },
+  name: { fontSize: 13, lineHeight: 16, fontWeight: '700', color: colors.navy },
   meta: { fontSize: 11, lineHeight: 13, color: '#819BB6' }, location: { fontSize: 10, lineHeight: 13, color: '#819BB6' }, status: { fontSize: 10.5, lineHeight: 13, color: colors.tealDark },
   favorite: { position: 'absolute', right: -8, top: 0, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   empty: { paddingVertical: 35, alignItems: 'center', gap: 12 }, emptyTitle: { color: colors.navy, fontSize: 16, fontWeight: '600', textAlign: 'center' }, emptyText: { color: colors.muted, fontSize: 12, lineHeight: 18, textAlign: 'center' },

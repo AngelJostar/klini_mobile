@@ -136,15 +136,19 @@ export default function DoctorAgendaScreen({ onClose }: { onClose: () => void })
 
   return <View style={s.root} testID="doctor-module-professional-agenda">
     <View style={s.root} pointerEvents={showOptions ? 'none' : 'auto'} accessibilityElementsHidden={showOptions} importantForAccessibility={showOptions ? 'no-hide-descendants' : 'auto'}>
-      <AgendaPopup title="Tu agenda" onClose={onClose} footer={<BookingFooterButton title="Agendar cita" icon="plus" onPress={openBooking} testID="doctor-agenda-book" />}>
-        <View style={[s.calendarToolbar, calendarOpen && s.calendarToolbarExpanded]}>
-          <Pressable testID="doctor-agenda-calendar-toggle" accessibilityRole="button" accessibilityLabel={calendarOpen ? 'Ocultar calendario' : 'Mostrar calendario'} accessibilityState={{ expanded: calendarOpen }} hitSlop={5} onPress={() => setCalendarOpen(open => !open)} style={({ pressed }) => [s.calendarToggle, pressed && s.pressed]}>
-            <Icon name="calendar" size={15} color={colors.tealDark} /><Text style={s.calendarToggleText}>{calendarOpen ? 'Ocultar calendario' : 'Mostrar calendario'}</Text><Icon name={calendarOpen ? 'chevronUp' : 'chevronDown'} size={14} color={colors.tealDark} />
-          </Pressable>
-          <View style={s.filterControls}><Pressable testID="doctor-agenda-options" accessibilityRole="button" accessibilityLabel={hasFilters ? 'Filtros de agenda activos' : 'Filtros de agenda'} accessibilityState={{ expanded: showOptions }} onPress={() => setShowOptions(true)} style={s.arrowButton}><Icon name="filter" size={19} color={colors.tealDark} /></Pressable>
-            {hasFilters && <Pressable testID="doctor-agenda-clear-filters" accessibilityRole="button" accessibilityLabel="Borrar filtros de agenda" onPress={clearFilters} style={s.clearFilters}><Text style={s.clearFiltersText}>Borrar filtros</Text></Pressable>}
-          </View>
-        </View>
+      <AgendaPopup
+        title="Agenda"
+        onClose={onClose}
+        toolbar={{
+          testIDPrefix: 'doctor-agenda',
+          calendarOpen,
+          onCalendarChange: setCalendarOpen,
+          filtersOpen: showOptions,
+          onOpenFilters: () => setShowOptions(true),
+          onClearFilters: hasFilters ? clearFilters : undefined,
+        }}
+        footer={<BookingFooterButton title="Agendar cita" icon="plus" onPress={openBooking} testID="doctor-agenda-book" />}
+      >
         {calendarOpen && <View testID="doctor-agenda-calendar">
           <View style={s.monthHeader}><Pressable testID="doctor-agenda-prev-month" accessibilityRole="button" accessibilityLabel="Mes anterior" style={s.arrowButton} onPress={() => setMonth(value => new Date(value.getFullYear(), value.getMonth() - 1, 1, 12))}><Icon name="chevronLeft" size={25} /></Pressable><Text style={s.monthLabel}>{month.toLocaleDateString('es-MX', { month: 'long', year: 'numeric' }).replace(/^./, value => value.toUpperCase()).replace(' de ', ' ')}</Text><Pressable testID="doctor-agenda-next-month" accessibilityRole="button" accessibilityLabel="Mes siguiente" style={s.arrowButton} onPress={() => setMonth(value => new Date(value.getFullYear(), value.getMonth() + 1, 1, 12))}><Icon name="chevronRight" size={25} /></Pressable></View>
           <View style={s.weekRow}>{['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((day, index) => <Text key={index} style={s.weekday}>{day}</Text>)}</View>
@@ -174,14 +178,7 @@ export default function DoctorAgendaScreen({ onClose }: { onClose: () => void })
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1 }, flex: { flex: 1, minWidth: 0 }, pressed: { opacity: .75 },
-  calendarToggle: { minHeight: 30, marginTop: 7, borderRadius: 18, paddingHorizontal: 12, paddingVertical: 6, backgroundColor: '#DDF5F2', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
-  calendarToggleText: { color: colors.tealDark, fontSize: 11, fontWeight: '500' },
-  calendarToolbar: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: -8 },
-  calendarToolbarExpanded: { marginBottom: 12 },
-  filterControls: { width: 70, minHeight: 64, marginRight: -13, alignItems: 'center' },
-  clearFilters: { minHeight: 20, width: '100%', alignItems: 'center', justifyContent: 'center' },
-  clearFiltersText: { color: colors.tealDark, fontSize: 9, lineHeight: 13 },
+  root: { flex: 1 }, flex: { flex: 1, minWidth: 0 },
   appointmentGroup: { marginTop: 20 }, dayHeading: { marginBottom: 4, color: colors.navy },
   dayTitle: { color: colors.navy, fontWeight: '700', fontSize: 21 }, dayMonth: { color: '#8AA0B7', fontSize: 13, fontWeight: '400' },
   emptyDay: { color: colors.muted, paddingVertical: 12, fontSize: 12, textAlign: 'center' },

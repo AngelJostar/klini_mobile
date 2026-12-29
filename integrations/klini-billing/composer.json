@@ -1,0 +1,24 @@
+{
+    "name": "klini/billing",
+    "description": "Suscripción web de Klini para el portal de pacientes",
+    "type": "library",
+    "license": "proprietary",
+    "autoload": {
+        "classmap": ["app/"]
+    },
+    "extra": {
+        "laravel": {
+            "providers": ["App\\Providers\\KliniBillingServiceProvider"]
+        }
+    },
+    "archive": {
+        "exclude": ["/qa", "/tests", "/vendor", "/.env"]
+    },
+    "require": {
+        "php": "^8.2",
+        "ext-fileinfo": "*",
+        "ext-mbstring": "*",
+        "ext-openssl": "*",
+        "stripe/stripe-php": "^20.0"
+    }
+}

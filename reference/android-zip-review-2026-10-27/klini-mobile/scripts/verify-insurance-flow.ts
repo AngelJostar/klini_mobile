@@ -219,7 +219,7 @@ async function main() {
     const network = page.getByTestId('insurance-network-popup');
     await expect(network).toBeVisible();
     await expect.poll(() => network.getByTestId('directory-popup').evaluate(element => Math.abs(new DOMMatrixReadOnly(getComputedStyle(element).transform).m42))).toBeLessThanOrEqual(.5);
-    await expect(network.getByRole('heading', { name: 'Red médica.', exact: true })).toBeVisible();
+    await expect(network.getByRole('heading', { name: 'Red médica', exact: true })).toBeVisible();
     await expect(page.getByTestId('insurance-network-doctors')).toHaveAttribute('aria-selected', 'true');
     const frameBounds = (await network.getByTestId('directory-popup').boundingBox())!;
     await expect(page.locator('[data-testid^="insurance-network-item-"]')).toHaveCount(14);

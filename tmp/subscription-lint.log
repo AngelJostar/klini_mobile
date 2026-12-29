@@ -1,0 +1,6 @@
+
+> klini-mobile@1.0.0 lint
+> expo lint --no-cache
+
+env: load .env
+env: export EXPO_PUBLIC_API_URL EXPO_PUBLIC_APP_ENV

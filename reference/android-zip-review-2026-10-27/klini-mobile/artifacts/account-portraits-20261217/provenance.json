@@ -1,0 +1,56 @@
+{
+  "created": "2026-12-17",
+  "purpose": "Fictitious account-profile portraits for Klini demo; Sofia photo shared by general and medical profiles",
+  "portraits": [
+    {
+      "key": "sofia",
+      "file": "assets/account-sofia.png",
+      "provider": "Runway",
+      "taskId": "9e1ceaab-1027-4344-8121-d201f1465a82",
+      "width": 256,
+      "height": 256,
+      "bytes": 140338,
+      "sha256": "9e30f0ca3d305ba3e687787b8238b484239caaaa0519f37f1d717495e94a6df5"
+    },
+    {
+      "key": "mateo",
+      "file": "assets/account-mateo.png",
+      "provider": "Runway",
+      "taskId": "654fac1d-6c55-41c0-a00e-9683f61bec2d",
+      "width": 256,
+      "height": 256,
+      "bytes": 127638,
+      "sha256": "d2bd2fc30c0d19bf62ea656aad21996df3b487a35371d0927718c18bb6429850"
+    },
+    {
+      "key": "valentina",
+      "file": "assets/account-valentina.png",
+      "provider": "Runway",
+      "taskId": "7e97d990-684c-4555-b0e8-60d8b175cd20",
+      "width": 256,
+      "height": 256,
+      "bytes": 131237,
+      "sha256": "078ca9dc35cfa2a23498038b07f9ce9437c481712b1331010284f982e6b35cff"
+    },
+    {
+      "key": "max",
+      "file": "assets/account-max.png",
+      "provider": "Runway",
+      "taskId": "d9337b79-aac1-4cec-a23b-951033c023e1",
+      "width": 256,
+      "height": 256,
+      "bytes": 145930,
+      "sha256": "2d3950c7943227d90c375b5f20f5e489623374b66d85af2887fed9505ff60c0c"
+    },
+    {
+      "key": "luna",
+      "file": "assets/account-luna.png",
+      "provider": "Runway",
+      "taskId": "5d3ed25e-98d5-4ddf-8067-99befc291aaf",
+      "width": 256,
+      "height": 256,
+      "bytes": 127004,
+      "sha256": "6de11500e22331a95a81386b7a71a1ebd1775b2243af586a1e42425487e63111"
+    }
+  ]
+}

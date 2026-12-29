@@ -24,6 +24,8 @@ foreach($id in @('agenda-close','directory-close','profile-close')) {if($ui.Sele
 if(-not $ui.SelectSingleNode("//node[@resource-id='header-profile']")){ & adb -s $device shell input keyevent 4; $ui=Read-Ui }
 Tap-Control $ui 'menu-directory'
 $ui=Read-Ui
+Tap-Control $ui 'directory-edit-filters'
+$ui=Read-Ui
 Capture 'android-directory-search'
 Tap-Control $ui 'booking-search-submit'
 $ui=Read-Ui
