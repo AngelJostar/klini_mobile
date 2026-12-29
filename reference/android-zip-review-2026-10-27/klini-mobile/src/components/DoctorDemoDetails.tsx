@@ -1,17 +1,17 @@
-import React from 'react';
+import React, { type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import type { DoctorDemoItem } from '../domain/doctorDemo';
 import { colors, Icon } from './ui';
 
 /** Display-only sample record. The surrounding popup owns navigation and scrolling. */
-export default function DoctorDemoDetails({ item }: { item: DoctorDemoItem }) {
+export default function DoctorDemoDetails({ item, avatar }: { item: DoctorDemoItem; avatar?: ReactNode }) {
   const tone = item.statusTone ?? 'teal';
   return <View testID="doctor-demo-detail" style={s.content}>
     <View style={s.identity}>
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.avatar}>
-        {item.initials
+        {avatar ?? (item.initials
           ? <Text maxFontSizeMultiplier={1.5} style={s.initials}>{item.initials}</Text>
-          : <Icon name={item.icon} size={25} color={colors.tealDark} />}
+          : <Icon name={item.icon} size={25} color={colors.tealDark} />)}
       </View>
       <View style={s.identityText}>
         <Text testID="doctor-demo-detail-title" accessibilityRole="header" style={s.title}>{item.title}</Text>

@@ -21,6 +21,13 @@ test('medical menu search opens archive with the intended filter', () => {
   });
 });
 
+test('Mis pedidos opens order history and keeps the pharmacy catalog shortcut separate', () => {
+  for (const query of ['Mis pedidos', 'compras', 'envios']) {
+    assert.equal(searchHome(query, DEMO_DOCTORS)[0].destination.section, 'pharmacy-orders');
+  }
+  assert.equal(searchHome('farmacia', DEMO_DOCTORS)[0].destination.section, 'pharmacy');
+});
+
 test('empty searches show shortcuts and unmatched input produces an empty state', () => {
   assert.equal(searchHome('   ', DEMO_DOCTORS).length, 4);
   assert.equal(searchHome('zzzzzzzz', DEMO_DOCTORS).length, 0);

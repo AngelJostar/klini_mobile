@@ -33,6 +33,7 @@ async function main() {
       await page.route('**/*',route=>['127.0.0.1','localhost'].includes(new URL(route.request().url()).hostname)?route.continue():route.abort());
       await page.goto('http://127.0.0.1:8102');
       await page.getByTestId('fixture-directory-open').click();
+      await page.getByTestId('directory-edit-filters').click();
       const country=page.getByTestId('directory-country');
       await expect(country).toContainText('México');
       await expect(page.getByTestId('directory-country-search')).toHaveCount(0);
@@ -60,6 +61,7 @@ async function main() {
       // A fresh search keeps the existing default; changes remain within the current flow.
       await page.getByTestId('directory-close').click();
       await page.getByTestId('fixture-directory-open').click();
+      await page.getByTestId('directory-edit-filters').click();
       await expect(country).toContainText('México');
       await expect(page.getByTestId('directory-country-search')).toHaveCount(0);
       await country.click();

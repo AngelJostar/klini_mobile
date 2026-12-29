@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { colors, Icon } from './ui';
 
-export type DoctorShortcutIconName = 'calendar' | 'patients' | 'teleconsult' | 'follow-up' | 'office' | 'insurers' | 'prescriptions' | 'fees';
+export type DoctorShortcutIconName = 'calendar' | 'patients' | 'teleconsult' | 'follow-up' | 'office' | 'insurers' | 'hospitals' | 'fees';
 
 /** A round-capped line in the tile's coordinate system, without another native dependency. */
 function Line({ x1, y1, x2, y2, color, stroke }: { x1: number; y1: number; x2: number; y2: number; color: string; stroke: number }) {
@@ -43,12 +43,10 @@ export default function DoctorShortcutIcon({ name, size }: { name: DoctorShortcu
       <View style={{ position: 'absolute', left: size * .61, top: size * .58, width: stroke * 1.35, height: stroke * 1.35, borderRadius: stroke, backgroundColor: colors.teal }} />
       <Line x1={size * .24} y1={size * .765} x2={size * .76} y2={size * .765} color={colors.teal} stroke={stroke} />
     </>;
-  } else if (name === 'prescriptions') {
+  } else if (name === 'hospitals') {
     glyph = <>
-      <View style={[paper, { borderColor: 'white' }]} />
-      <Cross centerX={size * .5} centerY={size * .37} length={size * .14} stroke={stroke} color="white" />
-      <Line x1={size * .385} y1={size * .53} x2={size * .615} y2={size * .53} color="white" stroke={stroke} />
-      <Line x1={size * .385} y1={size * .63} x2={size * .56} y2={size * .63} color="white" stroke={stroke} />
+      <View style={{ position: 'absolute', left: size * .23, top: size * .23, width: size * .54, height: size * .54, borderRadius: size * .045, borderWidth: stroke, borderColor: 'white' }} />
+      <Cross centerX={size * .5} centerY={size * .5} length={size * .22} stroke={stroke} color="white" />
     </>;
   } else {
     const left = size * .305, right = size * .695, top = size * .225, bottom = size * .72;

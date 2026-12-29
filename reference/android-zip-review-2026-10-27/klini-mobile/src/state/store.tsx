@@ -29,6 +29,7 @@ import { createHeartRateSourceWriter, type HeartRateSourceSelection } from '../d
 import { createParameterSourceWriter, type ParameterSourceSelection } from '../domain/parameterSources';
 import { createIntegralServiceRequest, createIntegralServiceRequestWriter } from '../domain/integralServices';
 import type { BodyParameterKind } from '../domain/bodyParameters';
+import { createClinicalRecordPinWriter } from '../domain/clinicalRecordPersistence';
 
 const Context = createContext<StoreContext | null>(null);
 
@@ -55,6 +56,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const heartRateSourceWriter = useRef<ReturnType<typeof createHeartRateSourceWriter> | null>(null);
   const parameterSourceWriter = useRef<ReturnType<typeof createParameterSourceWriter> | null>(null);
   const integralServiceRequestWriter = useRef<ReturnType<typeof createIntegralServiceRequestWriter> | null>(null);
+  const clinicalRecordPinWriter = useRef<ReturnType<typeof createClinicalRecordPinWriter> | null>(null);
   const resetGeneration = useRef(0);
   const [sessionEpoch, setSessionEpoch] = useState(0);
   if (queueRef.current === null)
@@ -387,6 +389,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const id = createId("record");
       commit({ type: "ADD_RECORD", record: { ...input, id } });
       return id;
+    },
+    setRecordPinnedPersisted: (id, pinned) => {
+      ensureReady();
+      const profileId = stateRef.current.profile.id;
+      if (clinicalRecordPinWriter.current === null) clinicalRecordPinWriter.current = createClinicalRecordPinWriter({
+        current: () => stateRef.current, generation: () => resetGeneration.current,
+        publish: next => { stateRef.current = next; if (mounted.current) setState(next); },
+        persist, reduce: appReducer,
+      });
+      return clinicalRecordPinWriter.current(profileId, id, pinned);
     },
     addRecordPersisted: async (input) => {
       ensureReady();

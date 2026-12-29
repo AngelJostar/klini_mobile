@@ -52,7 +52,7 @@ async function verify(page: Page, width: number) {
   await page.getByTestId('home-tab-archive').click();
   await expect(page.getByTestId('menu-medications')).toBeInViewport();
   const shortcuts = [
-    ['menu-history', 'Historial'],
+    ['menu-history', 'Expediente Clínico'],
     ['menu-medications', 'Medicamentos'],
     ['menu-alerts', 'Alertas'],
     ['menu-records', 'Parámetros corporales'],
@@ -122,7 +122,9 @@ async function verify(page: Page, width: number) {
   await close(page);
 
   await page.getByTestId('menu-history').click();
-  await expect(page.getByTestId('history-categories')).toBeVisible();
+  await expect(page.getByTestId('clinical-record-title')).toHaveText('Expediente clínico');
+  await expect(page.getByTestId('history-record-tabs')).toBeVisible();
+  await expect(page.getByTestId('history-categories')).toHaveCount(0);
   await close(page);
   await page.getByTestId('menu-records').click();
   await expect(page.getByRole('heading', { name: 'Parámetros corporales', exact: true })).toBeVisible();

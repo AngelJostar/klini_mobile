@@ -1,8 +1,9 @@
 import { chromium, expect, type Page } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
+import { money } from '../src/domain/dates';
 import { createDemoState } from '../src/domain/seed';
 import { STORAGE_KEY } from '../src/domain/reducer';
-import type { AppState } from '../src/domain/types';
+import type { AppState, Doctor } from '../src/domain/types';
 
 const origin = process.env.KLINI_QA_ORIGIN ?? 'http://127.0.0.1:8102';
 const output = 'test-results/directory-map';
@@ -12,8 +13,9 @@ const stored = (page: Page) => page.evaluate(key => JSON.parse(localStorage.getI
 const settle = (page: Page) => page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
 
 async function results(page: Page) {
-  await expect(page.getByRole('heading', { name: 'Tus médicos.', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Directorio médico', exact: true })).toBeVisible();
   await expect(page.getByTestId('directory-view-toggle')).toBeVisible();
+  await expect(page.getByTestId('directory-popup')).toBeInViewport({ ratio: 0.9999 });
   await settle(page);
 }
 
@@ -22,17 +24,23 @@ async function compactToolbar(page: Page, width: number) {
   const filters = page.getByTestId('directory-edit-filters');
   const filtersBox = await filters.boundingBox();
   const toggle = await page.getByTestId('directory-view-toggle').boundingBox();
-  const title = await page.getByRole('heading', { name: 'Tus médicos.', exact: true }).boundingBox();
+  const title = await page.getByRole('heading', { name: 'Directorio médico', exact: true }).boundingBox();
+  const tabs = await page.getByTestId('directory-popup').getByRole('tablist').boundingBox();
   await expect(filters.getByText('Filtros', { exact: true })).toBeVisible();
   expect(search).not.toBeNull();
   expect(filtersBox).not.toBeNull();
   expect(toggle).not.toBeNull();
   expect(title).not.toBeNull();
-  const centers = [search!, filtersBox!, toggle!].map(box => box.y + box.height / 2);
-  expect(Math.max(...centers) - Math.min(...centers)).toBeLessThanOrEqual(2);
+  expect(tabs).not.toBeNull();
+  expect(tabs!.y).toBeGreaterThan(title!.y + title!.height);
+  expect(search!.y).toBeGreaterThan(tabs!.y + tabs!.height);
+  expect(search!.height).toBe(38);
+  expect(filtersBox!.height).toBe(search!.height);
+  expect(filtersBox!.y).toBeCloseTo(search!.y, 0);
   expect(search!.x + search!.width).toBeLessThan(filtersBox!.x);
-  expect(filtersBox!.x + filtersBox!.width).toBeLessThanOrEqual(toggle!.x);
-  expect(toggle!.y).toBeGreaterThan(title!.y + title!.height);
+  expect(filtersBox!.x + filtersBox!.width).toBeLessThan(toggle!.x);
+  expect(filtersBox!.y + filtersBox!.height / 2).toBeCloseTo(toggle!.y + toggle!.height / 2, 0);
+  expect(tabs!.x + tabs!.width / 2).toBeCloseTo(width / 2, 0);
   expect(toggle!.width).toBeGreaterThanOrEqual(44);
   expect(toggle!.height).toBeGreaterThanOrEqual(44);
   expect(toggle!.x + toggle!.width).toBeLessThanOrEqual(width);
@@ -46,8 +54,8 @@ async function compactRows(page: Page, width: number) {
   }));
   expect(rows).toHaveLength(6);
   const heights = rows.map(row => row.height);
-  expect(Math.min(...heights)).toBeGreaterThanOrEqual(70);
-  expect(Math.max(...heights)).toBeLessThanOrEqual(80);
+  expect(Math.min(...heights)).toBeGreaterThanOrEqual(64);
+  expect(Math.max(...heights)).toBeLessThanOrEqual(70);
   expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(1);
   for (let index = 1; index < rows.length; index++) {
     const gap = rows[index].y - (rows[index - 1].y + rows[index - 1].height);
@@ -56,7 +64,7 @@ async function compactRows(page: Page, width: number) {
     expect(rows[index].x).toBe(rows[0].x);
     expect(rows[index].width).toBe(rows[0].width);
   }
-  console.log(`LAYOUT ${width}px: uniform doctor rows ${heights.join(', ')}px; search, Filtros and toggle share one toolbar.`);
+  console.log(`LAYOUT ${width}px: uniform doctor rows ${heights.join(', ')}px, search, filters and map toggle below the tabs.`);
 }
 
 async function switchView(page: Page, view: 'list' | 'map') {
@@ -76,6 +84,79 @@ async function markers(page: Page, ids: readonly string[]) {
 }
 
 const marker = (page: Page, id: string) => page.frameLocator('[data-testid="directory-map-frame"]').getByTestId(`directory-map-marker-${id}`);
+
+async function openPreview(page: Page, doctor: Doctor, address: string, phone: string) {
+  const pin = marker(page, doctor.id);
+  const preview = page.getByTestId('directory-map-preview');
+  await expect(preview).toHaveCount(0);
+  await pin.click();
+  await expect(pin).toHaveAttribute('aria-pressed', 'true');
+  await expect(preview).toBeInViewport({ ratio: 1 });
+  for (const text of [doctor.name, doctor.specialty, `Consulta ${money(doctor.price)}`, address, `${phone} · Ejemplo`]) {
+    const label = preview.getByText(text);
+    await expect(label).toBeVisible();
+    await expect(label).toBeInViewport({ ratio: 1 });
+  }
+  // Check that both external actions are offered without launching a dialer or a navigation app.
+  for (const [id, label] of [['directory-map-call', 'Llamar'], ['directory-map-directions', 'Cómo llegar']]) {
+    const button = preview.getByTestId(id);
+    await expect(button.getByText(label, { exact: true })).toBeVisible();
+    await expect(button).toHaveAccessibleName(`${label} a ${doctor.name}`);
+    await expect(button).toBeInViewport({ ratio: 1 });
+    await expect(button).toBeEnabled();
+  }
+  await expect(preview.getByTestId('directory-map-favorite')).toBeVisible();
+  await expect(preview.getByTestId('directory-map-profile')).toBeVisible();
+  await expect(pin).toBeInViewport({ ratio: 1 });
+  await settle(page);
+  const clipped = await preview.evaluate(node => Array.from(node.querySelectorAll<HTMLElement>('*'))
+    .filter(el => el.childElementCount === 0 && el.textContent?.trim() && el.clientWidth > 0
+      && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1))
+    .map(el => el.textContent));
+  expect(clipped, `Clipped preview text for ${doctor.name}`).toEqual([]);
+
+  // Playwright reports both boxes in page coordinates, even for the Leaflet marker in the frame.
+  const [map, card, target] = await Promise.all([page.getByTestId('directory-map').boundingBox(), preview.boundingBox(), pin.boundingBox()]);
+  if (!map || !card || !target) throw new Error(`Missing map, preview or marker for ${doctor.name}`);
+  expect(card.x).toBeGreaterThanOrEqual(map.x);
+  expect(card.y).toBeGreaterThanOrEqual(map.y);
+  expect(card.width).toBeLessThanOrEqual(254);
+  expect(card.x + card.width).toBeLessThanOrEqual(map.x + map.width);
+  expect(target.y + target.height).toBeLessThanOrEqual(map.y + map.height);
+  const gap = target.y - (card.y + card.height);
+  expect(gap).toBeGreaterThanOrEqual(0);
+  expect(gap).toBeLessThanOrEqual(24);
+  expect(target.x + target.width / 2).toBeGreaterThan(card.x);
+  expect(target.x + target.width / 2).toBeLessThan(card.x + card.width);
+}
+
+async function closePreview(page: Page, via: 'button' | 'outside' | 'escape' = 'button') {
+  if (via === 'escape') {
+    await page.keyboard.press('Escape');
+  } else if (via === 'outside') {
+    const backdrop = page.getByTestId('directory-map-dismiss');
+    const box = await backdrop.boundingBox();
+    expect(box).not.toBeNull();
+    await backdrop.click({ position: { x: box!.width / 2, y: box!.height - 26 } });
+  } else {
+    await page.getByTestId('directory-map-preview-close').click();
+  }
+  await expect(page.getByTestId('directory-map-preview')).toHaveCount(0);
+  await expect(page.getByTestId('directory-map-dismiss')).toHaveCount(0);
+  await expect(page.getByTestId('directory-map')).toBeVisible();
+}
+
+async function profileAndReturn(page: Page, doctor: Doctor, city = doctor.city) {
+  await page.getByTestId('directory-map-profile').click();
+  await expect(page.getByTestId('booking-profile-next')).toBeVisible();
+  await expect(page.getByText(doctor.name, { exact: true })).toBeVisible();
+  await expect(page.getByText(city, { exact: true }).first()).toBeVisible();
+  await expect(page.getByText(money(doctor.price), { exact: true })).toBeVisible();
+  await page.getByTestId('directory-detail-back').click();
+  await results(page);
+  await expect(page.getByTestId('directory-map-preview')).toContainText(doctor.name);
+  await closePreview(page);
+}
 
 async function mapCity(page: Page, city: 'cdmx' | 'guadalajara') {
   await page.getByTestId('directory-map-city-toggle').click();
@@ -101,7 +182,7 @@ async function canvasDismissAndGeometry(page: Page, width: number) {
   await dismiss.click({ position: { x: dismissBox!.width - 70, y: dismissBox!.height - 70 } });
   await expect(menu).toHaveCount(0);
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.getByRole('heading', { name: 'Tus médicos.', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Directorio médico', exact: true })).toBeVisible();
   await expect(page.getByTestId('directory-view-toggle')).toHaveAttribute('aria-pressed', 'true');
   await markers(page, doctorIds);
 
@@ -158,6 +239,8 @@ async function main() {
       const previousMateo = fixture.doctors.find(doctor => doctor.id === 'doctor-mateo')!;
       previousMateo.city = 'Monterrey';
       previousMateo.address = 'Consultorio de ejemplo · Centro, Monterrey';
+      // A non-default fee catches previews that hard-code the stock price for this doctor.
+      previousMateo.price = 1275;
       await context.addInitScript(({ key, state }) => {
         if (window === window.top && !localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(state));
         (window as unknown as { directoryMapLocationRequests: number }).directoryMapLocationRequests = 0;
@@ -178,7 +261,6 @@ async function main() {
       try {
         await page.goto(origin, { timeout: 90000 });
         await page.getByTestId('menu-directory').click();
-        await page.getByTestId('booking-search-submit').click();
         await results(page);
         await expect(page.getByTestId('directory-map')).toHaveCount(0);
         await expect(page.locator('[data-testid^="booking-doctor-doctor-"]')).toHaveCount(6);
@@ -203,40 +285,36 @@ async function main() {
           continue;
         }
         await expect(query).toHaveValue('');
-        await marker(page, 'doctor-elena').click();
+        const doctor = (id: string) => initialState.doctors.find(item => item.id === id)!;
         const preview = page.getByTestId('directory-map-preview');
-        await expect(preview).toContainText('Dra. Elena Ríos');
-        await expect(preview).toContainText('Medicina general');
-        await expect(preview).toContainText('Del Valle');
-        await expect(preview).toContainText('650');
+        await openPreview(page, doctor('doctor-elena'), 'Av. Coyoacán 104, consultorio 201\nColonia Del Valle, CDMX', '55 0000 0101');
         const specialty = preview.getByText('Medicina general', { exact: true });
         await expect(specialty).toBeVisible();
         expect((await specialty.boundingBox())!.height).toBeGreaterThanOrEqual(16);
         await settle(page);
         await page.screenshot({ path: `${output}/map-preview-${width}.png` });
         await specialty.screenshot({ path: `${output}/specialty-${width}.png` });
-        await page.getByTestId('directory-map-profile').click();
-        await expect(page.getByTestId('booking-profile-next')).toBeVisible();
-        await page.getByTestId('directory-detail-back').click();
-        await results(page);
-        await expect(page.getByTestId('directory-map')).toBeVisible();
+        await profileAndReturn(page, doctor('doctor-elena'));
+
+        // Ana starts near the top edge where a popup above the marker could be clipped.
+        await mapCity(page, 'cdmx');
+        await openPreview(page, doctor('doctor-ana'), 'Calle de Colima 125, consultorio 302\nColonia Roma, CDMX', '55 0000 0102');
+        await page.screenshot({ path: `${output}/map-preview-top-${width}.png` });
+        await closePreview(page, 'outside');
+        await openPreview(page, doctor('doctor-daniel'), 'Calle Dakota 52, consultorio 403\nColonia Nápoles, CDMX', '55 0000 0103');
+        await closePreview(page, 'escape');
+        await openPreview(page, doctor('doctor-vale'), 'Av. Veracruz 48, consultorio 106\nColonia Condesa, CDMX', '55 0000 0106');
+        await closePreview(page);
 
         // Both demo cities share the result set. Changing city only moves the map.
         await mapCity(page, 'guadalajara');
         await markers(page, doctorIds);
-        await marker(page, 'doctor-lucia').click();
-        await expect(preview).toContainText('Dra. Lucía Torres');
-        await expect(preview).toContainText('Guadalajara');
-        await expect(preview).toContainText('800');
+        await openPreview(page, doctor('doctor-lucia'), 'Av. Chapultepec 212, consultorio 104\nColonia Americana, Guadalajara', '33 0000 0104');
         await page.screenshot({ path: `${output}/map-guadalajara-${width}.png` });
-        await marker(page, 'doctor-mateo').click();
-        await expect(preview).toContainText('Dr. Mateo Solís');
-        await expect(preview).toContainText('Guadalajara');
-        await page.getByTestId('directory-map-profile').click();
-        await expect(page.getByText('Guadalajara', { exact: true }).first()).toBeVisible();
-        await page.getByTestId('directory-detail-back').click();
-        await results(page);
-        await expect(page.getByTestId('directory-map')).toBeVisible();
+        await closePreview(page);
+        await mapCity(page, 'guadalajara');
+        await openPreview(page, doctor('doctor-mateo'), 'Av. Juárez 320, consultorio 205\nCentro, Guadalajara', '33 0000 0105');
+        await profileAndReturn(page, doctor('doctor-mateo'), 'Guadalajara');
         await mapCity(page, 'cdmx');
         const frame = page.frameLocator('[data-testid="directory-map-frame"]');
         const map = frame.locator('#map');
@@ -301,15 +379,21 @@ async function main() {
         await expect(page.locator('[data-testid^="booking-doctor-doctor-"]')).toHaveCount(1);
         await switchView(page, 'map');
         await marker(page, 'doctor-elena').click();
+        await expect(page.getByTestId('directory-map-favorite')).toHaveAttribute('aria-pressed', 'true');
         await page.getByTestId('directory-map-favorite').click();
         await expect.poll(async () => (await stored(page)).favorites.includes('doctor-elena')).toBe(false);
+        await expect(preview).toHaveCount(0);
         await markers(page, []);
         await expect(page.getByText('No encontramos coincidencias', { exact: true })).toBeVisible();
         await page.getByTestId('directory-tab-all').click();
         await markers(page, doctorIds);
+        if (await preview.count()) await closePreview(page);
         await marker(page, 'doctor-elena').click();
+        await expect(page.getByTestId('directory-map-favorite')).toHaveAttribute('aria-pressed', 'false');
         await page.getByTestId('directory-map-favorite').click();
         await expect.poll(async () => (await stored(page)).favorites.includes('doctor-elena')).toBe(true);
+        await expect(page.getByTestId('directory-map-favorite')).toHaveAttribute('aria-pressed', 'true');
+        await closePreview(page);
         await switchView(page, 'list');
         await expect(page.getByTestId('directory-favorite-doctor-elena')).toHaveAccessibleName(/Quitar de favoritos/);
         await switchView(page, 'map');
@@ -332,7 +416,6 @@ async function main() {
         for (const referer of tileReferers) expect(new URL(referer).origin).toBe(new URL(origin).origin);
         expect(errors).toEqual([]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-        await page.getByTestId('directory-map-preview-close').click();
         const attribution = page.frameLocator('[data-testid="directory-map-frame"]').locator('.leaflet-control-attribution');
         await expect(attribution).toContainText('OpenStreetMap');
         await expect(attribution).toBeVisible();
@@ -343,7 +426,7 @@ async function main() {
         expect(noteBox!.x + noteBox!.width).toBeLessThanOrEqual(attributionBox!.x);
         await settle(page);
         await page.screenshot({ path: `${output}/map-${width}.png` });
-        console.log(`PASS ${width}px: list/map state, six markers, details, favorites, filters, profile return and no clinical/remote writes.`);
+        console.log(`PASS ${width}px: list/map state, six markers, anchored previews, fees, demo contacts, favorites, filters, profile return and no clinical/remote writes.`);
       } catch (error) {
         await page.screenshot({ path: `${output}/failure-${width}.png` }).catch(() => undefined);
         throw error;

@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import React, { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
+import { Keyboard, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import ArchivePopup from './ArchivePopup';
 import DoctorDemoDetails from './DoctorDemoDetails';
 import { colors, Icon } from './ui';
@@ -9,7 +9,12 @@ import { createDoctorDemoModules, type DoctorDemoItem } from '../domain/doctorDe
 const normalized = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es-MX');
 
 /** Design fixtures never write to the clinical store or contact a provider. */
-export default function DoctorDemoModule({ module, onClose }: { module: DoctorHomeShortcut; onClose: () => void }) {
+export default function DoctorDemoModule({ module, onClose, renderSelectedItem, showFooterAction = true }: {
+  module: DoctorHomeShortcut;
+  onClose: () => void;
+  renderSelectedItem?: (item: DoctorDemoItem, onBack: () => void) => ReactNode;
+  showFooterAction?: boolean;
+}) {
   const modules = useMemo(() => createDoctorDemoModules(), []);
   const data = modules[module.section as DoctorHomeSection];
   const [query, setQuery] = useState('');
@@ -18,7 +23,17 @@ export default function DoctorDemoModule({ module, onClose }: { module: DoctorHo
   const search = normalized(query.trim());
   const items = data.items.filter(item => (category === 'Todos' || item.category === category)
     && (!search || normalized([item.title, item.subtitle, item.meta, item.status ?? ''].join(' ')).includes(search)));
-  const back = () => { Keyboard.dismiss(); if (selected) setSelected(null); else onClose(); };
+  const back = useCallback(() => { Keyboard.dismiss(); if (selected) setSelected(null); else onClose(); }, [onClose, selected]);
+  useEffect(() => {
+    if (Platform.OS !== 'web' || !renderSelectedItem || selected) return;
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      event.preventDefault(); back();
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [back, renderSelectedItem, selected]);
+  if (selected && renderSelectedItem) return <>{renderSelectedItem(selected, back)}</>;
   return <ArchivePopup title={module.label.replace('\n', ' ')} titleTestID="doctor-module-title"
     contentKey={selected?.id ?? module.section} onClose={onClose} onBack={back} avoidKeyboard
     fixedHeader={!selected ? <View style={s.header}>
@@ -38,7 +53,7 @@ export default function DoctorDemoModule({ module, onClose }: { module: DoctorHo
       </Pressable>)}</View>
     </View> : undefined}
     footer={<View style={s.footer}><Text testID="doctor-demo-disclaimer" style={s.disclaimer}>Datos de ejemplo</Text>
-      <Pressable testID="doctor-module-back-home" accessibilityRole="button" accessibilityLabel="Volver al inicio" onPress={onClose} style={s.button}><Text style={s.buttonText}>Volver al inicio</Text></Pressable>
+      {showFooterAction && <Pressable testID="doctor-module-back-home" accessibilityRole="button" accessibilityLabel="Volver al inicio" onPress={onClose} style={s.button}><Text style={s.buttonText}>Volver al inicio</Text></Pressable>}
     </View>}
   >
     <View testID={`doctor-module-${module.section}`}>

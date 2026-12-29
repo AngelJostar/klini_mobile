@@ -37,6 +37,23 @@ export function getDirectoryDoctorLocation(doctor: Doctor): DirectoryDoctorLocat
   return { latitude: location.latitude, longitude: location.longitude, cityId: location.cityId };
 }
 
+// Only the unmodified demo identities have illustrative contact data.
+const demoPractices: Readonly<Record<string, { street: string; phone: string }>> = {
+  'doctor-elena': { street: 'Av. Coyoacán 104, consultorio 201', phone: '55 0000 0101' },
+  'doctor-ana': { street: 'Calle de Colima 125, consultorio 302', phone: '55 0000 0102' },
+  'doctor-daniel': { street: 'Calle Dakota 52, consultorio 403', phone: '55 0000 0103' },
+  'doctor-lucia': { street: 'Av. Chapultepec 212, consultorio 104', phone: '33 0000 0104' },
+  'doctor-mateo': { street: 'Av. Juárez 320, consultorio 205', phone: '33 0000 0105' },
+  'doctor-vale': { street: 'Av. Veracruz 48, consultorio 106', phone: '55 0000 0106' },
+};
+
+export function getDoctorMapContact(doctor: Doctor) {
+  const practice = getDirectoryDoctorLocation(doctor) && demoPractices[doctor.id];
+  if (!practice) return { address: doctor.address };
+  const area = directoryDoctorView(doctor).address.replace('Consultorio de ejemplo · ', '');
+  return { address: practice.street + '\n' + area, phone: practice.phone };
+}
+
 /** Choose a demo city from the filtered results; no location permission or tracking. */
 export function directoryMapInitialViewport(doctors: readonly Doctor[]): DirectoryMapViewport {
   const location = doctors.map(getDirectoryDoctorLocation).find(item => !!item);

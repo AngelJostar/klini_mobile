@@ -47,9 +47,13 @@ async function main() {
     const button = page.getByTestId('agenda-book');
     await expect(button).toBeInViewport();
     const before = await button.boundingBox();
+    const header = await page.getByTestId('menu-header').boundingBox();
+    const toolbar = await page.getByTestId('agenda-toolbar').boundingBox();
     const scroll = page.getByTestId('agenda-scroll');
     await scroll.evaluate(element => { element.scrollTop = element.scrollHeight; });
     await expect(button).toBeInViewport();
+    assert.deepEqual(await page.getByTestId('menu-header').boundingBox(), header, 'Agenda header stays fixed');
+    assert.deepEqual(await page.getByTestId('agenda-toolbar').boundingBox(), toolbar, 'Agenda tabs stay fixed');
     assert.deepEqual(await button.boundingBox(), before, 'Agendar cita stays fixed while Agenda scrolls');
     await expect(button).toHaveCSS('background-color', 'rgb(221, 245, 242)');
     await expect(button).toHaveCSS('border-radius', '20px');
@@ -90,7 +94,7 @@ async function main() {
   }
 
   try {
-    await page.goto('http://127.0.0.1:8096');
+    await page.goto(process.env.BASE_URL || 'http://127.0.0.1:8096');
     await page.getByTestId('menu-agenda').click();
     await page.getByTestId('agenda-popup').waitFor();
     const positions: number[] = [];
@@ -107,11 +111,21 @@ async function main() {
     assert.equal(state.appointments.length, 3, 'A fresh demo has three appointments across three dates');
     await assertAppointments(state.appointments);
     await expect(page.getByTestId('agenda-calendar')).toHaveCount(0);
-    await expect(page.getByTestId('agenda-calendar-toggle')).toHaveAccessibleName('Mostrar calendario');
-    const toggle = await page.getByTestId('agenda-calendar-toggle').boundingBox();
+    await expect(page.getByTestId('agenda-title')).toHaveText('Agenda');
+    await expect(page.getByTestId('agenda-title')).toHaveCSS('font-size', '18px');
+    await expect(page.getByTestId('agenda-back')).toHaveAccessibleName('Atrás');
+    await expect(page.getByTestId('agenda-close')).toHaveAccessibleName('Cerrar');
+    const listTab = page.getByTestId('agenda-list-toggle');
+    const calendarTab = page.getByTestId('agenda-calendar-toggle');
+    await expect(listTab).toHaveAccessibleName('Lista');
+    await expect(calendarTab).toHaveAccessibleName('Calendario');
+    await expect(listTab).toHaveAttribute('aria-selected', 'true');
+    const toggle = await page.getByTestId('agenda-tabs').boundingBox();
     const options = await page.getByTestId('agenda-options').boundingBox();
     assert.ok(toggle && options);
-    assert.ok(Math.abs(toggle.y + toggle.height / 2 - options.y - options.height / 2) <= 1, 'Filters align with Mostrar calendario');
+    assert.ok(Math.abs(toggle.x + toggle.width / 2 - page.viewportSize()!.width / 2) <= 1, 'Agenda tabs are centered');
+    assert.ok(toggle.x + toggle.width <= options.x, 'Filters are to the right of the tabs');
+    assert.ok(Math.abs(toggle.y + toggle.height / 2 - options.y - options.height / 2) <= 1, 'Filters align with Lista / Calendario');
     await fixedBookingButton();
     await page.screenshot({ path: 'test-results/agenda-calendar-collapsed.png' });
 
@@ -178,9 +192,10 @@ async function main() {
     await assertAppointments(state.appointments);
 
     const collapsedButton = await page.getByTestId('agenda-book').boundingBox();
-    await page.getByTestId('agenda-calendar-toggle').click();
+    await calendarTab.click();
     await expect(page.getByTestId('agenda-calendar')).toBeVisible();
-    await expect(page.getByTestId('agenda-calendar-toggle')).toHaveAccessibleName('Ocultar calendario');
+    await expect(calendarTab).toHaveAttribute('aria-selected', 'true');
+    await fixedBookingButton();
     assert.deepEqual(await page.getByTestId('agenda-book').boundingBox(), collapsedButton, 'Booking button stays fixed when calendar opens');
     await assertAppointments(state.appointments);
     const originalPanel = await page.getByTestId('agenda-popup').boundingBox();
@@ -195,7 +210,8 @@ async function main() {
     await assertAppointments(state.appointments);
     await page.getByTestId('agenda-day-2026-10-31').click();
     await assertAppointments(state.appointments.filter(appointment => appointment.date === '2026-10-31'));
-    await page.getByTestId('agenda-calendar-toggle').click();
+    await listTab.click();
+    await expect(listTab).toHaveAttribute('aria-selected', 'true');
     await expect(page.getByTestId('agenda-calendar')).toHaveCount(0);
     await assertAppointments(state.appointments.filter(appointment => appointment.date === '2026-10-31'));
     await assertClearFilters();
@@ -230,6 +246,7 @@ async function main() {
     await page.screenshot({ path: 'test-results/agenda-popup-390.png' });
 
     await appointmentRows.first().click();
+    await expect(page.getByTestId('agenda-title')).toHaveText('Detalle de cita');
     await expect(page.getByTestId('appointment-export-calendar')).toBeVisible();
     await expect(page.getByTestId('appointment-notes')).toHaveCount(0);
     await expect(page.getByText('Motivo de consulta', { exact: true })).toHaveCount(0);
@@ -250,6 +267,10 @@ async function main() {
     await fixedBookingButton();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     await page.getByTestId('agenda-close').click();
+    await expect(page.getByTestId('agenda-popup')).toHaveCount(0);
+    await page.getByTestId('menu-agenda').click();
+    await page.getByTestId('agenda-back').click();
+    await expect(page.getByTestId('agenda-popup')).toHaveCount(0);
     await page.getByTestId('menu-agenda').click();
     await expect(page.getByTestId('agenda-calendar')).toHaveCount(0);
     await assertAppointments(state.appointments);

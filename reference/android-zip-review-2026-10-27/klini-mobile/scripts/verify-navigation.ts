@@ -26,9 +26,14 @@ async function main() {
     assert.ok(Math.abs(positions[positions.length - 1]) < 1, 'Drawer ends at the left screen edge');
     await page.screenshot({ path: 'test-results/menu-390.png' });
     await page.getByTestId('menu-interactions').click();
+    await page.getByTestId('interactions-sheet').waitFor();
     await page.getByTestId('nav-messages').waitFor();
-    await page.getByTestId('menu-interactions').click();
+    assert.equal(await page.getByTestId('header-panel').count(), 0);
+    await page.getByTestId('interactions-close').click();
+    await page.getByTestId('interactions-sheet').waitFor({ state: 'hidden' });
     assert.equal(await page.getByTestId('nav-messages').count(), 0);
+    await page.getByTestId('header-menu').click();
+    await page.getByTestId('nav-wallet').waitFor();
     // Tapping outside dismisses the panel without opening the obscured home action.
     await page.getByTestId('dismiss-header-panel').click({ position: { x: 385, y: 100 } });
     await page.getByTestId('header-panel').waitFor({ state: 'hidden' });
@@ -36,7 +41,7 @@ async function main() {
     await page.getByTestId('home-search').fill('rios');
     await page.getByTestId('nav-doctor-elena').waitFor();
     await page.getByTestId('nav-doctor-elena').click();
-    await page.getByText('Conoce a tu médico', { exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Perfil médico', exact: true }).waitFor();
     await page.goBack();
     await page.getByTestId('home-search').fill('zzzzzzz');
     await page.getByText('No encontramos resultados', { exact: true }).waitFor();
@@ -68,7 +73,7 @@ async function main() {
     await page.getByText('Mi perfil', { exact: true }).waitFor();
     assert.deepEqual(errors, [], 'No uncaught browser errors');
     console.log(
-      'PASS: menu without devices shortcut, submenu, outside dismissal, doctor search/navigation, empty state, clear, archive filter, 320px layout/profile',
+      'PASS: menu without devices shortcut, interactions sheet, outside dismissal, doctor search/navigation, empty state, clear, archive filter, 320px layout/profile',
     );
   } finally {
     await browser.close();

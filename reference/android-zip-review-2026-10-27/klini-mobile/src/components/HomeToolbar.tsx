@@ -24,6 +24,7 @@ import { colors, Icon } from './ui';
 import { menuItems, professionalMenuItems, searchHome, type MenuItem } from '../domain/navigation';
 import { isDoctorHomeProfile } from '../domain/doctorHome';
 import { useAppStore } from '../state/store';
+import { useNotificationInbox } from '../state/notificationInbox';
 import { hasAiAccess } from '../domain/aiSubscription';
 import type { AiAction } from '../domain/kliniAi';
 import { AI_ATTACHMENT_MAX_COUNT, parseAiAttachments, type AiAttachment } from '../domain/kliniAiAttachments';
@@ -34,9 +35,13 @@ import AiAttachmentChips from './AiAttachmentChips';
 import AiSparkles from './AiSparkles';
 import RecordPhotoPopup from './RecordPhotoPopup';
 import ProfessionalAvatar from './ProfessionalAvatar';
+import AccountProfilePortrait, { getAccountDemoPhoto } from './AccountProfilePortrait';
 import { professionalProfileLabel } from '../domain/managedProfiles';
 
 export const TOOLBAR_HEIGHT = 68;
+const HEADER_ACTION_SIZE = 44;
+const HEADER_END_INSET = 8;
+export const HEADER_ACTIONS_WIDTH = 2 * HEADER_ACTION_SIZE + HEADER_END_INSET;
 const KEYBOARD_FADE_DURATION_MS = 1200;
 const MENU_OPEN_DURATION_MS = 700;
 const MENU_CLOSE_DURATION_MS = 360;
@@ -50,7 +55,8 @@ export default function HomeToolbar({
   onAttachmentHeightChange?: (height: number) => void;
   onRegister?: () => void;
 }) {
-  const { state, professionalProfile } = useAppStore();
+  const { state, professionalProfile, ownerProfile } = useAppStore();
+  const { hasNew } = useNotificationInbox();
   const [panel, setPanel] = useState<'menu' | 'search' | 'ai' | null>(null);
   const [query, setQuery] = useState('');
   const [questionFocused, setQuestionFocused] = useState(false);
@@ -70,7 +76,6 @@ export default function HomeToolbar({
   const [attachmentError, setAttachmentError] = useState('');
   const [attachmentAreaHeight, setAttachmentAreaHeight] = useState(0);
   const [layerHeight, setLayerHeight] = useState(0);
-  const [interactionsOpen, setInteractionsOpen] = useState(false);
   const [progress] = useState(() => new Animated.Value(0));
   const [reduceMotion, setReduceMotion] = useState(false);
   const input = useRef<React.ComponentRef<typeof TextInput>>(null);
@@ -218,7 +223,6 @@ export default function HomeToolbar({
       }).start(({ finished }) => {
         if (!finished) return;
         setPanel(null);
-        setInteractionsOpen(false);
         onClosed?.();
       });
     },
@@ -265,7 +269,6 @@ export default function HomeToolbar({
     setConversationId(current => current + 1);
     setAiBusy(true);
     showPanel('ai');
-    setInteractionsOpen(false);
   };
   const openAiAction = (action: AiAction) => dismissPanel(() => router.push({ pathname: '/[section]', params: { section: action.section, ...(action.appointmentId ? { appointmentId: action.appointmentId } : {}) } }));
   const closeConversation = () => { setQuery(''); dismissPanel(); };
@@ -310,17 +313,17 @@ export default function HomeToolbar({
     cancelKeyboardRefocus();
     input.current?.blur(); Keyboard.dismiss();
     if (!aiEnabled) { openItem(item('wallet')); return; }
-    if (panel !== 'ai') { setPanel(null); setInteractionsOpen(false); }
+    if (panel !== 'ai') setPanel(null);
     setAttachmentMenuOpen(current => !current);
   };
-  const row = (item: MenuItem, compact = false) => (
+  const row = (item: MenuItem, testID = `nav-${item.id}`) => (
     <Pressable
       key={item.id}
-      testID={`nav-${item.id}`}
+      testID={testID}
       accessibilityRole="button"
       accessibilityLabel={item.title}
       onPress={() => openItem(item)}
-      style={({ pressed }) => [s.row, compact && s.subRow, pressed && s.pressed]}
+      style={({ pressed }) => [s.row, pressed && s.pressed]}
     >
       <View style={s.rowIcon}>
         <Icon name={item.icon} size={20} color={colors.tealDark} />
@@ -336,16 +339,33 @@ export default function HomeToolbar({
   return (
     <KeyboardAvoidingView pointerEvents="box-none" style={s.layer} enabled={Platform.OS !== 'web'} behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={insets.top}>
     <View pointerEvents="box-none" style={s.overlayContent} onLayout={event => setLayerHeight(event.nativeEvent.layout.height)}>
-      <Pressable
-        testID="header-profile"
-        hitSlop={4}
-        accessibilityRole="button"
-        accessibilityLabel={professionalProfile ? `Perfil activo: ${state.profile.name}, ${professionalProfileLabel(professionalProfile)}. Abrir mi perfil` : `Perfil activo: ${state.profile.name}. Abrir mi perfil`}
-        onPress={() => openItem(item('profile'))}
-        style={({ pressed }) => [s.avatar, professionalProfile && s.professionalAvatar, pressed && s.pressed]}
-      >
-        {professionalProfile ? <ProfessionalAvatar initials={initials} testID="header-professional-avatar" /> : <Text style={s.initials}>{initials}</Text>}
-      </Pressable>
+      <View style={s.headerActions}>
+        <Pressable
+          testID="header-notifications"
+          accessibilityRole="button"
+          accessibilityLabel="Notificaciones"
+          accessibilityHint={hasNew ? 'Hay notificaciones nuevas' : undefined}
+          onPress={() => openItem(item('notifications'))}
+          style={({ pressed }) => [s.headerAction, pressed && s.pressed]}
+        >
+          <Icon name="notifications-outline" size={23} color={colors.navy} />
+          {hasNew && <View testID="header-notifications-dot" accessible={false} pointerEvents="none" style={s.notificationDot} />}
+        </Pressable>
+        <Pressable
+          testID="header-profile"
+          hitSlop={professionalProfile ? 0 : 4}
+          accessibilityRole="button"
+          accessibilityLabel={professionalProfile ? `Perfil activo: ${state.profile.name}, ${professionalProfileLabel(professionalProfile)}. Abrir mi perfil` : `Perfil activo: ${state.profile.name}. Abrir mi perfil`}
+          onPress={() => openItem(item('profile'))}
+          style={({ pressed }) => [s.avatar, professionalProfile && s.professionalAvatar, pressed && s.pressed]}
+        >
+          {professionalProfile ? <ProfessionalAvatar initials={initials} testID="header-professional-avatar"
+            photoSource={getAccountDemoPhoto({ profileId: state.profile.id, ownerId: ownerProfile.id, professional: true })} />
+            : getAccountDemoPhoto({ profileId: state.profile.id })
+              ? <AccountProfilePortrait profileId={state.profile.id} initials={initials} size={36} testID="header-account-portrait" />
+              : <Text style={s.initials}>{initials}</Text>}
+        </Pressable>
+      </View>
       {panel && (
         <Animated.View style={[s.backdrop, { bottom: conversationOpen ? 0 : TOOLBAR_HEIGHT + attachmentHeight, opacity: progress }]}>
           <Pressable
@@ -398,7 +418,6 @@ export default function HomeToolbar({
             Keyboard.dismiss();
             if (panel === 'menu') close();
             else {
-              setInteractionsOpen(false);
               showPanel('menu');
             }
           }}
@@ -444,7 +463,6 @@ export default function HomeToolbar({
               progress.stopAnimation();
               setPanel(null);
               setAttachmentMenuOpen(false);
-              setInteractionsOpen(false);
             }}
             onBlur={() => {
               setQuestionFocused(false);
@@ -510,6 +528,7 @@ export default function HomeToolbar({
             panel === 'menu' && s.menuPanel,
             {
               bottom: panelBottom,
+              minHeight: panel === 'menu' ? Math.min(availablePopupHeight, 520) : undefined,
               maxHeight: panel === 'search'
                 ? Math.min(availablePopupHeight, overlayHeight / 2)
                 : availablePopupHeight,
@@ -566,33 +585,9 @@ export default function HomeToolbar({
                   </View>
                   <Icon name="chevronRight" size={18} color={colors.tealDark} />
                 </Pressable>
-                <Pressable
-                  testID="menu-interactions"
-                  accessibilityRole="button"
-                  accessibilityLabel="Interacciones"
-                  accessibilityState={{ expanded: interactionsOpen }}
-                  onPress={() => setInteractionsOpen((value) => !value)}
-                  style={({ pressed }) => [s.interactions, pressed && s.pressed]}
-                >
-                  <View style={s.rowIcon}>
-                    <Icon name="people" size={22} color={colors.tealDark} />
-                  </View>
-                  <View style={s.copy}>
-                    <Text style={s.featureTitle}>Interacciones</Text>
-                    <Text style={s.subtitle}>Solicitudes, mensajes y alertas</Text>
-                  </View>
-                  <Icon
-                    name={interactionsOpen ? 'chevronUp' : 'chevronDown'}
-                    size={18}
-                    color={colors.tealDark}
-                  />
-                </Pressable>
-                {interactionsOpen && (
-                  <View style={s.submenu}>
-                    {['requests', 'messages', 'alerts'].map((id) => row(item(id), true))}
-                  </View>
-                )}
+                {row(item('interactions'), 'menu-interactions')}
                 {!isDoctorHomeProfile(professionalProfile) && <>
+                  {row(item('pharmacy-orders'), 'menu-orders')}
                   <Text style={s.sectionLabel}>SOPORTE MÉDICO</Text>
                   {['studies', 'pharmacy', 'adherence-programs'].map((id) =>
                     row(item(id)),
@@ -689,10 +684,16 @@ const s = StyleSheet.create({
   aiDiscover: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, backgroundColor: '#F1FAFA', padding: 10, marginBottom: 10 },
   input: { flex: 1, minWidth: 0, height: 36, color: colors.navy, fontSize: 12, paddingVertical: 0 },
   clear: { minHeight: 36, width: 30, alignItems: 'center', justifyContent: 'center' },
+  headerActions: {
+    position: 'absolute', top: 6, right: HEADER_END_INSET, flexDirection: 'row', alignItems: 'center',
+  },
+  headerAction: { width: HEADER_ACTION_SIZE, height: HEADER_ACTION_SIZE, alignItems: 'center', justifyContent: 'center' },
+  notificationDot: {
+    position: 'absolute', top: 6, right: 9, width: 13, height: 13, borderRadius: 7,
+    backgroundColor: '#00BC72', borderWidth: 2, borderColor: 'white',
+  },
   avatar: {
-    position: 'absolute',
-    top: 6,
-    right: 24,
+    marginHorizontal: 4,
     width: 36,
     height: 36,
     borderRadius: 18,
@@ -701,7 +702,7 @@ const s = StyleSheet.create({
     backgroundColor: '#DDF4EF',
   },
   initials: { color: colors.tealDark, fontSize: 11, fontWeight: '600' },
-  professionalAvatar: { top: 2, right: 20, width: 44, height: 44, borderRadius: 22, backgroundColor: 'transparent' },
+  professionalAvatar: { marginHorizontal: 0, width: HEADER_ACTION_SIZE, height: HEADER_ACTION_SIZE, borderRadius: 22, backgroundColor: 'transparent' },
   registerTarget: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   register: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: '#55D4D6', boxShadow: '0 3px 5px rgba(8,36,65,.24)', alignItems: 'center', justifyContent: 'center' },
   backdrop: {
@@ -746,15 +747,6 @@ const s = StyleSheet.create({
     marginBottom: 8,
   },
   walletArt: { height: 54, width: 54, borderRadius: 13 },
-  interactions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    borderRadius: 17,
-    backgroundColor: '#F1FAF9',
-    padding: 12,
-    marginBottom: 6,
-  },
   copy: { flex: 1 },
   featureTitle: { color: colors.navy, fontSize: 13, lineHeight: 18, fontWeight: '700' },
   subtitle: { fontSize: 11, lineHeight: 15, color: '#617B90', marginTop: 3 },
@@ -777,8 +769,6 @@ const s = StyleSheet.create({
     backgroundColor: '#EDF9F7',
   },
   rowTitle: { fontSize: 13, lineHeight: 18, color: colors.navy, fontWeight: '500' },
-  submenu: { marginLeft: 20, borderLeftWidth: 1, borderLeftColor: '#D9EEEC', paddingLeft: 5 },
-  subRow: { minHeight: 46 },
   sectionLabel: {
     marginTop: 15,
     marginBottom: 7,

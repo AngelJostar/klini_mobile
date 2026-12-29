@@ -93,7 +93,7 @@ async function verify(browser: Browser, viewport: { width: number; height: numbe
     await expect(id(page, 'teleconsult-join-qa-teleconsult-upcoming')).toBeVisible();
     await id(page, 'teleconsult-book').click();
     await page.waitForURL('**/directory?mode=Teleconsulta');
-    await expect(id(page, 'booking-search-submit')).toBeVisible();
+    await expect(id(page, 'directory-results-search')).toBeVisible();
     expect(errors).toEqual([]);
     expect(forbidden).toEqual([]);
     return { viewport, status: 'PASS', checks: ['Unirse visible for scheduled appointments, including unchanged prior demo dates', 'Separate detail and join actions', 'Accessible 44px target and no horizontal overflow', 'Preparation and explicit demo room entry; no automatic external connection', 'Completed/cancelled history has no join action', 'Existing booking navigation'], pageErrors: errors, forbiddenRequests: forbidden };

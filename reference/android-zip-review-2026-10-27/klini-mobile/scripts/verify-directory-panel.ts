@@ -3,6 +3,7 @@ async function main(){const b=await chromium.launch({executablePath:'C:/Program 
 await p.goto('http://127.0.0.1:8096');await p.getByTestId('menu-directory').click();await p.waitForTimeout(450);
 const initial=await p.getByTestId('directory-popup').boundingBox();
 async function stable(){const box=await p.getByTestId('directory-popup').boundingBox();expect(box!.y).toBeCloseTo(initial!.y,0);expect(box!.height).toBeCloseTo(initial!.height,0);}
+await p.getByTestId('directory-edit-filters').click();await stable();
 await p.getByTestId('booking-search-submit').click();await stable();
 await p.getByTestId('booking-doctor-doctor-elena').click();await stable();
 await p.getByTestId('booking-profile-next').click();await stable();

@@ -16,6 +16,8 @@ import ArchiveScreen from '../screens/ArchiveScreen';
 import BodyParametersScreen from '../screens/BodyParametersScreen';
 import ProfileScreen from '../screens/SocialProfileScreen';
 import WalletScreen from '../screens/WalletScreen';
+import InteractionsScreen from '../screens/InteractionsScreen';
+import NotificationsScreen from '../screens/NotificationsScreen';
 import AlertsScreen from '../screens/AlertsScreen';
 import PharmacyScreen from '../screens/PharmacyScreen';
 import MedicationsScreen from '../screens/MedicationsScreen';
@@ -76,6 +78,7 @@ function SectionContent() {
       initialType={params.recordType === 'Estudio' || params.recordType === 'Receta' || params.recordType === 'Consulta' ? params.recordType : undefined}
     />
   );
+  if (params.section === 'pharmacy-orders') return <PharmacyScreen onClose={close} initialTab="orders" />;
   if (params.section === 'pharmacy' || params.section === 'adherence-programs') return <PharmacyScreen onClose={close} initialTab={params.section === 'adherence-programs' ? 'programs' : 'products'} />;
   if (params.section === 'insurance') return <InsuranceScreen onClose={close} />;
   if (params.section === 'professional-services' && !requiresProfessional) return <IntegralServicesScreen onClose={close} />;
@@ -84,6 +87,8 @@ function SectionContent() {
   if (params.section === 'profile') return <ProfileScreen onClose={close} onProfileSelected={profileSelected} />;
   if (params.section === 'teleconsult') return <TeleconsultScreen onReschedule={id => go('directory', { rescheduleId: id })} onClose={close} onBook={() => go('directory', { mode: 'Teleconsulta' })} appointmentId={params.appointmentId} />;
   if (params.section === 'wallet') return <WalletScreen onClose={close} />;
+  if (params.section === 'interactions') return <InteractionsScreen onClose={close} onNavigate={go} />;
+  if (params.section === 'notifications') return <NotificationsScreen onClose={close} />;
   if (params.section === 'directory') return <DirectoryFlow onClose={close} onBooked={id => go('agenda', { appointmentId: id })} initialDoctorId={params.doctorId} initialMode={params.mode === 'Presencial' || params.mode === 'Teleconsulta' ? params.mode : undefined} rescheduleId={params.rescheduleId} />;
   if (params.section === 'agenda') return <AgendaScreen key={params.appointmentId ?? 'agenda'} initialAppointmentId={params.appointmentId} onClose={close} onBook={() => go('directory')} onReschedule={id => go('directory', { rescheduleId: id })} onTeleconsult={id => go('teleconsult', { appointmentId: id })} />;
   let content: React.ReactNode;

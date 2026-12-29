@@ -14,14 +14,63 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import MenuHeader, { MenuToolbar } from './MenuHeader';
+import SegmentedTabs from './SegmentedTabs';
 import { colors, Icon } from './ui';
 import { usePopupLayout } from './usePopupLayout';
 import { usePopupAlreadyOpen } from './PopupTransition';
+
+type AgendaToolbarProps = {
+  testIDPrefix: 'agenda' | 'doctor-agenda';
+  calendarOpen: boolean;
+  onCalendarChange: (open: boolean) => void;
+  filtersOpen: boolean;
+  onOpenFilters: () => void;
+  onClearFilters?: () => void;
+};
+
+function AgendaToolbar({
+  testIDPrefix, calendarOpen, onCalendarChange, filtersOpen, onOpenFilters, onClearFilters,
+}: AgendaToolbarProps) {
+  return (
+    <>
+      <MenuToolbar testID={`${testIDPrefix}-toolbar`} right={
+        <Pressable
+          testID={`${testIDPrefix}-options`}
+          accessibilityRole="button"
+          accessibilityLabel={onClearFilters ? 'Filtros de agenda activos' : 'Filtros de agenda'}
+          accessibilityState={{ expanded: filtersOpen }}
+          onPress={onOpenFilters}
+          style={s.filtersButton}
+        >
+          <Icon name="filters" size={24} color={colors.tealDark} />
+        </Pressable>
+      }>
+        <SegmentedTabs
+          testID={`${testIDPrefix}-tabs`}
+          labels={['Lista', 'Calendario']}
+          testIDs={[`${testIDPrefix}-list-toggle`, `${testIDPrefix}-calendar-toggle`]}
+          secondSelected={calendarOpen}
+          onChange={onCalendarChange}
+        />
+      </MenuToolbar>
+      <View style={s.filterActionRow}>
+        {onClearFilters && (
+          <Pressable testID={`${testIDPrefix}-clear-filters`} accessibilityRole="button"
+            accessibilityLabel="Borrar filtros de agenda" onPress={onClearFilters} style={s.clearFilters}>
+            <Text style={s.clearFiltersText}>Borrar filtros</Text>
+          </Pressable>
+        )}
+      </View>
+    </>
+  );
+}
 
 export default function AgendaPopup({
   title,
   onClose,
   onBack,
+  toolbar,
   children,
   footer,
   scrollViewRef,
@@ -30,6 +79,7 @@ export default function AgendaPopup({
   title: string;
   onClose: () => void;
   onBack?: () => void;
+  toolbar?: AgendaToolbarProps;
   footer?: ReactNode;
   scrollViewRef?: React.RefObject<React.ComponentRef<typeof ScrollView> | null>;
   onContentSizeChange?: (width: number, height: number) => void;
@@ -115,44 +165,24 @@ export default function AgendaPopup({
             },
           ]}
         >
-          <View style={s.handle} />
-          <View style={s.controls}>
-            {onBack && (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Volver a agenda"
-                testID="agenda-detail-back"
-                onPress={onBack}
-                style={s.close}
-              >
-                <Icon name="back" size={24} />
-              </Pressable>
-            )}
-            <View style={{ flex: 1 }} />
-            <Pressable
-              testID="agenda-close"
-              accessibilityRole="button"
-              accessibilityLabel="Cerrar agenda"
-              onPress={close}
-              style={s.close}
-            >
-              <Icon name="close" size={25} />
-            </Pressable>
-          </View>
+          <MenuHeader
+            title={title}
+            titleTestID="agenda-title"
+            onBack={onBack ?? close}
+            backTestID={onBack ? 'agenda-detail-back' : 'agenda-back'}
+            onClose={close}
+            closeTestID="agenda-close"
+          />
+          {toolbar && <AgendaToolbar {...toolbar} />}
           <ScrollView
             ref={scrollViewRef}
             onContentSizeChange={onContentSizeChange}
             testID="agenda-scroll"
             style={{ flex: 1, minHeight: 0 }}
-            key={title}
+            key={toolbar?.calendarOpen ? 'calendar' : title}
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={s.content}
           >
-            <Text style={s.eyebrow}>ATENCIÓN / AGENDA</Text>
-            <Text accessibilityRole="header" style={[s.title, !!onBack && { fontSize: 29 }]}>
-              {title}
-              <Text style={{ color: colors.teal }}>.</Text>
-            </Text>
             {children}
             <Text style={s.note}>Datos de ejemplo</Text>
           </ScrollView>
@@ -173,32 +203,12 @@ const s = StyleSheet.create({
     width: '100%',
     overflow: 'hidden',
   },
-  handle: {
-    width: 42,
-    height: 4,
-    backgroundColor: '#A5B3C5',
-    borderRadius: 4,
-    alignSelf: 'center',
-    marginTop: 10,
-  },
-  controls: { flexDirection: 'row', paddingHorizontal: 20, marginTop: 3 },
-  close: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#EDF2F6',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  filtersButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  // Keep the calendar and list in place when filters change.
+  filterActionRow: { minHeight: 20, alignItems: 'flex-end', paddingRight: 4 },
+  clearFilters: { minHeight: 20, minWidth: 70, alignItems: 'center', justifyContent: 'center' },
+  clearFiltersText: { color: colors.tealDark, fontSize: 9, lineHeight: 13 },
   content: { paddingHorizontal: 24, paddingBottom: 14 },
-  eyebrow: { color: '#527AA1', fontSize: 11, letterSpacing: 2, marginBottom: 6 },
-  title: {
-    color: colors.navy,
-    fontSize: 40,
-    fontWeight: '800',
-    letterSpacing: -1.4,
-    marginBottom: 18,
-  },
   footer: { alignSelf: 'center', minWidth: 190, maxWidth: '90%', flexShrink: 0, marginTop: 12, marginBottom: 8 },
   note: { textAlign: 'center', color: '#819BB6', fontSize: 11, marginTop: 22 },
 });

@@ -14,7 +14,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, Icon } from './ui';
+import MenuHeader from './MenuHeader';
 import { usePopupLayout } from './usePopupLayout';
 import { usePopupAlreadyOpen } from './PopupTransition';
 
@@ -24,7 +24,7 @@ export default function InsurancePanel({
   onBack,
   children,
   footer,
-  inlineTitle = false,
+  toolbar,
   contentKey,
 }: PropsWithChildren<{
   title: string;
@@ -32,7 +32,7 @@ export default function InsurancePanel({
   onBack?: () => void;
   footer?: ReactNode;
   step?: number;
-  inlineTitle?: boolean;
+  toolbar?: ReactNode;
   contentKey?: string;
 }>) {
   const alreadyOpen = usePopupAlreadyOpen();
@@ -116,41 +116,15 @@ export default function InsurancePanel({
             },
           ]}
         >
-          <View style={s.handle} />
-          <View style={[s.controls, inlineTitle && s.inlineControls]}>
-            {onBack && (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Volver"
-                testID="insurance-detail-back"
-                onPress={onBack}
-                style={s.back}
-              >
-                <Icon name="back" size={24} />
-              </Pressable>
-            )}
-            {inlineTitle
-              ? <Text accessibilityRole="header" style={s.inlineTitle}>{title}</Text>
-              : <View style={{ flex: 1 }} />}
-            <Pressable
-              testID="insurance-close"
-              accessibilityRole="button"
-              accessibilityLabel="Cerrar seguro médico"
-              onPress={close}
-              style={s.close}
-            >
-              <Icon name="close" size={25} />
-            </Pressable>
-          </View>
+          <MenuHeader title={title} titleTestID="insurance-title" onBack={onBack ?? close}
+            backTestID="insurance-detail-back" onClose={close} closeTestID="insurance-close" closeLabel="Cerrar seguro médico" />
+          {toolbar}
           <ScrollView
             key={contentKey ?? title}
             style={s.scroll}
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={s.content}
           >
-            {!inlineTitle && <Text accessibilityRole="header" style={s.title}>
-              {title}
-            </Text>}
             {children}
           </ScrollView>
           <View style={s.footer}>{footer}<Text style={s.note}>Datos de ejemplo</Text></View>
@@ -170,35 +144,8 @@ const s = StyleSheet.create({
     width: '100%',
     overflow: 'hidden',
   },
-  handle: {
-    width: 42,
-    height: 4,
-    backgroundColor: '#A5B3C5',
-    borderRadius: 4,
-    alignSelf: 'center',
-    marginTop: 10,
-  },
-  controls: { flexDirection: 'row', paddingHorizontal: 20, marginTop: 3 },
-  inlineControls: { alignItems: 'center' },
-  inlineTitle: { flex: 1, minWidth: 0, color: colors.navy, fontSize: 17, fontWeight: '700', marginLeft: 8 },
-  back: {flexDirection:'row', alignItems:'center', minHeight:44, gap:2},
-  close: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#EDF2F6',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   scroll: { flex: 1, minHeight: 0 },
   content: { paddingHorizontal: 24, paddingBottom: 14, justifyContent: 'flex-start' },
-  title: {
-    color: colors.navy,
-    fontSize: 24,
-    fontWeight: '700',
-    letterSpacing: -0.7,
-    marginBottom: 10,
-  },
   footer: { alignSelf: 'center', minWidth: 190, marginTop: 12, marginBottom: 8, maxWidth:'90%' },
   note: { textAlign: 'center', color: '#819BB6', fontSize: 9, marginTop: 18 },
 });

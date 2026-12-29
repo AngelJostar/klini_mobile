@@ -2,6 +2,9 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 import { AppState as NativeAppState, Platform } from 'react-native';
 import { router, usePathname, useRootNavigationState } from 'expo-router';
 import { useAppStore } from '../state/store';
+import { useNotificationInbox } from '../state/notificationInbox';
+import { receivedNotice } from '../domain/notificationDemo';
+import { localDateTime } from '../domain/dates';
 import { getDueMedicationReminders, isMedicationReminderEventCurrent, type MedicationReminderEvent } from '../services/medicationReminderRuntime';
 import { subscribeMedicationReminderEvents } from '../services/medicationNotifications';
 
@@ -15,6 +18,7 @@ const foreground = () => NativeAppState.currentState !== 'background' && NativeA
 /** One queue for clock, foreground notifications and notification taps. Clinical data stays in the store. */
 export default function MedicationReminderProvider({ children }: React.PropsWithChildren) {
   const { ready, state } = useAppStore();
+  const { receive } = useNotificationInbox();
   const [queue, setQueue] = useState<MedicationReminderEvent[]>([]);
   const [active, setActive] = useState(foreground);
   const [respondingKeys, setRespondingKeys] = useState<ReadonlySet<string>>(new Set());
@@ -39,6 +43,7 @@ export default function MedicationReminderProvider({ children }: React.PropsWith
       offered.current.add(key);
       // Bounded session cache. Persisted actions are the authority across launches.
       if (offered.current.size > 512) offered.current.delete(offered.current.values().next().value!);
+      receive(receivedNotice(`reminder-${key}`, localDateTime(event.date, event.time), true));
       setQueue(items => [...items, event]);
     };
     const tick = () => {
@@ -59,7 +64,7 @@ export default function MedicationReminderProvider({ children }: React.PropsWith
       clearInterval(timer); app.remove(); unsubscribe();
       if (Platform.OS === 'web' && typeof document !== 'undefined') document.removeEventListener('visibilitychange', tick);
     };
-  }, [ready, state]);
+  }, [ready, state, receive]);
 
   const event = queue.find(item => (item.profileId === state.profile.id && respondingKeys.has(eventKey(item))) || isMedicationReminderEventCurrent(state, item));
   useEffect(() => {

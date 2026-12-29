@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="bootstrap.php" colors="false" cacheResult="false" cacheDirectory="runtime/phpunit">
+    <testsuites>
+        <testsuite name="Klini Billing">
+            <file>../tests/Feature/KliniBillingTest.php</file>
+            <file>../tests/Feature/PlanFilesTest.php</file>
+            <file>../tests/Feature/PlanWorkspaceTest.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>

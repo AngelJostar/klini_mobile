@@ -1,6 +1,6 @@
 import type { ProfessionalProfileDescriptor } from './types';
 
-export type DoctorHomeIconKey = 'calendar' | 'patients' | 'teleconsult' | 'follow-up' | 'office' | 'insurers' | 'prescriptions' | 'fees';
+export type DoctorHomeIconKey = 'calendar' | 'patients' | 'teleconsult' | 'follow-up' | 'office' | 'insurers' | 'hospitals' | 'fees';
 export type DoctorHomeShortcut = Readonly<{
   id: string;
   label: string;
@@ -17,15 +17,15 @@ export function isDoctorHomeProfile(profile: ProfessionalProfileDescriptor | nul
 // Separate from the patient shortcuts and Tu espacio's professional-service menu.
 export const DOCTOR_TODAY_SHORTCUTS = [
   { id: 'professional-agenda', label: 'Agenda', section: 'professional-agenda', iconKey: 'calendar', description: 'Agenda de atención del médico.' },
-  { id: 'professional-patients', label: 'Pacientes', section: 'professional-patients', iconKey: 'patients', description: 'Pacientes del consultorio médico.' },
+  { id: 'professional-patients', label: 'Pacientes y\nrecetas', section: 'professional-patients', iconKey: 'patients', description: 'Pacientes y recetas del consultorio médico.' },
   { id: 'professional-teleconsult', label: 'Teleconsulta', section: 'professional-teleconsult', iconKey: 'teleconsult', description: 'Atención a distancia del médico.' },
   { id: 'professional-follow-up', label: 'Seguimiento', section: 'professional-follow-up', iconKey: 'follow-up', description: 'Seguimiento de la atención de los pacientes.' },
 ] as const satisfies readonly DoctorHomeShortcut[];
 
 export const DOCTOR_ARCHIVE_SHORTCUTS = [
   { id: 'professional-office', label: 'Mi consultorio', section: 'professional-office', iconKey: 'office', description: 'Organización del consultorio médico.' },
+  { id: 'professional-hospitals', label: 'Hospitales', section: 'professional-hospitals', iconKey: 'hospitals', description: 'Hospitales de ejemplo del perfil médico.' },
   { id: 'professional-insurers', label: 'Aseguradoras', section: 'professional-insurers', iconKey: 'insurers', description: 'Gestión de aseguradoras desde el perfil médico.' },
-  { id: 'professional-prescriptions', label: 'Recetas', section: 'professional-prescriptions', iconKey: 'prescriptions', description: 'Recetas del médico para sus pacientes.' },
   { id: 'professional-fees', label: 'Honorarios\nmédicos', section: 'professional-fees', iconKey: 'fees', description: 'Organización de honorarios del médico.' },
 ] as const satisfies readonly DoctorHomeShortcut[];
 

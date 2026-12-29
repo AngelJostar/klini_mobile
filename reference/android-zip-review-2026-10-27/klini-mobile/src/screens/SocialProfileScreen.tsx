@@ -12,6 +12,7 @@ import { useAppStore } from '../state/store';
 import { createId } from '../domain/reducer';
 import ProfessionalPickerProvider from '../components/ProfessionalPickerProvider';
 import ProfessionalAvatar from '../components/ProfessionalAvatar';
+import AccountProfilePortrait, { getAccountDemoPhoto } from '../components/AccountProfilePortrait';
 
 type Page = 'home' | 'edit' | 'logout' | 'managed' | 'professional';
 
@@ -154,7 +155,7 @@ function ProfileContent({ onClose, onProfileSelected, busy, setBusy }: { onClose
           <>
             <View style={[s.account, state.profile.id === ownerProfile.id && s.principal]}>
               <Pressable style={s.avatar} testID="profile-info-avatar" accessibilityRole="button" accessibilityLabel={'Ver información de ' + ownerProfile.name} disabled={busy} onPress={(event) => { event.stopPropagation(); setInfoId(ownerProfile.id); }}>
-                <Text style={s.initials}>{initials}</Text>
+                <AccountProfilePortrait profileId={ownerProfile.id} initials={initials} size={36} testID="account-portrait-owner" />
               </Pressable>
               <Pressable style={s.profileSelect} testID="profile-select-owner" accessibilityRole="button" accessibilityLabel={'Seleccionar perfil general de ' + ownerProfile.name} accessibilityState={{ selected: state.profile.id === ownerProfile.id, disabled: busy }} aria-pressed={state.profile.id === ownerProfile.id} disabled={busy} onPress={() => void chooseProfile()}>
                 <Text style={s.name}>{ownerProfile.name}</Text>
@@ -186,7 +187,9 @@ function ProfileContent({ onClose, onProfileSelected, busy, setBusy }: { onClose
               const profileInitials = (professional ? ownerProfile.name : profile.name).trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase();
               return <View key={profile.id} style={[s.account, selected && s.principal]}>
                 <Pressable style={s.avatarButton} testID={'profile-info-avatar-' + profile.id} accessibilityRole="button" accessibilityLabel={(professional ? 'Seleccionar perfil profesional de ' + ownerProfile.name + ', ' + professionalProfileLabel(profile) : 'Ver información de ' + profile.name)} accessibilityState={{ selected: professional && selected, disabled: busy }} disabled={busy} onPress={(event) => { event.stopPropagation(); if (professional) void chooseProfile(profile); else setInfoId(profile.id); }}>
-                  {professional ? <ProfessionalAvatar initials={profileInitials} testID={'professional-avatar-' + profile.id} /> : <View style={s.avatar}><Text style={s.initials}>{profileInitials}</Text></View>}
+                  {professional ? <ProfessionalAvatar initials={profileInitials} testID={'professional-avatar-' + profile.id}
+                    photoSource={getAccountDemoPhoto({ profileId: profile.id, ownerId: ownerProfile.id, professional: true })} />
+                    : <AccountProfilePortrait profileId={profile.id} initials={profileInitials} size={36} testID={'account-portrait-' + profile.id} />}
                 </Pressable>
                 <Pressable style={s.profileSelect} testID={'profile-select-' + profile.id} accessibilityRole="button" accessibilityLabel={(professional ? 'Seleccionar perfil profesional de ' + ownerProfile.name + ', ' + professionalProfileLabel(profile) : 'Seleccionar perfil de ' + profile.name)} accessibilityState={{ selected, disabled: busy }} aria-pressed={selected} disabled={busy} onPress={() => void chooseProfile(profile)}>
                   <Text style={s.name}>{professional ? ownerProfile.name : profile.name}</Text>
@@ -293,6 +296,7 @@ function ProfileContent({ onClose, onProfileSelected, busy, setBusy }: { onClose
       </ScrollView>
       {infoId && <ProfileInfoPopup
         profile={infoId === ownerProfile.id ? { ...ownerProfile, kind: 'Perfil principal' } : managed.profiles.find(profile => profile.id === infoId)!}
+        ownerId={ownerProfile.id}
         onClose={() => setInfoId(null)}
       />}
     </View>
@@ -341,7 +345,6 @@ const s = StyleSheet.create({
     backgroundColor: '#E2F7F4',
   },
   avatarButton: { width: 44, height: 44, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
-  initials: { color: colors.tealDark, fontSize: 12, fontWeight: '600' },
   flex: { flex: 1 },
   profileSelect: { flex: 1, minWidth: 0, minHeight: 40, justifyContent: 'center' },
   name: { fontSize: 12, fontWeight: '600', color: colors.navy },

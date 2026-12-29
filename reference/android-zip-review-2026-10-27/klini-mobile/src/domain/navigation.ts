@@ -24,6 +24,26 @@ export const menuItems: MenuItem[] = [
     destination: { section: 'wallet' },
   },
   {
+    id: 'interactions',
+    title: 'Interacciones',
+    icon: 'people',
+    destination: { section: 'interactions' },
+  },
+  {
+    id: 'notifications',
+    title: 'Notificaciones',
+    icon: 'notifications-outline',
+    pending: false,
+    destination: { section: 'notifications' },
+  },
+  {
+    id: 'pharmacy-orders',
+    title: 'Mis pedidos',
+    icon: 'cube-outline',
+    keywords: 'compras envíos entregas',
+    destination: { section: 'pharmacy-orders' },
+  },
+  {
     id: 'requests',
     title: 'Solicitudes',
     icon: 'person',

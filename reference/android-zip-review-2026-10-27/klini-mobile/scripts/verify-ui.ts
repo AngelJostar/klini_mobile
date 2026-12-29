@@ -93,8 +93,7 @@ async function main() {
     );
     await page.screenshot({ path: "test-results/home.png" });
     await click("menu-directory");
-    await page.getByTestId("booking-search").fill("Elena");
-    await click("booking-search-submit");
+    await page.getByTestId("directory-results-search").fill("Elena");
     await click("booking-doctor-doctor-elena");
     await click("booking-profile-next");
     if (

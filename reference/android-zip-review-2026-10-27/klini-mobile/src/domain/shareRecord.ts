@@ -1,10 +1,11 @@
 import type { ClinicalRecord, Medication } from './types';
+import { clinicalTypeLabel } from './clinicalRecordTypes';
 
 export function recordShareText(record: ClinicalRecord, patientName: string): string {
   return [
     'Klini · Nota del historial',
     patientName,
-    `${record.type} · ${record.date}${record.time ? ` · ${record.time}` : ''}`,
+    `${clinicalTypeLabel(record.type)} · ${record.date}${record.time ? ` · ${record.time}` : ''}`,
     record.title,
     record.doctorName && `Profesional: ${record.doctorName}`,
     record.specialty,

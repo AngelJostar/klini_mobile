@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Constants from 'expo-constants';
 import { Keyboard, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import ArchivePopup from '../components/ArchivePopup';
+import ArchivePopup, { ArchiveFilterButton } from '../components/ArchivePopup';
 import BodyParameterOverview from '../components/BodyParameterOverview';
+import SegmentedTabs from '../components/SegmentedTabs';
+import { MenuToolbar } from '../components/MenuHeader';
 import BodyParameterHistoryPopup from '../components/BodyParameterHistoryPopup';
 import HospitalParameterList from '../components/HospitalParameterList';
 import HospitalParameterDetail from '../components/HospitalParameterDetail';
@@ -276,20 +278,24 @@ function BodyParametersContent({ onClose }: { onClose: () => void }) {
   const titleTestID = page === 'hospital-detail' ? 'hospital-detail-title' : page === 'list' ? 'body-list-title' : page === 'history' ? 'body-history-title' : page === 'detail' ? 'body-detail-title' : undefined;
   const hospitalList = page === 'list' && tab === 'hospital';
   const visibleListFiltersActive = hospitalList ? hospitalEquipment !== 'all' : listFiltersActive;
-  const filterButton = <Pressable testID={page === 'list' ? 'body-list-filters' : 'body-history-filters'} accessibilityRole="button" accessibilityLabel={hospitalList ? 'Filtrar equipos hospitalarios' : page === 'list' ? 'Filtrar parámetros corporales' : 'Filtrar registros'} accessibilityState={{ expanded: hospitalList ? hospitalFiltersOpen : filtersOpen }} onPress={() => hospitalList ? setHospitalFiltersOpen(true) : setFiltersOpen(true)} style={s.iconButton}><Icon name="filters" size={24} color={colors.tealDark} /></Pressable>;
+  const filterButton = <ArchiveFilterButton
+    testID={page === 'list' ? 'body-list-filters' : 'body-history-filters'}
+    label={hospitalList ? 'Filtrar equipos hospitalarios' : page === 'list' ? 'Filtrar parámetros corporales' : 'Filtrar registros'}
+    expanded={hospitalList ? hospitalFiltersOpen : filtersOpen}
+    onPress={() => hospitalList ? setHospitalFiltersOpen(true) : setFiltersOpen(true)}
+  />;
   const clearFiltersButton = (page === 'list' ? visibleListFiltersActive : filtersActive) && <Pressable testID={page === 'list' ? 'body-list-clear-filters' : 'body-history-clear-filters'} accessibilityRole="button" accessibilityLabel="Borrar filtros" onPress={() => hospitalList ? setHospitalEquipment('all') : page === 'list' ? setListFilters({ ...emptyBodyParameterFilters }) : setFilters({ ...emptyBodyParameterFilters })} style={s.clearButton}><Text numberOfLines={1} style={s.clearText}>Borrar filtros</Text></Pressable>;
   const overlay = hospitalFiltersOpen ? <HospitalParameterFiltersPopup value={hospitalEquipment} onApply={equipment => { setHospitalEquipment(equipment); setHospitalFiltersOpen(false); }} onClose={() => setHospitalFiltersOpen(false)} /> : filtersOpen && <BodyParameterFiltersPopup kind={page === 'list' ? undefined : selectedKind} value={page === 'list' ? listFilters : filters} onApply={next => { if (page === 'list') setListFilters(next); else setFilters(next); setFiltersOpen(false); setMessage(''); }} onClose={() => setFiltersOpen(false)} />;
   const popupOpen = entryOpen || healthOptionsOpen || jcVitalOpen || transtekOpen || devicesOpen || healthInfoOpen;
-  const listHeader = <>
-    <View testID="body-list-toolbar" style={s.listToolbar}>
-      <View style={s.listToolbarSpacer} />
-      <View style={s.tabSlot}><View style={s.tabs} accessibilityRole="tablist">
-        {(['personal', 'hospital'] as const).map(value => <Pressable key={value} testID={`body-tab-${value}`} accessibilityRole="tab" accessibilityLabel={value === 'personal' ? 'Personales' : 'Hospitalarios'} accessibilityState={{ selected: tab === value }} aria-selected={tab === value} hitSlop={{ top: 7, bottom: 7 }} onPress={() => { setTab(value); setMessage(''); setError(''); }} style={[s.tab, tab === value && s.activeTab]}><Text style={[s.tabText, tab === value && s.activeTabText]}>{value === 'personal' ? 'Personales' : 'Hospitalarios'}</Text></Pressable>)}
-      </View></View>
-      <View style={s.listFilterTools}>{filterButton}{visibleListFiltersActive && <View style={s.listClearSlot}>{clearFiltersButton}</View>}</View>
-    </View>
-    <LinkedDevicesRow count={linkedDevices.length} onPress={() => { setDeviceError(''); setDevicesOpen(true); }} />
-  </>;
+  const listToolbar = <MenuToolbar testID="body-list-toolbar" right={<>
+    {filterButton}
+    {visibleListFiltersActive && <View style={s.listClearSlot}>{clearFiltersButton}</View>}
+  </>}>
+    <SegmentedTabs labels={['Personales', 'Hospitalarios']} testIDs={['body-tab-personal', 'body-tab-hospital']}
+      secondSelected={tab === 'hospital'}
+      onChange={hospital => { setTab(hospital ? 'hospital' : 'personal'); setMessage(''); setError(''); }} />
+  </MenuToolbar>;
+  const listHeader = <LinkedDevicesRow count={linkedDevices.length} onPress={() => { setDeviceError(''); setDevicesOpen(true); }} />;
 
   if (page === 'history') return <View style={s.screen}>
     <View style={s.screen} pointerEvents={entryOpen ? 'none' : 'auto'} aria-hidden={entryOpen} accessibilityElementsHidden={entryOpen} importantForAccessibility={entryOpen ? 'no-hide-descendants' : 'auto'}>
@@ -309,7 +315,8 @@ function BodyParametersContent({ onClose }: { onClose: () => void }) {
   </View>;
   return <View style={s.screen}>
     <View style={s.screen} pointerEvents={popupOpen ? 'none' : 'auto'} aria-hidden={popupOpen} accessibilityElementsHidden={popupOpen} importantForAccessibility={popupOpen ? 'no-hide-descendants' : 'auto'}>
-    <ArchivePopup title={title} titleTestID={titleTestID} contentKey={`${page}-${tab}-${hospitalList ? hospitalEquipment : selectedId ?? selectedKind}`} onClose={onClose} onBack={page === 'list' && !healthInfoOpen && !healthOptionsOpen && !filtersOpen && !hospitalFiltersOpen && !jcVitalOpen && !transtekOpen && !devicesOpen ? undefined : back} footer={footer} overlay={overlay} onOverlayDismiss={() => { setHospitalFiltersOpen(false); setFiltersOpen(false); }} fixedHeader={page === 'list' ? listHeader : undefined}>
+    <ArchivePopup title={title} titleTestID={titleTestID} contentKey={`${page}-${tab}-${hospitalList ? hospitalEquipment : selectedId ?? selectedKind}`} onClose={onClose} onBack={page === 'list' && !healthInfoOpen && !healthOptionsOpen && !filtersOpen && !hospitalFiltersOpen && !jcVitalOpen && !transtekOpen && !devicesOpen ? undefined : back} footer={footer} overlay={overlay} onOverlayDismiss={() => { setHospitalFiltersOpen(false); setFiltersOpen(false); }}
+      toolbar={page === 'list' ? listToolbar : undefined} fixedHeader={page === 'list' ? listHeader : undefined}>
     <View testID="body-parameters-screen">
       {!entryOpen && !!(error || storageError) && <Text accessibilityRole="alert" style={s.error}>{error || storageError}</Text>}
       {!!message && <Text accessibilityLiveRegion="polite" style={s.message}>{message}</Text>}
@@ -353,10 +360,7 @@ function BodyParametersContent({ onClose }: { onClose: () => void }) {
 const s = StyleSheet.create({
   screen: { flex: 1 },
   headingRow: { position: 'absolute', top: 0, right: 0, zIndex: 1, flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'flex-end', gap: 8 },
-  listToolbar: { flexDirection: 'row', alignItems: 'flex-start' },
-  listToolbarSpacer: { width: 44 }, tabSlot: { flex: 1, minWidth: 0, minHeight: 44, alignItems: 'center', justifyContent: 'center' }, listFilterTools: { width: 44 }, listClearSlot: { width: 64, marginLeft: -10 },
-  tabs: { width: 210, maxWidth: '100%', alignSelf: 'center', height: 30, backgroundColor: '#E9EFF6', borderRadius: 17, padding: 3, flexDirection: 'row' },
-  tab: { flex: 1, minWidth: 0, borderRadius: 14, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' }, activeTab: { backgroundColor: 'white', boxShadow: '0 1px 3px rgba(8,36,65,.08)' }, tabText: { color: '#8A9DB4', fontSize: 11, lineHeight: 15 }, activeTabText: { color: colors.tealDark, fontWeight: '600' },
+  listClearSlot: { width: 64 },
   row: { flexDirection: 'row', minHeight: 54, alignItems: 'center', gap: 9, borderBottomWidth: 1, borderBottomColor: '#EDF4F8', paddingVertical: 9 }, rowIcon: { width: 29, alignItems: 'center' }, rowMain: { flex: 1, minWidth: 0 }, rowName: { color: colors.navy, fontSize: 13, fontWeight: '700' }, rowSource: { color: '#8AA0B2', fontSize: 9 }, rowSourceLine: { flexDirection: 'row', alignItems: 'center', gap: 3, marginTop: 4 }, rowValue: { maxWidth: '44%', flexShrink: 1, alignItems: 'flex-end' }, value: { fontSize: 14, color: '#8192A8' }, unit: { fontSize: 10, color: '#8192A8' },
   footer: { alignItems: 'center', gap: 15 }, addButton: { minHeight: 40, borderRadius: 24, paddingHorizontal: 19, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, backgroundColor: '#EAF7FA' }, addText: { fontSize: 12, color: colors.tealDark }, footnote: { fontSize: 9, color: '#8CA0B8' },
   error: { color: colors.danger, fontSize: 12, lineHeight: 17, marginBottom: 12 }, message: { fontSize: 12, color: colors.tealDark, marginBottom: 8 }, pressed: { opacity: .65 }, empty: { paddingVertical: 32, alignItems: 'center', gap: 12 }, emptyTitle: { fontSize: 16, fontWeight: '600', color: colors.navy }, hint: { color: '#748DA8', fontSize: 12, lineHeight: 18 },

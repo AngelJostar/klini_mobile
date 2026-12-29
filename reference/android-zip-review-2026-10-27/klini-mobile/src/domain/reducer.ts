@@ -10,6 +10,8 @@ import type {
   Policy,
   Settings,
 } from "./types";
+import { clinicalRecordTypes } from "./types";
+import { recordConditions } from "./historyFilters";
 import { createDemoState } from "./seed";
 import { initialWallet, isWallet, rechargeWallet } from './wallet';
 import { isAiSubscription, setProfileAiSubscription, type AiSubscription } from './aiSubscription';
@@ -24,22 +26,12 @@ import { applyLinkedHealthDeviceAction, isLinkedHealthDevices, type LinkedHealth
 import { applyHeartRateSourceAction, isHeartRateSourceSelection, type HeartRateSourceAction } from './heartRateSource';
 import { applyParameterSourceAction, isParameterSourceSelections, type ParameterSourceAction } from './parameterSources';
 import { applyIntegralServiceRequestAction, isIntegralServiceRequests, type IntegralServiceRequestAction } from './integralServices';
+import { applyClinicalRecordPinAction, type ClinicalRecordPinAction } from './clinicalRecordPersistence';
 
 export const STORAGE_KEY = "@klini/app-state:v1";
 export const APPOINTMENT_DURATION_MINUTES = 30;
 const appointmentStatuses = ["scheduled", "completed", "cancelled"] as const;
 const claimStatuses = ["draft", "submitted", "review", "resolved"] as const;
-const recordTypes = [
-  "Consulta",
-  "Estudio",
-  "Receta",
-  "Vacuna",
-  "Nota",
-  "Procedimiento",
-  "Hospitalización",
-  "Alergia",
-  "Antecedente",
-] as const;
 const modes = ["Presencial", "Teleconsulta"] as const;
 const visits = ["Primera vez", "Seguimiento"] as const;
 const payments = ["Particular", "Seguro"] as const;
@@ -191,11 +183,16 @@ function isClaim(v: unknown): v is Claim {
     optionalText(v.notes)
   );
 }
+const validCondition = (value: unknown) => text(value) && value.length <= 160;
+const validRecordConditions = (condition: unknown, conditions: unknown) =>
+  (condition === undefined || validCondition(condition)) &&
+  (conditions === undefined || (Array.isArray(conditions) && conditions.every(validCondition)));
+
 function isClinicalRecord(v: unknown): v is ClinicalRecord {
   return (
     isObject(v) &&
     nonempty(v.id) &&
-    inList(v.type, recordTypes) &&
+    inList(v.type, clinicalRecordTypes) &&
     nonempty(v.title) &&
     isISODate(v.date) &&
     text(v.doctorName) &&
@@ -203,6 +200,8 @@ function isClinicalRecord(v: unknown): v is ClinicalRecord {
     optionalText(v.specialty) &&
     optionalText(v.institution) &&
     optionalText(v.reason) &&
+    validRecordConditions(v.condition, v.conditions) &&
+    (v.pinned === undefined || typeof v.pinned === 'boolean') &&
     text(v.description) &&
     (v.attachment === undefined ||
       (isObject(v.attachment) &&
@@ -437,6 +436,7 @@ export function assertAppointmentCanBeSaved(
 }
 
 export type AppAction =
+  | ClinicalRecordPinAction
   | IntegralServiceRequestAction
   | ParameterSourceAction
   | HeartRateSourceAction
@@ -488,6 +488,22 @@ function deleteItem<T extends { id: string }>(items: T[], id: string): T[] {
   return items.filter((x) => x.id !== id);
 }
 
+function normalizeRecordMetadata<T extends Partial<ClinicalRecord>>(value: T, previous?: ClinicalRecord): T {
+  if (!('condition' in value || 'conditions' in value)) return value;
+  if (!validRecordConditions(value.condition, value.conditions))
+    throw new Error('El padecimiento debe ser un texto de máximo 160 caracteres.');
+  // A legacy edit only replaces the primary label. An explicit list replaces all associations.
+  const conditions = !('conditions' in value) && previous?.conditions
+    ? recordConditions(previous).slice(1)
+    : value.conditions;
+  const labels = recordConditions({ condition: value.condition, conditions });
+  return {
+    ...value,
+    condition: labels[0],
+    ...(conditions !== undefined && { conditions: labels.length ? labels : undefined }),
+  };
+}
+
 /** Pure, transactional changes: validation completes before the original state is touched. */
 export function appReducer(
   state: AppState,
@@ -496,6 +512,9 @@ export function appReducer(
 ): AppState {
   let next: AppState;
   switch (action.type) {
+    case 'SET_RECORD_PIN':
+      next = applyClinicalRecordPinAction(state, action);
+      break;
     case 'ADD_INTEGRAL_SERVICE_REQUEST':
       next = applyIntegralServiceRequestAction(state, action);
       break;
@@ -639,12 +658,13 @@ export function appReducer(
       next = { ...state, claims: deleteItem(state.claims, action.id) };
       break;
     case "ADD_RECORD":
-      next = { ...state, records: addUnique(state.records, action.record) };
+      next = { ...state, records: addUnique(state.records, normalizeRecordMetadata(action.record)) };
       break;
     case "UPDATE_RECORD":
       next = {
         ...state,
-        records: updateItem(state.records, action.id, action.patch),
+        records: updateItem(state.records, action.id, normalizeRecordMetadata(action.patch,
+          state.records.find(record => record.id === action.id))),
       };
       break;
     case "DELETE_RECORD":

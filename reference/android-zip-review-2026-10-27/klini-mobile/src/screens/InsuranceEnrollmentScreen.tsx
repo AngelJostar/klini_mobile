@@ -109,7 +109,7 @@ export default function InsuranceEnrollmentScreen({ onClose, onBack }: { onClose
 
   return <View style={s.root}>
     <View style={s.root} pointerEvents={blocked ? 'none' : 'auto'} accessibilityElementsHidden={blocked} importantForAccessibility={blocked ? 'no-hide-descendants' : 'auto'}>
-      <InsurancePanel title={title} inlineTitle={page === 'quote'} onClose={onClose} onBack={back} footer={footer}>
+      <InsurancePanel title={title} onClose={onClose} onBack={back} footer={footer}>
         {!!storageError && <Text accessibilityRole="alert" style={s.error}>{storageError}</Text>}
         {!!error && <Text accessibilityRole="alert" style={s.error}>{error}</Text>}
 

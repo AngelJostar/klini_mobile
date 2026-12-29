@@ -3,6 +3,8 @@ import { Stack } from 'expo-router';
 import { ActivityIndicator, AppState as NativeAppState, Image, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppProvider, useAppStore } from '../state/store';
+import NotificationInboxProvider from '../state/notificationInbox';
+import HospitalNptSession from '../state/hospitalNptSession';
 import { colors } from '../components/ui';
 import { syncMedicationAlerts } from '../services/medicationNotifications';
 import MedicationReminderProvider from '../components/MedicationReminderProvider';
@@ -53,7 +55,13 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <AppProvider>
-        <JcVitalProvider><TranstekProvider><WalletAccountSessionProvider><WalletPaymentProvider><StripeTestProvider><MedicationReminderProvider><Navigation /></MedicationReminderProvider></StripeTestProvider></WalletPaymentProvider></WalletAccountSessionProvider></TranstekProvider></JcVitalProvider>
+        <JcVitalProvider><TranstekProvider><WalletAccountSessionProvider><WalletPaymentProvider><StripeTestProvider>
+          <NotificationInboxProvider>
+            <HospitalNptSession>
+              <MedicationReminderProvider><Navigation /></MedicationReminderProvider>
+            </HospitalNptSession>
+          </NotificationInboxProvider>
+        </StripeTestProvider></WalletPaymentProvider></WalletAccountSessionProvider></TranstekProvider></JcVitalProvider>
       </AppProvider>
     </SafeAreaProvider>
   );

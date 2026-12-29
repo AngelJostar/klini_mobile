@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Card, Chip, Empty, Icon, TextField, colors, notify } from '../components/ui';
 import { useAppStore } from '../state/store';
 import Sheet from '../components/DirectoryPopup';
+import { MenuToolbar } from '../components/MenuHeader';
+import SegmentedTabs from '../components/SegmentedTabs';
 import DoctorPortrait from '../components/DoctorPortrait';
 import DirectorySearch, { DirectoryMoreFilters } from '../components/DirectorySearch';
 import BookingFooterButton from '../components/BookingFooterButton';
@@ -43,13 +45,13 @@ const HOURS = [
   '17:30',
 ];
 const STEP_TITLES = [
-  'Encuentra a tu médico',
-  'Tus médicos',
-  'Conoce a tu médico',
-  'Elige tu horario',
+  'Filtros',
+  'Directorio médico',
+  'Perfil médico',
+  'Horario',
   'Servicio y pago',
   'Datos del paciente',
-  'Revisa tu cita',
+  'Revisión de cita',
   'Cita guardada',
 ];
 const normalize = (text: string) =>
@@ -100,7 +102,7 @@ export default function DirectoryFlow({
     : true;
   const initialDoctor = directoryDoctors.find((d) => d.id === (original?.doctorId ?? initialDoctorId));
   const initialDates = futureDates(14);
-  const [step, setStep] = useState(rescheduleId && initialDoctor ? 4 : initialDoctor ? 3 : 1);
+  const [step, setStep] = useState(rescheduleId && initialDoctor ? 4 : initialDoctor ? 3 : 2);
   const [query, setQuery] = useState('');
   const [resultsView, setResultsView] = useState<'list' | 'map'>('list');
   const [selectedMapDoctorId, setSelectedMapDoctorId] = useState<string | null>(null);
@@ -385,8 +387,13 @@ export default function DirectoryFlow({
   };
 
   const goBack = () => {
-    if (step === 1 || step === 8) {
-      onClose();
+    if (step === 1) {
+      setStep(2);
+      return;
+    }
+    if (step === 2) {
+      if (results.some(item => item.id === selectedMapDoctorId)) setSelectedMapDoctorId(null);
+      else setResultsView('list');
       return;
     }
     setStep(step - 1);
@@ -604,9 +611,6 @@ export default function DirectoryFlow({
             />
           ) : (
             results.map((d) => {
-              const next = dates
-                .map((date) => ({ date, time: availableTimes(date, d)[0] }))
-                .find((slot) => slot.time);
               const favorite = state.favorites.includes(d.id);
               return (
                 <View key={d.id} style={s.compactRow}>
@@ -623,11 +627,6 @@ export default function DirectoryFlow({
                       <Text numberOfLines={1} style={s.compactMeta}>{d.specialty}</Text>
                       <Text numberOfLines={1} style={s.compactLocation}>
                         {d.address.replace('Consultorio de ejemplo · ', '').replace(/^Colonia /, '')} · {money(d.price)}
-                      </Text>
-                      <Text numberOfLines={1} style={s.compactAvailability}>
-                        {next
-                          ? dateLabel(next.date) + ' · ' + next.time
-                          : 'Sin horarios disponibles'}
                       </Text>
                     </View>
                   </Pressable>
@@ -1156,16 +1155,61 @@ export default function DirectoryFlow({
     <Sheet
       title={STEP_TITLES[step - 1]}
       onClose={onClose}
-      onBack={step > 1 && step < 8 ? goBack : undefined}
+      onBack={step === 8 || (step === 2 && resultsView === 'list') ? undefined : goBack}
       step={step}
       footer={footer ? <View style={s.footer}>{footer}</View> : undefined}
+      fullWidthHeader
       fixedHeader={step === 2 ? <>
-        <Text testID="directory-results-count" style={s.resultsSubtitle}>{onlyFavorites ? `${results.length} ${results.length === 1 ? 'médico guardado' : 'médicos guardados'}` : `${results.length} ${results.length === 1 ? 'médico disponible' : 'médicos disponibles'}`}</Text>
-        <View style={s.resultsTabs}>{[false, true].map(favorites => <Pressable key={String(favorites)} testID={favorites ? 'directory-tab-favorites' : 'directory-tab-all'} accessibilityRole="tab" accessibilityState={{ selected: onlyFavorites === favorites }} aria-selected={onlyFavorites === favorites} hitSlop={{ top: 7, bottom: 7 }} onPress={() => setOnlyFavorites(favorites)} style={[s.resultsTab, onlyFavorites === favorites && s.resultsTabActive]}>{favorites && <Icon name="heartFilled" size={12} color={colors.tealDark} />}<Text style={[s.resultsTabText, onlyFavorites === favorites && s.resultsTabSelected]}>{favorites ? `Favoritos (${state.favorites.length})` : 'Todos'}</Text></Pressable>)}</View>
+        <MenuToolbar>
+          <SegmentedTabs
+            labels={['Todos', `Favoritos (${state.favorites.length})`]}
+            secondIcon={<Icon name="heartFilled" size={14} color={colors.tealDark} />}
+            testIDs={['directory-tab-all', 'directory-tab-favorites']}
+            secondSelected={onlyFavorites}
+            onChange={setOnlyFavorites}
+          />
+        </MenuToolbar>
         <View testID="directory-results-toolbar" style={s.resultsFilters}>
-          <View style={s.resultsSearch}><Icon name="search" size={15} color={colors.muted} /><TextInput testID="directory-results-search" accessibilityLabel="Buscar médico" placeholder="Buscar médico" placeholderTextColor="#819BB6" value={query} onChangeText={setQuery} autoCorrect={false} style={s.resultsInput} /></View>
-          <Pressable testID="directory-edit-filters" accessibilityRole="button" accessibilityLabel="Editar filtros" onPress={() => setStep(1)} style={s.editFilters}><View style={s.editFiltersPill}><Icon name="filter" size={13} color={colors.tealDark} /><Text style={s.editFiltersText}>Filtros</Text></View></Pressable>
-          <Pressable testID="directory-view-toggle" accessibilityRole="button" accessibilityLabel={resultsView === 'list' ? 'Mostrar mapa' : 'Mostrar lista'} aria-pressed={resultsView === 'map'} onPress={() => setResultsView(value => value === 'list' ? 'map' : 'list')} style={({ pressed }) => [s.viewToggle, pressed && { opacity: .6 }]}><View style={s.viewToggleCircle}><Icon name={resultsView === 'list' ? 'map-outline' : 'list-outline'} size={18} color={colors.tealDark} /></View></Pressable>
+          <View style={s.resultsSearch}>
+            <Icon name="search" size={19} color={colors.muted} />
+            <TextInput
+              testID="directory-results-search"
+              accessibilityLabel="Buscar médico"
+              placeholder="Buscar médico"
+              placeholderTextColor="#576D85"
+              value={query}
+              onChangeText={setQuery}
+              autoCorrect={false}
+              returnKeyType="search"
+              style={s.resultsInput}
+            />
+          </View>
+          <Pressable
+            testID="directory-edit-filters"
+            accessibilityRole="button"
+            accessibilityLabel="Editar filtros"
+            onPress={() => { Keyboard.dismiss(); setStep(1); }}
+            hitSlop={3}
+            style={({ pressed }) => [s.editFilters, pressed && s.pressed]}
+          >
+            <Icon name="filters" size={20} color={colors.tealDark} />
+            <Text style={s.editFiltersText}>Filtros</Text>
+          </Pressable>
+          <Pressable
+            testID="directory-view-toggle"
+            accessibilityRole="button"
+            accessibilityLabel={resultsView === 'list' ? 'Mostrar mapa' : 'Mostrar lista'}
+            aria-pressed={resultsView === 'map'}
+            onPress={() => {
+              Keyboard.dismiss();
+              setResultsView(value => value === 'list' ? 'map' : 'list');
+            }}
+            style={({ pressed }) => [s.viewToggle, pressed && s.pressed]}
+          >
+            <View style={s.viewToggleIcon}>
+              <Icon name={resultsView === 'list' ? 'map-outline' : 'list-outline'} size={21} color={colors.tealDark} />
+            </View>
+          </Pressable>
         </View>
       </> : undefined}
       fillContent={step === 2 && resultsView === 'map' && results.length > 0}
@@ -1267,49 +1311,53 @@ function PolicyOption({
 
 const s = StyleSheet.create({
   mapContent: { flex: 1, minHeight: 0, gap: 0 },
-  viewToggle: { width: 44, height: 44, marginRight: -7, alignItems: 'center', justifyContent: 'center' },
-  viewToggleCircle: { width: 30, height: 30, borderRadius: 15, backgroundColor: '#E3F6F1', alignItems: 'center', justifyContent: 'center' },
-  resultsSubtitle: { color: '#819BB6', fontSize: 12, lineHeight: 16 },
-  resultsTabs: { flexDirection: 'row', alignSelf: 'center', width: 234, maxWidth: '100%', backgroundColor: '#EDF1F7', borderRadius: 18, padding: 3, marginTop: 8, marginBottom: 4 },
-  resultsTab: { flex: 1, minHeight: 24, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, borderRadius: 15 },
-  resultsTabActive: { backgroundColor: 'white' },
-  resultsTabText: { fontSize: 11, color: colors.muted },
-  resultsTabSelected: { color: colors.tealDark, fontWeight: '600' },
-  resultsSearch: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, height: 30, borderRadius: 18, backgroundColor: '#EFEEF4' },
-  resultsInput: { flex: 1, minWidth: 0, height: 30, paddingVertical: 0, fontSize: 11, color: colors.navy },
-  resultsFilters: { flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 44 },
-  editFilters: { minHeight: 44, justifyContent: 'center' },
-  editFiltersPill: {
+  viewToggle: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  viewToggleIcon: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#E3F7F3', alignItems: 'center', justifyContent: 'center' },
+  pressed: { opacity: 0.6 },
+  resultsFilters: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 10,
-    minHeight: 30,
-    borderRadius: 20,
-    backgroundColor: '#EFFAFA',
+    gap: 6,
+    paddingHorizontal: 16,
+    minHeight: 44,
+    marginTop: 3,
+    marginBottom: 5,
   },
-  editFiltersText: { color: colors.tealDark, fontSize: 11 },
-  filterSummary: {
+  resultsSearch: {
     flex: 1,
-    color: '#819BB6',
-    fontSize: 11,
-    borderLeftWidth: 1,
-    borderLeftColor: '#DCE7EE',
-    paddingLeft: 10,
+    minWidth: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 10,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: '#E9EFF6',
   },
+  resultsInput: { flex: 1, minWidth: 0, height: 38, padding: 0, fontSize: 14, color: colors.navy },
+  editFilters: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingHorizontal: 12,
+    minHeight: 38,
+    borderRadius: 19,
+    backgroundColor: '#E3F7F3',
+  },
+  editFiltersText: { color: colors.tealDark, fontSize: 14, fontWeight: '600' },
   compactRow: { borderBottomWidth: 1, borderBottomColor: '#E2EBF0', position: 'relative' },
   compactDoctor: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
     paddingVertical: 8,
-    minHeight: 76,
+    minHeight: 64,
     paddingRight: 33,
   },
   compactName: { fontSize: 13, lineHeight: 16, fontWeight: '700', color: colors.navy },
   compactMeta: { fontSize: 11, lineHeight: 13, color: '#819BB6' },
   compactLocation: { fontSize: 10, lineHeight: 13, color: '#819BB6' },
-  compactAvailability: { fontSize: 10.5, lineHeight: 13, color: colors.teal },
   compactFavorite: {
     position: 'absolute',
     right: -8,

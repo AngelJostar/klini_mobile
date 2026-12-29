@@ -101,6 +101,7 @@ export default function RecordReviewSheet({ draft, mode, categoryLabel, onChange
         <MetadataRow label="Fecha" value={visibleDate(draft.date)} testID="record-review-date-value" />
         <MetadataInputRow label="Médico o laboratorio" value={draft.doctorName} onChangeText={doctorName => update({ doctorName })} testID="record-review-doctor" editable={!busy} />
         <MetadataInputRow label="Especialidad" value={draft.specialty} onChangeText={specialty => update({ specialty })} testID="record-review-specialty" editable={!busy} />
+        <MetadataInputRow label="Padecimiento (opcional)" value={draft.condition} onChangeText={condition => update({ condition })} testID="record-review-condition" editable={!busy} maxLength={160} />
         <MetadataInputRow label="Hospital o institución" value={draft.institution} onChangeText={institution => update({ institution })} testID="record-review-institution" editable={!busy} maxLength={160} />
       </View>
 

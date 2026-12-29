@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Keyboard, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
-import ArchivePopup from '../components/ArchivePopup';
+import ArchivePopup, { ArchiveAddButton } from '../components/ArchivePopup';
+import { MenuToolbar } from '../components/MenuHeader';
+import SegmentedTabs from '../components/SegmentedTabs';
 import AlertRecurrencePopup from '../components/AlertRecurrencePopup';
 import AlertFormPopup from '../components/AlertFormPopup';
 import { colors, confirmAction, Icon } from '../components/ui';
@@ -117,7 +119,7 @@ function AlertsContent({ onClose, initialTreatmentId, initialMedicationId, activ
       <Switch testID={`medication-alert-toggle-${alert.id}`} accessibilityLabel={`${alert.enabled ? 'Desactivar' : 'Activar'} alerta de ${name}`} accessibilityHint="El cambio también se refleja en Tratamientos." disabled={busy} value={alert.enabled} onValueChange={enabled => void persistAlert({ ...alert, days: [...alert.days] }, alert.id, enabled)} trackColor={{ false: '#DBE2E9', true: colors.teal }} thumbColor="white" />
     </View>;
   };
-  const createButton = <Pressable testID="create-medication-alert" accessibilityRole="button" onPress={() => openForm()} disabled={busy} style={({ pressed }) => [s.create, pressed && s.dim]}><Icon name="plus" size={17} color={colors.teal} /><Text style={s.createText}>Crear alerta</Text></Pressable>;
+  const createButton = <ArchiveAddButton testID="create-medication-alert" label="Crear alerta" onPress={() => openForm()} disabled={busy} />;
   const saveButton = <Pressable testID="save-medication-alert" accessibilityRole="button" disabled={busy} accessibilityState={{ disabled: busy, busy }} onPress={() => void persistAlert(draft, editing)} style={({ pressed }) => [s.save, (pressed || busy) && s.dim]}><Text style={s.saveText}>{busy ? 'Guardando…' : 'Guardar alerta'}</Text></Pressable>;
   const list = care.alerts.filter(item => tab === 'active' ? item.enabled : !item.enabled);
   const closeRecurrence = useCallback(() => setRecurrenceOpen(false), []);
@@ -126,9 +128,12 @@ function AlertsContent({ onClose, initialTreatmentId, initialMedicationId, activ
 
   return <View style={s.root}>
     <View style={s.root} pointerEvents={page === 'form' ? 'none' : 'auto'} aria-hidden={page === 'form'} accessibilityElementsHidden={page === 'form'} importantForAccessibility={page === 'form' ? 'no-hide-descendants' : 'auto'}>
-    <ArchivePopup dismissible={!busy} title="Alertas" titleAlign="center" titleTestID={page === 'form' ? 'medication-alert-list-title' : 'medication-alert-title'} onClose={onClose} onBack={back} contentKey="alerts-list" onOverlayDismiss={page === 'form' ? back : undefined} overlay={page === 'form' ? <View pointerEvents="none" /> : undefined} footer={<View style={s.footer}>{createButton}</View>}>
+    <ArchivePopup dismissible={!busy} title="Alertas" titleTestID={page === 'form' ? 'medication-alert-list-title' : 'medication-alert-title'} onClose={onClose} onBack={back} contentKey="alerts-list" onOverlayDismiss={page === 'form' ? back : undefined} overlay={page === 'form' ? <View pointerEvents="none" /> : undefined} footer={createButton}
+      toolbar={<MenuToolbar>
+        <SegmentedTabs labels={['Activas', 'Pausadas']} testIDs={['medication-alert-tab-active', 'medication-alert-tab-paused']}
+          secondSelected={tab === 'paused'} onChange={paused => setTab(paused ? 'paused' : 'active')} />
+      </MenuToolbar>}>
     <View testID="alerts-folder">
-      <View style={s.tabs}>{(['active', 'paused'] as const).map(value => <Pressable key={value} testID={`medication-alert-tab-${value}`} accessibilityRole="tab" aria-selected={tab === value} accessibilityState={{ selected: tab === value }} onPress={() => setTab(value)} style={[s.tab, tab === value && s.tabSelected]}><Text style={[s.tabText, tab === value && s.tabTextSelected]}>{value === 'active' ? 'Activas' : 'Pausadas'}</Text></Pressable>)}</View>
       {care.alerts.length === 0 ? <View style={s.empty}><View style={s.emptyIcon}><Icon name="notifications" size={29} color="#8CA1B7" /></View><Text style={s.emptyText}>Aún no tienes alertas.</Text></View>
         : list.length ? list.map(renderAlert) : <View style={s.empty}><View style={s.emptyIcon}><Icon name="notifications" size={29} color="#8CA1B7" /></View><Text style={s.emptyText}>{tab === 'active' ? 'No tienes alertas activas.' : 'No tienes alertas pausadas.'}</Text></View>}
     </View>
@@ -170,8 +175,7 @@ const s = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 }, muted: { color: '#8CA1B7' }, dim: { opacity: 0.5 },
   recurrenceLabel: { color: '#8198B0', fontSize: 10, marginTop: 5 },
   empty: { alignItems: 'center', paddingTop: 64, gap: 14 }, emptyIcon: { width: 62, height: 62, borderRadius: 31, backgroundColor: '#F2F7F8', alignItems: 'center', justifyContent: 'center' }, emptyText: { color: '#8193A5', fontSize: 13, lineHeight: 20, textAlign: 'center' },
-  create: { alignSelf: 'center', minHeight: 36, borderRadius: 20, backgroundColor: '#E0F6F4', paddingHorizontal: 16, paddingVertical: 8, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center' }, createText: { color: colors.tealDark, fontSize: 12, lineHeight: 18, fontWeight: '500' }, footer: { alignItems: 'center', justifyContent: 'center', minHeight: 42 },
-  tabs: { alignSelf: 'center', flexDirection: 'row', borderRadius: 20, backgroundColor: '#EAF0F7', marginTop: 14, marginBottom: 22, padding: 3, minWidth: 204 }, tab: { flex: 1, alignItems: 'center', minHeight: 30, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 18 }, tabSelected: { backgroundColor: 'white', borderWidth: 1, borderColor: '#DDECEF' }, tabText: { fontSize: 11, color: '#8CA1B7' }, tabTextSelected: { color: colors.tealDark, fontWeight: '600' },
+
   alertRow: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderColor: '#EDF2F6', minHeight: 66, gap: 8, paddingVertical: 9 }, alertInfo: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 }, alertName: { color: colors.navy, fontWeight: '600', fontSize: 13, lineHeight: 18 }, alertRepeat: { color: '#8198B0', fontSize: 11, lineHeight: 17, marginTop: 2 }, alertTime: { color: colors.navy, fontSize: 12, fontWeight: '600' },
   textRow: { gap: 5 }, freeInput: { minHeight: 44, borderRadius: 12, backgroundColor: '#EDF1F7', color: colors.navy, fontSize: 13, lineHeight: 20, paddingHorizontal: 12, paddingVertical: 11 },
   form: { gap: 14 }, fieldRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 4 }, label: { color: colors.navy, fontSize: 12, lineHeight: 18, fontWeight: '600' }, fieldValue: { color: colors.navy, fontSize: 13, lineHeight: 20, fontWeight: '500' },

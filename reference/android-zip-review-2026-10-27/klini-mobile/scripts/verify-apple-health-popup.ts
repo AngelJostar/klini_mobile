@@ -290,7 +290,7 @@ async function main() {
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
       await page.close();
     }
-    for (const type of ['Consulta','Estudio','Procedimiento']) {
+    for (const [type, label] of [['Consulta', 'Consulta'], ['Estudio', 'Laboratorio o estudio de imagen'], ['Procedimiento', 'Procedimiento médico']]) {
       const records = await browser.newPage({viewport:{width:390,height:844}});
       records.on('pageerror',error => errors.push(error.message));
       await records.goto('http://127.0.0.1:8101?web&records=Registro&recordType=' + type);
@@ -302,7 +302,7 @@ async function main() {
       const result = await download;
       expect(result.suggestedFilename()).toMatch(/\.txt$/);
       const text = await readFile((await result.path())!, 'utf8');
-      expect(text).toContain('Klini'); expect(text).toContain(type); expect(text).toContain('Contenido seleccionado completo'); expect(text).not.toContain('NO COMPARTIR ESTE CONTENIDO');
+      expect(text).toContain('Klini'); expect(text).toContain(label); expect(text).toContain('Contenido seleccionado completo'); expect(text).not.toContain('NO COMPARTIR ESTE CONTENIDO');
       await expect(records.getByTestId('record-share-popup')).toHaveCount(0);
       expect(await records.evaluate(() => localStorage.getItem('@klini/app-state:v1'))).toEqual(before);
       await expect(send).toBeEnabled();

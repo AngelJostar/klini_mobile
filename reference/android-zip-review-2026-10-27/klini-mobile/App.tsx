@@ -17,7 +17,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { useAppStore } from './src/state/store';
 import { colors, Icon } from './src/components/ui';
-import HomeToolbar, { TOOLBAR_HEIGHT } from './src/components/HomeToolbar';
+import HomeToolbar, { HEADER_ACTIONS_WIDTH, TOOLBAR_HEIGHT } from './src/components/HomeToolbar';
 import MedicationFolderIcon from './src/components/MedicationFolderIcon';
 import DoctorShortcutIcon from './src/components/DoctorShortcutIcon';
 import { DOCTOR_TODAY_SHORTCUTS, DOCTOR_ARCHIVE_SHORTCUTS, isDoctorHomeProfile } from './src/domain/doctorHome';
@@ -57,7 +57,8 @@ export default function KliniApp() {
   const { width, height, fontScale } = useWindowDimensions();
   const compact = height < 740;
   const contentWidth = Math.min(width, 540);
-  const topLogoWidth = Math.min(78, Math.max(0, (contentWidth - 180) / 2 - 24 - 4));
+  const dockWidth = Math.min(180, Math.max(0, contentWidth - 2 * HEADER_ACTIONS_WIDTH));
+  const topLogoWidth = Math.min(78, Math.max(0, (contentWidth - dockWidth) / 2 - 24 - 4));
   const iconSize = Math.min(68, (contentWidth - 80) / 4);
   const changePage = (index: number) => {
     pager.current?.scrollTo({ x: index * contentWidth, animated: !reduceMotion });
@@ -105,7 +106,7 @@ export default function KliniApp() {
   ];
   const modules = doctorHome ? DOCTOR_TODAY_SHORTCUTS.map((shortcut, index) => ({ label: shortcut.label, name: shortcut.iconKey, surface: patientModules[index].surface, action: () => setRoute({ name: shortcut.section }) })) : patientModules;
   const patientArchiveModules = [
-    { label: 'Historial', icon: 'folder', colors: ['#FFFFFF', '#E4F5F5'] as const, ink: colors.teal, action: () => archive({ archiveTab: 'history' }) },
+    { label: 'Expediente\nClínico', icon: 'folder', colors: ['#FFFFFF', '#E4F5F5'] as const, ink: colors.teal, action: () => archive({ archiveTab: 'history' }) },
     { label: 'Medicamentos', icon: 'folder', colors: ['#193F62', '#082441'] as const, ink: 'white', action: () => archive({ archiveTab: 'medications' }) },
     { label: 'Alertas', icon: 'notifications', colors: ['#12C4C8', '#00989E'] as const, ink: 'white', action: () => setRoute({ name: 'alerts' }) },
     { label: 'Parámetros\ncorporales', icon: 'watch-outline', colors: ['#EAFFFC', '#CFF1EE'] as const, ink: colors.navy, action: () => setRoute({ name: 'body-parameters' }) },
@@ -119,7 +120,7 @@ export default function KliniApp() {
           <View style={[s.homeLayout, { paddingBottom: TOOLBAR_HEIGHT + attachmentHeight }]} accessibilityElementsHidden={overlayOpen} importantForAccessibility={overlayOpen ? 'no-hide-descendants' : 'auto'}>
             <View style={s.topNavigation} testID="home-top-navigation">
               <Image testID="home-top-logo" source={require('./assets/klini-logo.png')} accessibilityLabel="Klini" resizeMode="contain" style={[s.logo, s.topLogo, { width: topLogoWidth }]} />
-              <View style={s.dock}>
+              <View style={[s.dock, { width: dockWidth }]}>
                 {['Hoy', 'Archivo'].map((title, index) => <Pressable key={title} testID={index === 0 ? 'home-tab-today' : 'home-tab-archive'} accessibilityRole="tab" accessibilityState={{ selected: page === index }} aria-selected={page === index} accessibilityLabel={title} onPress={() => changePage(index)} style={s.dockTab}>
                   <Text style={[s.dockText, { fontWeight: page === index ? '700' : '400' }]}>{title}</Text>
                   <View style={[s.activeDot, { opacity: page === index ? 1 : 0 }]} />
@@ -296,8 +297,6 @@ const s = StyleSheet.create({
     backgroundColor: colors.navy,
     borderRadius: 30,
     height: 44,
-    width: 180,
-    maxWidth: '62%',
     alignItems: 'center',
     marginLeft: 'auto',
     marginRight: 'auto',

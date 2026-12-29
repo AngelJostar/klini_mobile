@@ -98,7 +98,7 @@ export function bodyParameterRecord(input: BodyParameterInput, now = new Date())
 }
 
 export function parseBodyParameterRecord(record: ClinicalRecord, now = new Date()): BodyParameterReading | null {
-  if (record.type !== 'Nota' || !record.description.includes(marker)) return null;
+  if ((record.type !== 'Nota' && record.type !== 'Parámetro corporal') || !record.description.includes(marker)) return null;
   try {
     const payload = JSON.parse(record.description.slice(record.description.lastIndexOf(marker) + marker.length));
     if (!payload || typeof payload !== 'object' || Array.isArray(payload) || payload.version !== 1) return null;

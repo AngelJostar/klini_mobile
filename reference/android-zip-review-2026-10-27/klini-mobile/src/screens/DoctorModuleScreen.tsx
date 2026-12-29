@@ -5,13 +5,15 @@ import DoctorDemoModule from '../components/DoctorDemoModule';
 import DoctorAgendaScreen from './DoctorAgendaScreen';
 import DoctorTeleconsultScreen from './DoctorTeleconsultScreen';
 import DoctorPatientsScreen from './DoctorPatientsScreen';
+import DoctorOfficeScreen from './DoctorOfficeScreen';
+import DoctorHospitalsScreen from './DoctorHospitalsScreen';
 import { colors, Icon } from '../components/ui';
 import type { DoctorHomeIconKey, DoctorHomeShortcut } from '../domain/doctorHome';
 
 const moduleIcons: Record<DoctorHomeIconKey, string> = {
   calendar: 'calendar-outline', patients: 'people-outline', teleconsult: 'videocam-outline',
   'follow-up': 'trending-up-outline', office: 'business-outline', insurers: 'shield-checkmark-outline',
-  prescriptions: 'document-text-outline', fees: 'receipt-outline',
+  hospitals: 'business-outline', fees: 'receipt-outline',
 };
 
 /** A dedicated professional destination; clinical and billing workflows remain in preparation. */
@@ -24,6 +26,8 @@ export default function DoctorModuleScreen({ module, permitted, onClose, onSelec
   if (permitted && module.section === 'professional-agenda') return <DoctorAgendaScreen onClose={onClose} />;
   if (permitted && module.section === 'professional-teleconsult') return <DoctorTeleconsultScreen onClose={onClose} />;
   if (permitted && module.section === 'professional-patients') return <DoctorPatientsScreen onClose={onClose} />;
+  if (permitted && module.section === 'professional-office') return <DoctorOfficeScreen module={module} onClose={onClose} />;
+  if (permitted && module.section === 'professional-hospitals') return <DoctorHospitalsScreen onClose={onClose} />;
   if (permitted) return <DoctorDemoModule key={module.section} module={module} onClose={onClose} />;
   const title = module.label.replace('\n', ' ');
   return <ArchivePopup title={title} titleTestID="doctor-module-title" onClose={onClose} onBack={onClose} footer={

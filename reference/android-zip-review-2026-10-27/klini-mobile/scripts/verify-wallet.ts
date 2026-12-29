@@ -2,6 +2,7 @@ import { chromium, expect, type Browser, type Page } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createDemoState } from '../src/domain/seed';
 import { createAiSubscription } from '../src/domain/aiSubscription';
+import { subscriptionPackages } from '../src/domain/subscriptionPackages';
 import { captureProfile } from '../src/domain/family';
 import { STORAGE_KEY } from '../src/domain/reducer';
 import type { AppState } from '../src/domain/types';
@@ -101,20 +102,132 @@ const packages = [
   { id: 'ai-max', name: 'IA MAX', price: 299, storage: '10 GB' },
 ];
 
+async function verifyClosedPlans(page: Page) {
+  for (const plan of packages) {
+    const prefix = `subscription-package-${plan.id}`;
+    const card = id(page, prefix);
+    const toggle = card.getByTestId(`${prefix}-toggle`);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(toggle).toContainText('Ver detalle');
+    await expect(card.getByTestId(`${prefix}-details`)).toBeHidden();
+  }
+}
+
+async function verifyPlanDetails(page: Page, label: string) {
+  const list = id(page, 'subscription-plan-list');
+  const openDetails = list.locator('[data-testid^="subscription-package-"][data-testid$="-details"]:visible');
+  for (const [index, plan] of packages.entries()) {
+    const prefix = `subscription-package-${plan.id}`;
+    const card = list.getByTestId(prefix);
+    const toggle = card.getByTestId(`${prefix}-toggle`);
+    const details = card.getByTestId(`${prefix}-details`);
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(toggle).toContainText('Ocultar detalle');
+    await expect(details).toBeVisible();
+    await expect(details).toBeInViewport({ ratio: 0.99 });
+    await expect(openDetails).toHaveCount(index + 1);
+    const expected = subscriptionPackages.find(item => item.id === plan.id)!;
+    for (const text of [...expected.benefits, expected.includes, expected.note]) {
+      if (text) await expect(details).toContainText(text);
+    }
+    const storage = (await card.getByTestId(`${prefix}-storage`).boundingBox())!;
+    expect((await details.boundingBox())!.y).toBeGreaterThanOrEqual(storage.y + storage.height - 1);
+    if (plan.id === 'integrated-ai') {
+      await noOverflow(page);
+      await page.screenshot({ path: `${output}/packages-details-${label}.png` });
+    }
+  }
+  // Each remaining card must stay expanded when the preceding one is closed.
+  for (const [index, plan] of packages.entries()) {
+    const prefix = `subscription-package-${plan.id}`;
+    const toggle = list.getByTestId(`${prefix}-toggle`);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await toggle.click();
+    await expect(list.getByTestId(`${prefix}-details`)).toBeHidden();
+    await expect(openDetails).toHaveCount(packages.length - index - 1);
+  }
+  await verifyClosedPlans(page);
+}
+
+async function verifyPlansAtStart(page: Page) {
+  const list = id(page, 'subscription-plans-scroll');
+  await expect.poll(() => list.evaluate(element => element.scrollTop)).toBe(0);
+  // Let deferred layout callbacks run, so a second automatic scroll cannot pass unnoticed.
+  await page.clock.fastForward(500);
+  await expect(list.getByText('Un plan para toda tu cuenta', { exact: true })).toBeInViewport({ ratio: 1 });
+  expect(await list.evaluate(element => element.scrollTop)).toBe(0);
+}
+
+async function verifyManagedPlan(page: Page, label: string) {
+  const list = id(page, 'subscription-plans-scroll');
+  const next = list.getByTestId('subscription-next-plan');
+  for (const attempt of [1, 2]) {
+    await id(page, 'wallet-ai-open').click();
+    await expect(id(page, 'subscription-upgrade-title')).toHaveText('Tu suscripción');
+    await expect(next).toContainText('IA Integrada');
+    // Measure before taking any action that would scroll the card into view.
+    await expect.poll(() => list.evaluate(element => {
+      const viewport = element.getBoundingClientRect();
+      const card = element.querySelector('[data-testid="subscription-next-plan"]')!.getBoundingClientRect();
+      const visible = Math.min(viewport.bottom, card.bottom) - Math.max(viewport.top, card.top);
+      // Only allow the 12 px top inset to reduce visible content on an oversized card.
+      const required = card.height <= viewport.height ? card.height : viewport.height - 12;
+      return {
+        scrolled: element.scrollTop > 0,
+        startVisible: card.top >= viewport.top - 1,
+        fits: visible >= required - 1,
+      };
+    })).toEqual({ scrolled: true, startVisible: true, fits: true });
+    await expect(next.getByText('TU SIGUIENTE PLAN', { exact: true })).toBeInViewport({ ratio: 1 });
+    await verifyClosedPlans(page);
+    await noOverflow(page);
+    if (attempt === 1) {
+      await page.screenshot({ path: `${output}/packages-manage-${label}.png` });
+      await list.hover();
+      const distance = await list.evaluate(element => element.scrollHeight);
+      await page.mouse.wheel(0, -distance);
+      await verifyPlansAtStart(page);
+    } else {
+      await verifyPlanDetails(page, label);
+    }
+    await id(page, 'subscription-upgrade-back').click();
+    await expect(id(page, 'wallet-balance')).toBeVisible();
+    await expect(list).toHaveCount(0);
+  }
+}
+
 async function verifyPackageBrowsing(page: Page, label: string, entry: 'wallet-packages-open' | 'wallet-upgrade-open' = 'wallet-upgrade-open', dismiss: 'back' | 'escape' = 'back', current: 'pro' | 'free' = 'pro') {
   const before = await readState(page);
   await page.evaluate(() => { (window as Controls).__walletWrites = 0; });
+  const subscription = id(page, 'wallet-ai-card');
+  const more = subscription.getByTestId('wallet-packages-open');
+  const upgrade = subscription.getByTestId('wallet-upgrade-card');
+  await expect(more).toHaveText('Ver más');
+  await expect(subscription).not.toContainText('Ver paquetes');
+  await expect(upgrade).toBeVisible();
+  await more.scrollIntoViewIfNeeded();
+  const linkBox = (await more.boundingBox())!;
+  const upgradeBox = (await upgrade.boundingBox())!;
+  expect(linkBox.y).toBeGreaterThanOrEqual(upgradeBox.y + upgradeBox.height);
+  expect(linkBox.x).toBeCloseTo(upgradeBox.x, 0);
+  await page.screenshot({ path: `${output}/packages-link-${label}.png` });
   await id(page, entry).click();
   await expect(id(page, 'subscription-packages')).toBeVisible();
   await expect(page.getByText('Tu suscripción', { exact: true })).toBeVisible();
   await expect(page.getByText('Un plan para toda tu cuenta', { exact: true })).toBeVisible();
+  if (entry === 'wallet-packages-open') await verifyPlansAtStart(page);
+  await verifyClosedPlans(page);
   const currentIndex = packages.findIndex(plan => plan.id === current);
   const currentPlan = packages[currentIndex], nextPlan = packages[currentIndex + 1];
   await expect(id(page, 'subscription-current-plan').getByTestId(`subscription-package-${currentPlan.id}-name`)).toHaveText(currentPlan.name);
   await expect(id(page, 'subscription-current-plan').getByTestId(`subscription-package-${currentPlan.id}-price`)).toHaveText(`$${currentPlan.price} MXN / mes`);
   await expect(id(page, 'subscription-next-plan').getByTestId(`subscription-package-${nextPlan.id}-name`)).toHaveText(nextPlan.name);
   await expect(id(page, 'subscription-next-plan').getByTestId(`subscription-package-${nextPlan.id}-price`)).toHaveText(`$${nextPlan.price} MXN / mes`);
-  await expect(id(page, 'subscription-upgrade-start')).toBeEnabled();
+  const viewNext = id(page, 'subscription-upgrade-start');
+  await expect(viewNext).toBeEnabled();
+  await expect(viewNext).toHaveText('Ver siguiente plan');
+  await verifyNoPlanPayment(page);
   await expect(page.getByTestId('subscription-all-plans')).toHaveCount(0);
   const planList = id(page, 'subscription-plan-list');
   await expect(planList.locator('[data-testid^="subscription-package-"][data-testid$="-name"]')).toHaveText(packages.map(plan => plan.name));
@@ -131,13 +244,31 @@ async function verifyPackageBrowsing(page: Page, label: string, entry: 'wallet-p
     const bounds = await card.boundingBox();
     expect(bounds!.x).toBeGreaterThanOrEqual(0);
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
+    const prefix = `subscription-package-${plan.id}`;
+    const firstLabel = card.getByText(/^(Tu plan actual|TU SIGUIENTE PLAN)$/).or(card.getByTestId(`${prefix}-name`)).first();
+    const row = (await firstLabel.boundingBox())!;
+    const toggle = (await card.getByTestId(`${prefix}-toggle`).boundingBox())!;
+    const rightInset = bounds!.x + bounds!.width - toggle.x - toggle.width;
+    expect(rightInset, plan.name).toBeGreaterThanOrEqual(0);
+    expect(rightInset, plan.name).toBeLessThanOrEqual(24);
+    expect(toggle.x, plan.name).toBeGreaterThanOrEqual(Math.max(bounds!.x, row.x + row.width - 1));
+    expect(toggle.y, plan.name).toBeGreaterThanOrEqual(bounds!.y);
+    expect(toggle.y + toggle.height, plan.name).toBeLessThanOrEqual(bounds!.y + bounds!.height);
+    // Allow the badge or plan name to wrap on narrow screens.
+    expect(Math.abs(toggle.y + toggle.height / 2 - (row.y + row.height / 2)), plan.name).toBeLessThanOrEqual(row.height / 2 + 4);
   }
   await page.getByText('Capacidad y beneficios propuestos para esta demostración.', { exact: true }).scrollIntoViewIfNeeded();
   await expect(page.getByText('Capacidad y beneficios propuestos para esta demostración.', { exact: true })).toBeVisible();
-  await expect(page.getByText('Demostración · Sin cargos reales', { exact: true })).toBeVisible();
+  await expect(page.getByText('Consulta de planes · Compras no disponibles', { exact: true })).toBeVisible();
   await expect(id(page, 'subscription-manage-ai')).toBeEnabled();
   await noOverflow(page);
   await page.screenshot({ path: `${output}/packages-bottom-${label}.png` });
+  await viewNext.click();
+  await verifyPlanSummary(page, nextPlan);
+  await id(page, 'subscription-upgrade-back').click();
+  await expect(id(page, 'subscription-upgrade-title')).toHaveText('Tu suscripción');
+  await expect(planList).toBeVisible();
+  await expect(id(page, 'subscription-current-plan').getByTestId(`subscription-package-${currentPlan.id}-name`)).toHaveText(currentPlan.name);
   expect(await readState(page)).toEqual(before);
   expect(await page.evaluate(() => (window as Controls).__walletWrites || 0)).toBe(0);
   if (dismiss === 'escape') await page.keyboard.press('Escape');
@@ -429,20 +560,72 @@ async function verifyEmptyWalletGeometry(browser: Browser) {
   finally { tokens.release?.(); await context.close(); }
 }
 
+async function verifyNoPlanPayment(page: Page) {
+  const panel = id(page, 'subscription-packages');
+  await expect(panel.getByTestId(/^subscription-checkout-(apple-pay|visa|mastercard|method|pay|simulate|success)$/)).toHaveCount(0);
+  await expect(panel.getByTestId(/^subscription-(payment-|other-card|card-choices|review-method|upgrade-(continue|consent|confirm|success))/)).toHaveCount(0);
+  await expect(panel.getByRole('radio').or(panel.getByRole('checkbox'))).toHaveCount(0);
+  await expect(panel.getByRole('button', { name: /métodos? de pago|Apple Pay|tarjeta|pagar|simular|confirmar/i })).toHaveCount(0);
+}
+
+async function verifyPlanSummary(page: Page, plan: typeof packages[number]) {
+  await expect(id(page, 'subscription-upgrade-title')).toHaveText('Detalle del plan');
+  await expect(id(page, 'subscription-plan-list')).toBeHidden();
+  await expect(id(page, 'subscription-checkout-plan')).toHaveText(plan.name);
+  await expect(id(page, 'subscription-checkout-amount')).toHaveText(`$${plan.price} MXN`);
+  await expect(id(page, 'subscription-checkout-done')).toHaveText('Volver a los planes');
+  await expect(id(page, 'subscription-checkout-done')).toBeInViewport({ ratio: 0.99 });
+  const status = id(page, 'subscription-purchase-status');
+  await expect(status).toContainText(plan.price === 0 ? 'Este plan es gratuito' : 'La compra de este plan aún no está disponible');
+  await status.scrollIntoViewIfNeeded();
+  await expect(status).toBeInViewport({ ratio: 0.99 });
+  await verifyNoPlanPayment(page);
+  await noOverflow(page);
+}
+
+async function verifyPlanSummaries(page: Page, width: number, height: number) {
+  const list = id(page, 'subscription-plan-list');
+  for (const plan of packages) {
+    const card = list.getByTestId(`subscription-package-${plan.id}`);
+    // Click the card body, away from the separate top-right disclosure.
+    await card.scrollIntoViewIfNeeded();
+    await card.click();
+    await verifyPlanSummary(page, plan);
+    if (plan.id === 'integrated-ai') {
+      await page.screenshot({ path: `${output}/packages-summary-${width}x${height}.png` });
+    }
+    await id(page, 'subscription-checkout-done').click();
+    await expect(id(page, 'subscription-upgrade-title')).toHaveText('Tu suscripción');
+    await expect(list).toBeVisible();
+    await expect(id(page, 'subscription-current-plan').getByTestId('subscription-package-pro-name')).toHaveText('Pro');
+  }
+}
+
 async function verifyPackageViewport(browser: Browser, width: number, height: number) {
   const { context, page, errors, forbidden, tokens } = await harness(browser, width, 'reduce', height);
   try {
     await page.goto(`${origin}/wallet`); await expect(id(page, 'wallet-balance')).toHaveText('$860.00', { timeout: 60000 });
-    await verifyPackageBrowsing(page, `${width}x${height}`, 'wallet-packages-open', 'escape');
     await expect(id(page, 'wallet-subscription-current')).toHaveText('Pro');
     const before = await readState(page);
     await page.evaluate(() => { (window as Controls).__walletWrites = 0; });
+    await verifyManagedPlan(page, `${width}x${height}`);
+    expect(await readState(page)).toEqual(before);
+    expect(await page.evaluate(() => (window as Controls).__walletWrites || 0)).toBe(0);
+    await verifyPackageBrowsing(page, `${width}x${height}`, 'wallet-packages-open', 'escape');
+    await expect(id(page, 'wallet-subscription-current')).toHaveText('Pro');
     await id(page, 'wallet-upgrade-open').click(); await expect(id(page, 'subscription-packages')).toBeVisible();
+    await verifyPlanSummaries(page, width, height);
     await id(page, 'subscription-upgrade-close').click(); await expect(id(page, 'wallet-sheet')).toHaveCount(0);
     expect(await readState(page)).toEqual(before);
     expect(await page.evaluate(() => (window as Controls).__walletWrites || 0)).toBe(0);
     expect(errors).toEqual([]); expect(forbidden).toEqual([]);
-    return { width, height, checks: ['Current/next plans and all five expanded package cards scroll within the sheet; Escape restores wallet and the subscription X closes without changing legacy IA access, account plan, wallet or any saved state'], errors, forbidden };
+    return { width, height, checks: [
+      'Gestionar shows the next plan on both visits, allows manual scrolling to the top and Ver más opens at the top',
+      'All five plans open collapsed. Each disclosure shows its own benefits below storage and closes independently without saving changes',
+      'All five plan cards and Ver siguiente plan show the selected name and monthly MXN price without payment methods, simulation or confirmation',
+      'Volver a los planes and the back arrow return to the catalog with Pro still selected',
+      'Current/next plans and all five expanded package cards scroll within the sheet; Escape restores wallet and the subscription X closes without changing legacy IA access, account plan, wallet or any saved state',
+    ], errors, forbidden };
   } catch (error) { await page.screenshot({ path: `${output}/packages-failure-${width}x${height}.png` }); throw error; }
   finally { tokens.release?.(); await context.close(); }
 }
