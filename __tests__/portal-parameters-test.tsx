@@ -20,3 +20,12 @@ test('the native parameters entry stays available if the Laravel portal fails', 
   expect(router.push).toHaveBeenCalledWith('/parameters');
 });
 
+
+test('el acceso para médicos aparece solo cuando la pantalla lo ofrece', async () => {
+  const open = jest.fn();
+  const screen = await render(<PatientWebPortal onDoctorAccess={open} />);
+  await fireEvent.press(screen.getByText('Acceso para médicos'));
+  expect(open).toHaveBeenCalled();
+  await screen.rerender(<PatientWebPortal />);
+  expect(screen.queryByText('Acceso para médicos')).toBeNull();
+});

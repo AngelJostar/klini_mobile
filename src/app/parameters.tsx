@@ -1,24 +1,27 @@
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import { PopupTransitionProvider } from '@/features/body-parameters/components/PopupTransition';
 import BodyParametersScreen from '@/features/body-parameters/screens/BodyParametersScreen';
 import { AppProvider, useAppStore } from '@/features/body-parameters/state/store';
+import { useAuth } from '@/providers/auth-provider';
 
 function ParametersContent() {
   const { ready } = useAppStore();
-  if (!ready) return <View style={styles.loading}><ActivityIndicator color="#00AAA5" /><Text>Cargando parámetros locales</Text></View>;
-  return <View style={styles.container}>
-    <Text style={styles.notice}>Espacio local de demostración · separado del expediente de Laravel</Text>
+  if (!ready) return <View style={styles.loading}><ActivityIndicator color="#00AAA5" /><Text>Cargando parámetros</Text></View>;
+  return <SafeAreaView style={styles.container}>
+    <Text style={styles.notice}>Se guardan solo en este teléfono; tu médico no los ve.</Text>
     <PopupTransitionProvider>
-      <BodyParametersScreen onClose={() => { if (router.canGoBack()) router.back(); else router.replace('/portal'); }} />
+      <BodyParametersScreen onClose={() => { if (router.canGoBack()) router.back(); else router.replace('/'); }} />
     </PopupTransitionProvider>
-  </View>;
+  </SafeAreaView>;
 }
 
 export default function ParametersRoute() {
-  return <SafeAreaProvider><AppProvider><ParametersContent /></AppProvider></SafeAreaProvider>;
+  const { user } = useAuth();
+  if (!user) return <Redirect href="/sign-in" />;
+  return <SafeAreaProvider><AppProvider key={user.id} owner={{ id: `klini-user-${user.id}`, name: user.name }}><ParametersContent /></AppProvider></SafeAreaProvider>;
 }
 
 const styles = StyleSheet.create({

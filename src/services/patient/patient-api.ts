@@ -72,6 +72,12 @@ export type PatientDashboard = {
   notices: PatientNotice[];
 };
 
+export type InsurancePlan = {
+  id: number; category: 'gmm' | 'life'; name: string; carrier: string; price: number | null;
+  insured_amount: string | number | null; deductible: string | number | null; coinsurance: string | number | null;
+  is_demo: boolean; details: Record<string, string | null>; documents: { id: number; name: string }[];
+};
+
 type ItemList<T> = { items: T[] };
 
 export const getPatientDashboard = () => apiRequest<PatientDashboard>('patient/dashboard');
@@ -81,4 +87,5 @@ export const getPatientAppointments = () => apiRequest<ItemList<PatientAppointme
 export const getPatientAppointment = (id: number) => apiRequest<{ appointment: PatientAppointment }>(`patient/appointments/${id}`);
 export const getPatientClinicalRecords = () => apiRequest<ItemList<PatientClinicalRecord>>('patient/clinical-records?per_page=50');
 export const getPatientPrescriptions = () => apiRequest<ItemList<PatientPrescription>>('patient/prescriptions?per_page=50');
+export const getInsurancePlans = () => apiRequest<{ plans: InsurancePlan[] }>('patient/insurance-plans');
 export const getPatientDocuments = () => apiRequest<ItemList<PatientDocument>>('patient/documents?per_page=50');

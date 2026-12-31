@@ -1,5 +1,5 @@
-import { PatientWebPortal } from '@/components/patient/patient-web-portal';
+import { Redirect } from 'expo-router';
 
 export default function PatientHomeScreen() {
-  return <PatientWebPortal />;
+  return <Redirect href="/" />;
 }

@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
+
 import { bodyParameterDefinition, type BodyParameterDraft } from '../domain/bodyParameters';
 import { parseDate, todayISO, toISO } from '../domain/dates';
 
 import { colors, Icon } from './ui';
+
+import { DateField } from '@/components/ui/date-field';
 
 function dateLabel(value: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return value || 'Seleccionar';
@@ -65,7 +68,7 @@ export default function BodyParameterEntryPopup({ draft, onChange, onClose, onSa
           </View>
           <View style={s.pair}>
             <View style={s.pairField}><Text style={s.label}>Fecha</Text><Pressable testID="body-form-date" accessibilityRole="button" accessibilityLabel={`Fecha del registro: ${dateLabel(draft.date)}`} onPress={() => { Keyboard.dismiss(); const current = /^\d{4}-\d{2}-\d{2}$/.test(draft.date) ? parseDate(draft.date) : new Date(); setMonth(current); setCalendarOpen(true); }} style={s.smallField}><Icon name="calendar" size={17} color="#7894AC" /><Text numberOfLines={1} style={s.dateValue}>{dateLabel(draft.date)}</Text></Pressable></View>
-            <View style={s.pairField}><Text style={s.label}>Hora</Text><View style={s.smallField}><Icon name="clock" size={17} color="#7894AC" /><TextInput testID="body-form-time" accessibilityLabel="Hora del registro" value={draft.time} onChangeText={time => update({ time })} placeholder="HH:mm" maxLength={5} keyboardType="numbers-and-punctuation" underlineColorAndroid="transparent" style={[s.timeInput, s.webInput]} /></View></View>
+            <View style={s.pairField}><DateField label="Hora" format="time" value={draft.time} onChange={time => update({ time })} /></View>
           </View>
           <Text style={s.label}>Nota (opcional)</Text>
           <TextInput testID="body-form-note" accessibilityLabel="Nota del registro corporal" value={draft.note ?? ''} onChangeText={note => update({ note })} placeholder="Escribe una nota…" placeholderTextColor="#8DA5B8" multiline maxLength={500} textAlignVertical="top" underlineColorAndroid="transparent" style={[s.note, s.webInput]} />

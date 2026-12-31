@@ -18,13 +18,16 @@ import {
   validateAppState,
 } from "../domain/reducer";
 import type { AppAction } from "../domain/reducer";
-import { createDemoState } from "../domain/seed";
+import { createDemoState, createEmptyState } from "../domain/seed";
 import type { AppState, StoreContext } from "../domain/types";
 
 const Context = createContext<StoreContext | null>(null);
 
-export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState<AppState>(() => createDemoState());
+export function AppProvider({ children, owner }: { children: React.ReactNode; owner?: { id: string; name: string } }) {
+  // Each signed-in person has a separate, initially empty space.
+  const [initial] = useState(() => () => (owner ? createEmptyState(owner.id, owner.name) : createDemoState()));
+  const storageKey = owner ? `${STORAGE_KEY}:${owner.id}` : STORAGE_KEY;
+  const [state, setState] = useState<AppState>(initial);
   const stateRef = useRef(state);
   const [ready, setReady] = useState(false);
   const readyRef = useRef(false);
@@ -36,7 +39,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const aiSubscriptionQueue = useRef<Promise<void>>(Promise.resolve());
   const aiResetGeneration = useRef(0);
   if (queueRef.current === null)
-    queueRef.current = createPersistenceQueue(AsyncStorage);
+    queueRef.current = createPersistenceQueue(AsyncStorage, storageKey);
 
   const persist = (next: AppState): Promise<void> =>
     queueRef.current!.write(JSON.stringify(next)).then(
@@ -56,9 +59,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     mounted.current = true;
     const restore = async () => {
       try {
-        const raw = await AsyncStorage.getItem(STORAGE_KEY);
+        const raw = await AsyncStorage.getItem(storageKey);
         if (!active) return;
-        const result = hydrateState(raw, createDemoState());
+        const result = hydrateState(raw, initial());
         stateRef.current = result.state;
         setState(result.state);
         setStorageError(result.error);
@@ -81,7 +84,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       mounted.current = false;
     };
     // Persistence uses refs and a single FIFO queue; hydration runs once per mount.
-     
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const ensureReady = () => {

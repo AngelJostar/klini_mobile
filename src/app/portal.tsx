@@ -1,5 +1,6 @@
-import { PatientWebPortal } from '@/components/patient/patient-web-portal';
+import { Redirect } from 'expo-router';
 
+/** Old entry point, still used by links and sign-out: the social portal was replaced by the home. */
 export default function PortalScreen() {
-  return <PatientWebPortal />;
+  return <Redirect href="/" />;
 }

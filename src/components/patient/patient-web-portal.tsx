@@ -9,7 +9,7 @@ import { portalCalendarBridge, sharePortalCalendar } from '@/services/patient/po
 
 // Adapted from paciente-movil-2026-10-07/adaptadores/react-native/PatientWebView.tsx.
 // The original Laravel portal owns navigation, forms, CSRF and its cookie session.
-export function PatientWebPortal() {
+export function PatientWebPortal({ onDoctorAccess }: { onDoctorAccess?: () => void }) {
   const webView = useRef<WebView>(null);
   const [canGoBack, setCanGoBack] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -40,6 +40,7 @@ export function PatientWebPortal() {
 
   return <SafeAreaView style={styles.container}>
     <Pressable accessibilityRole="button" accessibilityLabel="Abrir parámetros corporales locales" onPress={() => router.push('/parameters')} style={styles.parametersLink}><Text style={styles.parametersLabel}>Parámetros corporales · espacio local</Text></Pressable>
+    {onDoctorAccess ? <Pressable accessibilityRole="button" onPress={onDoctorAccess} style={styles.parametersLink}><Text style={styles.parametersLabel}>Acceso para médicos</Text></Pressable> : null}
     <View style={styles.container} testID="patient-portal-content">
     {allowed && <WebView
       ref={webView}

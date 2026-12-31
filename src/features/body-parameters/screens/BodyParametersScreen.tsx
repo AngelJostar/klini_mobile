@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Keyboard, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+
 
 import AppleHealthHistoryPopup from '../components/AppleHealthHistoryPopup';
 import AppleHealthInfoPopup from '../components/AppleHealthInfoPopup';
@@ -17,6 +18,8 @@ import { monthLabel, parseDate } from '../domain/dates';
 import { HEALTH_CATEGORIES, type HealthCategory } from '../services/appleHealthReader';
 import { exportText } from '../services/files';
 import { useAppStore } from '../state/store';
+
+import { DateField } from '@/components/ui/date-field';
 
 type Page = 'list' | 'history' | 'detail' | 'form';
 const sourceIcon = (source: BodyParameterSource) => source === 'Manual' ? 'pencil-outline' : source === 'Apple Watch' ? 'watch-outline' : source === 'Abbott' ? 'hardware-chip-outline' : source === 'Báscula inteligente' ? 'scale-outline' : 'pulse-outline';
@@ -138,7 +141,13 @@ function BodyParametersContent({ onClose }: { onClose: () => void }) {
     ? editing?.origin === 'demo' ? 'Edición de ejemplo · no es una medición real' : 'Captura manual · guardado local'
     : currentReading ? currentReading.origin === 'demo' ? 'Datos de ejemplo' : 'Registro personal'
       : readings.some(reading => reading.origin === 'demo') ? (healthActive ? 'Salud: lectura del iPhone · otros registros: ejemplo' : 'Datos de ejemplo') : 'Registros personales';
+  function startFirstRecord() {
+    setDraft(newBodyParameterDraft()); setEditing(null); setFormReturn('list'); setError(''); setMessage(''); setPage('form');
+  }
   const footer = <View style={s.footer}>
+    {page === 'list' && <Pressable testID="body-list-add-record" accessibilityRole="button" accessibilityLabel="Agregar medición" onPress={startFirstRecord} style={s.addButton}>
+      <Icon name="plus" size={17} color={colors.tealDark} /><Text style={s.addText}>Agregar medición</Text>
+    </Pressable>}
     {page === 'history' && <Pressable testID="body-history-add-record" accessibilityRole="button" accessibilityLabel="Agregar registro corporal" onPress={startRecord} style={s.addButton}>
       <Icon name="plus" size={17} color={colors.tealDark} /><Text style={s.addText}>Agregar registro</Text>
     </Pressable>}
@@ -188,7 +197,7 @@ function BodyParametersContent({ onClose }: { onClose: () => void }) {
             {listFiltersActive && <View style={s.listClearSlot}>{clearFiltersButton}</View>}
           </View>
         </View>
-        <AppleHealthPanel onShowInfo={() => setHealthInfoOpen(true)} optionsOpen={healthOptionsOpen} enabled={healthOwner && healthPreferences.enabled} onDisable={() => updateSettings({ appleHealth: { ...healthPreferences, enabled: false } })} onOptionsChange={open => { if (open) setHealthCategories(healthPreferences.selected.length ? [...healthPreferences.selected] : HEALTH_CATEGORIES.map(item => item.id)); setHealthOptionsOpen(open); }} />
+        {Platform.OS === 'ios' && <AppleHealthPanel onShowInfo={() => setHealthInfoOpen(true)} optionsOpen={healthOptionsOpen} enabled={healthOwner && healthPreferences.enabled} onDisable={() => updateSettings({ appleHealth: { ...healthPreferences, enabled: false } })} onOptionsChange={open => { if (open) setHealthCategories(healthPreferences.selected.length ? [...healthPreferences.selected] : HEALTH_CATEGORIES.map(item => item.id)); setHealthOptionsOpen(open); }} />}
         {healthOwner && healthPreferences.enabled && <AppleHealthLiveReadings selected={healthPreferences.selected} onOpenHistory={setHealthHistory} />}
         {visible.map(reading => <BodyParameterListRow key={reading.kind} testID={`body-row-${reading.kind}`} label={bodyParameterDefinition(reading.kind).label} icon={bodyParameterDefinition(reading.kind).icon} value={formatBodyParameterValue(reading)} unit={reading.unit} source={`${reading.source}${reading.origin === 'demo' ? ' · ejemplo' : ''}`} sourceIcon={sourceIcon(reading.source)} accessibilityLabel={`${bodyParameterDefinition(reading.kind).label}, ${formatBodyParameterValue(reading)} ${reading.unit}, ${reading.source}${reading.origin === 'demo' ? ', dato de ejemplo' : ''}`} onPress={() => openHistory(reading.kind)} />)}
         {!visible.length && !healthActive && <View style={s.empty}><Icon name={listFiltersActive ? 'filter' : tab === 'favorites' ? 'heart' : 'activity'} size={28} color={colors.teal} /><Text style={s.emptyTitle}>{listFiltersActive ? 'No hay registros' : tab === 'favorites' ? 'Aún no hay favoritos' : 'Aún no hay registros'}</Text><Text style={s.hint}>{listFiltersActive ? 'Prueba con otros filtros o bórralos para ver los parámetros.' : tab === 'favorites' ? 'Abre un parámetro y márcalo como favorito.' : 'Agrega una medición corporal para comenzar.'}</Text></View>}
@@ -225,10 +234,10 @@ function BodyParametersContent({ onClose }: { onClose: () => void }) {
         <Text style={s.formUnit}>Unidad: {definition.unit}</Text>
         <TextField testID="body-form-value" label={draft.kind === 'blood-pressure' ? 'Sistólica' : 'Valor'} placeholder={draft.kind === 'blood-pressure' ? '118' : 'Escribe el valor'} value={draft.value} onChangeText={value => setDraft(current => ({ ...current, value }))} keyboardType="decimal-pad" autoCapitalize="none" />
         {draft.kind === 'blood-pressure' && <TextField testID="body-form-secondary" label="Diastólica" placeholder="76" value={draft.secondary} onChangeText={secondary => setDraft(current => ({ ...current, secondary }))} keyboardType="number-pad" />}
-        <TextField testID="body-form-date" label="Fecha · AAAA-MM-DD" value={draft.date} onChangeText={date => setDraft(current => ({ ...current, date }))} autoCapitalize="none" />
-        <TextField testID="body-form-time" label="Hora · HH:mm" value={draft.time} onChangeText={time => setDraft(current => ({ ...current, time }))} keyboardType="numbers-and-punctuation" autoCapitalize="none" />
+        <DateField label="Fecha" format="iso" pastOnly value={draft.date} onChange={date => setDraft(current => ({ ...current, date }))} />
+        <DateField label="Hora" format="time" value={draft.time} onChange={time => setDraft(current => ({ ...current, time }))} />
         <TextField testID="body-form-note" label="Nota (opcional)" placeholder="Por ejemplo: En ayunas" value={draft.note || ''} onChangeText={note => setDraft(current => ({ ...current, note }))} multiline maxLength={500} />
-        <Text style={s.hint}>{editing?.origin === 'demo' ? `Fuente de ejemplo: ${editing.source}. La edición conserva su identificación como demostración.` : 'Fuente: Manual. Los dispositivos de ejemplo no están conectados.'}</Text>
+        <Text style={s.hint}>{editing?.origin === 'demo' ? `Fuente de ejemplo: ${editing.source}. La edición conserva su identificación como demostración.` : 'Fuente: Manual.'}</Text>
       </View>}
     </View>
     </ArchivePopup>

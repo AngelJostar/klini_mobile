@@ -269,3 +269,14 @@ export function createDemoState(now: Date = new Date()): AppState {
     settings: { reminders: false, biometricLock: false, meetingBaseUrl: "" },
   };
 }
+
+/** A real person's space on this phone: no examples, only what they capture. */
+export function createEmptyState(ownerId: string, name: string): AppState {
+  const demo = createDemoState();
+  return {
+    schemaVersion: 1,
+    profile: { id: ownerId, name, birthDate: "", sex: "", bloodType: "", email: "", phone: "", allergies: "", emergencyName: "", emergencyPhone: "" },
+    doctors: [], appointments: [], policies: [], claims: [], records: [], medications: [], messages: [], favorites: [],
+    settings: demo.settings,
+  };
+}
